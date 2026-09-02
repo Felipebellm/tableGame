@@ -31,4 +31,8 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 
 EXPOSE 9000
 
-CMD ["php-fpm"]
+# storage/ and bootstrap/cache/ are bind-mounted at runtime (dev bind-mount
+# on the host, or a git checkout in prod), which shadows the chown above
+# with whatever ownership the mounted directory already has. Re-apply
+# permissions on every start so www-data/PHP-FPM can always write there.
+CMD ["sh", "-c", "chmod -R ug+rwX storage bootstrap/cache && exec php-fpm"]

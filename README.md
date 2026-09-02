@@ -91,3 +91,19 @@ land on the home shell showing "Welcome, Test User".
   revisited before shipping.
 - The login/home visual style is a temporary GitHub Primer-inspired theme.
   See [DESIGN.md](./DESIGN.md) for the full token reference and scope.
+
+## Deployment
+
+Production deploys run from `main` via GitHub Actions
+(`.github/workflows/deploy-production.yml`), which SSHes into the VPS and
+runs [`scripts/deploy-production.sh`](scripts/deploy-production.sh). The
+backend (Laravel + Postgres) runs in Docker on the VPS
+(`docker-compose.prod.yml`); the frontend is built with `npm run build` and
+served directly by the host nginx (`nginx-production.conf`) from the same
+domain, with `/api/` proxied to the backend container — see that file for
+the full layout.
+
+One-time VPS setup and the required GitHub Secrets
+(`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PORT`) are not covered here —
+see the project's deploy runbook / ask before re-deriving them, since this
+VPS already hosts several other projects with an established pattern.

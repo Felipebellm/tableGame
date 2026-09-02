@@ -1,0 +1,90 @@
+name: Deploy Production
+
+on:
+  push:
+    branches: ["main"]
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print runner commit SHA
+        run: echo "==> Runner deploy SHA ${{ github.sha }}"
+
+      - name: Deploy on VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -euo pipefail
+            EXPECTED_SHA="${{ github.sha }}"
+            echo "==> Expected SHA: ${EXPECTED_SHA}"
+
+            cd /var/www/tablegame
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
+
+            ACTUAL_SHA=$(git rev-parse HEAD)
+            echo "==> VPS SHA after reset: ${ACTUAL_SHA}"
+
+            if [[ "${ACTUAL_SHA}" != "${EXPECTED_SHA}" ]]; then
+              echo "ERROR: SHA mismatch - expected ${EXPECTED_SHA}, got ${ACTUAL_SHA}" >&2
+              exit 1
+            fi
+
+            echo "==> SHA verified. Running deploy script..."
+            bash /var/www/tablegame/scripts/deploy-production.sh
+
+      # A health check that only looks at the HTTP status code isn't
+      # enough here: if nginx ever points at a stale build directory, it
+      # still answers 200 with old HTML and the deploy passes green. These
+      # steps check CONTENT - the wrong version fails the job.
+      - name: Health check - frontend serves the current build
+        run: |
+          HTML=$(curl -sL --max-time 25 https://tablegame.bell.vps-kinghost.net/)
+
+          if [[ "${HTML}" != *"<title>Table Game</title>"* ]]; then
+            echo "ERROR: homepage did not return the expected title." >&2
+            echo "Served: $(echo "$HTML" | grep -o '<title>[^<]*</title>' || echo '(none)')" >&2
+            echo "" >&2
+            echo "Likely cause: nginx 'root' points at a stale frontend/dist. Check" >&2
+            echo "/etc/nginx/sites-enabled/tablegame.bell.vps-kinghost.net." >&2
+            exit 1
+          fi
+          echo "==> Frontend OK (current build is being served)."
+
+      - name: Health check - API responds end to end
+        run: |
+          URL="https://tablegame.bell.vps-kinghost.net/api/login"
+          BODY=$(curl -s --max-time 20 -X POST "$URL" \
+            -H "Content-Type: application/json" -H "Accept: application/json" \
+            -d '{"email":"healthcheck@example.com","password":"wrong-password"}')
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -X POST "$URL" \
+            -H "Content-Type: application/json" -H "Accept: application/json" \
+            -d '{"email":"healthcheck@example.com","password":"wrong-password"}')
+
+          echo "HTTP ${CODE} - body: ${BODY}"
+
+          # A 422 with this exact message proves the whole chain: nginx ->
+          # PHP-FPM -> Laravel route -> Auth::attempt -> Postgres. It's
+          # intentionally non-mutating and doesn't depend on any seeded
+          # user existing (production is never seeded with demo data).
+          if [[ "${CODE}" != "422" ]]; then
+            echo "ERROR: expected 422 from the API, got HTTP ${CODE}" >&2
+            exit 1
+          fi
+          if [[ "${BODY}" != *'"message"'* || "${BODY}" != *"incorrect"* ]]; then
+            echo "ERROR: 422 did not come from the application (unexpected body)." >&2
+            echo "Likely cause: nginx is not forwarding /api/ to the backend container." >&2
+            exit 1
+          fi
+          echo "==> API OK (nginx -> Laravel -> Postgres)."

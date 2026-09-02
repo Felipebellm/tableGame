@@ -1,0 +1,68 @@
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tablegame_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    env_file:
+      - ./backend/.env
+    networks:
+      - tablegame_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    container_name: tablegame_nginx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8030:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - tablegame_network
+    depends_on:
+      - app
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: tablegame_postgres
+    restart: unless-stopped
+    environment:
+      # POSTGRES_DB/USER must match DB_DATABASE/DB_USERNAME in backend/.env —
+      # they're the two sides of the same connection.
+      POSTGRES_DB: tablegame
+      POSTGRES_USER: tablegame
+      # Compose interpolation: reads from the .env at the ROOT of the
+      # project (next to this file), not backend/.env. `env_file:` feeds
+      # a container's environment, not Compose interpolation — those are
+      # two different things, and mixing them up means a database that
+      # never initializes.
+      #
+      # The `:?` makes Compose ABORT with this message if the variable is
+      # missing. Without it, Compose just warns and substitutes an empty
+      # string — and Postgres refuses to initialize with an empty
+      # password, in an error that doesn't point at the real cause.
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?missing DB_PASSWORD. Create /var/www/tablegame/.env (see .env.example at the root) with the SAME value as DB_PASSWORD in backend/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tablegame -d tablegame"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - tablegame_network
+
+networks:
+  tablegame_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
