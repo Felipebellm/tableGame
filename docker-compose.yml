@@ -1,0 +1,73 @@
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tablegame_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=${DB_DATABASE:-tablegame}
+      - DB_USERNAME=${DB_USERNAME:-tablegame}
+      - DB_PASSWORD=${DB_PASSWORD:-secret}
+    depends_on:
+      - postgres
+    networks:
+      - tablegame
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: tablegame_nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-8000}:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - tablegame
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: tablegame_postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=${DB_DATABASE:-tablegame}
+      - POSTGRES_USER=${DB_USERNAME:-tablegame}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-secret}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - tablegame
+
+  vite:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tablegame_vite
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - tablegame
+
+networks:
+  tablegame:
+    driver: bridge
+
+volumes:
+  postgres_data:

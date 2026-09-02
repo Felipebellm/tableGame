@@ -1,0 +1,34 @@
+FROM php:8.5-fpm-alpine
+
+WORKDIR /var/www/html
+
+RUN apk add --no-cache \
+    postgresql-dev \
+    libzip-dev \
+    libpng-dev \
+    libjpeg-turbo-dev \
+    freetype-dev \
+    icu-dev \
+    oniguruma-dev \
+    $PHPIZE_DEPS \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install \
+        pdo_pgsql \
+        pgsql \
+        mbstring \
+        bcmath \
+        gd \
+        zip \
+    && apk del $PHPIZE_DEPS
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+COPY . .
+
+RUN if [ -f composer.json ]; then composer install --no-interaction --no-dev --optimize-autoloader --no-scripts; fi
+
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
+
+EXPOSE 9000
+
+CMD ["php-fpm"]

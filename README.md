@@ -1,1 +1,93 @@
-# tableGame 
+# Table Game
+
+A virtual tabletop (VTT) web application. This is the initial bootstrap: local
+environment, authentication scaffolding, and a placeholder login/home UI. Game
+features (characters, tables, maps, real-time play) come in later steps.
+
+## Stack
+
+- **Backend:** Laravel 13 (PHP 8.5), token-based auth via Laravel Sanctum
+- **Database:** PostgreSQL 16
+- **Frontend:** React + Vite, React Router, Tailwind CSS
+- **Orchestration:** Docker Compose
+
+## Project layout
+
+```
+/backend    Laravel API (PHP 8.5, Sanctum token auth)
+/frontend   React + Vite SPA
+/docker     Shared infra config (nginx)
+```
+
+## Getting started
+
+### 1. Environment files
+
+```sh
+cp .env.example .env
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+The root `.env` only sets `NGINX_PORT` (default `8000`). If port 8000 is
+already used by another project on your machine, set `NGINX_PORT` to a free
+port there and update `VITE_API_URL` in `frontend/.env` to match.
+
+Generate an application key for the backend (any of these work):
+
+```sh
+docker compose run --rm app php artisan key:generate
+```
+
+### 2. Boot the stack
+
+```sh
+docker compose up -d
+```
+
+This starts:
+
+| Service    | URL                          | Description                     |
+|------------|-------------------------------|----------------------------------|
+| `nginx`    | http://localhost:8000         | Laravel API, reverse-proxied     |
+| `vite`     | http://localhost:5173         | React dev server (hot reload)    |
+| `postgres` | localhost:5432                | PostgreSQL 16                    |
+| `app`      | (internal, port 9000)         | PHP-FPM running Laravel          |
+
+### 3. Install PHP dependencies & migrate
+
+```sh
+docker compose exec app composer install
+docker compose exec app php artisan migrate --seed
+```
+
+The seeder creates a test user for local development:
+
+```
+email:    test@example.com
+password: password
+```
+
+### 4. Install frontend dependencies
+
+The `vite` container already runs `npm install` at build time, but if you add
+packages after the image was built (or want to run npm from the host):
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+### 5. Use the app
+
+Open http://localhost:5173, log in with the seeded test user, and you should
+land on the home shell showing "Welcome, Test User".
+
+## Notes
+
+- Frontend auth token storage is currently `localStorage` — a deliberate
+  placeholder. See `frontend/src/lib/api.js` for details; this will be
+  revisited before shipping.
+- The login/home visual style is a temporary GitHub Primer-inspired theme.
+  See [DESIGN.md](./DESIGN.md) for the full token reference and scope.

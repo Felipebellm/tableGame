@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+
+body {
+  @apply bg-canvas font-sans text-fg antialiased;
+}
