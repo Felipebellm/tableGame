@@ -1,7 +1,7 @@
 # Table Game
 
 A virtual tabletop (VTT) web application. This is the initial bootstrap: local
-environment, authentication scaffolding, and a placeholder login/home UI. Game
+environment, authenticat ion scaffolding, and a placeholder login/home UI. Game
 features (characters, tables, maps, real-time play) come in later steps.
 
 ## Stack
