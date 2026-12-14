@@ -50,21 +50,21 @@ jobs:
       # steps check CONTENT - the wrong version fails the job.
       - name: Health check - frontend serves the current build
         run: |
-          HTML=$(curl -sL --max-time 25 https://tablegame.bell.vps-kinghost.net/)
+          HTML=$(curl -sL --max-time 25 https://tablegame.felipebell.com/)
 
           if [[ "${HTML}" != *"<title>Table Game</title>"* ]]; then
             echo "ERROR: homepage did not return the expected title." >&2
             echo "Served: $(echo "$HTML" | grep -o '<title>[^<]*</title>' || echo '(none)')" >&2
             echo "" >&2
             echo "Likely cause: nginx 'root' points at a stale frontend/dist. Check" >&2
-            echo "/etc/nginx/sites-enabled/tablegame.bell.vps-kinghost.net." >&2
+            echo "/etc/nginx/sites-enabled/tablegame.felipebell.com." >&2
             exit 1
           fi
           echo "==> Frontend OK (current build is being served)."
 
       - name: Health check - API responds end to end
         run: |
-          URL="https://tablegame.bell.vps-kinghost.net/api/login"
+          URL="https://tablegame.felipebell.com/api/login"
           BODY=$(curl -s --max-time 20 -X POST "$URL" \
             -H "Content-Type: application/json" -H "Accept: application/json" \
             -d '{"email":"healthcheck@example.com","password":"wrong-password"}')
