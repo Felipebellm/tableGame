@@ -84,6 +84,23 @@ npm run dev
 Open http://localhost:5173, log in with the seeded test user, and you should
 land on the home shell showing "Welcome, Test User".
 
+## Accounts are invitation-only
+
+There is no public sign-up. Any logged-in user can invite someone from the
+home screen: enter their email, copy the one-time link (valid 7 days), and
+send it to them. Opening the link lets them pick a name and password.
+
+To create the **first** account (e.g. on a fresh production database), run
+on the server:
+
+```sh
+docker exec tablegame_app php artisan invite:create you@example.com
+```
+
+It prints the invite link. Links point at `FRONTEND_URL`, which falls back
+to `APP_URL`, so in production make sure `APP_URL` in `backend/.env` is the
+public domain.
+
 ## Notes
 
 - Frontend auth token storage is currently `localStorage` — a deliberate

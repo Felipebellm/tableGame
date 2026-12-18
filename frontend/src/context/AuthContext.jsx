@@ -55,6 +55,23 @@ export function AuthProvider({ children }) {
     return data.user
   }, [])
 
+  const acceptInvitation = useCallback(async (inviteToken, { name, password, passwordConfirmation }) => {
+    const data = await apiFetch(`/invitations/${encodeURIComponent(inviteToken)}/accept`, {
+      method: 'POST',
+      body: JSON.stringify({
+        name,
+        password,
+        password_confirmation: passwordConfirmation,
+      }),
+    })
+
+    setStoredToken(data.token)
+    setToken(data.token)
+    setUser(data.user)
+
+    return data.user
+  }, [])
+
   const logout = useCallback(async () => {
     try {
       if (token) {
@@ -79,10 +96,11 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(token && user),
       isLoading,
       login,
+      acceptInvitation,
       logout,
       authFetch,
     }),
-    [user, token, isLoading, login, logout, authFetch],
+    [user, token, isLoading, login, acceptInvitation, logout, authFetch],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

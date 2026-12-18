@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import InviteForm from '../components/InviteForm'
 import { useAuth } from '../context/AuthContext'
 
 export default function Home() {
@@ -44,6 +45,10 @@ export default function Home() {
             This is a placeholder home screen. Tables, characters, and maps are
             coming in a later step.
           </p>
+        </div>
+
+        <div className="mt-3">
+          <InviteForm />
         </div>
       </main>
     </div>
