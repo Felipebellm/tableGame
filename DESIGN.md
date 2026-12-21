@@ -171,6 +171,17 @@ TableGame is where a game master and players meet to run campaigns. The interfac
 - **Desert orange** is the default action colour and appears in the palettes (burnt orange, terracotta, sand), not as a third style.
 - **Structure** follows a quiet console UI: one main action colour per screen, three surface tiers, 8px grid, calm forms.
 
+### Style layers
+
+TableGame will have many kinds of pages, so each part of the app (a layer) can have its own look. The two-style limit applies inside each layer, not to the app as a whole. All layers share the five colour themes, the tokens and the body fonts (Archivo, Courier Prime), so the app still reads as one product. A layer may bring its own display face for headings.
+
+| Layer | Screens | Styles |
+| --- | --- | --- |
+| App | Sign-in, invitations, lobby, settings, table tools | Steampunk leading, Punk Grunge as the accent (everything in this file) |
+| Story and lore | Campaign lore, world and character pages | Romantasy, or Gothic for darker campaigns |
+
+The story and lore layer has no tokens or components yet. Before a new layer gets its first screen, add it to this table with its style pair.
+
 Tokens live in [`frontend/src/index.css`](frontend/src/index.css). Theme names live in [`frontend/src/theme/themes.js`](frontend/src/theme/themes.js), and the boot script in [`frontend/index.html`](frontend/index.html) repeats the ids so the saved theme applies before first paint.
 
 ## Colors
@@ -298,7 +309,7 @@ Only `transform` and `opacity` animate. SVG rotation is on a `<g>` with `transfo
 - Do use the role tokens (`bg-raised`, `text-fg-muted`). Don't write hex values or Tailwind default colours in components; the defaults are removed.
 - Do keep one primary button per screen. Don't use the accent for decoration beyond the stamp and hazard strip.
 - Do keep Steampunk and Grunge in the display layer. Don't add grain, stamps or rotation to forms, tables or navigation.
-- Don't add a third style. Don't use Rye for anything except the brand.
+- Don't add a third style within a layer, and don't start a new layer until it has a row in **Style layers**. Don't use Rye for anything except the brand.
 - Do test a new screen in all five themes, two light and three dark.
 - Do give every interactive element a visible `:focus-visible` outline in `focus`. Don't remove outlines.
 - Don't animate layout properties or `box-shadow`; animate `transform` and `opacity`.
