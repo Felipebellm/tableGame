@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import { Alert, Button, Card, Field, Spinner } from '../components/ui'
+import { Alert, Button, Card, Field, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { ApiError, apiFetch } from '../lib/api'
 import { describedBy, focusFirstError } from '../lib/forms'
@@ -97,16 +97,15 @@ export default function AcceptInvite() {
   }
 
   return (
-    <AuthLayout>
+    <AuthLayout busy={status === 'loading' || isSubmitting}>
       {status === 'loading' && (
-        <Card role="status" className="flex items-center justify-center gap-1 text-fg-muted sm:p-4">
-          <Spinner size={20} />
+        <Card glass role="status" className="text-center text-fg-muted sm:p-4">
           <p className="text-body-sm">Checking your invitation…</p>
         </Card>
       )}
 
       {(status === 'invalid' || status === 'error') && (
-        <Card aria-labelledby="invite-problem" className="sm:p-4">
+        <Card glass aria-labelledby="invite-problem" className="sm:p-4">
           <h1 id="invite-problem" className="text-h2 text-fg-strong">
             {status === 'invalid' ? 'This Invitation Can’t Be Used' : 'Invitation Didn’t Load'}
           </h1>
@@ -117,7 +116,7 @@ export default function AcceptInvite() {
           </p>
           <p className="mt-1 text-body-sm text-fg-muted">
             Ask whoever invited you for a new link, or{' '}
-            <Link to="/login" className="font-semibold text-accent underline hover:text-accent-hover">
+            <Link to="/login" className="font-semibold text-link underline hover:text-fg-strong">
               sign in
             </Link>{' '}
             if you already have an account.
@@ -126,7 +125,8 @@ export default function AcceptInvite() {
       )}
 
       {status === 'ready' && (
-        <Card aria-labelledby="invite-title" className="sm:p-4">
+        <Card glass aria-labelledby="invite-title" className="sm:p-4">
+          <Stamp className="rotate-[4deg]">By invitation</Stamp>
           <h1 id="invite-title" className="text-h1 text-fg-strong">
             Join the Table
           </h1>

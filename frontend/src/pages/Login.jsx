@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import { Alert, Button, Card, Field } from '../components/ui'
+import { Alert, Button, Card, Field, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
 import { EMAIL_PATTERN, describedBy, focusFirstError } from '../lib/forms'
@@ -63,8 +63,9 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout>
-      <Card aria-labelledby="login-title" className="sm:p-4">
+    <AuthLayout busy={isSubmitting}>
+      <Card glass aria-labelledby="login-title" className="sm:p-4">
+        <Stamp className="-rotate-6">Invite only</Stamp>
         <h1 id="login-title" className="text-h1 text-fg-strong">
           Sign In
         </h1>

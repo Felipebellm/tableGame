@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import Logo from './Logo'
 
 const EASE = [0.2, 0.8, 0.2, 1]
 
@@ -119,13 +120,29 @@ const cardVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
 }
 
-/** A flat card. Inside a <Stagger>, cards arrive one after another. */
-export function Card({ as = 'section', className = '', children, ...props }) {
+/**
+ * A card. `glass` makes it the screen's one hero pane (Dark Glass with a lit top edge); without it
+ * the card is solid, for content. Inside a <Stagger>, cards arrive one after another.
+ */
+export function Card({ as = 'section', glass = false, className = '', children, ...props }) {
   const Component = motion[as]
+  const surface = glass ? 'glass lit-edge rounded-lg' : 'card'
   return (
-    <Component variants={cardVariants} className={`card p-3 ${className}`} {...props}>
+    <Component variants={cardVariants} className={`relative p-3 ${surface} ${className}`} {...props}>
       {children}
     </Component>
+  )
+}
+
+/**
+ * The grunge stamp: one per screen, on the hero card's top edge. It repeats something the page
+ * already says, so it is hidden from assistive tech. Pass a different rotation on each screen.
+ */
+export function Stamp({ className = '', children }) {
+  return (
+    <p aria-hidden="true" className={`stamp absolute -top-1.5 right-2 bg-base text-accent ${className}`}>
+      {children}
+    </p>
   )
 }
 
@@ -157,11 +174,21 @@ export function Page({ className = '', children }) {
   )
 }
 
-/** The brand: the name set in the serif. Never translated. */
-export function Brand() {
+/**
+ * The brand: the d20 mark and the name in the Synthwave display face. Never translated.
+ * size="lg" stacks them with a neon glow (signed-out screens); `rolling` spins the die.
+ */
+export function Brand({ size = 'sm', rolling = false }) {
+  const lg = size === 'lg'
   return (
-    <span translate="no" className="font-serif text-h3 text-fg-strong">
-      Table&nbsp;Game
+    <span className={`inline-flex items-center ${lg ? 'flex-col gap-1.5' : 'gap-1'}`}>
+      <Logo size={lg ? 96 : 32} rolling={rolling} className={lg ? 'logo-glow' : ''} />
+      <span
+        translate="no"
+        className={`font-display text-fg-strong uppercase ${lg ? 'logo-glow text-brand-lg' : 'text-brand'}`}
+      >
+        Table&nbsp;Game
+      </span>
     </span>
   )
 }

@@ -3,6 +3,20 @@
 // Each one is built on the Design Reference palette named in its comment.
 export const THEMES = [
   {
+    id: 'smoked-quartz',
+    name: 'Smoked Quartz',
+    // Palette 52 Smoked Quartz
+    mood: 'Ice blue on smoked glass',
+    scheme: 'dark',
+  },
+  {
+    id: 'outrun',
+    name: 'Outrun',
+    // Palette 29 Outrun Dusk
+    mood: 'Hot pink on violet night',
+    scheme: 'dark',
+  },
+  {
     id: 'midnight',
     name: 'Midnight',
     // Palette 34 Polar Night
@@ -10,36 +24,22 @@ export const THEMES = [
     scheme: 'dark',
   },
   {
-    id: 'stained-glass',
-    name: 'Stained Glass',
-    // Palette 17 Stained Glass
-    mood: 'Gold on violet',
-    scheme: 'dark',
-  },
-  {
-    id: 'charcoal',
-    name: 'Charcoal',
+    id: 'acid',
+    name: 'Acid',
     // Palette 16 Acid Flyer
-    mood: 'Acid lime on black, highest contrast',
+    mood: 'Acid lime on soot, highest contrast',
     scheme: 'dark',
   },
   {
-    id: 'vellum',
-    name: 'Vellum',
-    // Palette 18 Illuminated Vellum
-    mood: 'Blue ink on cream',
-    scheme: 'light',
-  },
-  {
-    id: 'ivory',
-    name: 'Ivory',
-    // Palette 46 Maison
-    mood: 'Forest green on ivory paper',
+    id: 'frost',
+    name: 'Frost',
+    // Palette 49 Pearl Frost
+    mood: 'Violet on pearl, the light theme',
     scheme: 'light',
   },
 ]
 
-export const DEFAULT_THEME = 'midnight'
+export const DEFAULT_THEME = 'smoked-quartz'
 export const THEME_STORAGE_KEY = 'tablegame.theme'
 
 export function isThemeId(value) {

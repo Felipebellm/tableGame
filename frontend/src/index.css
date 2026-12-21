@@ -1,10 +1,11 @@
 /*
  * TableGame design tokens. DESIGN.md at the repo root documents every value here.
  *
- * App layer style: Statement Serif, kept quiet. Serif titles, a plain sans for everything
- * else, flat cards with thin borders, no texture or ornament.
- * Five colour themes, switched by data-theme on <html>. Components never use a hex value:
- * they use the Tailwind colours below, which read the --tg-* variables of the active theme.
+ * App layer: Dark Glass (Design Reference style 40) leads, Punk Grunge (style 6) is the accent.
+ * Glass is the floating layer (header bar, the one hero card); content cards stay solid.
+ * Grunge lives in the backdrop (grain, ink blotches), the condensed poster headings and one stamp.
+ * The logo is a d20 in Synthwave colours (style 18), fixed across themes as the brand identity.
+ * Five colour themes, switched by data-theme on <html>. Components never use a hex value.
  */
 @import 'tailwindcss';
 
@@ -17,22 +18,23 @@
 
   --spacing: 0.5rem; /* 8px grid: p-1 = 8px, p-2 = 16px, p-0.5 = 4px */
 
-  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-display: 'Audiowide', ui-sans-serif, system-ui, sans-serif; /* brand wordmark only */
   --font-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 
-  /* Semantic type scale. Each role carries its own line-height, weight and tracking. */
-  --text-h1: 1.875rem;
-  --text-h1--line-height: 1.2;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h1--font-weight: 600;
-  --text-h2: 1.375rem;
-  --text-h2--line-height: 1.25;
-  --text-h2--letter-spacing: -0.01em;
-  --text-h2--font-weight: 600;
+  /* Semantic type scale. Each role carries its own line-height, weight and tracking.
+     h1 and h2 are condensed poster capitals (set in the base layer). */
+  --text-h1: 2rem;
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: 0.01em;
+  --text-h1--font-weight: 800;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: 0.01em;
+  --text-h2--font-weight: 800;
   --text-h3: 1.125rem;
   --text-h3--line-height: 1.3;
-  --text-h3--font-weight: 600;
+  --text-h3--font-weight: 650;
   --text-body: 1rem;
   --text-body--line-height: 1.55;
   --text-body-sm: 0.875rem;
@@ -42,10 +44,16 @@
   --text-label--font-weight: 600;
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.45;
+  --text-brand: 1rem;
+  --text-brand--line-height: 1.2;
+  --text-brand--letter-spacing: 0.08em;
+  --text-brand-lg: 1.75rem;
+  --text-brand-lg--line-height: 1.1;
+  --text-brand-lg--letter-spacing: 0.08em;
 
-  --radius-sm: 0.1875rem; /* 3px: swatches */
+  --radius-sm: 0.1875rem; /* 3px: swatches, stamps */
   --radius-md: 0.375rem; /* 6px: inputs, buttons */
-  --radius-lg: 0.625rem; /* 10px: cards */
+  --radius-lg: 0.875rem; /* 14px: cards and glass */
   --radius-full: 9999px;
 }
 
@@ -66,18 +74,103 @@
   --color-accent: var(--tg-accent);
   --color-accent-hover: var(--tg-accent-hover);
   --color-on-accent: var(--tg-on-accent);
+  --color-link: var(--tg-link);
   --color-danger: var(--tg-danger);
   --color-success: var(--tg-success);
   --color-focus: var(--tg-focus);
 }
 
+/* ---------------------------------------------------------------- Brand (fixed in every theme) */
+/* Synthwave colours for the d20 logo: palette 29 Outrun Dusk, plus the cyan of palette 30. */
+:root {
+  --brand-pink: #ff3ea5;
+  --brand-violet: #6b2fb3;
+  --brand-deep: #4b217d;
+  --brand-lavender: #ae8dd5;
+  --brand-light: #fbf6ff;
+  --brand-cyan: #01cdfe;
+}
+
+/* ---------------------------------------------------------------- Shared theme values */
+/* Dark-glass defaults, derived from each theme's colours. The light theme overrides some below. */
+:root,
+[data-theme] {
+  --tg-glass-tint: var(--tg-base);
+  --tg-glass-edge: color-mix(in srgb, var(--tg-structure) 14%, transparent);
+  --tg-glass-highlight: color-mix(in srgb, var(--tg-structure) 18%, transparent);
+  /* Backdrop light: these strengths are the ones the contrast check assumes (glow 35%, beam 22%,
+     pool 60%, grain 12%). Raise them only after re-measuring text on glass. */
+  --tg-glow: color-mix(in srgb, var(--tg-accent) 35%, transparent);
+  --tg-beam: color-mix(in srgb, var(--tg-contrast-light) 22%, transparent);
+  --tg-pool: color-mix(in srgb, var(--tg-contrast) 60%, transparent);
+  --tg-grain: 0.12;
+  --tg-brand-glow: color-mix(in srgb, var(--brand-pink) 55%, transparent);
+  --tg-shadow: rgb(0 0 0 / 0.55);
+  --tg-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Photocopy toner blotches (white on dark themes). */
+  --tg-blotch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -7 2.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  /* Worn-ink mask for the stamp. */
+  --tg-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 1 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+
 /* ---------------------------------------------------------------- Themes */
 /* Base, Structure, Contrast and Accent come from the Design Reference palette named in each
    comment. Raised, sunken, line, muted and the state colours are mixes of those, measured so
-   every text pair reaches 4.5:1 and every border and focus ring 3:1. */
+   every text pair reaches 4.5:1 (also on glass over the brightest backdrop pixel) and every
+   border and focus ring 3:1. */
 
-/* 1. Midnight (default, dark): palette 34 Polar Night. Mint on deep navy. */
+/* 1. Smoked Quartz (default, dark): palette 52, made for Dark Glass. Ice blue on smoked black. */
 :root,
+[data-theme='smoked-quartz'] {
+  color-scheme: dark;
+  --tg-base: #0b0e16;
+  --tg-raised: #191c24;
+  --tg-sunken: #07090e;
+  --tg-line: #797a7f;
+  --tg-line-soft: #2f323a;
+  --tg-structure: #edf1fa;
+  --tg-muted: #999da6;
+  --tg-strong: #f5f7fc;
+  --tg-contrast: #263a6e;
+  --tg-contrast-light: #8893af;
+  --tg-contrast-dark: #1b294d;
+  --tg-on-contrast: #ffffff;
+  --tg-accent: #7cc2ff;
+  --tg-accent-hover: #94cdff;
+  --tg-on-accent: #0b0e16;
+  --tg-link: #7cc2ff;
+  --tg-danger: #ff8a80;
+  --tg-success: #7ddc8a;
+  --tg-focus: #7cc2ff;
+  --tg-glass-alpha: 60%;
+}
+
+/* 2. Outrun (dark): palette 29 Outrun Dusk, the logo's own colours. Hot pink on violet night. */
+[data-theme='outrun'] {
+  color-scheme: dark;
+  --tg-base: #120a2a;
+  --tg-raised: #201837;
+  --tg-sunken: #0c071b;
+  --tg-line: #7d788a;
+  --tg-line-soft: #372e4c;
+  --tg-structure: #f7eeff;
+  --tg-muted: #9991a8;
+  --tg-strong: #fbf6ff;
+  --tg-contrast: #6b2fb3;
+  --tg-contrast-light: #ae8dd5;
+  --tg-contrast-dark: #4b217d;
+  --tg-on-contrast: #ffffff;
+  --tg-accent: #ff3ea5;
+  --tg-accent-hover: #ff61b5;
+  --tg-on-accent: #120a2a;
+  --tg-link: #ff3ea5;
+  --tg-danger: #ff8a80;
+  --tg-success: #7ddc8a;
+  --tg-focus: #ff3ea5;
+  --tg-glass-alpha: 60%;
+}
+
+/* 3. Midnight (dark): palette 34 Polar Night. Mint on deep navy. */
 [data-theme='midnight'] {
   color-scheme: dark;
   --tg-base: #0a0e22;
@@ -86,7 +179,7 @@
   --tg-line: #787a85;
   --tg-line-soft: #2e3245;
   --tg-structure: #eef1ff;
-  --tg-muted: #858999;
+  --tg-muted: #9c9faf;
   --tg-strong: #f6f7ff;
   --tg-contrast: #4c3bb8;
   --tg-contrast-light: #9d93d8;
@@ -95,38 +188,15 @@
   --tg-accent: #45f0a9;
   --tg-accent-hover: #66f3b8;
   --tg-on-accent: #0a0e22;
+  --tg-link: #45f0a9;
   --tg-danger: #ff8a80;
   --tg-success: #7ddc8a;
   --tg-focus: #45f0a9;
-  --tg-shadow: rgb(0 0 0 / 0.6);
+  --tg-glass-alpha: 60%;
 }
 
-/* 2. Stained Glass (dark): palette 17. Gold on violet. */
-[data-theme='stained-glass'] {
-  color-scheme: dark;
-  --tg-base: #1b1630;
-  --tg-raised: #28233a;
-  --tg-sunken: #120e1f;
-  --tg-line: #827f8d;
-  --tg-line-soft: #3d3849;
-  --tg-structure: #f2e8cf;
-  --tg-muted: #98908c;
-  --tg-strong: #f8f2e5;
-  --tg-contrast: #5b2a86;
-  --tg-contrast-light: #a58abc;
-  --tg-contrast-dark: #401d5e;
-  --tg-on-contrast: #ffffff;
-  --tg-accent: #d4af37;
-  --tg-accent-hover: #dcbd5b;
-  --tg-on-accent: #1b1630;
-  --tg-danger: #ff8a80;
-  --tg-success: #7ddc8a;
-  --tg-focus: #d4af37;
-  --tg-shadow: rgb(0 0 0 / 0.6);
-}
-
-/* 3. Charcoal (dark): palette 16 Acid Flyer. Acid lime on black, the highest-contrast theme. */
-[data-theme='charcoal'] {
+/* 4. Acid (dark): palette 16 Acid Flyer, the loudest grunge theme. Acid lime on soot. */
+[data-theme='acid'] {
   color-scheme: dark;
   --tg-base: #111111;
   --tg-raised: #1f1f1f;
@@ -134,7 +204,7 @@
   --tg-line: #7c7c7c;
   --tg-line-soft: #353535;
   --tg-structure: #f2f2f2;
-  --tg-muted: #8d8d8d;
+  --tg-muted: #a5a5a5;
   --tg-strong: #f8f8f8;
   --tg-contrast: #4a4a4a;
   --tg-contrast-light: #9b9b9b;
@@ -143,58 +213,46 @@
   --tg-accent: #c6ff00;
   --tg-accent-hover: #d0ff2e;
   --tg-on-accent: #111111;
+  --tg-link: #c6ff00;
   --tg-danger: #ff8a80;
   --tg-success: #7ddc8a;
   --tg-focus: #c6ff00;
-  --tg-shadow: rgb(0 0 0 / 0.7);
+  --tg-glass-alpha: 60%;
+  --tg-grain: 0.14;
 }
 
-/* 4. Vellum (light): palette 18 Illuminated Vellum. Blue ink and oxblood on cream. */
-[data-theme='vellum'] {
+/* 5. Frost (light): palette 49 Pearl Frost. Violet on pearl; the glass turns light. */
+[data-theme='frost'] {
   color-scheme: light;
-  --tg-base: #f1e6c8;
-  --tg-raised: #f7f1e1;
-  --tg-sunken: #fcf9f3;
-  --tg-line: #8a817a;
-  --tg-line-soft: #d1c7ad;
-  --tg-structure: #2a1a0e;
-  --tg-muted: #70614f;
-  --tg-strong: #1d120a;
-  --tg-contrast: #7a1e1e;
-  --tg-contrast-light: #b68383;
-  --tg-contrast-dark: #551515;
-  --tg-on-contrast: #ffffff;
-  --tg-accent: #1f4e79;
-  --tg-accent-hover: #194063;
-  --tg-on-accent: #f7f1e1;
-  --tg-danger: #b3261e;
+  --tg-base: #eceefb;
+  --tg-raised: #f5f6fd;
+  --tg-sunken: #fbfbfe;
+  --tg-line: #838599;
+  --tg-line-soft: #ccced9;
+  --tg-structure: #1d2145;
+  --tg-muted: #535674;
+  --tg-strong: #141730;
+  --tg-contrast: #b7b2f2;
+  --tg-contrast-light: #d7d5f8;
+  --tg-contrast-dark: #807da9;
+  --tg-on-contrast: #111111;
+  --tg-accent: #6a4df4;
+  --tg-accent-hover: #5a41cf;
+  --tg-on-accent: #f5f6fd;
+  --tg-link: #5a41cf; /* the accent itself is 3.7:1 on glass; links use the deeper shade */
+  --tg-danger: #af251d;
   --tg-success: #2f6b3a;
-  --tg-focus: #1f4e79;
-  --tg-shadow: rgb(42 26 14 / 0.2);
-}
-
-/* 5. Ivory (light): palette 46 Maison. Forest green on ivory paper. */
-[data-theme='ivory'] {
-  color-scheme: light;
-  --tg-base: #f7f4ee;
-  --tg-raised: #fbf9f6;
-  --tg-sunken: #fdfdfb;
-  --tg-line: #7e7e7e;
-  --tg-line-soft: #d6d3ce;
-  --tg-structure: #141414;
-  --tg-muted: #6d6b69;
-  --tg-strong: #0e0e0e;
-  --tg-contrast: #cbbfae;
-  --tg-contrast-light: #e2dcd2;
-  --tg-contrast-dark: #8e867a;
-  --tg-on-contrast: #0e0e0e;
-  --tg-accent: #18392b;
-  --tg-accent-hover: #3b574b;
-  --tg-on-accent: #fbf9f6;
-  --tg-danger: #b3261e;
-  --tg-success: #2f6b3a;
-  --tg-focus: #18392b;
-  --tg-shadow: rgb(20 20 20 / 0.16);
+  --tg-focus: #6a4df4;
+  --tg-glass-tint: var(--tg-raised);
+  --tg-glass-alpha: 65%;
+  --tg-glass-edge: rgb(255 255 255 / 0.6);
+  --tg-glass-highlight: rgb(255 255 255 / 0.75);
+  --tg-beam: color-mix(in srgb, var(--tg-contrast-dark) 22%, transparent);
+  --tg-grain: 0.1;
+  --tg-brand-glow: transparent;
+  --tg-shadow: rgb(29 33 69 / 0.18);
+  /* Toner blotches turn dark on the light theme. */
+  --tg-blotch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 2.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
 }
 
 /* ---------------------------------------------------------------- Base */
@@ -224,10 +282,49 @@
       env(safe-area-inset-left);
   }
 
-  /* Titles carry the style: page and section headings are set in the serif. */
+  /* The backdrop glass needs: a glow behind the brand, one light beam from above and a pool of
+     the Contrast colour at the bottom. Fixed, behind everything, never on top of text. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -10%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(34% 26% at 50% 18%, var(--tg-glow), transparent 70%),
+      conic-gradient(from 168deg at 50% -12%, transparent 0deg, var(--tg-beam) 12deg, transparent 24deg),
+      radial-gradient(60% 42% at 50% 105%, var(--tg-pool), transparent 70%);
+    filter: blur(28px);
+  }
+
+  /* Grunge: film grain and photocopy toner blotches over the backdrop, under the content. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--tg-noise), var(--tg-blotch);
+    background-size:
+      180px 180px,
+      cover;
+    background-repeat: repeat, no-repeat;
+    background-position: 0 0, center;
+    opacity: var(--tg-grain);
+  }
+
+  @media (prefers-contrast: more) {
+    body::before,
+    body::after {
+      display: none;
+    }
+  }
+
+  /* Poster headings: condensed heavy capitals. The copy stays in natural case. */
   h1,
   h2 {
-    font-family: var(--font-serif);
+    font-stretch: 75%;
+    text-transform: uppercase;
   }
 
   h1,
@@ -274,19 +371,69 @@
 
 /* ---------------------------------------------------------------- Utilities */
 
-/* The card surface: flat, one thin border, no shadow. */
+/* Dark Glass: the floating layer. Callers set position and radius. One glass layer at a time. */
+@utility glass {
+  background-color: color-mix(in srgb, var(--tg-glass-tint) var(--tg-glass-alpha), transparent);
+  border: 1px solid var(--tg-glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--tg-glass-highlight),
+    0 18px 40px -18px var(--tg-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--tg-glass-tint);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--tg-glass-tint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (prefers-contrast: more) {
+    background-color: var(--tg-glass-tint);
+    border-color: var(--tg-structure);
+  }
+}
+
+/* A lit top edge on the hero glass card: the accent catches the light. Parent must be positioned. */
+@utility lit-edge {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--tg-accent) 75%, transparent),
+      transparent 45%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+/* Solid card for content: forms, lists, results. */
 @utility card {
   background-color: var(--tg-raised);
   border: 1px solid var(--tg-line-soft);
   border-radius: var(--radius-lg);
 }
 
-/* Lift for things that float over the page (the theme menu). Cards stay flat. */
+/* Lift for solid things that float over the page (the theme menu). */
 @utility popover {
   box-shadow: 0 16px 40px -16px var(--tg-shadow);
 }
 
-/* Text input. 16px text keeps iOS from zooming. */
+/* Text input: solid, even inside glass. 16px text keeps iOS from zooming. */
 @utility field {
   width: 100%;
   min-width: 0;
@@ -319,4 +466,26 @@
     background-color: transparent;
     color: var(--tg-muted);
   }
+}
+
+/* The grunge stamp: one per screen, rotated, double-ruled and worn. Decorative only. */
+@utility stamp {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border: 3px double currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-label);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mask-image: var(--tg-wear);
+  mask-size: 120px 120px;
+}
+
+/* Neon glow around the large logo. */
+@utility logo-glow {
+  filter: drop-shadow(0 0 18px var(--tg-brand-glow));
 }

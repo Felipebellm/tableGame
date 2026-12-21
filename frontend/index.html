@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="smoked-quartz">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0e22" />
+    <meta name="theme-color" content="#0b0e16" />
     <title>Table Game</title>
     <script>
       // Apply the saved theme before first paint, so the page never flashes the default.
       // Keep this list in step with src/theme/themes.js.
       try {
         var saved = localStorage.getItem('tablegame.theme')
-        var ids = ['midnight', 'stained-glass', 'charcoal', 'vellum', 'ivory']
+        var ids = ['smoked-quartz', 'outrun', 'midnight', 'acid', 'frost']
         if (ids.indexOf(saved) !== -1) document.documentElement.dataset.theme = saved
       } catch (e) {}
     </script>

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import InviteForm from '../components/InviteForm'
 import ThemeSwitcher from '../components/ThemeSwitcher'
-import { Brand, Button, Card, Page, Stagger } from '../components/ui'
+import { Brand, Button, Card, Page, Stagger, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 
 export default function Home() {
@@ -24,7 +24,8 @@ export default function Home() {
         Skip to Content
       </a>
 
-      <header className="border-b border-line-soft">
+      {/* Glass bar, not sticky: it never slides over the glass hero card (one glass layer at a time). */}
+      <header className="glass relative z-10 border-x-0 border-t-0">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1.5">
           <Brand />
 
@@ -51,7 +52,8 @@ export default function Home() {
       <Page>
         <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-2 py-4">
           <Stagger className="grid gap-3">
-            <Card aria-labelledby="welcome-title">
+            <Card glass aria-labelledby="welcome-title">
+              <Stamp className="rotate-3">Session zero</Stamp>
               <h1 id="welcome-title" className="text-h1 text-fg-strong wrap-break-word">
                 Welcome, <bdi>{user?.name}</bdi>
               </h1>
