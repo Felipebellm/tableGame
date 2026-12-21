@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
 import { EMAIL_PATTERN, describedBy } from '../lib/forms'
-import { Button, Field, Plate } from './ui'
+import { Button, Card, Field } from './ui'
 
 const expiryFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -58,7 +58,7 @@ export default function InviteForm() {
   }
 
   return (
-    <Plate aria-labelledby="invite-title">
+    <Card aria-labelledby="invite-title">
       <h2 id="invite-title" className="text-h2 text-fg-strong">
         Invite a Player
       </h2>
@@ -137,6 +137,6 @@ export default function InviteForm() {
           </motion.div>
         )}
       </AnimatePresence>
-    </Plate>
+    </Card>
   )
 }

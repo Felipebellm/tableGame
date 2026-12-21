@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import { Alert, Button, Field, Plate } from '../components/ui'
+import { Alert, Button, Card, Field } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
 import { EMAIL_PATTERN, describedBy, focusFirstError } from '../lib/forms'
@@ -63,16 +63,16 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout busy={isSubmitting} stamp="Invite only">
-      <Plate aria-labelledby="login-title" className="lg:p-4">
-        <h1 id="login-title" className="text-h1 font-stretch-semi-expanded text-fg-strong">
+    <AuthLayout>
+      <Card aria-labelledby="login-title" className="sm:p-4">
+        <h1 id="login-title" className="text-h1 text-fg-strong">
           Sign In
         </h1>
         <p className="mt-0.5 text-body-sm text-fg-muted">
           Accounts are by invitation. Use the email address your invitation was sent to.
         </p>
 
-        <hr className="rule-engraved my-2" />
+        <hr className="my-2 border-line-soft" />
 
         <form onSubmit={handleSubmit} noValidate className="grid gap-2">
           <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
@@ -120,7 +120,7 @@ export default function Login() {
             <span className="font-mono">password</span>
           </p>
         )}
-      </Plate>
+      </Card>
     </AuthLayout>
   )
 }

@@ -1,39 +1,45 @@
 // The five colour themes. Their colours live in src/index.css under [data-theme='<id>'];
 // this list only names them. Keep the ids in step with the boot script in index.html.
+// Each one is built on the Design Reference palette named in its comment.
 export const THEMES = [
   {
-    id: 'desert-forge',
-    name: 'Desert Forge',
-    mood: 'Burnt orange on scorched leather and brass',
+    id: 'midnight',
+    name: 'Midnight',
+    // Palette 34 Polar Night
+    mood: 'Mint on deep navy',
     scheme: 'dark',
   },
   {
-    id: 'brass-clockwork',
-    name: 'Brass Clockwork',
-    mood: 'Verdigris on polished brass and workshop paper',
+    id: 'stained-glass',
+    name: 'Stained Glass',
+    // Palette 17 Stained Glass
+    mood: 'Gold on violet',
+    scheme: 'dark',
+  },
+  {
+    id: 'charcoal',
+    name: 'Charcoal',
+    // Palette 16 Acid Flyer
+    mood: 'Acid lime on black, highest contrast',
+    scheme: 'dark',
+  },
+  {
+    id: 'vellum',
+    name: 'Vellum',
+    // Palette 18 Illuminated Vellum
+    mood: 'Blue ink on cream',
     scheme: 'light',
   },
   {
-    id: 'rust-riot',
-    name: 'Rust Riot',
-    mood: 'Acid lime on soot and oxidised rust',
-    scheme: 'dark',
-  },
-  {
-    id: 'parchment-map',
-    name: 'Parchment Map',
-    mood: 'Terracotta ink on an old campaign map',
+    id: 'ivory',
+    name: 'Ivory',
+    // Palette 46 Maison
+    mood: 'Forest green on ivory paper',
     scheme: 'light',
-  },
-  {
-    id: 'desert-night',
-    name: 'Desert Night',
-    mood: 'Teal lantern light over indigo dunes',
-    scheme: 'dark',
   },
 ]
 
-export const DEFAULT_THEME = 'desert-forge'
+export const DEFAULT_THEME = 'midnight'
 export const THEME_STORAGE_KEY = 'tablegame.theme'
 
 export function isThemeId(value) {

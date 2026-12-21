@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import Gear from '../components/Gear'
-import { Alert, Button, Field, Plate } from '../components/ui'
+import { Alert, Button, Card, Field, Spinner } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { ApiError, apiFetch } from '../lib/api'
 import { describedBy, focusFirstError } from '../lib/forms'
@@ -98,16 +97,16 @@ export default function AcceptInvite() {
   }
 
   return (
-    <AuthLayout busy={status === 'loading' || isSubmitting} stamp="By invitation">
+    <AuthLayout>
       {status === 'loading' && (
-        <Plate role="status" className="flex flex-col items-center gap-1.5 text-center lg:p-4">
-          <Gear busy size={56} />
-          <p className="font-mono text-label text-fg-muted uppercase">Checking your invitation…</p>
-        </Plate>
+        <Card role="status" className="flex items-center justify-center gap-1 text-fg-muted sm:p-4">
+          <Spinner size={20} />
+          <p className="text-body-sm">Checking your invitation…</p>
+        </Card>
       )}
 
       {(status === 'invalid' || status === 'error') && (
-        <Plate aria-labelledby="invite-problem" className="lg:p-4">
+        <Card aria-labelledby="invite-problem" className="sm:p-4">
           <h1 id="invite-problem" className="text-h2 text-fg-strong">
             {status === 'invalid' ? 'This Invitation Can’t Be Used' : 'Invitation Didn’t Load'}
           </h1>
@@ -123,19 +122,19 @@ export default function AcceptInvite() {
             </Link>{' '}
             if you already have an account.
           </p>
-        </Plate>
+        </Card>
       )}
 
       {status === 'ready' && (
-        <Plate aria-labelledby="invite-title" className="lg:p-4">
-          <h1 id="invite-title" className="text-h1 font-stretch-semi-expanded text-fg-strong">
+        <Card aria-labelledby="invite-title" className="sm:p-4">
+          <h1 id="invite-title" className="text-h1 text-fg-strong">
             Join the Table
           </h1>
           <p className="mt-0.5 text-body-sm text-fg-muted">
             Choose the name other players will see and a password.
           </p>
 
-          <hr className="rule-engraved my-2" />
+          <hr className="my-2 border-line-soft" />
 
           <form onSubmit={handleSubmit} noValidate className="grid gap-2">
             <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
@@ -201,7 +200,7 @@ export default function AcceptInvite() {
               {isSubmitting ? 'Creating Account…' : 'Create Account'}
             </Button>
           </form>
-        </Plate>
+        </Card>
       )}
     </AuthLayout>
   )

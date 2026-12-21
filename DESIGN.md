@@ -1,53 +1,51 @@
 ---
 version: alpha
-name: TableGame — Forge & Grit
+name: TableGame — Quiet Serif
 description: |
-  A virtual tabletop dressed as a desert workshop. Steampunk leads: brass plates with rivets, meshing gears, engraved type and keys that press down onto a darker plate. Punk Grunge is the single accent style: film grain behind the page, a hazard-tape strip and one rotated rubber stamp per screen. Desert orange runs through the palettes rather than as a third style. Structure borrows the discipline of a quiet console UI: one main action colour per screen, three surface tiers, calm forms. Five colour themes share every token name; the default is Desert Forge. Colours below are Desert Forge; the other four themes are listed under Colors.
+  A virtual tabletop whose everyday screens stay out of the way. Statement Serif, kept quiet: page and section titles in a warm serif, everything else in a plain sans, flat cards with thin borders, generous space and one main action colour per screen. No texture, ornament or rotation on app screens. Five colour themes share every token name; the default is Midnight. Colours below are Midnight; the other four themes are listed under Colors.
 
 colors:
-  primary: "#e8772e"
-  base: "#1c130c"
-  raised: "#2a1d13"
-  sunken: "#140d08"
-  line: "#8c6b4a"
-  line-soft: "#4a3624"
-  fg: "#f4e7d4"
-  fg-muted: "#c7b299"
-  fg-strong: "#fff7eb"
-  contrast: "#b08d57"
-  contrast-light: "#d4c0a3"
-  contrast-dark: "#7b633d"
-  on-contrast: "#1c130c"
-  accent: "#e8772e"
-  accent-hover: "#f08a45"
-  on-accent: "#1c130c"
-  danger: "#ff7a66"
-  success: "#8fcb8f"
-  focus: "#f2b66d"
+  primary: "#45f0a9"
+  base: "#0a0e22"
+  raised: "#181c2f"
+  sunken: "#070916"
+  line: "#787a85"
+  line-soft: "#2e3245"
+  fg: "#eef1ff"
+  fg-muted: "#858999"
+  fg-strong: "#f6f7ff"
+  contrast: "#4c3bb8"
+  on-contrast: "#ffffff"
+  accent: "#45f0a9"
+  accent-hover: "#66f3b8"
+  on-accent: "#0a0e22"
+  danger: "#ff8a80"
+  success: "#7ddc8a"
+  focus: "#45f0a9"
 
 typography:
-  display:
-    fontFamily: Rye
-    fontSize: 3.5rem
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: -0.01em
   h1:
-    fontFamily: Archivo Variable
+    fontFamily: Fraunces Variable
     fontSize: 1.875rem
-    fontWeight: 800
+    fontWeight: 600
     lineHeight: 1.2
     letterSpacing: -0.02em
   h2:
-    fontFamily: Archivo Variable
+    fontFamily: Fraunces Variable
     fontSize: 1.375rem
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.25
+    letterSpacing: -0.01em
+  brand:
+    fontFamily: Fraunces Variable
+    fontSize: 1.125rem
+    fontWeight: 600
+    lineHeight: 1.3
     letterSpacing: 0em
   h3:
     fontFamily: Archivo Variable
     fontSize: 1.125rem
-    fontWeight: 650
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: 0em
   body:
@@ -63,11 +61,11 @@ typography:
     lineHeight: 1.5
     letterSpacing: 0em
   label:
-    fontFamily: Courier Prime
-    fontSize: 0.8125rem
-    fontWeight: 700
-    lineHeight: 1.3
-    letterSpacing: 0.05em
+    fontFamily: Archivo Variable
+    fontSize: 0.875rem
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: 0em
   caption:
     fontFamily: Archivo Variable
     fontSize: 0.8125rem
@@ -88,7 +86,7 @@ spacing:
   "2": 16px
   "3": 24px
   "4": 32px
-  "5": 40px
+  "6": 48px
 
 components:
   page:
@@ -98,6 +96,12 @@ components:
   page-title:
     textColor: "{colors.fg-strong}"
     typography: "{typography.h1}"
+  section-title:
+    textColor: "{colors.fg-strong}"
+    typography: "{typography.h2}"
+  brand:
+    textColor: "{colors.fg-strong}"
+    typography: "{typography.brand}"
   button-primary:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
@@ -109,12 +113,25 @@ components:
     backgroundColor: "{colors.accent-hover}"
     textColor: "{colors.on-accent}"
   button-secondary:
-    backgroundColor: "{colors.raised}"
     textColor: "{colors.fg}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: 8px 16px
     height: 44px
+  button-secondary-hover:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.fg-strong}"
+  card:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  card-border:
+    backgroundColor: "{colors.line-soft}"
+    height: 1px
+  divider:
+    backgroundColor: "{colors.line-soft}"
+    height: 1px
   input:
     backgroundColor: "{colors.sunken}"
     textColor: "{colors.fg}"
@@ -127,62 +144,52 @@ components:
   focus-ring:
     backgroundColor: "{colors.focus}"
     width: 2px
+  field-label:
+    textColor: "{colors.fg}"
+    typography: "{typography.label}"
+  field-hint:
+    textColor: "{colors.fg-muted}"
+    typography: "{typography.caption}"
   field-error:
     textColor: "{colors.danger}"
     typography: "{typography.body-sm}"
   field-success:
     textColor: "{colors.success}"
     typography: "{typography.body-sm}"
-  divider:
-    backgroundColor: "{colors.line-soft}"
-    height: 2px
-  rivet:
-    backgroundColor: "{colors.contrast-light}"
-    rounded: "{rounded.full}"
-    size: 7px
-  gear:
-    backgroundColor: "{colors.contrast-dark}"
-  plate:
-    backgroundColor: "{colors.raised}"
-    textColor: "{colors.fg}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  poster:
+  link:
+    textColor: "{colors.accent}"
+    typography: "{typography.body-sm}"
+  avatar:
     backgroundColor: "{colors.contrast}"
     textColor: "{colors.on-contrast}"
-    rounded: "{rounded.lg}"
-    padding: 40px
-  field-label:
-    textColor: "{colors.fg-muted}"
-    typography: "{typography.label}"
-  stamp:
-    textColor: "{colors.accent}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: 4px 10px
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.full}"
+    size: 32px
 ---
 
 ## Overview
 
-TableGame is where a game master and players meet to run campaigns. The interface should feel like a well-used workshop in the desert: warm metal, worn paper, a little dust. It must never get in the way of play, so the style lives in the **display layer** (brand, poster band, headings, stamps, empty and loading states) while forms, tables and navigation stay plain and consistent.
+TableGame is where a game master and players meet to run campaigns. The everyday screens (signing in, accepting an invitation, the lobby, settings) are tools, so they stay quiet and get out of the way. The look is **Statement Serif, kept quiet** (style 2 in the Design Reference):
 
-- **Lead style: Steampunk.** Brass plates, rivets in the corners, two meshing gears as the brand mark, typewriter labels, buttons that sit on a darker plate and press down.
-- **Accent style: Punk Grunge.** Film grain behind the page, one hazard-tape strip on the poster, one rotated rubber stamp per screen. Never more.
-- **Desert orange** is the default action colour and appears in the palettes (burnt orange, terracotta, sand), not as a third style.
-- **Structure** follows a quiet console UI: one main action colour per screen, three surface tiers, 8px grid, calm forms.
+- **Serif titles.** Page and section titles (`h1`, `h2`) and the brand name are set in Fraunces. They carry all of the character.
+- **Plain everything else.** Labels, body text, buttons and inputs use Archivo, in natural case.
+- **Flat and spacious.** Cards are flat with one thin border. Dividers are 1px lines. No texture, ornament, rotation or gradients.
+- **One main action colour per screen**, three surface tiers, an 8px grid.
+
+On 2026-12-21 this replaced the earlier Steampunk look with a Punk Grunge accent and desert orange palettes, which was too heavy for everyday screens.
+
+Tokens live in [`frontend/src/index.css`](frontend/src/index.css). Theme names live in [`frontend/src/theme/themes.js`](frontend/src/theme/themes.js), and the boot script in [`frontend/index.html`](frontend/index.html) repeats the ids so the saved theme applies before first paint.
 
 ### Style layers
 
-TableGame will have many kinds of pages, so each part of the app (a layer) can have its own look. The two-style limit applies inside each layer, not to the app as a whole. All layers share the five colour themes, the tokens and the body fonts (Archivo, Courier Prime), so the app still reads as one product. A layer may bring its own display face for headings.
+TableGame will have many kinds of pages, so each part of the app (a layer) can have its own look. The two-style limit applies inside each layer, not to the app as a whole. All layers share the five colour themes, the tokens and the body font (Archivo), so the app still reads as one product. A layer may bring its own display face for headings.
 
 | Layer | Screens | Styles |
 | --- | --- | --- |
-| App | Sign-in, invitations, lobby, settings, table tools | Steampunk leading, Punk Grunge as the accent (everything in this file) |
+| App | Sign-in, invitations, lobby, settings, table tools | Statement Serif, kept quiet (everything in this file) |
 | Story and lore | Campaign lore, world and character pages | Romantasy, or Gothic for darker campaigns |
 
 The story and lore layer has no tokens or components yet. Before a new layer gets its first screen, add it to this table with its style pair.
-
-Tokens live in [`frontend/src/index.css`](frontend/src/index.css). Theme names live in [`frontend/src/theme/themes.js`](frontend/src/theme/themes.js), and the boot script in [`frontend/index.html`](frontend/index.html) repeats the ids so the saved theme applies before first paint.
 
 ## Colors
 
@@ -192,23 +199,25 @@ Every theme defines the same roles as `--tg-*` CSS variables under `[data-theme=
 
 | Role (Design Reference) | Tokens | Tailwind | Use |
 | --- | --- | --- | --- |
-| Color 1, Base | `base`, `raised`, `sunken` | `bg-base`, `bg-raised`, `bg-sunken` | Page, plates (cards), inputs and wells |
+| Color 1, Base | `base`, `raised`, `sunken` | `bg-base`, `bg-raised`, `bg-sunken` | Page, cards, inputs and wells |
 | Color 2, Structure | `fg`, `fg-muted`, `fg-strong`, `line`, `line-soft` | `text-fg`, `text-fg-muted`, `text-fg-strong`, `border-line` | Text, headings, borders, dividers |
-| Color 3, Contrast | `contrast`, `contrast-light`, `contrast-dark`, `on-contrast` | `bg-contrast`, `text-on-contrast` | The brass poster band, gears, rivets, avatar |
-| Accent | `accent`, `accent-hover`, `on-accent` | `bg-accent`, `text-on-accent` | The one main action per screen, links, the stamp |
+| Color 3, Contrast | `contrast`, `contrast-light`, `contrast-dark`, `on-contrast` | `bg-contrast`, `text-on-contrast` | The avatar and theme swatches today; section bands later |
+| Accent | `accent`, `accent-hover`, `on-accent` | `bg-accent`, `text-on-accent` | The one main action per screen, links, text selection |
 | States | `danger`, `success`, `focus` | `text-danger`, `outline-focus` | Errors, confirmations, focus rings |
 
 Balance: about 60% Base, 30% Structure, 10% Contrast, Accent under 5%.
 
 ### The five themes
 
-| Theme | Scheme | base | raised | fg | contrast | accent | Mood |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `desert-forge` (default) | dark | `#1c130c` | `#2a1d13` | `#f4e7d4` | `#b08d57` | `#e8772e` | Burnt orange on scorched leather and brass |
-| `brass-clockwork` | light | `#eadfc8` | `#f5efe2` | `#2e2017` | `#b08d57` | `#276e62` | Verdigris on polished brass and workshop paper |
-| `rust-riot` | dark | `#121110` | `#1d1b19` | `#edeae4` | `#9c4426` | `#c6ff00` | Acid lime on soot and oxidised rust (the grunge theme) |
-| `parchment-map` | light | `#f1e4cf` | `#f8f1e5` | `#26213f` | `#65724a` | `#a8461c` | Terracotta ink on an old campaign map |
-| `desert-night` | dark | `#15122a` | `#211c3d` | `#f1e4cf` | `#c8693c` | `#3cc6b8` | Teal lantern light over indigo dunes |
+Base, Structure, Contrast and Accent come straight from a Design Reference palette. Raised, sunken, line, muted and the state colours are mixes of those, measured for contrast.
+
+| Theme | Palette | Scheme | base | raised | fg | contrast | accent | Mood |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `midnight` (default) | 34 Polar Night | dark | `#0a0e22` | `#181c2f` | `#eef1ff` | `#4c3bb8` | `#45f0a9` | Mint on deep navy |
+| `stained-glass` | 17 Stained Glass | dark | `#1b1630` | `#28233a` | `#f2e8cf` | `#5b2a86` | `#d4af37` | Gold on violet |
+| `charcoal` | 16 Acid Flyer | dark | `#111111` | `#1f1f1f` | `#f2f2f2` | `#4a4a4a` | `#c6ff00` | Acid lime on black, highest contrast |
+| `vellum` | 18 Illuminated Vellum | light | `#f1e6c8` | `#f7f1e1` | `#2a1a0e` | `#7a1e1e` | `#1f4e79` | Blue ink on cream |
+| `ivory` | 46 Maison | light | `#f7f4ee` | `#fbf9f6` | `#141414` | `#cbbfae` | `#18392b` | Forest green on ivory paper |
 
 The full set per theme (sunken, line, muted, strong, contrast light/dark, on-colours, danger, success, focus) is in `index.css`.
 
@@ -216,56 +225,50 @@ The full set per theme (sunken, line, muted, strong, contrast light/dark, on-col
 
 Measured for all five themes with the WCAG 2 formula; every pair passes:
 
-- Text 4.5:1 or more: `fg`, `fg-muted` on base, raised and sunken; `on-accent` on `accent` and `accent-hover`; `on-contrast` on `contrast`; `accent` and `accent-hover` as text on raised (links, stamp); `danger` on raised, base and sunken; `success` on raised.
+- Text 4.5:1 or more: `fg` and `fg-muted` on base, raised and sunken; `fg-strong` on raised; `on-accent` on `accent` and `accent-hover`; `accent` and `accent-hover` as link text on raised; `on-contrast` on `contrast`; `danger` on base, raised and sunken; `success` on raised.
 - Graphics 3:1 or more: `line` on raised and sunken (input borders); `focus` on base, raised and sunken.
 
-On the dark themes the primary button label uses the base colour (`on-accent` equals `base` or near it).
+On the dark themes the primary button label uses the base colour.
 
 ## Typography
 
-Three families, self-hosted with Fontsource (`font-display: swap`):
+Two families, self-hosted with Fontsource (`font-display: swap`):
 
-- **Rye** (display, 400 only): the brand name and nothing else. Never bold it; the family has no bold.
-- **Archivo Variable** (UI, body, headings): weights 100–900, width 62–125%. Page titles use `font-stretch-semi-expanded` (112.5%) for an engraved-plate feel.
-- **Courier Prime** (400, 700): field labels, stamps, loading lines. Set in caps with `uppercase`; the copy itself stays in natural case.
+- **Fraunces Variable** (weight and optical-size axes): `h1`, `h2` and the brand name. The base styles set `h1` and `h2` in it, so pages don't add a class. Optical sizing stays on `auto`.
+- **Archivo Variable** (weight axis): everything else.
+- Code-like values (the invitation link) use the system monospace stack; no extra font is loaded.
 
-| Role | Tailwind | Size | Line-height | Weight | Tracking |
-| --- | --- | --- | --- | --- | --- |
-| Display | `font-display text-display` | clamp(2.5rem, 1.75rem + 3vw, 3.5rem) | 1.1 | 400 | -0.01em |
-| H1 | `text-h1` | 1.875rem | 1.2 | 800 | -0.02em |
-| H2 | `text-h2` | 1.375rem | 1.25 | 700 | 0 |
-| H3 | `text-h3` | 1.125rem | 1.3 | 650 | 0 |
-| Body | `text-body` | 1rem | 1.55 | 400 | 0 |
-| Body small | `text-body-sm` | 0.875rem | 1.5 | 400 | 0 |
-| Label | `font-mono text-label uppercase` | 0.8125rem | 1.3 | 700 | 0.05em |
-| Caption | `text-caption` | 0.8125rem | 1.45 | 400 | 0 |
+| Role | Tailwind | Family | Size | Line-height | Weight | Tracking |
+| --- | --- | --- | --- | --- | --- | --- |
+| H1 | `text-h1` on an `h1` | Fraunces | 1.875rem | 1.2 | 600 | -0.02em |
+| H2 | `text-h2` on an `h2` | Fraunces | 1.375rem | 1.25 | 600 | -0.01em |
+| Brand | `font-serif text-h3` | Fraunces | 1.125rem | 1.3 | 600 | 0 |
+| H3 | `text-h3` | Archivo | 1.125rem | 1.3 | 600 | 0 |
+| Body | `text-body` | Archivo | 1rem | 1.55 | 400 | 0 |
+| Body small | `text-body-sm` | Archivo | 0.875rem | 1.5 | 400 | 0 |
+| Label | `text-label` | Archivo | 0.875rem | 1.4 | 600 | 0 |
+| Caption | `text-caption` | Archivo | 0.8125rem | 1.45 | 400 | 0 |
 
-Tailwind's default size scale is removed (`--text-*: initial`), so only these roles exist. Inputs are always 16px so iOS does not zoom. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`, long copy is capped with `max-w-prose`. Changing numbers and dates use `tabular-nums`; dates go through `Intl.DateTimeFormat`.
+Tailwind's default size scale is removed (`--text-*: initial`), so only these roles exist. Labels and text are in natural case; nothing is set in capitals. Inputs are always 16px so iOS does not zoom. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`, long copy is capped with `max-w-prose`. Changing numbers and dates use `tabular-nums`; dates go through `Intl.DateTimeFormat`.
 
 ## Layout
 
 - **8px grid.** `--spacing` is 0.5rem, so `p-1` is 8px, `p-2` is 16px, `p-0.5` is 4px. Controls are at least 44px tall (`min-h-5.5`).
-- **Signed-out screens** (`AuthLayout`): a brass poster band beside the form plate on wide screens; on phones the poster shrinks to the brand and stamp above the form.
-- **Signed-in screens**: a header with the brand, theme picker, avatar and Log Out; content in a single column up to 48rem (`max-w-3xl`).
+- **Signed-out screens** (`AuthLayout`): a header with the brand and the Theme button, one card centred on the page (up to 28rem wide), and a one-line tagline under it. The same layout on phones.
+- **Signed-in screens**: a header with the brand, Theme button, avatar and Log Out, above a 1px line; content in a single column up to 48rem (`max-w-3xl`).
 - Safe-area insets are applied to `body`.
 
 ## Elevation & Depth
 
-Depth comes from metal, not from floating cards:
+The app is flat. Surfaces are told apart by colour tier and thin borders:
 
-- **Plate** (`plate` utility): raised surface, 1px `line` border, an inner top highlight, a 1px lower lip and a soft long shadow. `emboss` gives the same lift to surfaces that set their own colours (the poster).
-- **Key press**: a button's face sits 3px above a darker plate (`bg-accent-plate`, `bg-raised-plate`) and moves down onto it when pressed. Only `transform` animates.
-- **Wells**: inputs and result boxes use `sunken` with an inset shadow.
-- **Grain**: an SVG noise layer fixed behind the content (`body::before`, z-index -1). It never sits on top of text, so it cannot lower contrast.
-- **Glow**: a faint radial of the Contrast colour at the top of the page, like a low desert sun.
+- **Page** on `base`, **cards** on `raised` with a 1px `line-soft` border (`card` utility), **inputs and wells** on `sunken` with a 1px `line` border.
+- Only things that float over the page get a shadow: the theme menu (`popover` utility). Cards never do.
 
 ## Shapes
 
-- Radii: 3px (`rounded-sm`, swatches and stamps), 6px (`rounded-md`, inputs and buttons), 10px (`rounded-lg`, plates), full (avatar).
-- **Rivets** (`rivets` utility): four brass rivets drawn with radial gradients, 8px in from each corner. The element needs `relative`.
-- **Gears**: one generated SVG path per gear type (trapezoid teeth, axle hole, round windows). Two meshing gears form the brand mark; a large one sits half outside the poster.
-- **Hazard tape** (`hazard`): diagonal stripes of accent and base, 8px tall, top of the poster only.
-- **Engraved rule** (`rule-engraved`): a 2px divider, dark line over a highlight.
+- Radii: 3px (`rounded-sm`, swatches), 6px (`rounded-md`, inputs and buttons), 10px (`rounded-lg`, cards), full (avatar).
+- Dividers are a plain 1px `hr` in `line-soft`.
 
 ## Components
 
@@ -273,46 +276,48 @@ All shared pieces are in [`frontend/src/components/ui.jsx`](frontend/src/compone
 
 ### Buttons
 
-`<Button variant="primary|secondary" size="md|sm" busy>`. Primary is the one main action on a screen. Labels are in Title Case and name the action (“Create Link”, not “Submit”). While `busy`, the button shows a turning gear, sets `aria-busy` and refuses a second submit; its label ends with an ellipsis (“Signing In…”).
+`<Button variant="primary|secondary" size="md|sm" busy>`. Primary is a flat accent fill and the one main action on a screen; secondary is an outline that fills with `raised` on hover. Labels are in Title Case and name the action (“Create Link”, not “Submit”). While `busy`, the button shows a `Spinner`, sets `aria-busy` and refuses a second submit; its label ends with an ellipsis (“Signing In…”).
 
 ### Inputs and fields
 
-`<Field id label hint error>` wraps a control with the class `field`. The label is a typewriter-caps `<label htmlFor>`. Hints and errors sit under the control and are linked with `aria-describedby` (`describedBy()` in `lib/forms.js`). Errors appear in `danger`, say how to fix the problem, and on submit the first invalid field gets focus. Read-only fields drop the well and use `fg-muted`. Email inputs set `spellCheck={false}`, `autoCapitalize="none"` and `inputMode="email"`; placeholders show an example and end with “…”.
+`<Field id label hint error>` wraps a control with the class `field`. The label is a plain `<label htmlFor>` in `text-label`. Hints and errors sit under the control and are linked with `aria-describedby` (`describedBy()` in `lib/forms.js`). Errors appear in `danger`, say how to fix the problem, and on submit the first invalid field gets focus. Read-only fields drop the well and use `fg-muted`. Email inputs set `spellCheck={false}`, `autoCapitalize="none"` and `inputMode="email"`; placeholders show an example and end with “…”.
 
-### Plates and alerts
+### Cards and alerts
 
-`<Plate>` is a riveted `section`; label it with `aria-labelledby`. `<Alert>` is the form-level error (`role="alert"`), mounted inside `AnimatePresence`.
+`<Card>` is a flat `section`; label it with `aria-labelledby`. `<Alert>` is the form-level error (`role="alert"`), mounted inside `AnimatePresence`.
 
-### Stamp
+### Loading
 
-One per screen, `aria-hidden`, rotated a few degrees, double-ruled and worn by a noise mask. It repeats something the page already says (“Invite only”, “Session zero”), so hiding it from assistive tech loses nothing.
+`<Spinner>` is a small turning ring, always next to text that says what is loading (“Checking your invitation…”), inside a `role="status"` element. It is decorative (`aria-hidden`).
 
 ### Theme picker
 
-`ThemeSwitcher`: a disclosure button (`aria-expanded`) opening a plate of native radios. Arrow keys preview themes live; Escape returns focus to the button; Tab-out or a click outside closes it. Swatches read each theme's real variables by setting `data-theme` on the swatch itself. The choice is saved in `localStorage` under `tablegame.theme`, applied before first paint, synced across tabs, and copied into `<meta name="theme-color">`.
+`ThemeSwitcher`: a disclosure button (`aria-expanded`) opening a menu of native radios. Arrow keys preview themes live; Escape returns focus to the button; Tab-out or a click outside closes it. Swatches read each theme's real variables by setting `data-theme` on the swatch itself. The choice is saved in `localStorage` under `tablegame.theme`, applied before first paint, synced across tabs, and copied into `<meta name="theme-color">`. A saved id that no longer exists falls back to Midnight.
 
 ### Motion (motion.dev)
 
 The app is wrapped in `<MotionConfig reducedMotion="user">`: with the OS setting “reduce motion”, movement snaps into place.
 
-- Route change: the page fades and lifts 8px in, fades out in 150ms (`AnimatePresence mode="wait"` keyed by path).
-- Plates on a page arrive one after another (`Stagger`, 80ms apart).
-- Buttons: hover lifts 1px, press sinks 2px, spring.
+- Route change: the page fades and lifts 6px in, fades out in 120ms (`AnimatePresence mode="wait"` keyed by path).
+- Cards on a page arrive one after another (`Stagger`, 60ms apart).
+- Buttons shrink to 98% while pressed.
 - Errors, the invite result and the “Copied” label fade and slide 4–8px.
 - Theme picker: the selected highlight slides between options (`layoutId`).
-- Gears wind into place once on mount and turn only while something is loading. Nothing loops on its own.
+- The spinner turns only while something is loading. Nothing else loops.
 
-Only `transform` and `opacity` animate. SVG rotation is on a `<g>` with `transform-box: fill-box` and a centred origin.
+Only `transform` and `opacity` animate.
 
 ## Do's and Don'ts
 
 - Do use the role tokens (`bg-raised`, `text-fg-muted`). Don't write hex values or Tailwind default colours in components; the defaults are removed.
-- Do keep one primary button per screen. Don't use the accent for decoration beyond the stamp and hazard strip.
-- Do keep Steampunk and Grunge in the display layer. Don't add grain, stamps or rotation to forms, tables or navigation.
-- Don't add a third style within a layer, and don't start a new layer until it has a row in **Style layers**. Don't use Rye for anything except the brand.
+- Do keep one primary button per screen.
+- Do let `h1` and `h2` take the serif from the base styles. Don't use the serif for labels, buttons or body text.
+- Don't add texture, grain, stamps, ornaments, rotation, gradients or shadows on cards to app screens.
+- Don't bring back the retired Steampunk look or desert orange.
+- Don't add a third style within a layer, and don't start a new layer until it has a row in **Style layers**.
 - Do test a new screen in all five themes, two light and three dark.
 - Do give every interactive element a visible `:focus-visible` outline in `focus`. Don't remove outlines.
 - Don't animate layout properties or `box-shadow`; animate `transform` and `opacity`.
-- Don't add autoplaying loops. A gear turns only while work is in progress.
+- Don't add autoplaying loops. The spinner turns only while work is in progress.
 - Do keep text selectable, and keep the brand name in `translate="no"`.
-- All art (gears, stamps, textures) is original. Don't use any real brand's logo, characters or artwork, and don't use D&D branding.
+- All art is original. Don't use any real brand's logo, characters or artwork, and don't use D&D branding.

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import InviteForm from '../components/InviteForm'
 import ThemeSwitcher from '../components/ThemeSwitcher'
-import { Brand, Button, Page, Plate, Stagger } from '../components/ui'
+import { Brand, Button, Card, Page, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
         Skip to Content
       </a>
 
-      <header className="border-b border-line-soft bg-sunken/60">
+      <header className="border-b border-line-soft">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1.5">
           <Brand />
 
@@ -33,7 +33,7 @@ export default function Home() {
             <div className="flex min-w-0 items-center gap-1">
               <span
                 aria-hidden="true"
-                className="flex size-4 shrink-0 items-center justify-center rounded-full border border-contrast-dark bg-contrast font-display text-body text-on-contrast"
+                className="flex size-4 shrink-0 items-center justify-center rounded-full bg-contrast text-body-sm font-semibold text-on-contrast"
               >
                 {initial}
               </span>
@@ -51,20 +51,15 @@ export default function Home() {
       <Page>
         <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-2 py-4">
           <Stagger className="grid gap-3">
-            <Plate aria-labelledby="welcome-title">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <h1 id="welcome-title" className="min-w-0 text-h1 font-stretch-semi-expanded text-fg-strong wrap-break-word">
-                  Welcome, <bdi>{user?.name}</bdi>
-                </h1>
-                <p aria-hidden="true" className="stamp rotate-3 text-accent">
-                  Session zero
-                </p>
-              </div>
+            <Card aria-labelledby="welcome-title">
+              <h1 id="welcome-title" className="text-h1 text-fg-strong wrap-break-word">
+                Welcome, <bdi>{user?.name}</bdi>
+              </h1>
               <p className="mt-1 max-w-prose text-body text-fg">
                 Tables, characters and maps arrive in the next phases. For now, invite your players so
                 their accounts are ready on game night.
               </p>
-            </Plate>
+            </Card>
 
             <InviteForm />
           </Stagger>

@@ -71,7 +71,7 @@ export default function ThemeSwitcher() {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-5.5 items-center gap-1 rounded-md border border-line bg-raised px-1.5 text-body-sm font-semibold text-fg transition-colors duration-150 hover:border-contrast hover:text-fg-strong"
+        className="inline-flex min-h-5.5 items-center gap-1 rounded-md border border-line bg-transparent px-1.5 text-body-sm font-semibold text-fg transition-colors duration-150 hover:bg-raised hover:text-fg-strong"
       >
         <Swatch themeId={theme} className="size-2.5" />
         Theme
@@ -87,10 +87,10 @@ export default function ThemeSwitcher() {
             exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.12 } }}
             transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
             style={{ transformOrigin: 'top right' }}
-            className="plate absolute top-full right-0 z-20 mt-1 w-38 max-w-[calc(100vw-2rem)] overscroll-contain p-1"
+            className="card popover absolute top-full right-0 z-20 mt-1 w-38 max-w-[calc(100vw-2rem)] overscroll-contain p-1"
           >
             <fieldset>
-              <legend className="mb-1 px-1 font-mono text-label text-fg-muted uppercase">Choose a Theme</legend>
+              <legend className="mb-1 px-1 text-label text-fg-muted">Choose a theme</legend>
               <div className="grid gap-0.5">
                 {themes.map((item) => {
                   const selected = item.id === theme
@@ -103,7 +103,7 @@ export default function ThemeSwitcher() {
                         <motion.span
                           layoutId="theme-selected"
                           transition={SLIDE}
-                          className="absolute inset-0 rounded-md border border-contrast bg-sunken"
+                          className="absolute inset-0 rounded-md border border-line bg-sunken"
                         />
                       )}
                       <input

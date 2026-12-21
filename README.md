@@ -106,7 +106,7 @@ public domain.
 - Frontend auth token storage is currently `localStorage` — a deliberate
   placeholder. See `frontend/src/lib/api.js` for details; this will be
   revisited before shipping.
-- Visual style: Steampunk with a Punk Grunge accent, in five colour themes
+- Visual style: quiet serif titles on plain, flat pages, in five colour themes
   (picked from the Theme button, saved per browser). Tokens live in
   `frontend/src/index.css`; [DESIGN.md](./DESIGN.md) documents them.
 

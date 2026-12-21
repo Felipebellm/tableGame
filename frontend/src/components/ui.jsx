@@ -1,28 +1,40 @@
 import { AnimatePresence, motion } from 'motion/react'
-import Gear, { SpinnerGear } from './Gear'
 
-const PRESS = { type: 'spring', stiffness: 700, damping: 32 }
+const EASE = [0.2, 0.8, 0.2, 1]
 
 const VARIANTS = {
-  primary: {
-    plate: 'bg-accent-plate',
-    face: 'border-accent-plate bg-accent text-on-accent hover:bg-accent-hover',
-  },
-  secondary: {
-    plate: 'bg-raised-plate',
-    face: 'border-line bg-raised text-fg hover:border-contrast hover:text-fg-strong',
-  },
+  primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
+  secondary: 'border-line bg-transparent text-fg hover:bg-raised hover:text-fg-strong',
 }
 
-/**
- * A brass key: the face sits 3px above a darker plate and presses down onto it.
- * Only transform animates. `busy` shows a turning gear and blocks a second submit.
- */
 const SIZES = {
   md: 'px-2 text-body',
   sm: 'px-1.5 text-body-sm',
 }
 
+/** A small ring that turns while work is in progress. Decorative: pair it with text. */
+export function Spinner({ size = 16, className = '' }) {
+  return (
+    <motion.svg
+      aria-hidden="true"
+      focusable="false"
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      className={`shrink-0 ${className}`}
+      animate={{ rotate: 360 }}
+      transition={{ duration: 0.9, ease: 'linear', repeat: Infinity }}
+    >
+      <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+      <path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </motion.svg>
+  )
+}
+
+/**
+ * Flat button. Primary is the one main action on a screen.
+ * `busy` shows a spinner, sets aria-busy and blocks a second submit.
+ */
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -32,36 +44,30 @@ export function Button({
   children,
   ...props
 }) {
-  const { plate, face } = VARIANTS[variant]
   const inert = disabled || busy
   return (
-    <span className={`mt-0.5 inline-flex rounded-md ${plate} ${disabled ? 'opacity-60' : ''} ${className}`}>
-      <motion.button
-        {...props}
-        disabled={inert}
-        aria-busy={busy || undefined}
-        initial={false}
-        animate={{ y: -3 }}
-        whileHover={inert ? undefined : { y: -4 }}
-        whileTap={inert ? undefined : { y: -1 }}
-        transition={PRESS}
-        className={`inline-flex min-h-5.5 w-full items-center justify-center gap-1 rounded-md border py-1 font-sans font-semibold whitespace-nowrap ${SIZES[size]} transition-colors duration-150 disabled:cursor-not-allowed ${face}`}
-      >
-        {busy && <SpinnerGear />}
-        {children}
-      </motion.button>
-    </span>
+    <motion.button
+      {...props}
+      disabled={inert}
+      aria-busy={busy || undefined}
+      whileTap={inert ? undefined : { scale: 0.98 }}
+      transition={{ duration: 0.1 }}
+      className={`inline-flex min-h-5.5 items-center justify-center gap-1 rounded-md border py-1 font-sans font-semibold whitespace-nowrap ${SIZES[size]} transition-colors duration-150 disabled:cursor-not-allowed ${disabled ? 'opacity-60' : ''} ${VARIANTS[variant]} ${className}`}
+    >
+      {busy && <Spinner />}
+      {children}
+    </motion.button>
   )
 }
 
 /**
- * Label, control, optional hint and inline error. The label is set in typewriter caps.
+ * Label, control, optional hint and inline error.
  * Point the control's aria-describedby at `${id}-hint` and `${id}-error` (see lib/forms.js).
  */
 export function Field({ id, label, hint, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-0.5 block font-mono text-label text-fg-muted uppercase">
+      <label htmlFor={id} className="mb-0.5 block text-label text-fg">
         {label}
       </label>
       {children}
@@ -100,7 +106,7 @@ export function Alert({ children }) {
       transition={{ duration: 0.2 }}
       className="flex items-start gap-1 rounded-md border border-danger/60 bg-danger/10 px-1.5 py-1 text-body-sm text-fg"
     >
-      <span aria-hidden="true" className="font-mono font-bold text-danger">
+      <span aria-hidden="true" className="font-bold text-danger">
         !
       </span>
       <span>{children}</span>
@@ -108,16 +114,16 @@ export function Alert({ children }) {
   )
 }
 
-const plateVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.2, 0.8, 0.2, 1] } },
+const cardVariants = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
 }
 
-/** A riveted plate (card). Inside a <Stagger>, plates arrive one after another. */
-export function Plate({ as = 'section', className = '', children, ...props }) {
+/** A flat card. Inside a <Stagger>, cards arrive one after another. */
+export function Card({ as = 'section', className = '', children, ...props }) {
   const Component = motion[as]
   return (
-    <Component variants={plateVariants} className={`plate rivets relative p-3 ${className}`} {...props}>
+    <Component variants={cardVariants} className={`card p-3 ${className}`} {...props}>
       {children}
     </Component>
   )
@@ -128,7 +134,7 @@ export function Stagger({ className = '', children }) {
     <motion.div
       initial="hidden"
       animate="show"
-      variants={{ show: { transition: { staggerChildren: 0.08 } } }}
+      variants={{ show: { transition: { staggerChildren: 0.06 } } }}
       className={className}
     >
       {children}
@@ -140,10 +146,10 @@ export function Stagger({ className = '', children }) {
 export function Page({ className = '', children }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
-      transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+      exit={{ opacity: 0, transition: { duration: 0.12 } }}
+      transition={{ duration: 0.25, ease: EASE }}
       className={className}
     >
       {children}
@@ -151,19 +157,11 @@ export function Page({ className = '', children }) {
   )
 }
 
-/**
- * The brand: the gear mark and the name in the display face. Never translated.
- * tone="ink" is for use on a Contrast (brass) band.
- */
-export function Brand({ size = 'md', tone = 'brass', busy = false }) {
-  const big = size === 'lg'
-  const color = tone === 'ink' ? 'text-on-contrast' : 'text-fg-strong'
+/** The brand: the name set in the serif. Never translated. */
+export function Brand() {
   return (
-    <span className="inline-flex items-center gap-1">
-      <Gear busy={busy} tone={tone} size={big ? 72 : 36} />
-      <span translate="no" className={`font-display ${color} ${big ? 'text-display' : 'text-h3 font-normal'}`}>
-        Table&nbsp;Game
-      </span>
+    <span translate="no" className="font-serif text-h3 text-fg-strong">
+      Table&nbsp;Game
     </span>
   )
 }
