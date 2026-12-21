@@ -1,6 +1,11 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
+import { EMAIL_PATTERN, describedBy } from '../lib/forms'
+import { Button, Field, Plate } from './ui'
+
+const expiryFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
 export default function InviteForm() {
   const { authFetch } = useAuth()
@@ -8,17 +13,18 @@ export default function InviteForm() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState('idle') // idle | copied | failed
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')
     setResult(null)
-    setCopied(false)
+    setCopyState('idle')
 
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError('Enter a valid email address.')
+    if (!EMAIL_PATTERN.test(email)) {
+      setError('Enter an email address like name@example.com.')
+      document.getElementById('invite-email')?.focus()
       return
     }
 
@@ -32,10 +38,11 @@ export default function InviteForm() {
       setEmail('')
     } catch (err) {
       if (err instanceof ApiError && err.status === 422) {
-        setError(err.data?.errors?.email?.[0] ?? 'Enter a valid email address.')
+        setError(err.data?.errors?.email?.[0] ?? 'Enter an email address like name@example.com.')
       } else {
-        setError('Could not create the invitation. Please try again.')
+        setError('The server could not create the link. Try again in a moment.')
       }
+      document.getElementById('invite-email')?.focus()
     } finally {
       setIsSubmitting(false)
     }
@@ -44,71 +51,92 @@ export default function InviteForm() {
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(result.url)
-      setCopied(true)
+      setCopyState('copied')
     } catch {
-      // Clipboard can be blocked; the link stays selectable in the input.
+      setCopyState('failed')
     }
   }
 
   return (
-    <div className="rounded border border-border bg-canvas p-4">
-      <h2 className="text-base font-semibold text-fg">Invite a player</h2>
-      <p className="mt-1 text-sm text-fg-muted">
-        You get a one-time link, valid for 7 days. Send it to them yourself.
+    <Plate aria-labelledby="invite-title">
+      <h2 id="invite-title" className="text-h2 text-fg-strong">
+        Invite a Player
+      </h2>
+      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">
+        You get a one-time link, valid for 7 days. Send it to the player yourself.
       </p>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-2 flex gap-1">
-        <label htmlFor="invite-email" className="sr-only">
-          Email address
-        </label>
-        <input
-          id="invite-email"
-          type="email"
-          placeholder="friend@example.com"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className="min-w-0 flex-1 rounded border border-border px-2 py-1 text-fg outline-none focus:border-accent focus:ring-3 focus:ring-accent"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? 'invite-error' : undefined}
-        />
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="rounded border border-accent bg-accent px-2 py-1 text-sm font-medium text-white shadow-sm hover:bg-accent-hover hover:shadow-btn-hover disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {isSubmitting ? 'Creating…' : 'Create link'}
-        </button>
+      <form onSubmit={handleSubmit} noValidate className="mt-2 grid max-w-md gap-1.5">
+        <Field id="invite-email" label="Player’s email" error={error}>
+            <input
+              id="invite-email"
+              name="invite-email"
+              type="email"
+              inputMode="email"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="player@example.com…"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="field"
+              aria-invalid={Boolean(error)}
+              aria-describedby={describedBy('invite-email', { error })}
+            />
+        </Field>
+        <Button type="submit" busy={isSubmitting} className="justify-self-start">
+          {isSubmitting ? 'Creating…' : 'Create Link'}
+        </Button>
       </form>
 
-      {error && (
-        <p id="invite-error" className="mt-1 text-sm text-danger">
-          {error}
-        </p>
-      )}
-
-      {result && (
-        <div className="mt-2 rounded border border-border bg-canvas-subtle p-2">
-          <p className="text-sm text-fg">
-            Link for <span className="font-medium">{result.email}</span>:
-          </p>
-          <div className="mt-1 flex gap-1">
-            <input
-              readOnly
-              value={result.url}
-              onFocus={(event) => event.target.select()}
-              aria-label="Invitation link"
-              className="min-w-0 flex-1 rounded border border-border bg-canvas px-2 py-1 text-sm text-fg"
-            />
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="rounded border border-border bg-canvas px-2 py-1 text-sm font-medium text-fg shadow-sm hover:bg-canvas-subtle hover:shadow-btn-hover"
-            >
-              {copied ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      <AnimatePresence>
+        {result && (
+          <motion.div
+            key={result.url}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.25 }}
+            className="mt-2 rounded-md border border-line-soft bg-sunken p-1.5"
+          >
+            <p className="text-body-sm text-fg">
+              Link for <span className="font-semibold wrap-break-word">{result.email}</span>
+            </p>
+            <p className="text-caption text-fg-muted tabular-nums">
+              Valid until {expiryFormat.format(new Date(result.expires_at))}
+            </p>
+            <div className="mt-1 flex flex-col gap-1 sm:flex-row">
+              <label htmlFor="invite-link" className="sr-only">
+                Invitation link
+              </label>
+              <input
+                id="invite-link"
+                readOnly
+                value={result.url}
+                onFocus={(event) => event.target.select()}
+                className="field min-w-0 flex-1 font-mono"
+              />
+              <Button variant="secondary" onClick={handleCopy} className="sm:w-15">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={copyState === 'copied' ? 'copied' : 'copy'}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.12 }}
+                  >
+                    {copyState === 'copied' ? 'Copied' : 'Copy Link'}
+                  </motion.span>
+                </AnimatePresence>
+              </Button>
+            </div>
+            <p aria-live="polite" className="mt-0.5 text-caption text-fg-muted">
+              {copyState === 'copied' && 'Link copied to the clipboard.'}
+              {copyState === 'failed' && 'Copy was blocked. Select the link above and copy it by hand.'}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Plate>
   )
 }

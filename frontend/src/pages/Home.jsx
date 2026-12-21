@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import InviteForm from '../components/InviteForm'
+import ThemeSwitcher from '../components/ThemeSwitcher'
+import { Brand, Button, Page, Plate, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 
 export default function Home() {
@@ -14,43 +16,60 @@ export default function Home() {
   const initial = user?.name?.charAt(0)?.toUpperCase() ?? '?'
 
   return (
-    <div className="min-h-screen bg-canvas-subtle">
-      <header className="border-b border-border bg-canvas px-3 py-2">
-        <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <span className="font-semibold text-fg">Table Game</span>
+    <div className="min-h-dvh">
+      <a
+        href="#main"
+        className="sr-only rounded-md bg-accent px-2 py-1 font-semibold text-on-accent focus:not-sr-only focus:absolute focus:top-1 focus:left-1 focus:z-30"
+      >
+        Skip to Content
+      </a>
 
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-accent text-sm font-medium text-white">
+      <header className="border-b border-line-soft bg-sunken/60">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1.5">
+          <Brand />
+
+          <div className="flex items-center gap-1.5">
+            <ThemeSwitcher />
+            <div className="flex min-w-0 items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="flex size-4 shrink-0 items-center justify-center rounded-full border border-contrast-dark bg-contrast font-display text-body text-on-contrast"
+              >
                 {initial}
               </span>
-              <span className="text-sm text-fg">{user?.name}</span>
+              <span title={user?.name} className="hidden max-w-24 truncate text-body-sm text-fg sm:inline">
+                {user?.name}
+              </span>
             </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="rounded border border-border bg-canvas px-2 py-1 text-sm font-medium text-fg shadow-sm hover:bg-canvas-subtle hover:shadow-btn-hover"
-            >
-              Log out
-            </button>
+            <Button variant="secondary" size="sm" onClick={handleLogout}>
+              Log Out
+            </Button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-3 py-4">
-        <div className="rounded border border-border bg-canvas p-4">
-          <h1 className="text-xl font-semibold text-fg">Welcome, {user?.name}</h1>
-          <p className="mt-1 text-fg-muted">
-            This is a placeholder home screen. Tables, characters, and maps are
-            coming in a later step.
-          </p>
-        </div>
+      <Page>
+        <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-2 py-4">
+          <Stagger className="grid gap-3">
+            <Plate aria-labelledby="welcome-title">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h1 id="welcome-title" className="min-w-0 text-h1 font-stretch-semi-expanded text-fg-strong wrap-break-word">
+                  Welcome, <bdi>{user?.name}</bdi>
+                </h1>
+                <p aria-hidden="true" className="stamp rotate-3 text-accent">
+                  Session zero
+                </p>
+              </div>
+              <p className="mt-1 max-w-prose text-body text-fg">
+                Tables, characters and maps arrive in the next phases. For now, invite your players so
+                their accounts are ready on game night.
+              </p>
+            </Plate>
 
-        <div className="mt-3">
-          <InviteForm />
-        </div>
-      </main>
+            <InviteForm />
+          </Stagger>
+        </main>
+      </Page>
     </div>
   )
 }

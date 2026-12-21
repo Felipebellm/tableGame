@@ -1,7 +1,13 @@
 import { useState } from 'react'
+import { AnimatePresence } from 'motion/react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import AuthLayout from '../components/AuthLayout'
+import { Alert, Button, Field, Plate } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
+import { EMAIL_PATTERN, describedBy, focusFirstError } from '../lib/forms'
+
+const FIELD_ORDER = ['email', 'password']
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth()
@@ -20,12 +26,12 @@ export default function Login() {
   function validate() {
     const errors = {}
     if (!email.trim()) {
-      errors.email = 'Email is required.'
-    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
-      errors.email = 'Enter a valid email address.'
+      errors.email = 'Enter your email address.'
+    } else if (!EMAIL_PATTERN.test(email)) {
+      errors.email = 'Enter an email address like name@example.com.'
     }
     if (!password) {
-      errors.password = 'Password is required.'
+      errors.password = 'Enter your password.'
     }
     return errors
   }
@@ -37,6 +43,7 @@ export default function Login() {
     const errors = validate()
     setFieldErrors(errors)
     if (Object.keys(errors).length > 0) {
+      focusFirstError(errors, FIELD_ORDER)
       return
     }
 
@@ -46,9 +53,9 @@ export default function Login() {
       navigate('/', { replace: true })
     } catch (error) {
       if (error instanceof ApiError && error.status === 422) {
-        setFormError('The provided credentials are incorrect.')
+        setFormError('That email and password don’t match. Check both and try again.')
       } else {
-        setFormError('Something went wrong. Please try again.')
+        setFormError('The server could not sign you in. Try again in a moment.')
       }
     } finally {
       setIsSubmitting(false)
@@ -56,78 +63,64 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas-subtle px-2">
-      <div className="w-full max-w-sm">
-        <h1 className="mb-4 text-center text-2xl font-semibold text-fg">
-          Table Game
+    <AuthLayout busy={isSubmitting} stamp="Invite only">
+      <Plate aria-labelledby="login-title" className="lg:p-4">
+        <h1 id="login-title" className="text-h1 font-stretch-semi-expanded text-fg-strong">
+          Sign In
         </h1>
+        <p className="mt-0.5 text-body-sm text-fg-muted">
+          Accounts are by invitation. Use the email address your invitation was sent to.
+        </p>
 
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="rounded border border-border bg-canvas p-3 shadow-sm"
-        >
-          {formError && (
-            <div className="mb-2 rounded border border-danger/40 bg-danger/10 px-2 py-1 text-sm text-danger">
-              {formError}
-            </div>
-          )}
+        <hr className="rule-engraved my-2" />
 
-          <div className="mb-2">
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-fg">
-              Email address
-            </label>
+        <form onSubmit={handleSubmit} noValidate className="grid gap-2">
+          <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
+
+          <Field id="email" label="Email address" error={fieldErrors.email}>
             <input
               id="email"
+              name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="you@example.com…"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded border border-border px-2 py-1 text-fg outline-none focus:border-accent focus:ring-3 focus:ring-accent"
+              className="field"
               aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={fieldErrors.email ? 'email-error' : undefined}
+              aria-describedby={describedBy('email', { error: fieldErrors.email })}
             />
-            {fieldErrors.email && (
-              <p id="email-error" className="mt-1 text-sm text-danger">
-                {fieldErrors.email}
-              </p>
-            )}
-          </div>
+          </Field>
 
-          <div className="mb-3">
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-fg">
-              Password
-            </label>
+          <Field id="password" label="Password" error={fieldErrors.password}>
             <input
               id="password"
+              name="password"
               type="password"
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded border border-border px-2 py-1 text-fg outline-none focus:border-accent focus:ring-3 focus:ring-accent"
+              className="field"
               aria-invalid={Boolean(fieldErrors.password)}
-              aria-describedby={fieldErrors.password ? 'password-error' : undefined}
+              aria-describedby={describedBy('password', { error: fieldErrors.password })}
             />
-            {fieldErrors.password && (
-              <p id="password-error" className="mt-1 text-sm text-danger">
-                {fieldErrors.password}
-              </p>
-            )}
-          </div>
+          </Field>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full rounded border border-accent bg-accent px-2 py-1 font-medium text-white shadow-sm hover:bg-accent-hover hover:shadow-btn-hover disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isSubmitting ? 'Signing in…' : 'Sign in'}
-          </button>
+          <Button type="submit" busy={isSubmitting} className="mt-1 w-full">
+            {isSubmitting ? 'Signing In…' : 'Sign In'}
+          </Button>
         </form>
 
-        <p className="mt-2 text-center text-sm text-fg-muted">
-          Local dev seed: test@example.com / password
-        </p>
-      </div>
-    </div>
+        {import.meta.env.DEV && (
+          <p className="mt-2 text-caption text-fg-muted">
+            Local dev seed: <span className="font-mono">test@example.com</span> /{' '}
+            <span className="font-mono">password</span>
+          </p>
+        )}
+      </Plate>
+    </AuthLayout>
   )
 }

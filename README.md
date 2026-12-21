@@ -106,8 +106,9 @@ public domain.
 - Frontend auth token storage is currently `localStorage` — a deliberate
   placeholder. See `frontend/src/lib/api.js` for details; this will be
   revisited before shipping.
-- The login/home visual style is a temporary GitHub Primer-inspired theme.
-  See [DESIGN.md](./DESIGN.md) for the full token reference and scope.
+- Visual style: Steampunk with a Punk Grunge accent, in five colour themes
+  (picked from the Theme button, saved per browser). Tokens live in
+  `frontend/src/index.css`; [DESIGN.md](./DESIGN.md) documents them.
 
 ## Deployment
 

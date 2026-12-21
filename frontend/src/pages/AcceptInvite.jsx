@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence } from 'motion/react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import AuthLayout from '../components/AuthLayout'
+import Gear from '../components/Gear'
+import { Alert, Button, Field, Plate } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { ApiError, apiFetch } from '../lib/api'
+import { describedBy, focusFirstError } from '../lib/forms'
 
-const inputClass =
-  'w-full rounded border border-border px-2 py-1 text-fg outline-none focus:border-accent focus:ring-3 focus:ring-accent'
+const FIELD_ORDER = ['name', 'password', 'passwordConfirmation']
 
 export default function AcceptInvite() {
   const { token } = useParams()
@@ -49,13 +53,13 @@ export default function AcceptInvite() {
   function validate() {
     const errors = {}
     if (!name.trim()) {
-      errors.name = 'Name is required.'
+      errors.name = 'Enter the name other players will see.'
     }
     if (password.length < 8) {
-      errors.password = 'Password must be at least 8 characters.'
+      errors.password = 'Use at least 8 characters.'
     }
     if (password !== passwordConfirmation) {
-      errors.passwordConfirmation = 'Passwords do not match.'
+      errors.passwordConfirmation = 'The passwords don’t match. Type the same password twice.'
     }
     return errors
   }
@@ -67,6 +71,7 @@ export default function AcceptInvite() {
     const errors = validate()
     setFieldErrors(errors)
     if (Object.keys(errors).length > 0) {
+      focusFirstError(errors, FIELD_ORDER)
       return
     }
 
@@ -78,131 +83,126 @@ export default function AcceptInvite() {
       setIsSubmitting(false)
       if (error instanceof ApiError && error.status === 422) {
         const serverErrors = error.data?.errors ?? {}
-        setFieldErrors({
+        const next = {
           name: serverErrors.name?.[0],
           password: serverErrors.password?.[0],
-        })
+        }
+        setFieldErrors(next)
+        focusFirstError(next, FIELD_ORDER)
       } else if (error instanceof ApiError && (error.status === 404 || error.status === 409)) {
         setFormError(error.message)
       } else {
-        setFormError('Something went wrong. Please try again.')
+        setFormError('The server could not create your account. Try again in a moment.')
       }
     }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas-subtle px-2">
-      <div className="w-full max-w-sm">
-        <h1 className="mb-4 text-center text-2xl font-semibold text-fg">Table Game</h1>
+    <AuthLayout busy={status === 'loading' || isSubmitting} stamp="By invitation">
+      {status === 'loading' && (
+        <Plate role="status" className="flex flex-col items-center gap-1.5 text-center lg:p-4">
+          <Gear busy size={56} />
+          <p className="font-mono text-label text-fg-muted uppercase">Checking your invitation…</p>
+        </Plate>
+      )}
 
-        {status === 'loading' && <p className="text-center text-fg-muted">Checking your invitation…</p>}
+      {(status === 'invalid' || status === 'error') && (
+        <Plate aria-labelledby="invite-problem" className="lg:p-4">
+          <h1 id="invite-problem" className="text-h2 text-fg-strong">
+            {status === 'invalid' ? 'This Invitation Can’t Be Used' : 'Invitation Didn’t Load'}
+          </h1>
+          <p className="mt-1 text-body text-fg">
+            {status === 'invalid'
+              ? 'It is invalid, already used, or past its 7 days.'
+              : 'The server did not answer. Reload the page to try again.'}
+          </p>
+          <p className="mt-1 text-body-sm text-fg-muted">
+            Ask whoever invited you for a new link, or{' '}
+            <Link to="/login" className="font-semibold text-accent underline hover:text-accent-hover">
+              sign in
+            </Link>{' '}
+            if you already have an account.
+          </p>
+        </Plate>
+      )}
 
-        {(status === 'invalid' || status === 'error') && (
-          <div className="rounded border border-border bg-canvas p-3 text-center shadow-sm">
-            <p className="text-fg">
-              {status === 'invalid'
-                ? 'This invitation is invalid, already used, or expired.'
-                : 'Could not load this invitation. Please try again.'}
-            </p>
-            <p className="mt-1 text-sm text-fg-muted">
-              Ask whoever invited you for a new link, or{' '}
-              <Link to="/login" className="text-accent hover:underline">
-                sign in
-              </Link>{' '}
-              if you already have an account.
-            </p>
-          </div>
-        )}
+      {status === 'ready' && (
+        <Plate aria-labelledby="invite-title" className="lg:p-4">
+          <h1 id="invite-title" className="text-h1 font-stretch-semi-expanded text-fg-strong">
+            Join the Table
+          </h1>
+          <p className="mt-0.5 text-body-sm text-fg-muted">
+            Choose the name other players will see and a password.
+          </p>
 
-        {status === 'ready' && (
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="rounded border border-border bg-canvas p-3 shadow-sm"
-          >
-            <p className="mb-2 text-sm text-fg-muted">
-              You were invited as <span className="font-medium text-fg">{invitation.email}</span>.
-              Choose a name and password to create your account.
-            </p>
+          <hr className="rule-engraved my-2" />
 
-            {formError && (
-              <div className="mb-2 rounded border border-danger/40 bg-danger/10 px-2 py-1 text-sm text-danger">
-                {formError}
-              </div>
-            )}
+          <form onSubmit={handleSubmit} noValidate className="grid gap-2">
+            <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
+
+            <Field id="invited-email" label="Invited email">
+              <input
+                id="invited-email"
+                name="email"
+                type="email"
+                autoComplete="username"
+                readOnly
+                value={invitation.email}
+                className="field"
+              />
+            </Field>
 
             <Field id="name" label="Name" error={fieldErrors.name}>
               <input
                 id="name"
+                name="name"
                 type="text"
                 autoComplete="name"
+                placeholder="Mira Stonehand…"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className={inputClass}
+                className="field"
                 aria-invalid={Boolean(fieldErrors.name)}
-                aria-describedby={fieldErrors.name ? 'name-error' : undefined}
+                aria-describedby={describedBy('name', { error: fieldErrors.name })}
               />
             </Field>
 
-            <Field id="password" label="Password" error={fieldErrors.password}>
+            <Field id="password" label="Password" hint="At least 8 characters." error={fieldErrors.password}>
               <input
                 id="password"
+                name="password"
                 type="password"
                 autoComplete="new-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className={inputClass}
+                className="field"
                 aria-invalid={Boolean(fieldErrors.password)}
-                aria-describedby={fieldErrors.password ? 'password-error' : undefined}
+                aria-describedby={describedBy('password', { hint: true, error: fieldErrors.password })}
               />
             </Field>
 
-            <Field
-              id="passwordConfirmation"
-              label="Confirm password"
-              error={fieldErrors.passwordConfirmation}
-              className="mb-3"
-            >
+            <Field id="passwordConfirmation" label="Confirm password" error={fieldErrors.passwordConfirmation}>
               <input
                 id="passwordConfirmation"
+                name="password_confirmation"
                 type="password"
                 autoComplete="new-password"
                 value={passwordConfirmation}
                 onChange={(event) => setPasswordConfirmation(event.target.value)}
-                className={inputClass}
+                className="field"
                 aria-invalid={Boolean(fieldErrors.passwordConfirmation)}
-                aria-describedby={
-                  fieldErrors.passwordConfirmation ? 'passwordConfirmation-error' : undefined
-                }
+                aria-describedby={describedBy('passwordConfirmation', {
+                  error: fieldErrors.passwordConfirmation,
+                })}
               />
             </Field>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full rounded border border-accent bg-accent px-2 py-1 font-medium text-white shadow-sm hover:bg-accent-hover hover:shadow-btn-hover disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isSubmitting ? 'Creating account…' : 'Create account'}
-            </button>
+            <Button type="submit" busy={isSubmitting} className="mt-1 w-full">
+              {isSubmitting ? 'Creating Account…' : 'Create Account'}
+            </Button>
           </form>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function Field({ id, label, error, className = 'mb-2', children }) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-fg">
-        {label}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-danger">
-          {error}
-        </p>
+        </Plate>
       )}
-    </div>
+    </AuthLayout>
   )
 }
