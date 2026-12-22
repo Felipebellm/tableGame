@@ -11,7 +11,7 @@ class Invitation extends Model
 {
     public const VALID_FOR_DAYS = 7;
 
-    protected $fillable = ['email', 'token_hash', 'invited_by', 'expires_at'];
+    protected $fillable = ['email', 'token_hash', 'invited_by', 'game_table_id', 'expires_at'];
 
     protected $hidden = ['token_hash'];
 
@@ -24,15 +24,24 @@ class Invitation extends Model
     }
 
     /**
-     * Create a fresh invitation for $email, replacing any pending one.
+     * Create a fresh invitation for $email, replacing any pending one for the same place: the
+     * same table, or no table for a plain account invite.
      *
      * @return array{0: Invitation, 1: string} The invitation and its plain token.
      */
-    public static function issue(string $email, ?User $inviter = null): array
+    public static function issue(string $email, ?User $inviter = null, ?GameTable $table = null): array
     {
         $email = Str::lower(trim($email));
 
-        static::query()->where('email', $email)->whereNull('accepted_at')->delete();
+        static::query()
+            ->where('email', $email)
+            ->whereNull('accepted_at')
+            ->when(
+                $table,
+                fn (Builder $query) => $query->where('game_table_id', $table->id),
+                fn (Builder $query) => $query->whereNull('game_table_id'),
+            )
+            ->delete();
 
         $token = Str::random(48);
 
@@ -40,6 +49,7 @@ class Invitation extends Model
             'email' => $email,
             'token_hash' => static::hashToken($token),
             'invited_by' => $inviter?->id,
+            'game_table_id' => $table?->id,
             'expires_at' => now()->addDays(static::VALID_FOR_DAYS),
         ]);
 
@@ -72,5 +82,15 @@ class Invitation extends Model
     public function inviter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'invited_by');
+    }
+
+    public function table(): BelongsTo
+    {
+        return $this->belongsTo(GameTable::class, 'game_table_id');
+    }
+
+    public function markAccepted(): void
+    {
+        $this->forceFill(['accepted_at' => now()])->save();
     }
 }

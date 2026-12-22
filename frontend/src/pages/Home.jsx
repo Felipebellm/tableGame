@@ -1,72 +1,116 @@
-import { useNavigate } from 'react-router-dom'
+import { motion } from 'motion/react'
+import { Link } from 'react-router-dom'
+import AppShell from '../components/AppShell'
 import InviteForm from '../components/InviteForm'
-import ThemeSwitcher from '../components/ThemeSwitcher'
-import { Brand, Button, Card, Page, Stagger, Stamp } from '../components/ui'
+import { Button, ButtonLink, Card, RoleBadge, Stagger, Stamp } from '../components/ui'
+import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
+import { useApi } from '../lib/useApi'
+import { useTitle } from '../lib/useTitle'
 
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
+
+/** "Your Tables": every table you sit at, and the way to start a new one. */
 export default function Home() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
+  useTitle('Your Tables')
+  const { user } = useAuth()
+  const tables = useApi('/tables')
 
-  async function handleLogout() {
-    await logout()
-    navigate('/login', { replace: true })
-  }
-
-  const initial = user?.name?.charAt(0)?.toUpperCase() ?? '?'
+  const list = tables.data ?? []
+  const loading = tables.status === 'loading'
 
   return (
-    <div className="min-h-dvh">
-      <a
-        href="#main"
-        className="sr-only rounded-md bg-accent px-2 py-1 font-semibold text-on-accent focus:not-sr-only focus:absolute focus:top-1 focus:left-1 focus:z-30"
-      >
-        Skip to Content
-      </a>
+    <AppShell busy={loading}>
+      <Stagger className="grid gap-3">
+        <Card glass aria-labelledby="tables-title">
+          {tables.status === 'ready' && (
+            <Stamp className="rotate-3">{list.length === 0 ? 'Session zero' : plural(list.length, 'table', 'tables')}</Stamp>
+          )}
+          <h1 id="tables-title" className="text-h1 text-fg-strong">
+            Your Tables
+          </h1>
 
-      {/* Glass bar, not sticky: it never slides over the glass hero card (one glass layer at a time). */}
-      <header className="glass relative z-10 border-x-0 border-t-0">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1.5">
-          <Brand />
+          {loading && (
+            <p role="status" className="mt-1 text-body text-fg-muted">
+              Loading your tables…
+            </p>
+          )}
 
-          <div className="flex items-center gap-1.5">
-            <ThemeSwitcher />
-            <div className="flex min-w-0 items-center gap-1">
-              <span
-                aria-hidden="true"
-                className="flex size-4 shrink-0 items-center justify-center rounded-full bg-contrast text-body-sm font-semibold text-on-contrast"
-              >
-                {initial}
-              </span>
-              <span title={user?.name} className="hidden max-w-24 truncate text-body-sm text-fg sm:inline">
-                {user?.name}
-              </span>
+          {tables.status === 'error' && (
+            <div role="alert" className="mt-1">
+              <p className="text-body text-fg">Your tables didn’t load. Check your connection and try again.</p>
+              <Button variant="secondary" size="sm" onClick={tables.reload} className="mt-1">
+                Try Again
+              </Button>
             </div>
-            <Button variant="secondary" size="sm" onClick={handleLogout}>
-              Log Out
-            </Button>
-          </div>
-        </div>
-      </header>
+          )}
 
-      <Page>
-        <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-2 py-4">
-          <Stagger className="grid gap-3">
-            <Card glass aria-labelledby="welcome-title">
-              <Stamp className="rotate-3">Session zero</Stamp>
-              <h1 id="welcome-title" className="text-h1 text-fg-strong wrap-break-word">
-                Welcome, <bdi>{user?.name}</bdi>
-              </h1>
+          {tables.status === 'ready' && (
+            <>
               <p className="mt-1 max-w-prose text-body text-fg">
-                Tables, characters and maps arrive in the next phases. For now, invite your players so
-                their accounts are ready on game night.
+                {list.length === 0 ? (
+                  <>
+                    Welcome, <bdi>{user?.name}</bdi>. Start a table, invite your players, and session zero
+                    is ready.
+                  </>
+                ) : (
+                  <>
+                    Welcome back, <bdi>{user?.name}</bdi>. You sit at {plural(list.length, 'table', 'tables')}.
+                  </>
+                )}
               </p>
-            </Card>
+              <ButtonLink to="/tables/new" className="mt-2">
+                New Table
+              </ButtonLink>
+            </>
+          )}
+        </Card>
 
-            <InviteForm />
-          </Stagger>
-        </main>
-      </Page>
-    </div>
+        {list.length > 0 && (
+          <motion.ul variants={{ show: { transition: { staggerChildren: 0.05 } } }} className="grid gap-2 sm:grid-cols-2">
+            {list.map((table) => (
+              <TableCard key={table.id} table={table} />
+            ))}
+          </motion.ul>
+        )}
+
+        {tables.status === 'ready' && (
+          <InviteForm
+            title="Invite Someone New"
+            description="For a friend who isn’t at one of your tables yet: the one-time link creates their account. To seat a player at a table, invite them from the table’s page."
+            variant="secondary"
+          />
+        )}
+      </Stagger>
+    </AppShell>
+  )
+}
+
+function TableCard({ table }) {
+  const master = table.members.find((member) => member.role === 'master')
+  const players = table.members.length - 1
+
+  return (
+    <motion.li variants={cardVariants}>
+      <Link
+        to={`/tables/${table.id}`}
+        className="card block h-full p-2 transition-colors duration-150 hover:border-line hover:bg-sunken"
+      >
+        <div className="flex items-start justify-between gap-1">
+          <h2 className="min-w-0 text-h3 text-fg-strong wrap-break-word">{table.name}</h2>
+          <RoleBadge role={table.my_role} />
+        </div>
+        <p className="mt-0.5 text-body-sm text-fg-muted">{table.system.name}</p>
+        {table.description && <p className="mt-1 line-clamp-2 text-body-sm text-fg">{table.description}</p>}
+        <p className="mt-1.5 text-caption text-fg-muted">
+          <span className="tabular-nums">{plural(players, 'player', 'players')}</span>
+          {master && table.my_role !== 'master' && (
+            <>
+              {' · '}Game master <bdi>{master.name}</bdi>
+            </>
+          )}
+        </p>
+      </Link>
+    </motion.li>
   )
 }

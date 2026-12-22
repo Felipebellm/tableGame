@@ -1,14 +1,26 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../lib/api'
+import { formatDateTime } from '../lib/dates'
 import { EMAIL_PATTERN, describedBy } from '../lib/forms'
 import { Button, Card, Field } from './ui'
 
-const expiryFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
-export default function InviteForm() {
+/**
+ * Invite someone by email and get a one-time link to send them. Without props it makes an
+ * account invitation; pass a table's `endpoint` to invite a player to that table.
+ */
+export default function InviteForm({
+  endpoint = '/invitations',
+  title = 'Invite a Player',
+  description = 'You get a one-time link, valid for 7 days. Send it to the player yourself.',
+  variant = 'primary',
+  onCreated,
+}) {
   const { authFetch } = useAuth()
+  const titleId = useId()
+  const inputId = useId()
 
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
@@ -24,25 +36,26 @@ export default function InviteForm() {
 
     if (!EMAIL_PATTERN.test(email)) {
       setError('Enter an email address like name@example.com.')
-      document.getElementById('invite-email')?.focus()
+      document.getElementById(inputId)?.focus()
       return
     }
 
     setIsSubmitting(true)
     try {
-      const data = await authFetch('/invitations', {
+      const data = await authFetch(endpoint, {
         method: 'POST',
         body: JSON.stringify({ email }),
       })
       setResult(data)
       setEmail('')
+      onCreated?.(data)
     } catch (err) {
       if (err instanceof ApiError && err.status === 422) {
         setError(err.data?.errors?.email?.[0] ?? 'Enter an email address like name@example.com.')
       } else {
         setError('The server could not create the link. Try again in a moment.')
       }
-      document.getElementById('invite-email')?.focus()
+      document.getElementById(inputId)?.focus()
     } finally {
       setIsSubmitting(false)
     }
@@ -58,18 +71,16 @@ export default function InviteForm() {
   }
 
   return (
-    <Card aria-labelledby="invite-title">
-      <h2 id="invite-title" className="text-h2 text-fg-strong">
-        Invite a Player
+    <Card aria-labelledby={titleId}>
+      <h2 id={titleId} className="text-h2 text-fg-strong">
+        {title}
       </h2>
-      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">
-        You get a one-time link, valid for 7 days. Send it to the player yourself.
-      </p>
+      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{description}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-2 grid max-w-md gap-1.5">
-        <Field id="invite-email" label="Player’s email" error={error}>
+        <Field id={inputId} label="Player’s email" error={error}>
             <input
-              id="invite-email"
+              id={inputId}
               name="invite-email"
               type="email"
               inputMode="email"
@@ -81,10 +92,10 @@ export default function InviteForm() {
               onChange={(event) => setEmail(event.target.value)}
               className="field"
               aria-invalid={Boolean(error)}
-              aria-describedby={describedBy('invite-email', { error })}
+              aria-describedby={describedBy(inputId, { error })}
             />
         </Field>
-        <Button type="submit" busy={isSubmitting} className="justify-self-start">
+        <Button type="submit" variant={variant} busy={isSubmitting} className="justify-self-start">
           {isSubmitting ? 'Creating…' : 'Create Link'}
         </Button>
       </form>
@@ -103,14 +114,21 @@ export default function InviteForm() {
               Link for <span className="font-semibold wrap-break-word">{result.email}</span>
             </p>
             <p className="text-caption text-fg-muted tabular-nums">
-              Valid until {expiryFormat.format(new Date(result.expires_at))}
+              Valid until {formatDateTime(result.expires_at)}
             </p>
+            {result.has_account !== undefined && (
+              <p className="text-caption text-fg-muted">
+                {result.has_account
+                  ? 'They already have an account: the link asks them to sign in, then seats them.'
+                  : 'They don’t have an account yet: the link creates one and seats them.'}
+              </p>
+            )}
             <div className="mt-1 flex flex-col gap-1 sm:flex-row">
-              <label htmlFor="invite-link" className="sr-only">
+              <label htmlFor={`${inputId}-link`} className="sr-only">
                 Invitation link
               </label>
               <input
-                id="invite-link"
+                id={`${inputId}-link`}
                 readOnly
                 value={result.url}
                 onFocus={(event) => event.target.select()}

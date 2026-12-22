@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { apiFetch, getStoredToken, setStoredToken } from '../lib/api'
+import { ApiError, apiFetch, getStoredToken, setStoredToken } from '../lib/api'
 
 const AuthContext = createContext(null)
 
@@ -69,7 +69,14 @@ export function AuthProvider({ children }) {
     setToken(data.token)
     setUser(data.user)
 
-    return data.user
+    // The whole response: a table invitation also says which table the account joined.
+    return data
+  }, [])
+
+  const clearSession = useCallback(() => {
+    setStoredToken(null)
+    setToken(null)
+    setUser(null)
   }, [])
 
   const logout = useCallback(async () => {
@@ -77,16 +84,26 @@ export function AuthProvider({ children }) {
       if (token) {
         await apiFetch('/logout', { method: 'POST', token })
       }
+    } catch {
+      // The token may already be gone (a password reset signs out everywhere). Sign out anyway.
     } finally {
-      setStoredToken(null)
-      setToken(null)
-      setUser(null)
+      clearSession()
     }
-  }, [token])
+  }, [token, clearSession])
 
+  // A 401 means the session ended elsewhere: drop it, and ProtectedRoute sends you to sign in.
   const authFetch = useCallback(
-    (path, options) => apiFetch(path, { ...options, token }),
-    [token],
+    async (path, options) => {
+      try {
+        return await apiFetch(path, { ...options, token })
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          clearSession()
+        }
+        throw error
+      }
+    },
+    [token, clearSession],
   )
 
   const value = useMemo(

@@ -1,9 +1,10 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Logo from './Logo'
 
 export default function ProtectedRoute({ children }) {
   const { isAuthenticated, isLoading } = useAuth()
+  const location = useLocation()
 
   if (isLoading) {
     return (
@@ -15,7 +16,9 @@ export default function ProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />
+    // Come back to this page after signing in.
+    const here = location.pathname + location.search
+    return <Navigate to={here === '/' ? '/login' : `/login?${new URLSearchParams({ next: here })}`} replace />
   }
 
   return children

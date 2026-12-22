@@ -1,8 +1,8 @@
 # Table Game
 
-A virtual tabletop (VTT) web application. This is the initial bootstrap: local
-environment, authenticat ion scaffolding, and a placeholder login/home UI. Game
-features (characters, tables, maps, real-time play) come in later steps.
+A virtual tabletop (VTT) web application. Phase 1 is in: invitation-only
+accounts, password reset links, and tables with a game master and players.
+Rule systems, characters, maps and real-time play come in later phases.
 
 ## Stack
 
@@ -82,13 +82,31 @@ npm run dev
 ### 5. Use the app
 
 Open http://localhost:5173, log in with the seeded test user, and you should
-land on the home shell showing "Welcome, Test User".
+land on **Your Tables**. Start one with **New Table**.
+
+## Tables
+
+A table is a campaign. Whoever creates it is its **game master**; everyone
+else at it is a **player**. Roles belong to the table, not to the account.
+Every table uses a rule system. Systems are shared between tables: for now
+the only one is the predefined, read-only **Fantasia 5E (SRD 5.2.1)**, added
+by a migration. The system can't be changed once the table exists.
+
+On the table's page the game master invites players by email, cancels
+pending links and removes players; **Table Settings** renames the table or
+deletes it. A player can leave. People who aren't at a table get a 404 for it.
 
 ## Accounts are invitation-only
 
-There is no public sign-up. Any logged-in user can invite someone from the
-home screen: enter their email, copy the one-time link (valid 7 days), and
-send it to them. Opening the link lets them pick a name and password.
+There is no public sign-up. Every invitation is a one-time link tied to one
+email, valid for 7 days, that you copy and send yourself (there is no email
+service yet):
+
+- **Table invitation**, from the table's page. A new person creates their
+  account from it and is seated; someone who already has an account signs
+  in as that email and joins.
+- **Account invitation**, from **Invite Someone New** on Your Tables, for a
+  friend who isn't joining a table yet.
 
 To create the **first** account (e.g. on a fresh production database), run
 on the server:
@@ -101,6 +119,22 @@ It prints the invite link. Links point at `FRONTEND_URL`, which falls back
 to `APP_URL`, so in production make sure `APP_URL` in `backend/.env` is the
 public domain.
 
+## Forgotten passwords
+
+Also without email for now: make a one-time reset link (valid 24 hours,
+`AUTH_PASSWORD_RESET_EXPIRE` in minutes) and send it to the person.
+Setting the new password signs that account out everywhere.
+
+```sh
+docker exec tablegame_app php artisan password:reset-link them@example.com
+```
+
+## Tests
+
+```sh
+docker compose exec app php artisan test
+```
+
 ## Notes
 
 - Frontend auth token storage is currently `localStorage` — a deliberate
@@ -109,6 +143,12 @@ public domain.
 - Visual style: dark glass with a grunge accent and a synthwave d20 logo, in five colour themes
   (picked from the Theme button, saved per browser). Tokens live in
   `frontend/src/index.css`; [DESIGN.md](./DESIGN.md) documents them.
+- Fantasia 5E is compatible with the fifth edition and is built from the
+  System Reference Document 5.2.1. This work includes material from the
+  System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC,
+  available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under
+  the Creative Commons Attribution 4.0 International License, available at
+  https://creativecommons.org/licenses/by/4.0/legalcode.
 
 ## Deployment
 

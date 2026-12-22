@@ -13,3 +13,11 @@ export function describedBy(id, { hint = false, error = false } = {}) {
   const ids = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean)
   return ids.length > 0 ? ids.join(' ') : undefined
 }
+
+/** A redirect target from the URL, or null unless it is a path inside this app. */
+export function safeNextPath(value) {
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) {
+    return null
+  }
+  return value
+}

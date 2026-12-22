@@ -1,20 +1,39 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\GameTableController;
 use App\Http\Controllers\Api\InvitationController;
+use App\Http\Controllers\Api\PasswordResetController;
+use App\Http\Controllers\Api\RuleSystemController;
+use App\Http\Controllers\Api\TableInvitationController;
+use App\Http\Controllers\Api\TableMemberController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login']);
 
-// Public invitation endpoints. Throttled because the token is the only
-// thing standing between a visitor and a new account.
+// Public token endpoints. Throttled because the token is the only thing standing between a
+// visitor and an account.
 Route::middleware('throttle:20,1')->group(function () {
     Route::get('/invitations/{token}', [InvitationController::class, 'show']);
     Route::post('/invitations/{token}/accept', [InvitationController::class, 'accept']);
+    Route::post('/reset-password', [PasswordResetController::class, 'reset']);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
+
     Route::post('/invitations', [InvitationController::class, 'store']);
+    Route::post('/invitations/{token}/join', [InvitationController::class, 'join'])->middleware('throttle:20,1');
+
+    Route::get('/systems', [RuleSystemController::class, 'index']);
+
+    Route::apiResource('tables', GameTableController::class)->parameters(['tables' => 'table']);
+    Route::delete('/tables/{table}/members/{user}', [TableMemberController::class, 'destroy']);
+
+    Route::scopeBindings()->group(function () {
+        Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
+        Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);
+        Route::delete('/tables/{table}/invitations/{invitation}', [TableInvitationController::class, 'destroy']);
+    });
 });

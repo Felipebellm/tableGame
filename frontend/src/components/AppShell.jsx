@@ -1,0 +1,57 @@
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import ThemeSwitcher from './ThemeSwitcher'
+import { Avatar, Brand, Button, Page } from './ui'
+
+/**
+ * Frame for the signed-in screens: a glass header bar (brand, theme, account) and the page
+ * column. `busy` rolls the die in the header while the page loads.
+ */
+export default function AppShell({ busy = false, children }) {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  async function handleLogout() {
+    await logout()
+    navigate('/login', { replace: true })
+  }
+
+  return (
+    <div className="min-h-dvh">
+      <a
+        href="#main"
+        className="sr-only rounded-md bg-accent px-2 py-1 font-semibold text-on-accent focus:not-sr-only focus:absolute focus:top-1 focus:left-1 focus:z-30"
+      >
+        Skip to Content
+      </a>
+
+      {/* Glass bar, not sticky: it never slides over the glass hero card (one glass layer at a time). */}
+      <header className="glass relative z-10 border-x-0 border-t-0">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1.5">
+          <Link to="/" className="rounded-md">
+            <Brand rolling={busy} />
+          </Link>
+
+          <div className="flex items-center gap-1.5">
+            <ThemeSwitcher />
+            <div className="flex min-w-0 items-center gap-1">
+              <Avatar name={user?.name} />
+              <span title={user?.name} className="hidden max-w-24 truncate text-body-sm text-fg sm:inline">
+                {user?.name}
+              </span>
+            </div>
+            <Button variant="secondary" size="sm" onClick={handleLogout}>
+              Log Out
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <Page>
+        <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-2 py-4">
+          {children}
+        </main>
+      </Page>
+    </div>
+  )
+}

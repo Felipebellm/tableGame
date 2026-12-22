@@ -1,17 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
-
-const EASE = [0.2, 0.8, 0.2, 1]
-
-const VARIANTS = {
-  primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
-  secondary: 'border-line bg-transparent text-fg hover:bg-raised hover:text-fg-strong',
-}
-
-const SIZES = {
-  md: 'px-2 text-body',
-  sm: 'px-1.5 text-body-sm',
-}
+import { EASE, buttonClasses, cardVariants } from './styles'
 
 /** A small ring that turns while work is in progress. Decorative: pair it with text. */
 export function Spinner({ size = 16, className = '' }) {
@@ -33,7 +23,7 @@ export function Spinner({ size = 16, className = '' }) {
 }
 
 /**
- * Flat button. Primary is the one main action on a screen.
+ * Flat button. Primary is the one main action on a screen; danger is for actions that delete.
  * `busy` shows a spinner, sets aria-busy and blocks a second submit.
  */
 export function Button({
@@ -53,11 +43,24 @@ export function Button({
       aria-busy={busy || undefined}
       whileTap={inert ? undefined : { scale: 0.98 }}
       transition={{ duration: 0.1 }}
-      className={`inline-flex min-h-5.5 items-center justify-center gap-1 rounded-md border py-1 font-sans font-semibold whitespace-nowrap ${SIZES[size]} transition-colors duration-150 disabled:cursor-not-allowed ${disabled ? 'opacity-60' : ''} ${VARIANTS[variant]} ${className}`}
+      className={buttonClasses({
+        variant,
+        size,
+        className: `disabled:cursor-not-allowed ${disabled ? 'opacity-60' : ''} ${className}`,
+      })}
     >
       {busy && <Spinner />}
       {children}
     </motion.button>
+  )
+}
+
+/** A link that looks like a button: for navigation, such as "New Table" or "Settings". */
+export function ButtonLink({ to, variant = 'primary', size = 'md', className = '', children, ...props }) {
+  return (
+    <Link to={to} className={buttonClasses({ variant, size, className })} {...props}>
+      {children}
+    </Link>
   )
 }
 
@@ -115,11 +118,6 @@ export function Alert({ children }) {
   )
 }
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 8 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
-}
-
 /**
  * A card. `glass` makes it the screen's one hero pane (Dark Glass with a lit top edge); without it
  * the card is solid, for content. Inside a <Stagger>, cards arrive one after another.
@@ -143,6 +141,32 @@ export function Stamp({ className = '', children }) {
     <p aria-hidden="true" className={`stamp absolute -top-1.5 right-2 bg-base text-accent ${className}`}>
       {children}
     </p>
+  )
+}
+
+/** A person's initial in a circle. Decorative: always show the name next to it. */
+export function Avatar({ name, className = '' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex size-4 shrink-0 items-center justify-center rounded-full bg-contrast text-body-sm font-semibold text-on-contrast ${className}`}
+    >
+      {name?.trim().charAt(0).toUpperCase() || '?'}
+    </span>
+  )
+}
+
+/** Someone's role at a table. The game master's badge carries the accent edge. */
+export function RoleBadge({ role }) {
+  const master = role === 'master'
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full border px-1 text-caption font-semibold whitespace-nowrap ${
+        master ? 'border-accent text-fg-strong' : 'border-line text-fg-muted'
+      }`}
+    >
+      {master ? 'Game master' : 'Player'}
+    </span>
   )
 }
 

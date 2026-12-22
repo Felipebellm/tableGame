@@ -150,6 +150,27 @@ components:
   button-secondary-hover:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.fg-strong}"
+  button-danger:
+    textColor: "{colors.danger}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: 8px 16px
+    height: 44px
+  dialog:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.lg}"
+    padding: 24px
+  role-badge:
+    textColor: "{colors.fg-muted}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 0 8px
+  role-badge-master:
+    textColor: "{colors.fg-strong}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: 0 8px
   input:
     backgroundColor: "{colors.sunken}"
     textColor: "{colors.fg}"
@@ -324,7 +345,19 @@ All shared pieces are in [`frontend/src/components/ui.jsx`](frontend/src/compone
 
 ### Buttons
 
-`<Button variant="primary|secondary" size="md|sm" busy>`. Primary is a flat accent fill and the one main action on a screen; secondary is an outline that fills with `raised` on hover. Labels are in Title Case and name the action (“Create Link”, not “Submit”). While `busy`, the button shows a `Spinner`, sets `aria-busy` and refuses a second submit; its label ends with an ellipsis (“Signing In…”).
+`<Button variant="primary|secondary|danger" size="md|sm" busy>`. Primary is a flat accent fill and the one main action on a screen; secondary is an outline that fills with `raised` on hover; danger is a `danger` outline, only for actions that delete or remove, and always behind a confirm dialog. `<ButtonLink to>` is a router link with the same looks, for navigation (“New Table”, “Table Settings”, “Cancel”). Labels are in Title Case and name the action (“Create Link”, not “Submit”). While `busy`, the button shows a `Spinner`, sets `aria-busy` and refuses a second submit; its label ends with an ellipsis (“Signing In…”).
+
+### Layouts
+
+`AuthLayout` frames the signed-out screens (big glowing brand, one glass card). `AppShell` frames the signed-in ones: the glass header bar (brand linking home, theme picker, avatar, Log Out) over a centred column; its `busy` rolls the die while the page loads. Each signed-in screen has one glass hero card, then solid cards.
+
+### Lists, avatars and roles
+
+Lists of things (tables, people, invitations) are solid: a table on Your Tables is a `card` that is one big link, and people and invitations are rows divided by `line-soft`. `<Avatar name>` is the initial on `contrast`, decorative, always beside the name. `<RoleBadge role>` is a pill: “Game master” with an `accent` edge and `fg-strong` text, “Player” with a `line` edge and `fg-muted` text. Roles belong to a table, never to the account.
+
+### Confirm dialog
+
+`ConfirmDialog` asks before anything that can't be undone (delete a table, remove a player, leave a table). It is a native modal `<dialog>`: solid (`card popover`, never glass, because it floats over the glass hero), with the page dimmed by `base` at 80%. Cancel takes focus first; Escape cancels; the confirm button is `danger` and names the action (“Delete Table”). Errors show inside the dialog as an `Alert`.
 
 ### Inputs and fields
 
