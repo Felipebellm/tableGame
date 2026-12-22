@@ -59,8 +59,13 @@ export default function ThemeSwitcher() {
     }
   }, [open])
 
+  // Close only when focus moves to something outside the picker (Tab-out). Pressing the mouse on
+  // a theme's label moves focus nowhere (relatedTarget is null); closing then would unmount the
+  // panel before the click lands, so the theme would never change. Clicks outside are handled by
+  // the pointerdown listener above.
   function handleBlur(event) {
-    if (!rootRef.current?.contains(event.relatedTarget)) {
+    const next = event.relatedTarget
+    if (next && !rootRef.current?.contains(next)) {
       setOpen(false)
     }
   }

@@ -6,7 +6,7 @@ export const THEMES = [
   {
     id: 'smoked-quartz',
     name: 'Smoked Quartz',
-    // Palette 52 Smoked Quartz
+    // Palette 52 Smoked Quartz, with gold actions (see index.css)
     scheme: 'dark',
   },
   {

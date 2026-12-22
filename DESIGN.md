@@ -5,7 +5,7 @@ description: |
   A virtual tabletop that feels like opening a relic case at night. Future Medieval leads: carved capitals for titles, gilded ornament lines, a framed hero panel with corner ornaments and a nameplate, a heraldic sigil for every table, crests for roles and token-style avatars. Dark Glass is the accent, the 'future' half: the header bar and the hero panel are smoky glass over a lit backdrop, and the d20 sits in a gilded arch with a neon glow. The brand mark is a twenty-sided die in Synthwave colours, the same in every theme. Forms, text and lists stay plain and solid. Five colour themes share every token name; the default is Smoked Quartz. Colours below are Smoked Quartz; the other four themes are listed under Colors.
 
 colors:
-  primary: "#7cc2ff"
+  primary: "#f0c060"
   base: "#0b0e16"
   raised: "#191c24"
   sunken: "#07090e"
@@ -17,13 +17,13 @@ colors:
   contrast: "#263a6e"
   on-contrast: "#ffffff"
   ornament: "#d4b06a"
-  accent: "#7cc2ff"
-  accent-hover: "#94cdff"
+  accent: "#f0c060"
+  accent-hover: "#f5cf80"
   on-accent: "#0b0e16"
-  link: "#7cc2ff"
+  link: "#f0c060"
   danger: "#ff8a80"
   success: "#7ddc8a"
-  focus: "#7cc2ff"
+  focus: "#f0c060"
   brand-pink: "#ff3ea5"
   brand-violet: "#6b2fb3"
   brand-cyan: "#01cdfe"
@@ -313,11 +313,11 @@ Every theme defines the same roles as `--tg-*` CSS variables under `[data-theme=
 
 ### The five themes
 
-Base, Structure, Contrast and Accent come straight from a Design Reference palette. Raised, sunken, line, muted and the state colours are mixes of those, measured for contrast.
+Base, Structure, Contrast and Accent come straight from a Design Reference palette, with one exception: the default theme, Smoked Quartz, swaps its palette's ice blue for a bright gold accent (`#f0c060`, hover `#f5cf80`), so that on first load the buttons, links and focus ring match the gilded frames (changed on 2026-12-22). The accent gold is brighter and warmer than the ornament gold, so an action never looks like decoration. Raised, sunken, line, muted and the state colours are mixes of those, measured for contrast.
 
 | Theme | Palette | Scheme | base | fg | contrast | accent | ornament | Glass | Mood |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `smoked-quartz` (default) | 52 Smoked Quartz | dark | `#0b0e16` | `#edf1fa` | `#263a6e` | `#7cc2ff` | `#d4b06a` antique gold | base at 60% | Ice blue on smoked glass |
+| `smoked-quartz` (default) | 52 Smoked Quartz, gold actions | dark | `#0b0e16` | `#edf1fa` | `#263a6e` | `#f0c060` | `#d4b06a` antique gold | base at 60% | Gold on smoked glass |
 | `outrun` | 29 Outrun Dusk | dark | `#120a2a` | `#f7eeff` | `#6b2fb3` | `#ff3ea5` | `#ffc46b` sunset gold | base at 60% | Hot pink on violet night, the logo's own colours |
 | `midnight` | 34 Polar Night | dark | `#0a0e22` | `#eef1ff` | `#4c3bb8` | `#45f0a9` | `#e2cc8f` pale brass | base at 60% | Mint on deep navy |
 | `acid` | 16 Acid Flyer | dark | `#111111` | `#f2f2f2` | `#4a4a4a` | `#c6ff00` | `#d6c16a` tarnished brass | base at 60% | Acid lime on soot, the loudest theme |
@@ -334,7 +334,7 @@ Measured for all five themes with the WCAG 2 formula; every pair passes:
 - The gilded title gradient runs from `fg-strong` to `ornament`, so every point of it passes 4.5:1.
 - Graphics 3:1 or more: `line` on raised and sunken (input borders); `focus` on base, raised, sunken and glass; sigil charges (`ornament` on `contrast`) at least 4.9:1 on the dark themes and 3.2:1 in Frost.
 
-The backdrop strengths that the check assumes are written next to them in `index.css` (glow 35%, beam 22%, pool 60%; grain 8% now, down from the 12% measured). Raise them only after measuring again. On the dark themes the primary button label uses the base colour.
+The backdrop strengths that the check assumes are written next to them in `index.css` (glow 35%, beam 22%, pool 60%; grain 8% now, down from the 12% measured). The glow takes the accent colour, so the gold accent was measured again: `fg-muted` on glass over the brightest point is 4.68:1, gold links there 7.5:1, and `on-accent` on the gold button 11.4:1 (12.9:1 on hover). Raise them only after measuring again. On the dark themes the primary button label uses the base colour.
 
 ## Typography
 

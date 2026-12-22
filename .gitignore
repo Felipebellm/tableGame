@@ -28,3 +28,6 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+# Windows reserved name: a shell redirect to "nul" in Git Bash creates a real file that git add cannot read
+nul

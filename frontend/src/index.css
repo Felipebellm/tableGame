@@ -122,7 +122,8 @@
    every text pair reaches 4.5:1 (also on glass over the brightest backdrop pixel) and every
    border and focus ring 3:1. */
 
-/* 1. Smoked Quartz (default, dark): palette 52, made for Dark Glass. Ice blue on smoked black. */
+/* 1. Smoked Quartz (default, dark): palette 52, made for Dark Glass, with gold actions instead of the
+   palette's ice blue, so buttons, links and focus match the gilding. Gold on smoked black. */
 :root,
 [data-theme='smoked-quartz'] {
   color-scheme: dark;
@@ -139,13 +140,13 @@
   --tg-contrast-dark: #1b294d;
   --tg-on-contrast: #ffffff;
   --tg-ornament: #d4b06a; /* antique gold */
-  --tg-accent: #7cc2ff;
-  --tg-accent-hover: #94cdff;
+  --tg-accent: #f0c060; /* brighter than the ornament: actions read as gold, frames as old gold */
+  --tg-accent-hover: #f5cf80;
   --tg-on-accent: #0b0e16;
-  --tg-link: #7cc2ff;
+  --tg-link: #f0c060;
   --tg-danger: #ff8a80;
   --tg-success: #7ddc8a;
-  --tg-focus: #7cc2ff;
+  --tg-focus: #f0c060;
   --tg-glass-alpha: 60%;
 }
 
