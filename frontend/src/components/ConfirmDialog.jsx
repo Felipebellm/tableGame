@@ -1,12 +1,14 @@
 import { useEffect, useId, useRef } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { useLocale } from '../i18n/LocaleContext'
+import { FrameCorners } from './Ornaments'
 import { Alert, Button } from './ui'
 
 /**
  * Asks before something that can't be undone. A native modal <dialog>: it traps focus, Escape
  * cancels, and focus returns to the button that opened it. Cancel takes focus first, so a stray
- * Enter never confirms. Solid, not glass: it floats over the page's glass hero.
+ * Enter never confirms. Solid, not glass: it floats over the page's glass hero. Framed like the
+ * hero panel, with corner ornaments and an inset gilded rule.
  */
 export default function ConfirmDialog({
   open,
@@ -46,11 +48,12 @@ export default function ConfirmDialog({
       onCancel={handleCancel}
       // The browser may close it on its own (a second Escape); keep the parent's state in step.
       onClose={() => open && !busy && onCancel()}
-      className="card popover m-auto w-[min(30rem,calc(100%-2rem))] p-3 text-fg backdrop:bg-base/80"
+      className="card popover frame m-auto w-[min(30rem,calc(100%-2rem))] p-3 text-fg backdrop:bg-base/80"
     >
       {open && (
         <>
-          <h2 id={titleId} className="text-h3 text-fg-strong wrap-break-word">
+          <FrameCorners />
+          <h2 id={titleId} className="text-h2 text-fg-strong wrap-break-word">
             {title}
           </h2>
           <div className="mt-1 text-body text-fg">{children}</div>

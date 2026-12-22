@@ -1,8 +1,8 @@
 ---
 version: alpha
-name: TableGame — Glass & Grit
+name: TableGame — Arcane Relic
 description: |
-  A virtual tabletop that feels like a game launcher at night. Dark Glass leads: one smoky glass pane per screen, lit from behind by a soft beam and a glow, with a bright top edge. Punk Grunge is the accent: film grain and photocopy toner blotches in the backdrop, condensed poster capitals for titles and one worn rubber stamp per screen. The brand mark is a twenty-sided die in Synthwave colours, the same in every theme. Forms, text and lists stay plain and solid. Five colour themes share every token name; the default is Smoked Quartz. Colours below are Smoked Quartz; the other four themes are listed under Colors.
+  A virtual tabletop that feels like opening a relic case at night. Future Medieval leads: carved capitals for titles, gilded ornament lines, a framed hero panel with corner ornaments and a nameplate, a heraldic sigil for every table, crests for roles and token-style avatars. Dark Glass is the accent, the 'future' half: the header bar and the hero panel are smoky glass over a lit backdrop, and the d20 sits in a gilded arch with a neon glow. The brand mark is a twenty-sided die in Synthwave colours, the same in every theme. Forms, text and lists stay plain and solid. Five colour themes share every token name; the default is Smoked Quartz. Colours below are Smoked Quartz; the other four themes are listed under Colors.
 
 colors:
   primary: "#7cc2ff"
@@ -16,6 +16,7 @@ colors:
   fg-strong: "#f5f7fc"
   contrast: "#263a6e"
   on-contrast: "#ffffff"
+  ornament: "#d4b06a"
   accent: "#7cc2ff"
   accent-hover: "#94cdff"
   on-accent: "#0b0e16"
@@ -29,17 +30,23 @@ colors:
 
 typography:
   h1:
-    fontFamily: Archivo Variable
+    fontFamily: Cinzel Variable
     fontSize: 2rem
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: 0.01em
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: 0.02em
   h2:
-    fontFamily: Archivo Variable
-    fontSize: 1.5rem
-    fontWeight: 800
-    lineHeight: 1.1
-    letterSpacing: 0.01em
+    fontFamily: Cinzel Variable
+    fontSize: 1.375rem
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: 0.02em
+  card-title:
+    fontFamily: Cinzel Variable
+    fontSize: 1.125rem
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: 0em
   h3:
     fontFamily: Archivo Variable
     fontSize: 1.125rem
@@ -82,17 +89,23 @@ typography:
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: 0.08em
-  stamp:
+  plaque:
+    fontFamily: Cinzel Variable
+    fontSize: 0.8125rem
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: 0.14em
+  rubric:
     fontFamily: Archivo Variable
-    fontSize: 0.875rem
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: 0.1em
+    fontSize: 0.8125rem
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: 0.08em
 
 rounded:
-  sm: 3px
-  md: 6px
-  lg: 14px
+  sm: 2px
+  md: 3px
+  lg: 4px
   full: 9999px
 
 spacing:
@@ -112,17 +125,33 @@ components:
   page-title:
     textColor: "{colors.fg-strong}"
     typography: "{typography.h1}"
-  section-title:
-    textColor: "{colors.fg-strong}"
-    typography: "{typography.h2}"
   glass-card:
     backgroundColor: "{colors.base}"
     textColor: "{colors.fg}"
     rounded: "{rounded.lg}"
     padding: 24px
   glass-lit-edge:
-    backgroundColor: "{colors.accent}"
+    backgroundColor: "{colors.ornament}"
     height: 1px
+  frame-rule:
+    backgroundColor: "{colors.ornament}"
+    height: 1px
+  frame-corner:
+    backgroundColor: "{colors.ornament}"
+    size: 32px
+  section-title:
+    textColor: "{colors.fg-strong}"
+    typography: "{typography.h2}"
+  card-title:
+    textColor: "{colors.fg-strong}"
+    typography: "{typography.card-title}"
+  rubric:
+    textColor: "{colors.ornament}"
+    typography: "{typography.rubric}"
+  sigil:
+    backgroundColor: "{colors.contrast}"
+    textColor: "{colors.ornament}"
+    size: 48px
   card:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.fg}"
@@ -176,13 +205,16 @@ components:
   role-badge:
     textColor: "{colors.fg-muted}"
     typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: 0 8px
+    rounded: "{rounded.sm}"
+    padding: 1px 4px
   role-badge-master:
     textColor: "{colors.fg-strong}"
     typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: 0 8px
+    rounded: "{rounded.sm}"
+    padding: 1px 4px
+  role-crest-master:
+    textColor: "{colors.ornament}"
+    size: 12px
   input:
     backgroundColor: "{colors.sunken}"
     textColor: "{colors.fg}"
@@ -210,18 +242,21 @@ components:
   link:
     textColor: "{colors.link}"
     typography: "{typography.body-sm}"
-  stamp:
+  plaque:
     backgroundColor: "{colors.base}"
-    textColor: "{colors.accent}"
-    typography: "{typography.stamp}"
+    textColor: "{colors.ornament}"
+    typography: "{typography.plaque}"
     rounded: "{rounded.sm}"
-    padding: 4px 10px
+    padding: 2px 12px
   avatar:
     backgroundColor: "{colors.contrast}"
     textColor: "{colors.on-contrast}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.full}"
     size: 32px
+  avatar-ring:
+    backgroundColor: "{colors.ornament}"
+    width: 1px
   brand-wordmark:
     textColor: "{colors.fg-strong}"
     typography: "{typography.brand}"
@@ -236,16 +271,16 @@ components:
 
 ## Overview
 
-TableGame is where a game master and players meet to run campaigns. It should feel like opening a game launcher at night: dark, lit from behind, a little rough at the edges, and instantly recognisable by its die.
+TableGame is where a game master and players meet to run campaigns. It should feel like an RPG, not a web tool: opening a relic case at night, with gilded frames, carved titles and heraldry, lit from behind like a game launcher, and instantly recognisable by its die.
 
-- **Lead style: Dark Glass** (style 40 in the Design Reference). One smoky glass pane per screen floats over a backdrop with a soft light beam from above, a glow in the accent colour behind the brand and a pool of the Contrast colour at the bottom. The pane has a bright top edge in the accent, as if the light catches it.
-- **Accent style: Punk Grunge** (style 6). Film grain and photocopy toner blotches in the backdrop, condensed heavy capitals for page titles, and one worn rubber stamp per screen on the edge of the glass pane.
-- **Brand: a d20 in Synthwave colours** (style 18, used only for the mark). Pink to violet faces, neon cyan rim, a striped sunset sun on the front face. It never changes with the theme.
-- **Content stays plain.** Forms, body text, lists and results sit on solid surfaces in a plain sans. Glass and grunge never touch them.
+- **Lead style: Future Medieval** (style 7 in the Design Reference, the one it names for fantasy and RPG products). Carved capitals (Cinzel) for titles, gilded ornament lines in the theme's `ornament` colour, and on each screen one hero panel framed like a manuscript page, with a double rule, corner ornaments and a nameplate on its top edge. Every table carries a heraldic sigil; roles carry crests (a crown for the game master, a shield for players); avatars look like tokens on a battle map; dividers have a small d20 in the middle. One relic motif, the die, sits in a gilded arch on the signed-out screens.
+- **Accent style: Dark Glass** (style 40), the "future" half. The header bar and the hero panel are smoky glass over a backdrop with a soft light beam from above, a glow behind the brand and a pool of the Contrast colour at the bottom. The hero panel's top edge is gilded, as if the light catches it. A fine vellum grain sits over the backdrop.
+- **Brand: a d20 in Synthwave colours** (style 18, used only for the mark). Pink to violet faces, neon cyan rim, a striped sunset sun on the front face. It never changes with the theme; its neon against the gold is the modern counterpart the style asks for.
+- **Content stays plain.** Forms, body text, lists and results sit on solid surfaces in a plain sans (Archivo). Ornament frames the content; it never sits inside a form or a paragraph.
 
-History: on 2026-12-21 this replaced a Steampunk look with desert orange (too heavy) and then a quiet serif look (too generic).
+History: on 2026-12-21 this replaced a Steampunk look with desert orange (too heavy) and then a quiet serif look (too generic). On 2026-12-22 Future Medieval replaced Punk Grunge as the lead, because Glass & Grit still read as a generic web tool rather than an RPG app.
 
-Tokens live in [`frontend/src/index.css`](frontend/src/index.css). Theme names live in [`frontend/src/theme/themes.js`](frontend/src/theme/themes.js), and the boot script in [`frontend/index.html`](frontend/index.html) repeats the ids so the saved theme applies before first paint. The logo is [`frontend/src/components/Logo.jsx`](frontend/src/components/Logo.jsx), with a static copy in [`frontend/public/favicon.svg`](frontend/public/favicon.svg).
+Tokens live in [`frontend/src/index.css`](frontend/src/index.css). Theme names live in [`frontend/src/theme/themes.js`](frontend/src/theme/themes.js), and the boot script in [`frontend/index.html`](frontend/index.html) repeats the ids so the saved theme applies before first paint. The logo is [`frontend/src/components/Logo.jsx`](frontend/src/components/Logo.jsx), with a static copy in [`frontend/public/favicon.svg`](frontend/public/favicon.svg). The ornaments (frame corners, divider, crests, arch, sigils) are in [`frontend/src/components/Ornaments.jsx`](frontend/src/components/Ornaments.jsx).
 
 ### Style layers
 
@@ -253,7 +288,7 @@ TableGame will have many kinds of pages, so each part of the app (a layer) can h
 
 | Layer | Screens | Styles |
 | --- | --- | --- |
-| App | Sign-in, invitations, lobby, settings, table tools | Dark Glass leading, Punk Grunge as the accent (everything in this file) |
+| App | Sign-in, invitations, lobby, settings, table tools | Future Medieval leading, Dark Glass as the accent (everything in this file) |
 | Story and lore | Campaign lore, world and character pages | Romantasy, or Gothic for darker campaigns |
 
 The story and lore layer has no tokens or components yet. Before a new layer gets its first screen, add it to this table with its style pair.
@@ -262,30 +297,31 @@ The story and lore layer has no tokens or components yet. Before a new layer get
 
 `primary` in the front matter is an alias of `accent` for tools that expect it; the code uses `accent`.
 
-Every theme defines the same roles as `--tg-*` CSS variables under `[data-theme='<id>']`. Tailwind reads them through `@theme inline`, so `bg-raised` or `text-accent` follows the active theme. Components never contain a hex value.
+Every theme defines the same roles as `--tg-*` CSS variables under `[data-theme='<id>']`. Tailwind reads them through `@theme inline`, so `bg-raised` or `text-ornament` follows the active theme. Components never contain a hex value.
 
 | Role (Design Reference) | Tokens | Tailwind | Use |
 | --- | --- | --- | --- |
-| Color 1, Base | `base`, `raised`, `sunken` | `bg-base`, `bg-raised`, `bg-sunken` | Page and glass tint, solid cards, inputs and wells |
+| Color 1, Base | `base`, `raised`, `sunken` | `bg-base`, `bg-raised`, `bg-sunken` | Page and glass tint, solid cards, inputs and wells, the nameplate |
 | Color 2, Structure | `fg`, `fg-muted`, `fg-strong`, `line`, `line-soft` | `text-fg`, `text-fg-muted`, `text-fg-strong`, `border-line` | Text, headings, borders, dividers, the glass edge |
-| Color 3, Contrast | `contrast`, `contrast-light`, `contrast-dark`, `on-contrast` | `bg-contrast`, `text-on-contrast` | The backdrop beam and pool, the avatar, theme swatches |
-| Accent | `accent`, `accent-hover`, `on-accent`, `link` | `bg-accent`, `text-on-accent`, `text-link` | The one main action, the glow, the lit glass edge, the stamp, links |
+| Color 3, Contrast | `contrast`, `contrast-light`, `contrast-dark`, `on-contrast` | `bg-contrast`, `text-on-contrast` | The backdrop beam and pool, avatars, the sigil field, theme swatches |
+| Ornament | `ornament` | `text-ornament`, `stroke-ornament`, `bg-ornament` | Gilding: frame rules and corners, the gilded edge, dividers, the nameplate, rubrics, crests, sigil charges, avatar rings, the end of the title gradient |
+| Accent | `accent`, `accent-hover`, `on-accent`, `link` | `bg-accent`, `text-on-accent`, `text-link` | The one main action, the backdrop glow, links |
 | States | `danger`, `success`, `focus` | `text-danger`, `outline-focus` | Errors, confirmations, focus rings |
 | Brand | `--brand-pink`, `--brand-violet`, `--brand-deep`, `--brand-lavender`, `--brand-light`, `--brand-cyan` | — | The d20 only. Fixed in every theme. |
 
-`link` equals `accent` on the dark themes. On Frost the accent is too light for text on glass, so links use its deeper shade.
+`link` equals `accent` on the dark themes. On Frost the accent is too light for text on glass, so links use its deeper shade. The ornament is a metal (gold, brass or bronze) chosen to sit with each theme's accent; it is not from a Design Reference palette. Gilded lines use it at reduced strength (`--tg-gild` 55%, `--tg-gild-soft` 22%), and the relic glow at 30%.
 
 ### The five themes
 
 Base, Structure, Contrast and Accent come straight from a Design Reference palette. Raised, sunken, line, muted and the state colours are mixes of those, measured for contrast.
 
-| Theme | Palette | Scheme | base | fg | contrast | accent | Glass | Mood |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `smoked-quartz` (default) | 52 Smoked Quartz | dark | `#0b0e16` | `#edf1fa` | `#263a6e` | `#7cc2ff` | base at 60% | Ice blue on smoked glass |
-| `outrun` | 29 Outrun Dusk | dark | `#120a2a` | `#f7eeff` | `#6b2fb3` | `#ff3ea5` | base at 60% | Hot pink on violet night, the logo's own colours |
-| `midnight` | 34 Polar Night | dark | `#0a0e22` | `#eef1ff` | `#4c3bb8` | `#45f0a9` | base at 60% | Mint on deep navy |
-| `acid` | 16 Acid Flyer | dark | `#111111` | `#f2f2f2` | `#4a4a4a` | `#c6ff00` | base at 60% | Acid lime on soot, the loudest grunge |
-| `frost` | 49 Pearl Frost | light | `#eceefb` | `#1d2145` | `#b7b2f2` | `#6a4df4` | raised at 65% | Violet on pearl, the light theme |
+| Theme | Palette | Scheme | base | fg | contrast | accent | ornament | Glass | Mood |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `smoked-quartz` (default) | 52 Smoked Quartz | dark | `#0b0e16` | `#edf1fa` | `#263a6e` | `#7cc2ff` | `#d4b06a` antique gold | base at 60% | Ice blue on smoked glass |
+| `outrun` | 29 Outrun Dusk | dark | `#120a2a` | `#f7eeff` | `#6b2fb3` | `#ff3ea5` | `#ffc46b` sunset gold | base at 60% | Hot pink on violet night, the logo's own colours |
+| `midnight` | 34 Polar Night | dark | `#0a0e22` | `#eef1ff` | `#4c3bb8` | `#45f0a9` | `#e2cc8f` pale brass | base at 60% | Mint on deep navy |
+| `acid` | 16 Acid Flyer | dark | `#111111` | `#f2f2f2` | `#4a4a4a` | `#c6ff00` | `#d6c16a` tarnished brass | base at 60% | Acid lime on soot, the loudest theme |
+| `frost` | 49 Pearl Frost | light | `#eceefb` | `#1d2145` | `#b7b2f2` | `#6a4df4` | `#7a5a1c` bronze | raised at 65% | Violet on pearl, the light theme |
 
 The full set per theme (raised, sunken, line, muted, strong, contrast light/dark, on-colours, link, danger, success, focus, glass values) is in `index.css`.
 
@@ -294,27 +330,33 @@ The full set per theme (raised, sunken, line, muted, strong, contrast light/dark
 Measured for all five themes with the WCAG 2 formula; every pair passes:
 
 - Text 4.5:1 or more: `fg` and `fg-muted` on base, raised, sunken **and on the glass over the brightest point of the backdrop** (glow, beam, pool and grain at full strength); `fg-strong` on raised; `on-accent` on `accent` and `accent-hover`; `link` on raised and on glass; `on-contrast` on `contrast`; `danger` on base, raised, sunken and glass; `success` on raised.
-- Graphics 3:1 or more: `line` on raised and sunken (input borders); `focus` on base, raised, sunken and glass.
+- `ornament` as text (nameplate, rubrics): 9.4:1 on base and 8.3:1 on raised in Smoked Quartz, at least 9.1:1 on raised in the other dark themes, 5.5:1 on base and 5.9:1 on raised in Frost.
+- The gilded title gradient runs from `fg-strong` to `ornament`, so every point of it passes 4.5:1.
+- Graphics 3:1 or more: `line` on raised and sunken (input borders); `focus` on base, raised, sunken and glass; sigil charges (`ornament` on `contrast`) at least 4.9:1 on the dark themes and 3.2:1 in Frost.
 
-The backdrop strengths that the check assumes are written next to them in `index.css` (glow 35%, beam 22%, pool 60%, grain 12%). Raise them only after measuring again. On the dark themes the primary button label uses the base colour.
+The backdrop strengths that the check assumes are written next to them in `index.css` (glow 35%, beam 22%, pool 60%; grain 8% now, down from the 12% measured). Raise them only after measuring again. On the dark themes the primary button label uses the base colour.
 
 ## Typography
 
 Two families plus one display face, self-hosted with Fontsource (`font-display: swap`):
 
-- **Archivo Variable** (weight and width axes): everything. Page and section titles (`h1`, `h2`) are condensed poster capitals: width 75%, weight 800, `text-transform: uppercase` (the copy itself stays in natural case). The stamp uses the same treatment at label size.
-- **Audiowide**: the wordmark “Table Game” only, in capitals with 0.08em tracking.
+- **Cinzel Variable** (weight axis): titles only. Page and section titles (`h1`, `h2`), table names on cards, the nameplate and the avatar initial. Cinzel draws lowercase as small capitals, so titles read as carved capitals while the copy stays in natural case, with no `text-transform`. The page `h1` is gilded: `text-relic` shades it from `fg-strong` into `ornament`.
+- **Archivo Variable**: everything else, from body and labels to buttons, inputs and rubrics. Rubrics (the rule system above a table name) are `rubric`: caption size, weight 600, uppercase with 0.08em tracking, in `ornament`.
+- **Audiowide**: the wordmark "Table Game" only, in capitals with 0.08em tracking.
 - Code-like values (the invitation link) use the system monospace stack; no extra font is loaded.
 
 | Role | Tailwind | Size | Line-height | Weight | Tracking | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| H1 | `text-h1` on an `h1` | 2rem | 1.05 | 800 | 0.01em | Condensed capitals |
-| H2 | `text-h2` on an `h2` | 1.5rem | 1.1 | 800 | 0.01em | Condensed capitals |
-| H3 | `text-h3` | 1.125rem | 1.3 | 650 | 0 | |
+| H1 | `text-h1 text-relic` on an `h1` | 2rem | 1.15 | 700 | 0.02em | Cinzel, gilded |
+| H2 | `text-h2` on an `h2` | 1.375rem | 1.2 | 700 | 0.02em | Cinzel |
+| Card title | `font-title text-h3 font-bold` | 1.125rem | 1.3 | 700 | 0 | Cinzel, table names |
+| H3 | `text-h3` | 1.125rem | 1.3 | 650 | 0 | Archivo |
 | Body | `text-body` | 1rem | 1.55 | 400 | 0 | |
 | Body small | `text-body-sm` | 0.875rem | 1.5 | 400 | 0 | |
 | Label | `text-label` | 0.875rem | 1.4 | 600 | 0 | |
 | Caption | `text-caption` | 0.8125rem | 1.45 | 400 | 0 | |
+| Rubric | `rubric` | 0.8125rem | 1.4 | 600 | 0.08em | Uppercase, `ornament` |
+| Nameplate | `plaque` | 0.8125rem | 1.4 | 700 | 0.14em | Cinzel, `ornament` |
 | Brand | `font-display text-brand` | 1rem | 1.2 | 400 | 0.08em | Audiowide, header |
 | Brand large | `font-display text-brand-lg` | 1.75rem | 1.1 | 400 | 0.08em | Audiowide, signed-out screens |
 
@@ -323,57 +365,69 @@ Tailwind's default size scale is removed (`--text-*: initial`), so only these ro
 ## Layout
 
 - **8px grid.** `--spacing` is 0.5rem, so `p-1` is 8px, `p-2` is 16px, `p-0.5` is 4px. Controls are at least 44px tall (`min-h-5.5`).
-- **Signed-out screens** (`AuthLayout`): the Theme button top right; in the centre the glowing d20 and wordmark, a one-line tagline, then the glass card (up to 28rem wide). The glow in the backdrop sits behind the die.
-- **Signed-in screens**: a glass header bar with the small die and wordmark, Theme button, avatar and Log Out; content in a single column up to 48rem (`max-w-3xl`). The header is not sticky, so it never slides over the glass hero card.
+- **Signed-out screens** (`AuthLayout`): the language and theme buttons top right; in the centre the d20 in its gilded arch, the wordmark and a one-line tagline, then the framed glass panel (up to 28rem wide). The backdrop glow sits behind the die.
+- **Signed-in screens**: a glass header bar with a gilded bottom line, holding the small die and wordmark, the language and theme buttons, the avatar and Log Out; content in a single column up to 48rem (`max-w-3xl`). The header is not sticky, so it never slides over the glass hero panel.
+- **Your Tables**: the framed hero panel, then the tables as a grid of tiles (two columns from `sm`), each with its sigil on the left.
+- **A table**: the framed hero panel with the sigil beside the rubric and gilded title (the sigil hides below `sm`), a die divider, then solid cards for the people and the invitations.
 - Safe-area insets are applied to `body`.
 
 ## Elevation & Depth
 
-- **Backdrop** (`body::before`): beam, glow and pool, blurred, fixed behind everything. **Grain and toner** (`body::after`): noise and blotches on top of the backdrop and under the content. Both disappear under `prefers-contrast: more`.
-- **Glass** (`glass` utility): the base tint at the theme's alpha, `blur(20px) saturate(140%)`, a 1px edge, a 1px inner highlight on top and a soft shadow. `lit-edge` adds the accent rim on the hero card. Without `backdrop-filter` support, or with `prefers-reduced-transparency`, the glass becomes its solid tint; with `prefers-contrast: more`, solid with a `fg` border.
+- **Backdrop** (`body::before`): beam, glow and pool, blurred, fixed behind everything. **Vellum grain** (`body::after`): fine noise on top of the backdrop and under the content. Both disappear under `prefers-contrast: more`.
+- **Glass** (`glass` utility): the base tint at the theme's alpha, `blur(20px) saturate(140%)`, a 1px edge, a 1px inner highlight on top and a soft shadow. `lit-edge` adds the gilded rim on the hero panel. Without `backdrop-filter` support, or with `prefers-reduced-transparency`, the glass becomes its solid tint; with `prefers-contrast: more`, solid with a `fg` border.
+- **Frame** (`frame` utility plus `<FrameCorners>`): a 1px gilded rule inset 6px inside the hero panel and the confirm dialog, and a gilded bracket with a diamond on each corner. The rule uses `::after`; `lit-edge` uses `::before`.
 - **Solid** (`card` utility): `raised` with a 1px `line-soft` border, no shadow. Inputs are always solid `sunken`, even inside glass.
-- **Popover** (`popover` utility): the theme menu is a solid card with a shadow, so it is never glass over glass.
+- **Popover** (`popover` utility): the theme menu and the confirm dialog are solid cards with a shadow, so they are never glass over glass.
+- **Relic glow** (`relic-glow`): a soft `ornament` glow around the arch and the hero sigil. The die keeps its pink neon (`logo-glow`).
 
-Rules from the Glass catalog that apply here: glass is the floating layer and content stays solid; one glass layer at a time (no glass on glass); two glass surfaces per screen at most (the header bar and the hero card); never animate the blur.
+Rules from the Glass catalog that apply here: glass is the floating layer and content stays solid; one glass layer at a time (no glass on glass); two glass surfaces per screen at most (the header bar and the hero panel); never animate the blur.
 
 ## Shapes
 
-- Radii: 3px (`rounded-sm`, swatches and stamps), 6px (`rounded-md`, inputs and buttons), 14px (`rounded-lg`, cards and glass), full (avatar).
-- **The d20**: a flat icosahedron view in a 100 × 100 box: a pointy-top hexagon, the front face as an upright triangle, nine faces around it shaded as if lit from above. 96px on signed-out screens with a pink neon glow (`logo-glow`), 32px in the header, 64px on the loading screen.
-- **Stamp**: double-ruled, rotated a few degrees, worn by a noise mask, half over the top edge of the glass card.
-- Dividers are a plain 1px `hr` in `line-soft`.
+- Radii are nearly square, like carved panels: 2px (`rounded-sm`, swatches, the nameplate, role badges), 3px (`rounded-md`, inputs and buttons), 4px (`rounded-lg`, cards and glass), full (avatars).
+- **The d20**: a flat icosahedron view in a 100 × 100 box: a pointy-top hexagon, the front face as an upright triangle, nine faces around it shaded as if lit from above. 88px on signed-out screens inside the arch with a pink neon glow, 32px in the header. `DieGlyph` is its outline at 14px, in `ornament`, for dividers.
+- **The relic arch** (`RelicArch`): a pointed arch drawn as two gilded lines with a small cross at the apex, fading out toward the bottom, behind the die on the signed-out screens.
+- **Frame corners**: a 32px gilded L-bracket with an inner bracket, a filled diamond and a dot at each end, mirrored for the four corners.
+- **Nameplate** (`plaque`): a solid `base` plate with a gilded border, centred on the hero panel's top edge, its text flanked by two gilded diamonds.
+- **Sigil**: a heater shield (48 × 56) with a `contrast` field, a gilded outline and an inner hairline. The division (plain, per pale, per bend, chief or chevron, shaded with `base`) and the charge (sword, key, sun, moon, tower or star, drawn as a gilded line) come from the table's id, so a table keeps its sigil when renamed and tables made one after another never share a charge.
+- **Crests**: a crown for the game master, a shield for players, 12px, in front of the role name.
+- **Dividers** (`Rule`): two gilded lines fading out from a `DieGlyph` in the middle. Decorative (`aria-hidden`).
 
 ## Components
 
-All shared pieces are in [`frontend/src/components/ui.jsx`](frontend/src/components/ui.jsx).
+The shared pieces are in [`frontend/src/components/ui.jsx`](frontend/src/components/ui.jsx); the ornaments are in [`frontend/src/components/Ornaments.jsx`](frontend/src/components/Ornaments.jsx).
 
 ### Brand and logo
 
-`<Brand size="sm|lg" rolling>` is the d20 plus the wordmark. `<Logo size rolling>` is the die alone; it is decorative (`aria-hidden`), because the name is always written next to it or the screen says what is happening. The die winds into place once on mount and rolls while `rolling` is set: during sign-in, while an invitation loads or is accepted, and on the loading screen.
+`<Brand size="sm|lg" rolling>` is the d20 plus the wordmark; at `lg` the die stands in the relic arch. `<Logo size rolling>` is the die alone; it is decorative (`aria-hidden`), because the name is always written next to it or the screen says what is happening. The die winds into place once on mount and rolls while `rolling` is set: during sign-in, while an invitation loads or is accepted, and while a signed-in page loads. A page that opens already loading fades the die in as it starts to roll.
 
-### Cards and stamps
+### Cards and the nameplate
 
-`<Card glass>` is the screen's one hero pane (glass plus lit edge); `<Card>` without `glass` is solid, for content. Label each with `aria-labelledby`. `<Stamp>` sits on the hero card's top edge, one per screen, with a different rotation on each screen. It is `aria-hidden` and repeats something the page already says (“Invite only”, “By invitation”, “Session zero”).
+`<Card glass>` is the screen's one hero panel: glass, gilded edge, inset rule and corner ornaments. `<Card>` without `glass` is solid, for content. Label each with `aria-labelledby`. Section titles inside solid cards use `<SectionTitle id>`: an `h2` in Cinzel led by a small gilded diamond. `<Plaque>` is the nameplate on the hero panel's top edge, one per screen. It is `aria-hidden` and repeats something the page already says ("Invite only", "Game master", "Session zero", "3 tables"); its copy is under the `plaque` keys.
 
 ### Buttons
 
-`<Button variant="primary|secondary|danger" size="md|sm" busy>`. Primary is a flat accent fill and the one main action on a screen; secondary is an outline that fills with `raised` on hover; danger is a `danger` outline, only for actions that delete or remove, and always behind a confirm dialog. `<ButtonLink to>` is a router link with the same looks, for navigation (“New Table”, “Table Settings”, “Cancel”). Labels are in Title Case and name the action (“Create Link”, not “Submit”). While `busy`, the button shows a `Spinner`, sets `aria-busy` and refuses a second submit; its label ends with an ellipsis (“Signing In…”).
+`<Button variant="primary|secondary|danger" size="md|sm" busy>`. Primary is a flat accent fill and the one main action on a screen; secondary is an outline that fills with `raised` on hover; danger is a `danger` outline, only for actions that delete or remove, and always behind a confirm dialog. Buttons stay plain: no ornament, no Cinzel. `<ButtonLink to>` is a router link with the same looks, for navigation ("New Table", "Table Settings", "Cancel"). Labels are in Title Case and name the action ("Create Link", not "Submit"). While `busy`, the button shows a `Spinner`, sets `aria-busy` and refuses a second submit; its label ends with an ellipsis ("Signing In…").
 
 ### Layouts
 
-`AuthLayout` frames the signed-out screens (big glowing brand, one glass card). `AppShell` frames the signed-in ones: the glass header bar (brand linking home, theme picker, avatar, Log Out) over a centred column; its `busy` rolls the die while the page loads. Each signed-in screen has one glass hero card, then solid cards.
+`AuthLayout` frames the signed-out screens (the die in its arch, the wordmark, one framed glass panel). `AppShell` frames the signed-in ones: the glass header bar with its gilded line (brand linking home, language and theme pickers, avatar, Log Out) over a centred column; its `busy` rolls the die while the page loads. Each signed-in screen has one framed glass hero panel, then solid cards.
 
-### Lists, avatars and roles
+### Tables, people and roles
 
-Lists of things (tables, people, invitations) are solid: a table on Your Tables is a `card` that is one big link, and people and invitations are rows divided by `line-soft`. `<Avatar name>` is the initial on `contrast`, decorative, always beside the name. `<RoleBadge role>` is a pill: “Game master” with an `accent` edge and `fg-strong` text, “Player” with a `line` edge and `fg-muted` text. Roles belong to a table, never to the account.
+- **Table tiles** on Your Tables are solid `card`s that are one big link: the sigil on the left, then the rubric (rule system), the name in Cinzel, up to two lines of description, and a line with the role badge and the player count. On hover the border turns gilded.
+- **People and invitations** are rows divided by `line-soft`: the avatar, the name, and under it the role badge and the join date; actions (Remove, Cancel Link) on the right.
+- `<Avatar name>` is a token: the initial in Cinzel on `contrast`, with a double gilded ring (`token`). Decorative, always beside the name.
+- `<RoleBadge role>` is a near-square badge with its crest: "Game master" with a crown in `ornament`, a gilded edge and `fg-strong` text; "Player" with a shield, a `line` edge and `fg-muted` text. Roles belong to a table, never to the account.
+- `<Sigil seed>` is decorative; the table's name is always written beside it.
 
 ### Confirm dialog
 
-`ConfirmDialog` asks before anything that can't be undone (delete a table, remove a player, leave a table). It is a native modal `<dialog>`: solid (`card popover`, never glass, because it floats over the glass hero), with the page dimmed by `base` at 80%. Cancel takes focus first; Escape cancels; the confirm button is `danger` and names the action (“Delete Table”). Errors show inside the dialog as an `Alert`.
+`ConfirmDialog` asks before anything that can't be undone (delete a table, remove a player, leave a table). It is a native modal `<dialog>`: solid (`card popover`, never glass, because it floats over the glass hero), framed like the hero panel (inset rule and corner ornaments), with the page dimmed by `base` at 80%. Its title is an `h2` in Cinzel. Cancel takes focus first; Escape cancels; the confirm button is `danger` and names the action ("Delete Table"). Errors show inside the dialog as an `Alert`.
 
 ### Inputs and fields
 
-`<Field id label hint error>` wraps a control with the class `field`. The label is a plain `<label htmlFor>` in `text-label`. Hints and errors sit under the control and are linked with `aria-describedby` (`describedBy()` in `lib/forms.js`). Errors appear in `danger`, say how to fix the problem, and on submit the first invalid field gets focus. Read-only fields drop the well and use `fg-muted`. Email inputs set `spellCheck={false}`, `autoCapitalize="none"` and `inputMode="email"`; placeholders show an example and end with “…”.
+`<Field id label hint error>` wraps a control with the class `field`. The label is a plain `<label htmlFor>` in `text-label`. Hints and errors sit under the control and are linked with `aria-describedby` (`describedBy()` in `lib/forms.js`). Errors appear in `danger`, say how to fix the problem, and on submit the first invalid field gets focus. Read-only fields drop the well and use `fg-muted`. Email inputs set `spellCheck={false}`, `autoCapitalize="none"` and `inputMode="email"`; placeholders show an example and end with "…".
 
 `<Alert>` is the form-level error (`role="alert"`), mounted inside `AnimatePresence`.
 
@@ -388,7 +442,7 @@ Lists of things (tables, people, invitations) are solid: a table on Your Tables 
 - **First visit:** the browser’s language decides. Portuguese of any region gets PT-BR, everything else EN. A choice made with the toggle is saved in `localStorage` under `tablegame.locale`, always wins, and syncs across tabs.
 - **Before first paint:** the boot script in `index.html` sets `<html lang>`, so the very first request already asks for the right language.
 - **Everything follows `<html lang>`:** screen readers, hyphenation, dates (`Intl.DateTimeFormat`) and the `Accept-Language` header. Laravel answers in the same language: its own messages and validation in `backend/lang/pt_BR`, and the predefined rule system’s description. Data the API returns is refetched when the language changes.
-- **Copy:** lives in `frontend/src/i18n/messages/en.json` and `pt-BR.json`, with the same keys in both. Use `t('key', { name })` from `useLocale()`, never a literal string in a component. Plurals are objects with `one` / `other` (and `zero` when it reads better). A placeholder can be JSX, such as a `<bdi>` name or a `<Link>`. English buttons and headings use Title Case. Portuguese uses sentence case (“Criar mesa”, “Suas mesas”). Poster titles are capitals in both through CSS.
+- **Copy:** lives in `frontend/src/i18n/messages/en.json` and `pt-BR.json`, with the same keys in both. Use `t('key', { name })` from `useLocale()`, never a literal string in a component. Plurals are objects with `one` / `other` (and `zero` when it reads better). A placeholder can be JSX, such as a `<bdi>` name or a `<Link>`. English buttons and headings use Title Case. Portuguese uses sentence case (“Criar mesa”, “Suas mesas”). Titles are carved capitals in both languages, because Cinzel draws lowercase as small capitals.
 - **Never translated:** the wordmark, the theme names, the rule system’s name and its licence attribution.
 
 ### Motion (motion.dev)
@@ -398,21 +452,25 @@ The app is wrapped in `<MotionConfig reducedMotion="user">`: with the OS setting
 - Route change: the page fades and lifts 6px in, fades out in 120ms (`AnimatePresence mode="wait"` keyed by path).
 - Cards on a page arrive one after another (`Stagger`, 60ms apart).
 - The d20 winds in with a spring on mount and rolls only while something is loading.
+- Frame corners draw themselves in once when the hero panel or dialog appears (`pathLength`, 0.6s). Skipped under reduced motion.
 - Buttons shrink to 98% while pressed.
 - Errors, the invite result and the “Copied” label fade and slide 4–8px.
 - Theme picker: the selected highlight slides between options (`layoutId`).
 
-Only `transform` and `opacity` animate. The backdrop is static.
+Only `transform` and `opacity` animate, plus the one-time stroke draw of the frame corners. The backdrop, glows and gilding are static.
 
 ## Do's and Don'ts
 
 - Do use the role tokens (`bg-raised`, `text-fg-muted`, `text-link`). Don't write hex values or Tailwind default colours in components; the defaults are removed. The only fixed colours are the `--brand-*` variables, and only the logo uses them.
 - Do keep one primary button per screen.
 - Do keep glass to the floating layer: the header bar and one hero card per screen. Don't put glass on glass, on lists or on long text, and don't make inputs glass.
-- Do keep grunge in the backdrop, the poster titles and one stamp per screen. Don't add grain, rotation or worn masks to forms, body text or navigation.
-- Don't raise the backdrop glow, beam, pool or grain without measuring text on glass again.
+- Do keep ornament to the frame of things: the hero panel and dialog frames, the nameplate, dividers, crests, sigils, rubrics and section diamonds. Don't put ornament inside forms, body text, buttons or navigation, and don't frame solid cards.
+- Do keep one relic motif: the d20 (in the arch, the dividers, the brand). Sigil charges are heraldry for tables, not page decoration. Don't add more relics (swords, skulls, dragons) to screens; more than that becomes a fantasy poster.
+- Do keep Cinzel to titles (`h1`, `h2`, table names, the nameplate, avatar initials). Don't set body text, labels, buttons or inputs in it.
+- Don't use blackletter (UnifrakturCook, Pirata One) in the app layer; carved capitals are the medieval voice here.
+- Don't raise the backdrop glow, beam, pool or grain without measuring text on glass again. Don't use `ornament` for anything that needs to look clickable; actions stay `accent`.
 - Don't recolour the d20 per theme, and don't use Audiowide for anything but the wordmark.
-- Don't bring back the retired Steampunk look or desert orange.
+- Don't bring back the retired Steampunk look, desert orange, or the Punk Grunge stamp and toner blotches.
 - Don't add a third style within a layer, and don't start a new layer until it has a row in **Style layers**.
 - Do test a new screen in all five themes (four dark, one light) and with reduced transparency and more contrast turned on.
 - Do give every interactive element a visible `:focus-visible` outline in `focus`. Don't remove outlines.

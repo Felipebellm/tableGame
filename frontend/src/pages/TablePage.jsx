@@ -4,7 +4,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
 import ConfirmDialog from '../components/ConfirmDialog'
 import InviteForm from '../components/InviteForm'
-import { Avatar, Button, ButtonLink, Card, RoleBadge, Stagger, Stamp } from '../components/ui'
+import { Rule, Sigil } from '../components/Ornaments'
+import { Avatar, Button, ButtonLink, Card, Plaque, RoleBadge, SectionTitle, Stagger } from '../components/ui'
 import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
@@ -76,16 +77,22 @@ export default function TablePage() {
 
       <Stagger className="grid gap-3">
         <Card glass aria-labelledby="table-title">
-          <Stamp className="-rotate-2">{t(isMaster ? 'roles.master' : 'roles.player')}</Stamp>
-          <p className="text-label text-fg-muted">{system.name}</p>
-          <h1 id="table-title" className="mt-0.5 text-h1 text-fg-strong wrap-break-word">
-            {name}
-          </h1>
+          <Plaque>{t(isMaster ? 'roles.master' : 'roles.player')}</Plaque>
+          <div className="flex items-start gap-2 pt-1">
+            <Sigil seed={id} size={64} className="relic-glow mt-0.5 hidden sm:block" />
+            <div className="min-w-0 flex-1">
+              <p className="rubric">{system.name}</p>
+              <h1 id="table-title" className="mt-0.5 text-h1 text-relic wrap-break-word">
+                {name}
+              </h1>
+            </div>
+          </div>
+          <Rule className="my-1.5" />
           {description ? (
-            <p className="mt-1 max-w-prose text-body whitespace-pre-line text-fg wrap-break-word">{description}</p>
+            <p className="max-w-prose text-body whitespace-pre-line text-fg wrap-break-word">{description}</p>
           ) : (
             isMaster && (
-              <p className="mt-1 text-body text-fg-muted">{t('table.noDescription')}</p>
+              <p className="text-body text-fg-muted">{t('table.noDescription')}</p>
             )
           )}
           <p className="mt-1.5 text-body-sm text-fg-muted">
@@ -105,9 +112,7 @@ export default function TablePage() {
         </Card>
 
         <Card aria-labelledby="members-title">
-          <h2 id="members-title" className="text-h2 text-fg-strong">
-            {t('table.membersTitle')}
-          </h2>
+          <SectionTitle id="members-title">{t('table.membersTitle')}</SectionTitle>
           <ul className="mt-1.5 divide-y divide-line-soft">
             {members.map((member) => (
               <li key={member.id} className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 py-1">
@@ -117,11 +122,13 @@ export default function TablePage() {
                     <bdi>{member.name}</bdi>
                     {member.id === user.id && <span className="text-fg-muted"> {t('table.you')}</span>}
                   </span>
-                  <span className="block text-caption text-fg-muted tabular-nums">
-                    {t('table.joined', { date: formatDate(member.joined_at) })}
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                    <RoleBadge role={member.role} />
+                    <span className="text-caption text-fg-muted tabular-nums">
+                      {t('table.joined', { date: formatDate(member.joined_at) })}
+                    </span>
                   </span>
                 </span>
-                <RoleBadge role={member.role} />
                 {isMaster && member.role !== 'master' && (
                   <Button
                     variant="secondary"
@@ -231,9 +238,7 @@ function MasterInvites({ tableId }) {
 
       {(list.length > 0 || revokeError) && (
         <motion.section variants={cardVariants} initial="hidden" animate="show" aria-labelledby="pending-title" className="card p-3">
-          <h2 id="pending-title" className="text-h2 text-fg-strong">
-            {t('table.pendingTitle')}
-          </h2>
+          <SectionTitle id="pending-title">{t('table.pendingTitle')}</SectionTitle>
           <p aria-live="polite" className="text-body-sm text-danger">
             {revokeError}
           </p>

@@ -6,8 +6,8 @@ import ThemeSwitcher from './ThemeSwitcher'
 import { Avatar, Brand, Button, Page } from './ui'
 
 /**
- * Frame for the signed-in screens: a glass header bar (brand, theme, account) and the page
- * column. `busy` rolls the die in the header while the page loads.
+ * Frame for the signed-in screens: a glass header bar (brand, theme, account) with a gilded
+ * bottom line, and the page column. `busy` rolls the die in the header while the page loads.
  */
 export default function AppShell({ busy = false, children }) {
   const { user, logout } = useAuth()
@@ -29,7 +29,7 @@ export default function AppShell({ busy = false, children }) {
       </a>
 
       {/* Glass bar, not sticky: it never slides over the glass hero card (one glass layer at a time). */}
-      <header className="glass relative z-10 border-x-0 border-t-0">
+      <header className="glass relative z-10 border-0">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2 py-1.5">
           <Link to="/" className="rounded-md">
             <Brand rolling={busy} />
@@ -49,6 +49,8 @@ export default function AppShell({ busy = false, children }) {
             </Button>
           </div>
         </div>
+        {/* A gilded line under the bar, brightest in the middle. */}
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-ornament/60 to-transparent" />
       </header>
 
       <Page>

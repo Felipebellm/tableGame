@@ -37,7 +37,7 @@
   },
   "login": {
     "title": "Sign In",
-    "stamp": "Invite only",
+    "plaque": "Invite only",
     "intro": "Accounts are by invitation. Use the email address your invitation was sent to.",
     "resetDone": "Password changed. Sign in with your new password.",
     "emailLabel": "Email address",
@@ -54,8 +54,8 @@
   },
   "home": {
     "title": "Your Tables",
-    "stampEmpty": "Session zero",
-    "stampCount": { "one": "{count} table", "other": "{count} tables" },
+    "plaqueEmpty": "Session zero",
+    "plaqueCount": { "one": "{count} table", "other": "{count} tables" },
     "loading": "Loading your tables…",
     "loadError": "Your tables didn’t load. Check your connection and try again.",
     "welcomeEmpty": "Welcome, {name}. Start a table, invite your players, and session zero is ready.",
@@ -71,7 +71,7 @@
   },
   "newTable": {
     "title": "New Table",
-    "stamp": "Session zero",
+    "plaque": "Session zero",
     "intro": "Session zero starts here. You’ll be the game master; invite your players once the table exists.",
     "nameLabel": "Table name",
     "namePlaceholder": "The Sunken Keep…",
@@ -125,7 +125,7 @@
   "settings": {
     "title": "Table Settings",
     "titleWithName": "Settings: {name}",
-    "stamp": "GM only",
+    "plaque": "GM only",
     "intro": "Only you, the game master, see this page. Changes show for everyone at the table.",
     "descriptionHint": "What players should know: tone, schedule, house rules.",
     "systemHint": "The system can’t be changed once the table exists.",
@@ -175,7 +175,7 @@
     "signInLink": "sign in",
     "tableLine": "{master} invited you to {table}, played with {system}.",
     "someMaster": "The game master",
-    "stamp": "By invitation",
+    "plaque": "By invitation",
     "createTitle": "Join the Table",
     "createIntro": "Choose the name other players will see and a password.",
     "invitedEmail": "Invited email",
@@ -206,7 +206,7 @@
   },
   "reset": {
     "title": "New Password",
-    "stamp": "Fresh start",
+    "plaque": "Fresh start",
     "intro": "Choose a new password. This signs you out everywhere, for a fresh start.",
     "emailLabel": "Email",
     "passwordLabel": "New password",

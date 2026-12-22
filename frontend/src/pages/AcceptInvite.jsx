@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import { Alert, Button, ButtonLink, Card, Field, Stamp } from '../components/ui'
+import { Rule } from '../components/Ornaments'
+import { Alert, Button, ButtonLink, Card, Field, Plaque } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError, apiFetch } from '../lib/api'
@@ -186,8 +187,8 @@ function CreateAccount({ token, invitation, onCreating }) {
 
   return (
     <Card glass aria-labelledby="invite-title" className="sm:p-4">
-      <Stamp className="rotate-[4deg]">{t('accept.stamp')}</Stamp>
-      <h1 id="invite-title" className="text-h1 text-fg-strong">
+      <Plaque>{t('accept.plaque')}</Plaque>
+      <h1 id="invite-title" className="text-h1 text-relic">
         {t('accept.createTitle')}
       </h1>
       <p className="mt-0.5 text-body-sm text-fg-muted">
@@ -199,7 +200,7 @@ function CreateAccount({ token, invitation, onCreating }) {
         {t('accept.createIntro')}
       </p>
 
-      <hr className="my-2 border-line-soft" />
+      <Rule />
 
       <form onSubmit={handleSubmit} noValidate className="grid gap-2">
         <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
@@ -294,8 +295,8 @@ function JoinTable({ token, invitation }) {
 
   return (
     <Card glass aria-labelledby="join-title" className="sm:p-4">
-      <Stamp className="rotate-[4deg]">{t('accept.stamp')}</Stamp>
-      <h1 id="join-title" className="text-h1 text-fg-strong wrap-break-word">
+      <Plaque>{t('accept.plaque')}</Plaque>
+      <h1 id="join-title" className="text-h1 text-relic wrap-break-word">
         {t('accept.joinTitle', { table: invitation.table.name })}
       </h1>
       <p className="mt-1 text-body text-fg">
@@ -318,8 +319,8 @@ function SignInToJoin({ token, invitation }) {
 
   return (
     <Card glass aria-labelledby="signin-title" className="sm:p-4">
-      <Stamp className="rotate-[4deg]">{t('accept.stamp')}</Stamp>
-      <h1 id="signin-title" className="text-h1 text-fg-strong wrap-break-word">
+      <Plaque>{t('accept.plaque')}</Plaque>
+      <h1 id="signin-title" className="text-h1 text-relic wrap-break-word">
         {t('accept.joinTitle', { table: invitation.table.name })}
       </h1>
       <p className="mt-1 text-body text-fg">

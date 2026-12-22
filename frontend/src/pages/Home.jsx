@@ -2,7 +2,8 @@ import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import AppShell from '../components/AppShell'
 import InviteForm from '../components/InviteForm'
-import { Button, ButtonLink, Card, RoleBadge, Stagger, Stamp } from '../components/ui'
+import { Rule, Sigil } from '../components/Ornaments'
+import { Button, ButtonLink, Card, RoleBadge, Stagger, Plaque } from '../components/ui'
 import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
@@ -24,9 +25,9 @@ export default function Home() {
       <Stagger className="grid gap-3">
         <Card glass aria-labelledby="tables-title">
           {tables.status === 'ready' && (
-            <Stamp className="rotate-3">{list.length === 0 ? t('home.stampEmpty') : t('home.stampCount', { count: list.length })}</Stamp>
+            <Plaque>{list.length === 0 ? t('home.plaqueEmpty') : t('home.plaqueCount', { count: list.length })}</Plaque>
           )}
-          <h1 id="tables-title" className="text-h1 text-fg-strong">
+          <h1 id="tables-title" className="text-h1 text-relic">
             {t('home.title')}
           </h1>
 
@@ -47,7 +48,8 @@ export default function Home() {
 
           {tables.status === 'ready' && (
             <>
-              <p className="mt-1 max-w-prose text-body text-fg">
+              <Rule className="my-1.5 max-w-xs" />
+              <p className="max-w-prose text-body text-fg">
                 {list.length === 0
                   ? t('home.welcomeEmpty', { name: <bdi>{user?.name}</bdi> })
                   : t('home.welcomeBack', { name: <bdi>{user?.name}</bdi>, count: list.length })}
@@ -88,23 +90,26 @@ function TableCard({ table }) {
     <motion.li variants={cardVariants}>
       <Link
         to={`/tables/${table.id}`}
-        className="card block h-full p-2 transition-colors duration-150 hover:border-line hover:bg-sunken"
+        className="card flex h-full gap-1.5 p-2 transition-colors duration-150 hover:border-ornament/60 hover:bg-sunken"
       >
-        <div className="flex items-start justify-between gap-1">
-          <h2 className="min-w-0 text-h3 text-fg-strong wrap-break-word">{table.name}</h2>
-          <RoleBadge role={table.my_role} />
+        <Sigil seed={table.id} size={44} className="mt-0.5" />
+        <div className="min-w-0 flex-1">
+          <p className="rubric">{table.system.name}</p>
+          <h2 className="mt-0.5 font-title text-h3 font-bold text-fg-strong wrap-break-word">{table.name}</h2>
+          {table.description && <p className="mt-0.5 line-clamp-2 text-body-sm text-fg">{table.description}</p>}
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-1 gap-y-0.5">
+            <RoleBadge role={table.my_role} />
+            <p className="text-caption text-fg-muted">
+              <span className="tabular-nums">{t('home.players', { count: players })}</span>
+              {master && table.my_role !== 'master' && (
+                <>
+                  {' · '}
+                  {t('home.masterIs', { name: <bdi>{master.name}</bdi> })}
+                </>
+              )}
+            </p>
+          </div>
         </div>
-        <p className="mt-0.5 text-body-sm text-fg-muted">{table.system.name}</p>
-        {table.description && <p className="mt-1 line-clamp-2 text-body-sm text-fg">{table.description}</p>}
-        <p className="mt-1.5 text-caption text-fg-muted">
-          <span className="tabular-nums">{t('home.players', { count: players })}</span>
-          {master && table.my_role !== 'master' && (
-            <>
-              {' · '}
-              {t('home.masterIs', { name: <bdi>{master.name}</bdi> })}
-            </>
-          )}
-        </p>
       </Link>
     </motion.li>
   )

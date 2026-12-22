@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { useLocale } from '../i18n/LocaleContext'
 import Logo from './Logo'
+import { FrameCorners, RelicArch, RoleCrest } from './Ornaments'
 import { EASE, buttonClasses, cardVariants } from './styles'
 
 /** A small ring that turns while work is in progress. Decorative: pair it with text. */
@@ -120,53 +121,66 @@ export function Alert({ children }) {
 }
 
 /**
- * A card. `glass` makes it the screen's one hero pane (Dark Glass with a lit top edge); without it
- * the card is solid, for content. Inside a <Stagger>, cards arrive one after another.
+ * A card. `glass` makes it the screen's one hero panel: glass with a gilded top edge, a double
+ * frame and corner ornaments. Without it the card is solid, for content. Inside a <Stagger>,
+ * cards arrive one after another.
  */
 export function Card({ as = 'section', glass = false, className = '', children, ...props }) {
   const Component = motion[as]
-  const surface = glass ? 'glass lit-edge rounded-lg' : 'card'
+  const surface = glass ? 'glass lit-edge frame rounded-lg' : 'card'
   return (
     <Component variants={cardVariants} className={`relative p-3 ${surface} ${className}`} {...props}>
+      {glass && <FrameCorners />}
       {children}
     </Component>
   )
 }
 
 /**
- * The grunge stamp: one per screen, on the hero card's top edge. It repeats something the page
- * already says, so it is hidden from assistive tech. Pass a different rotation on each screen.
+ * The nameplate: one per screen, centred on the hero panel's top edge. It repeats something the
+ * page already says, so it is hidden from assistive tech.
  */
-export function Stamp({ className = '', children }) {
+export function Plaque({ children }) {
   return (
-    <p aria-hidden="true" className={`stamp absolute -top-1.5 right-2 bg-base text-accent ${className}`}>
-      {children}
+    <p aria-hidden="true" className="plaque absolute -top-1.5 left-1/2 z-10 max-w-[calc(100%-5rem)] -translate-x-1/2">
+      <span className="truncate">{children}</span>
     </p>
   )
 }
 
-/** A person's initial in a circle. Decorative: always show the name next to it. */
+/** A section heading inside a solid card, marked with a small gilded diamond. */
+export function SectionTitle({ id, className = '', children }) {
+  return (
+    <h2 id={id} className={`flex items-start gap-1 text-h2 text-fg-strong ${className}`}>
+      <span aria-hidden="true" className="mt-[0.42em] size-1 shrink-0 rotate-45 bg-ornament" />
+      <span className="min-w-0">{children}</span>
+    </h2>
+  )
+}
+
+/** A person's initial on a round token with a gilded ring. Decorative: always show the name next to it. */
 export function Avatar({ name, className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex size-4 shrink-0 items-center justify-center rounded-full bg-contrast text-body-sm font-semibold text-on-contrast ${className}`}
+      className={`token flex size-4 shrink-0 items-center justify-center rounded-full bg-contrast font-title text-body-sm font-bold text-on-contrast ${className}`}
     >
       {name?.trim().charAt(0).toUpperCase() || '?'}
     </span>
   )
 }
 
-/** Someone's role at a table. The game master's badge carries the accent edge. */
+/** Someone's role at a table, behind its crest: a crown for the game master, a shield for players. */
 export function RoleBadge({ role }) {
   const { t } = useLocale()
   const master = role === 'master'
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full border px-1 text-caption font-semibold whitespace-nowrap ${
-        master ? 'border-accent text-fg-strong' : 'border-line text-fg-muted'
+      className={`inline-flex shrink-0 items-center gap-0.5 rounded-sm border px-0.5 py-px text-caption font-semibold whitespace-nowrap ${
+        master ? 'border-ornament/70 text-fg-strong' : 'border-line text-fg-muted'
       }`}
     >
+      <RoleCrest role={role} className={master ? 'text-ornament' : ''} />
       {t(master ? 'roles.master' : 'roles.player')}
     </span>
   )
@@ -202,13 +216,21 @@ export function Page({ className = '', children }) {
 
 /**
  * The brand: the d20 mark and the name in the Synthwave display face. Never translated.
- * size="lg" stacks them with a neon glow (signed-out screens); `rolling` spins the die.
+ * size="lg" stacks them on the signed-out screens: the die is a relic in a gilded arch, with a
+ * neon glow. `rolling` spins the die.
  */
 export function Brand({ size = 'sm', rolling = false }) {
   const lg = size === 'lg'
   return (
     <span className={`inline-flex items-center ${lg ? 'flex-col gap-1.5' : 'gap-1'}`}>
-      <Logo size={lg ? 96 : 32} rolling={rolling} className={lg ? 'logo-glow' : ''} />
+      {lg ? (
+        <span className="relative flex h-[8.5rem] w-[7.5rem] items-end justify-center pb-1">
+          <RelicArch className="inset-0 size-full relic-glow" />
+          <Logo size={88} rolling={rolling} className="logo-glow" />
+        </span>
+      ) : (
+        <Logo size={32} rolling={rolling} />
+      )}
       <span
         translate="no"
         className={`font-display text-fg-strong uppercase ${lg ? 'logo-glow text-brand-lg' : 'text-brand'}`}

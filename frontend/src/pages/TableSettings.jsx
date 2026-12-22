@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
+import { Rule } from '../components/Ornaments'
 import ConfirmDialog from '../components/ConfirmDialog'
-import { Alert, Button, ButtonLink, Card, Field, Stagger, Stamp } from '../components/ui'
+import { Alert, Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
@@ -129,15 +130,15 @@ function SettingsForms({ table }) {
   return (
     <Stagger className="grid gap-3">
       <Card glass aria-labelledby="settings-title" className="sm:p-4">
-        <Stamp className="rotate-2">{t('settings.stamp')}</Stamp>
-        <h1 id="settings-title" className="text-h1 text-fg-strong">
+        <Plaque>{t('settings.plaque')}</Plaque>
+        <h1 id="settings-title" className="text-h1 text-relic">
           {t('settings.title')}
         </h1>
         <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">
           {t('settings.intro')}
         </p>
 
-        <hr className="my-2 border-line-soft" />
+        <Rule />
 
         <form onSubmit={handleSave} noValidate className="grid max-w-xl gap-2">
           <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
@@ -202,9 +203,7 @@ function SettingsForms({ table }) {
       </Card>
 
       <Card aria-labelledby="delete-title">
-        <h2 id="delete-title" className="text-h2 text-fg-strong">
-          {t('settings.deleteTitle')}
-        </h2>
+        <SectionTitle id="delete-title">{t('settings.deleteTitle')}</SectionTitle>
         <p className="mt-0.5 max-w-prose text-body-sm text-fg">
           {t('settings.deleteBody')}
         </p>

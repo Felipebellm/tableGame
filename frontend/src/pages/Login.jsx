@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import { Alert, Button, Card, Field, Stamp } from '../components/ui'
+import { Rule } from '../components/Ornaments'
+import { Alert, Button, Card, Field, Plaque } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
@@ -73,15 +74,15 @@ export default function Login() {
   return (
     <AuthLayout busy={isSubmitting}>
       <Card glass aria-labelledby="login-title" className="sm:p-4">
-        <Stamp className="-rotate-6">{t('login.stamp')}</Stamp>
-        <h1 id="login-title" className="text-h1 text-fg-strong">
+        <Plaque>{t('login.plaque')}</Plaque>
+        <h1 id="login-title" className="text-h1 text-relic">
           {t('login.title')}
         </h1>
         <p className="mt-0.5 text-body-sm text-fg-muted">
           {t('login.intro')}
         </p>
 
-        <hr className="my-2 border-line-soft" />
+        <Rule />
 
         <form onSubmit={handleSubmit} noValidate className="grid gap-2">
           {passwordWasReset && !formError && (

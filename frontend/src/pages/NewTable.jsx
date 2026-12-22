@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
 import AppShell from '../components/AppShell'
-import { Alert, Button, ButtonLink, Card, Field, Stagger, Stamp } from '../components/ui'
+import { Rule } from '../components/Ornaments'
+import { Alert, Button, ButtonLink, Card, Field, Stagger, Plaque } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
@@ -80,15 +81,15 @@ export default function NewTable() {
     <AppShell busy={systems.status === 'loading' || isSubmitting}>
       <Stagger>
         <Card glass aria-labelledby="new-table-title" className="sm:p-4">
-          <Stamp className="-rotate-3">{t('newTable.stamp')}</Stamp>
-          <h1 id="new-table-title" className="text-h1 text-fg-strong">
+          <Plaque>{t('newTable.plaque')}</Plaque>
+          <h1 id="new-table-title" className="text-h1 text-relic">
             {t('newTable.title')}
           </h1>
           <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">
             {t('newTable.intro')}
           </p>
 
-          <hr className="my-2 border-line-soft" />
+          <Rule />
 
           <form onSubmit={handleSubmit} noValidate className="grid max-w-xl gap-2">
             <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>

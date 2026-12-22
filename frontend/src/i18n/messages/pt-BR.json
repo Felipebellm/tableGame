@@ -37,7 +37,7 @@
   },
   "login": {
     "title": "Entrar",
-    "stamp": "Só convidados",
+    "plaque": "Só convidados",
     "intro": "As contas são por convite. Use o e-mail para o qual seu convite foi enviado.",
     "resetDone": "Senha alterada. Entre com a nova senha.",
     "emailLabel": "E-mail",
@@ -54,8 +54,8 @@
   },
   "home": {
     "title": "Suas mesas",
-    "stampEmpty": "Sessão zero",
-    "stampCount": { "one": "{count} mesa", "other": "{count} mesas" },
+    "plaqueEmpty": "Sessão zero",
+    "plaqueCount": { "one": "{count} mesa", "other": "{count} mesas" },
     "loading": "Carregando suas mesas…",
     "loadError": "Suas mesas não carregaram. Verifique sua conexão e tente de novo.",
     "welcomeEmpty": "Boas-vindas, {name}. Crie uma mesa, convide seus jogadores e a sessão zero está pronta.",
@@ -71,7 +71,7 @@
   },
   "newTable": {
     "title": "Nova mesa",
-    "stamp": "Sessão zero",
+    "plaque": "Sessão zero",
     "intro": "A sessão zero começa aqui. Você será o mestre; convide seus jogadores depois que a mesa existir.",
     "nameLabel": "Nome da mesa",
     "namePlaceholder": "A Fortaleza Submersa…",
@@ -125,7 +125,7 @@
   "settings": {
     "title": "Configurações da mesa",
     "titleWithName": "Configurações: {name}",
-    "stamp": "Só o mestre",
+    "plaque": "Só o mestre",
     "intro": "Só você, o mestre, vê esta página. As mudanças aparecem para todos na mesa.",
     "descriptionHint": "O que os jogadores precisam saber: tom, horários, regras da casa.",
     "systemHint": "O sistema não pode ser trocado depois que a mesa existe.",
@@ -175,7 +175,7 @@
     "signInLink": "entre",
     "tableLine": "{master} convidou você para {table}, jogada com {system}.",
     "someMaster": "O mestre",
-    "stamp": "Por convite",
+    "plaque": "Por convite",
     "createTitle": "Participar da mesa",
     "createIntro": "Escolha o nome que os outros jogadores vão ver e uma senha.",
     "invitedEmail": "E-mail convidado",
@@ -206,7 +206,7 @@
   },
   "reset": {
     "title": "Nova senha",
-    "stamp": "Recomeço",
+    "plaque": "Recomeço",
     "intro": "Escolha uma nova senha. Isso encerra sua sessão em todos os aparelhos, para um recomeço.",
     "emailLabel": "E-mail",
     "passwordLabel": "Nova senha",

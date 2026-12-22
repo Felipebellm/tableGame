@@ -44,7 +44,13 @@ const STRIPES = [
   { y: 61, h: 3.2 },
 ]
 
-const ROLL = { rotate: 360, transition: { duration: 0.9, ease: 'linear', repeat: Infinity } }
+// Rolling also fades and scales the die in: a page that opens already busy starts from `initial`.
+const ROLL = {
+  rotate: 360,
+  scale: 1,
+  opacity: 1,
+  transition: { rotate: { duration: 0.9, ease: 'linear', repeat: Infinity }, default: { duration: 0.25 } },
+}
 const REST = { rotate: 0, scale: 1, opacity: 1, transition: { type: 'spring', stiffness: 140, damping: 16 } }
 
 /** Decorative: the brand name is always written next to it. `rolling` spins it while work runs. */

@@ -5,7 +5,7 @@ import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { formatDateTime } from '../lib/dates'
 import { EMAIL_PATTERN, describedBy } from '../lib/forms'
-import { Button, Card, Field } from './ui'
+import { Button, Card, Field, SectionTitle } from './ui'
 
 /**
  * Invite someone by email and get a one-time link to send them. Without props it makes an
@@ -73,9 +73,7 @@ export default function InviteForm({
 
   return (
     <Card aria-labelledby={titleId}>
-      <h2 id={titleId} className="text-h2 text-fg-strong">
-        {title ?? t('inviteForm.title')}
-      </h2>
+      <SectionTitle id={titleId}>{title ?? t('inviteForm.title')}</SectionTitle>
       <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{description ?? t('inviteForm.description')}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-2 grid max-w-md gap-1.5">

@@ -151,7 +151,7 @@ The tests always run on an in-memory SQLite database. `phpunit.xml` forces it, a
 - Frontend auth token storage is currently `localStorage` — a deliberate
   placeholder. See `frontend/src/lib/api.js` for details; this will be
   revisited before shipping.
-- Visual style: dark glass with a grunge accent and a synthwave d20 logo, in five colour themes
+- Visual style: Future Medieval (carved titles, gilded frames, table sigils, role crests) over dark glass, with a synthwave d20 logo, in five colour themes
   (picked from the Theme button, saved per browser). Tokens live in
   `frontend/src/index.css`; [DESIGN.md](./DESIGN.md) documents them.
 - Fantasia 5E is compatible with the fifth edition and is built from the
