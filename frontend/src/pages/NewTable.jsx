@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import AppShell from '../components/AppShell'
 import { Alert, Button, ButtonLink, Card, Field, Stagger, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { describedBy, focusFirstError } from '../lib/forms'
 import { useApi } from '../lib/useApi'
@@ -13,7 +14,8 @@ const FIELD_ORDER = ['table-name', 'table-description', 'table-system']
 
 /** Start a table: name it, describe it, pick its rule system. You become its game master. */
 export default function NewTable() {
-  useTitle('New Table')
+  const { t } = useLocale()
+  useTitle(t('newTable.title'))
   const { authFetch } = useAuth()
   const navigate = useNavigate()
   const systems = useApi('/systems')
@@ -31,10 +33,10 @@ export default function NewTable() {
   function validate() {
     const errors = {}
     if (!name.trim()) {
-      errors['table-name'] = 'Give the table a name.'
+      errors['table-name'] = t('newTable.nameRequired')
     }
     if (!selectedSystem) {
-      errors['table-system'] = 'Choose a rule system.'
+      errors['table-system'] = t('newTable.systemRequired')
     }
     return errors
   }
@@ -69,7 +71,7 @@ export default function NewTable() {
         setFieldErrors(next)
         focusFirstError(next, FIELD_ORDER)
       } else {
-        setFormError('The server could not create the table. Try again in a moment.')
+        setFormError(t('newTable.serverError'))
       }
     }
   }
@@ -78,12 +80,12 @@ export default function NewTable() {
     <AppShell busy={systems.status === 'loading' || isSubmitting}>
       <Stagger>
         <Card glass aria-labelledby="new-table-title" className="sm:p-4">
-          <Stamp className="-rotate-3">Session zero</Stamp>
+          <Stamp className="-rotate-3">{t('newTable.stamp')}</Stamp>
           <h1 id="new-table-title" className="text-h1 text-fg-strong">
-            New Table
+            {t('newTable.title')}
           </h1>
           <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">
-            Session zero starts here. You’ll be the game master; invite your players once the table exists.
+            {t('newTable.intro')}
           </p>
 
           <hr className="my-2 border-line-soft" />
@@ -91,14 +93,14 @@ export default function NewTable() {
           <form onSubmit={handleSubmit} noValidate className="grid max-w-xl gap-2">
             <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
 
-            <Field id="table-name" label="Table name" error={fieldErrors['table-name']}>
+            <Field id="table-name" label={t('newTable.nameLabel')} error={fieldErrors['table-name']}>
               <input
                 id="table-name"
                 name="name"
                 type="text"
                 autoComplete="off"
                 maxLength={80}
-                placeholder="The Sunken Keep…"
+                placeholder={t('newTable.namePlaceholder')}
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 className="field"
@@ -109,8 +111,8 @@ export default function NewTable() {
 
             <Field
               id="table-description"
-              label="Description (optional)"
-              hint="What players should know before session zero: tone, schedule, house rules."
+              label={t('newTable.descriptionLabel')}
+              hint={t('newTable.descriptionHint')}
               error={fieldErrors['table-description']}
             >
               <textarea
@@ -138,10 +140,10 @@ export default function NewTable() {
 
             <div className="mt-1 flex flex-wrap gap-1">
               <Button type="submit" busy={isSubmitting} disabled={systems.status !== 'ready'}>
-                {isSubmitting ? 'Creating Table…' : 'Create Table'}
+                {t(isSubmitting ? 'newTable.submitting' : 'newTable.submit')}
               </Button>
               <ButtonLink to="/" variant="secondary">
-                Cancel
+                {t('common.cancel')}
               </ButtonLink>
             </div>
           </form>
@@ -153,16 +155,17 @@ export default function NewTable() {
 
 /** The rule systems as radio cards. The system can't be changed once the table exists. */
 function SystemPicker({ systems, selected, onSelect, error }) {
+  const { t } = useLocale()
   return (
     <fieldset aria-describedby={describedBy('table-system', { hint: true, error })}>
-      <legend className="mb-0.5 text-label text-fg">Rule system</legend>
+      <legend className="mb-0.5 text-label text-fg">{t('newTable.systemLabel')}</legend>
 
-      {systems.status === 'loading' && <p className="text-body-sm text-fg-muted">Loading rule systems…</p>}
+      {systems.status === 'loading' && <p className="text-body-sm text-fg-muted">{t('newTable.systemsLoading')}</p>}
       {systems.status === 'error' && (
         <p role="alert" className="text-body-sm text-danger">
-          The rule systems didn’t load.{' '}
+          {t('newTable.systemsError')}{' '}
           <button type="button" onClick={systems.reload} className="font-semibold underline">
-            Try again
+            {t('common.tryAgainInline')}
           </button>
         </p>
       )}
@@ -196,7 +199,7 @@ function SystemPicker({ systems, selected, onSelect, error }) {
       )}
 
       <p id="table-system-hint" className="mt-0.5 text-caption text-fg-muted">
-        More systems, and your own, arrive in the next phase. The system can’t be changed once the table exists.
+        {t('newTable.systemHint')}
       </p>
       {error && (
         <p id="table-system-error" className="mt-0.5 text-body-sm text-danger">

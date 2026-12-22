@@ -44,7 +44,7 @@ class TableInvitationController extends Controller
 
         if ($existing && $table->membershipOf($existing)) {
             throw ValidationException::withMessages([
-                'email' => 'This person is already at the table.',
+                'email' => __('This person is already at the table.'),
             ]);
         }
 
@@ -64,7 +64,7 @@ class TableInvitationController extends Controller
     {
         Gate::authorize('manageMembers', $table);
 
-        abort_if($invitation->accepted_at !== null, 404, 'This invitation was already used.');
+        abort_if($invitation->accepted_at !== null, 404, __('This invitation was already used.'));
 
         $invitation->delete();
 

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { AnimatePresence } from 'motion/react'
+import { useLocale } from '../i18n/LocaleContext'
 import { Alert, Button } from './ui'
 
 /**
@@ -18,6 +19,7 @@ export default function ConfirmDialog({
   onConfirm,
   onCancel,
 }) {
+  const { t } = useLocale()
   const ref = useRef(null)
   const titleId = useId()
 
@@ -57,7 +59,7 @@ export default function ConfirmDialog({
           </div>
           <div className="mt-2 flex flex-wrap justify-end gap-1">
             <Button variant="secondary" onClick={onCancel} disabled={busy} autoFocus>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button variant="danger" busy={busy} onClick={onConfirm}>
               {busy ? busyLabel : confirmLabel}

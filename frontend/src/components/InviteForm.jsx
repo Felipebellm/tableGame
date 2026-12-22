@@ -1,11 +1,11 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { formatDateTime } from '../lib/dates'
 import { EMAIL_PATTERN, describedBy } from '../lib/forms'
 import { Button, Card, Field } from './ui'
-
 
 /**
  * Invite someone by email and get a one-time link to send them. Without props it makes an
@@ -13,12 +13,13 @@ import { Button, Card, Field } from './ui'
  */
 export default function InviteForm({
   endpoint = '/invitations',
-  title = 'Invite a Player',
-  description = 'You get a one-time link, valid for 7 days. Send it to the player yourself.',
+  title,
+  description,
   variant = 'primary',
   onCreated,
 }) {
   const { authFetch } = useAuth()
+  const { t } = useLocale()
   const titleId = useId()
   const inputId = useId()
 
@@ -35,7 +36,7 @@ export default function InviteForm({
     setCopyState('idle')
 
     if (!EMAIL_PATTERN.test(email)) {
-      setError('Enter an email address like name@example.com.')
+      setError(t('common.emailInvalid'))
       document.getElementById(inputId)?.focus()
       return
     }
@@ -51,9 +52,9 @@ export default function InviteForm({
       onCreated?.(data)
     } catch (err) {
       if (err instanceof ApiError && err.status === 422) {
-        setError(err.data?.errors?.email?.[0] ?? 'Enter an email address like name@example.com.')
+        setError(err.data?.errors?.email?.[0] ?? t('common.emailInvalid'))
       } else {
-        setError('The server could not create the link. Try again in a moment.')
+        setError(t('inviteForm.serverError'))
       }
       document.getElementById(inputId)?.focus()
     } finally {
@@ -73,12 +74,12 @@ export default function InviteForm({
   return (
     <Card aria-labelledby={titleId}>
       <h2 id={titleId} className="text-h2 text-fg-strong">
-        {title}
+        {title ?? t('inviteForm.title')}
       </h2>
-      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{description}</p>
+      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{description ?? t('inviteForm.description')}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-2 grid max-w-md gap-1.5">
-        <Field id={inputId} label="Player’s email" error={error}>
+        <Field id={inputId} label={t('inviteForm.emailLabel')} error={error}>
             <input
               id={inputId}
               name="invite-email"
@@ -87,7 +88,7 @@ export default function InviteForm({
               autoComplete="off"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder="player@example.com…"
+              placeholder={t('inviteForm.emailPlaceholder')}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className="field"
@@ -96,7 +97,7 @@ export default function InviteForm({
             />
         </Field>
         <Button type="submit" variant={variant} busy={isSubmitting} className="justify-self-start">
-          {isSubmitting ? 'Creating…' : 'Create Link'}
+          {t(isSubmitting ? 'inviteForm.submitting' : 'inviteForm.submit')}
         </Button>
       </form>
 
@@ -111,21 +112,19 @@ export default function InviteForm({
             className="mt-2 rounded-md border border-line-soft bg-sunken p-1.5"
           >
             <p className="text-body-sm text-fg">
-              Link for <span className="font-semibold wrap-break-word">{result.email}</span>
+              {t('inviteForm.linkFor', { email: <span className="font-semibold wrap-break-word">{result.email}</span> })}
             </p>
             <p className="text-caption text-fg-muted tabular-nums">
-              Valid until {formatDateTime(result.expires_at)}
+              {t('inviteForm.validUntil', { date: formatDateTime(result.expires_at) })}
             </p>
             {result.has_account !== undefined && (
               <p className="text-caption text-fg-muted">
-                {result.has_account
-                  ? 'They already have an account: the link asks them to sign in, then seats them.'
-                  : 'They don’t have an account yet: the link creates one and seats them.'}
+                {t(result.has_account ? 'inviteForm.hasAccount' : 'inviteForm.noAccount')}
               </p>
             )}
             <div className="mt-1 flex flex-col gap-1 sm:flex-row">
               <label htmlFor={`${inputId}-link`} className="sr-only">
-                Invitation link
+                {t('inviteForm.linkLabel')}
               </label>
               <input
                 id={`${inputId}-link`}
@@ -143,14 +142,14 @@ export default function InviteForm({
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.12 }}
                   >
-                    {copyState === 'copied' ? 'Copied' : 'Copy Link'}
+                    {t(copyState === 'copied' ? 'inviteForm.copied' : 'inviteForm.copy')}
                   </motion.span>
                 </AnimatePresence>
               </Button>
             </div>
             <p aria-live="polite" className="mt-0.5 text-caption text-fg-muted">
-              {copyState === 'copied' && 'Link copied to the clipboard.'}
-              {copyState === 'failed' && 'Copy was blocked. Select the link above and copy it by hand.'}
+              {copyState === 'copied' && t('inviteForm.copiedStatus')}
+              {copyState === 'failed' && t('inviteForm.copyFailed')}
             </p>
           </motion.div>
         )}

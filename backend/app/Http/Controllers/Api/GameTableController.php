@@ -35,15 +35,15 @@ class GameTableController extends Controller
             'description' => ['nullable', 'string', 'max:2000'],
             'rule_system_id' => ['required', 'integer'],
         ], [
-            'name.required' => 'Give the table a name.',
-            'rule_system_id.required' => 'Choose a rule system.',
+            'name.required' => __('Give the table a name.'),
+            'rule_system_id.required' => __('Choose a rule system.'),
         ]);
 
         $system = RuleSystem::query()->usableBy($request->user())->find($data['rule_system_id']);
 
         if (! $system) {
             throw ValidationException::withMessages([
-                'rule_system_id' => 'Choose one of the listed rule systems.',
+                'rule_system_id' => __('Choose one of the listed rule systems.'),
             ]);
         }
 
@@ -73,7 +73,7 @@ class GameTableController extends Controller
             'name' => ['sometimes', 'required', 'string', 'max:80'],
             'description' => ['sometimes', 'nullable', 'string', 'max:2000'],
         ], [
-            'name.required' => 'Give the table a name.',
+            'name.required' => __('Give the table a name.'),
         ]);
 
         if (array_key_exists('name', $data)) {

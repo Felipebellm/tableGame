@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { Alert, Button, ButtonLink, Card, Field, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
 import { ApiError, apiFetch } from '../lib/api'
 import { describedBy, focusFirstError } from '../lib/forms'
 import { useTitle } from '../lib/useTitle'
@@ -16,7 +17,8 @@ const FIELD_ORDER = ['name', 'password', 'passwordConfirmation']
  * with that email and then join.
  */
 export default function AcceptInvite() {
-  useTitle('Your Invitation')
+  const { t } = useLocale()
+  useTitle(t('accept.title'))
   const { token } = useParams()
   const { user, isAuthenticated, isLoading, logout } = useAuth()
 
@@ -73,7 +75,7 @@ export default function AcceptInvite() {
     <AuthLayout busy={waiting || creating}>
       {waiting && (
         <Card glass role="status" className="text-center text-fg-muted sm:p-4">
-          <p className="text-body-sm">Checking your invitation…</p>
+          <p className="text-body-sm">{t('accept.checking')}</p>
         </Card>
       )}
 
@@ -89,22 +91,23 @@ export default function AcceptInvite() {
 }
 
 function InvitationProblem({ status }) {
+  const { t } = useLocale()
   return (
     <Card glass aria-labelledby="invite-problem" className="sm:p-4">
       <h1 id="invite-problem" className="text-h2 text-fg-strong">
-        {status === 'invalid' ? 'This Invitation Can’t Be Used' : 'Invitation Didn’t Load'}
+        {t(status === 'invalid' ? 'accept.invalidTitle' : 'accept.errorTitle')}
       </h1>
       <p className="mt-1 text-body text-fg">
-        {status === 'invalid'
-          ? 'It is invalid, already used, cancelled, or past its 7 days.'
-          : 'The server did not answer. Reload the page to try again.'}
+        {t(status === 'invalid' ? 'accept.invalidBody' : 'accept.errorBody')}
       </p>
       <p className="mt-1 text-body-sm text-fg-muted">
-        Ask whoever invited you for a new link, or{' '}
-        <Link to="/login" className="font-semibold text-link underline hover:text-fg-strong">
-          sign in
-        </Link>{' '}
-        if you already have an account.
+        {t('accept.askNew', {
+          signIn: (
+            <Link to="/login" className="font-semibold text-link underline hover:text-fg-strong">
+              {t('accept.signInLink')}
+            </Link>
+          ),
+        })}
       </p>
     </Card>
   )
@@ -112,16 +115,17 @@ function InvitationProblem({ status }) {
 
 /** "Mira invited you to The Sunken Keep (Fantasia 5E)." */
 function TableLine({ table }) {
-  return (
-    <>
-      {table.master ? <bdi>{table.master}</bdi> : 'The game master'} invited you to{' '}
-      <span className="font-semibold text-fg-strong wrap-break-word">{table.name}</span>, played with {table.system}.
-    </>
-  )
+  const { t } = useLocale()
+  return t('accept.tableLine', {
+    master: table.master ? <bdi>{table.master}</bdi> : t('accept.someMaster'),
+    table: <span className="font-semibold text-fg-strong wrap-break-word">{table.name}</span>,
+    system: table.system,
+  })
 }
 
 function CreateAccount({ token, invitation, onCreating }) {
   const { acceptInvitation } = useAuth()
+  const { t } = useLocale()
   const navigate = useNavigate()
 
   const [name, setName] = useState('')
@@ -134,13 +138,13 @@ function CreateAccount({ token, invitation, onCreating }) {
   function validate() {
     const errors = {}
     if (!name.trim()) {
-      errors.name = 'Enter the name other players will see.'
+      errors.name = t('accept.nameRequired')
     }
     if (password.length < 8) {
-      errors.password = 'Use at least 8 characters.'
+      errors.password = t('common.passwordMin')
     }
     if (password !== passwordConfirmation) {
-      errors.passwordConfirmation = 'The passwords don’t match. Type the same password twice.'
+      errors.passwordConfirmation = t('common.passwordMismatch')
     }
     return errors
   }
@@ -175,16 +179,16 @@ function CreateAccount({ token, invitation, onCreating }) {
       } else if (error instanceof ApiError && (error.status === 404 || error.status === 409)) {
         setFormError(error.message)
       } else {
-        setFormError('The server could not create your account. Try again in a moment.')
+        setFormError(t('accept.createError'))
       }
     }
   }
 
   return (
     <Card glass aria-labelledby="invite-title" className="sm:p-4">
-      <Stamp className="rotate-[4deg]">By invitation</Stamp>
+      <Stamp className="rotate-[4deg]">{t('accept.stamp')}</Stamp>
       <h1 id="invite-title" className="text-h1 text-fg-strong">
-        Join the Table
+        {t('accept.createTitle')}
       </h1>
       <p className="mt-0.5 text-body-sm text-fg-muted">
         {invitation.table && (
@@ -192,7 +196,7 @@ function CreateAccount({ token, invitation, onCreating }) {
             <TableLine table={invitation.table} />{' '}
           </>
         )}
-        Choose the name other players will see and a password.
+        {t('accept.createIntro')}
       </p>
 
       <hr className="my-2 border-line-soft" />
@@ -200,7 +204,7 @@ function CreateAccount({ token, invitation, onCreating }) {
       <form onSubmit={handleSubmit} noValidate className="grid gap-2">
         <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
 
-        <Field id="invited-email" label="Invited email">
+        <Field id="invited-email" label={t('accept.invitedEmail')}>
           <input
             id="invited-email"
             name="email"
@@ -212,13 +216,13 @@ function CreateAccount({ token, invitation, onCreating }) {
           />
         </Field>
 
-        <Field id="name" label="Name" error={fieldErrors.name}>
+        <Field id="name" label={t('accept.nameLabel')} error={fieldErrors.name}>
           <input
             id="name"
             name="name"
             type="text"
             autoComplete="name"
-            placeholder="Mira Stonehand…"
+            placeholder={t('accept.namePlaceholder')}
             value={name}
             onChange={(event) => setName(event.target.value)}
             className="field"
@@ -227,7 +231,7 @@ function CreateAccount({ token, invitation, onCreating }) {
           />
         </Field>
 
-        <Field id="password" label="Password" hint="At least 8 characters." error={fieldErrors.password}>
+        <Field id="password" label={t('accept.passwordLabel')} hint={t('common.passwordHint')} error={fieldErrors.password}>
           <input
             id="password"
             name="password"
@@ -241,7 +245,7 @@ function CreateAccount({ token, invitation, onCreating }) {
           />
         </Field>
 
-        <Field id="passwordConfirmation" label="Confirm password" error={fieldErrors.passwordConfirmation}>
+        <Field id="passwordConfirmation" label={t('accept.confirmLabel')} error={fieldErrors.passwordConfirmation}>
           <input
             id="passwordConfirmation"
             name="password_confirmation"
@@ -258,7 +262,7 @@ function CreateAccount({ token, invitation, onCreating }) {
         </Field>
 
         <Button type="submit" busy={isSubmitting} className="mt-1 w-full">
-          {isSubmitting ? 'Creating Account…' : invitation.table ? 'Create Account and Join' : 'Create Account'}
+          {t(isSubmitting ? 'accept.creating' : invitation.table ? 'accept.createAndJoin' : 'accept.create')}
         </Button>
       </form>
     </Card>
@@ -267,6 +271,7 @@ function CreateAccount({ token, invitation, onCreating }) {
 
 function JoinTable({ token, invitation }) {
   const { authFetch } = useAuth()
+  const { t } = useLocale()
   const navigate = useNavigate()
   const [isJoining, setIsJoining] = useState(false)
   const [error, setError] = useState('')
@@ -282,16 +287,16 @@ function JoinTable({ token, invitation }) {
       setError(
         err instanceof ApiError && err.status < 500
           ? err.message
-          : 'The server could not seat you. Try again in a moment.',
+          : t('accept.joinError'),
       )
     }
   }
 
   return (
     <Card glass aria-labelledby="join-title" className="sm:p-4">
-      <Stamp className="rotate-[4deg]">By invitation</Stamp>
+      <Stamp className="rotate-[4deg]">{t('accept.stamp')}</Stamp>
       <h1 id="join-title" className="text-h1 text-fg-strong wrap-break-word">
-        Join {invitation.table.name}
+        {t('accept.joinTitle', { table: invitation.table.name })}
       </h1>
       <p className="mt-1 text-body text-fg">
         <TableLine table={invitation.table} />
@@ -300,54 +305,55 @@ function JoinTable({ token, invitation }) {
         <AnimatePresence>{error && <Alert key="join-error">{error}</Alert>}</AnimatePresence>
       </div>
       <Button onClick={handleJoin} busy={isJoining} className="mt-1 w-full">
-        {isJoining ? 'Joining…' : 'Join Table'}
+        {t(isJoining ? 'accept.joining' : 'accept.join')}
       </Button>
     </Card>
   )
 }
 
 function SignInToJoin({ token, invitation }) {
+  const { t } = useLocale()
   const next = `/invite/${token}`
   const params = new URLSearchParams({ next, email: invitation.email })
 
   return (
     <Card glass aria-labelledby="signin-title" className="sm:p-4">
-      <Stamp className="rotate-[4deg]">By invitation</Stamp>
+      <Stamp className="rotate-[4deg]">{t('accept.stamp')}</Stamp>
       <h1 id="signin-title" className="text-h1 text-fg-strong wrap-break-word">
-        Join {invitation.table.name}
+        {t('accept.joinTitle', { table: invitation.table.name })}
       </h1>
       <p className="mt-1 text-body text-fg">
         <TableLine table={invitation.table} />
       </p>
       <p className="mt-1 text-body-sm text-fg-muted">
-        You already have an account. Sign in as <span className="font-semibold wrap-break-word">{invitation.email}</span>{' '}
-        and you’ll come straight back here to join.
+        {t('accept.signInBody', { email: <span className="font-semibold wrap-break-word">{invitation.email}</span> })}
       </p>
       <ButtonLink to={`/login?${params}`} className="mt-2 w-full">
-        Sign In to Join
+        {t('accept.signInButton')}
       </ButtonLink>
     </Card>
   )
 }
 
 function AlreadyHasAccount({ invitation }) {
+  const { t } = useLocale()
   return (
     <Card glass aria-labelledby="has-account-title" className="sm:p-4">
       <h1 id="has-account-title" className="text-h2 text-fg-strong">
-        You Already Have an Account
+        {t('accept.hasAccountTitle')}
       </h1>
       <p className="mt-1 text-body text-fg">
-        <span className="font-semibold wrap-break-word">{invitation.email}</span> can already sign in. This invitation
-        isn’t needed.
+        {t('accept.hasAccountBody', { email: <span className="font-semibold wrap-break-word">{invitation.email}</span> })}
       </p>
       <ButtonLink to={`/login?${new URLSearchParams({ email: invitation.email })}`} className="mt-2 w-full">
-        Sign In
+        {t('accept.signIn')}
       </ButtonLink>
     </Card>
   )
 }
 
 function WrongAccount({ invitation, user, onSignOut }) {
+  const { t } = useLocale()
   const [isSigningOut, setIsSigningOut] = useState(false)
 
   async function handleSignOut() {
@@ -358,21 +364,23 @@ function WrongAccount({ invitation, user, onSignOut }) {
   return (
     <Card glass aria-labelledby="wrong-account-title" className="sm:p-4">
       <h1 id="wrong-account-title" className="text-h2 text-fg-strong">
-        This Invitation Is for Someone Else
+        {t('accept.wrongTitle')}
       </h1>
       <p className="mt-1 text-body text-fg">
-        It was sent to <span className="font-semibold wrap-break-word">{invitation.email}</span>, but you’re signed in as{' '}
-        <span className="font-semibold wrap-break-word">{user.email}</span>.
+        {t('accept.wrongBody', {
+          invited: <span className="font-semibold wrap-break-word">{invitation.email}</span>,
+          current: <span className="font-semibold wrap-break-word">{user.email}</span>,
+        })}
       </p>
       <p className="mt-1 text-body-sm text-fg-muted">
-        Sign out to use it as {invitation.email}, or forward the link to the right person.
+        {t('accept.wrongHint', { email: invitation.email })}
       </p>
       <div className="mt-2 flex flex-wrap gap-1">
         <Button onClick={handleSignOut} busy={isSigningOut}>
-          {isSigningOut ? 'Signing Out…' : 'Sign Out'}
+          {t(isSigningOut ? 'accept.signingOut' : 'accept.signOut')}
         </Button>
         <ButtonLink to="/" variant="secondary">
-          Go to Your Tables
+          {t('accept.goHome')}
         </ButtonLink>
       </div>
     </Card>

@@ -34,6 +34,8 @@ export class ApiError extends Error {
 export async function apiFetch(path, { token, ...options } = {}) {
   const headers = {
     Accept: 'application/json',
+    // The interface language (set on <html lang> by LocaleProvider), so messages come back in it.
+    'Accept-Language': document.documentElement.lang || 'en',
     ...(options.body ? { 'Content-Type': 'application/json' } : {}),
     ...options.headers,
   }

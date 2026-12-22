@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { useLocale } from '../i18n/LocaleContext'
 import { useTheme } from '../theme/ThemeContext'
 
 const SLIDE = { type: 'spring', stiffness: 500, damping: 38 }
@@ -26,6 +27,7 @@ function Swatch({ themeId, className = '' }) {
  */
 export default function ThemeSwitcher() {
   const { theme, setTheme, themes } = useTheme()
+  const { t } = useLocale()
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const buttonRef = useRef(null)
@@ -74,7 +76,7 @@ export default function ThemeSwitcher() {
         className="inline-flex min-h-5.5 items-center gap-1 rounded-md border border-line bg-transparent px-1.5 text-body-sm font-semibold text-fg transition-colors duration-150 hover:bg-raised hover:text-fg-strong"
       >
         <Swatch themeId={theme} className="size-2.5" />
-        Theme
+        {t('theme.button')}
         <span className="sr-only">: {current?.name}</span>
       </button>
 
@@ -90,7 +92,7 @@ export default function ThemeSwitcher() {
             className="card popover absolute top-full right-0 z-20 mt-1 w-38 max-w-[calc(100vw-2rem)] overscroll-contain p-1"
           >
             <fieldset>
-              <legend className="mb-1 px-1 text-label text-fg-muted">Choose a theme</legend>
+              <legend className="mb-1 px-1 text-label text-fg-muted">{t('theme.legend')}</legend>
               <div className="grid gap-0.5">
                 {themes.map((item) => {
                   const selected = item.id === theme
@@ -117,7 +119,7 @@ export default function ThemeSwitcher() {
                       <Swatch themeId={item.id} className="relative size-4" />
                       <span className="relative min-w-0">
                         <span className="block text-body-sm font-semibold text-fg">{item.name}</span>
-                        <span className="block text-caption text-fg-muted">{item.mood}</span>
+                        <span className="block text-caption text-fg-muted">{t(`theme.mood.${item.id}`)}</span>
                       </span>
                     </label>
                   )

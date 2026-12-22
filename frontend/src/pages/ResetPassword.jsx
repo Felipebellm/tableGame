@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { Alert, Button, Card, Field, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
 import { ApiError, apiFetch } from '../lib/api'
 import { describedBy, focusFirstError } from '../lib/forms'
 import { useTitle } from '../lib/useTitle'
@@ -15,7 +16,8 @@ const FIELD_ORDER = ['password', 'passwordConfirmation']
  * Success signs the account out everywhere and sends you to sign in.
  */
 export default function ResetPassword() {
-  useTitle('New Password')
+  const { t } = useLocale()
+  useTitle(t('reset.title'))
   const { token } = useParams()
   const [params] = useSearchParams()
   const email = params.get('email') ?? ''
@@ -31,10 +33,10 @@ export default function ResetPassword() {
   function validate() {
     const errors = {}
     if (password.length < 8) {
-      errors.password = 'Use at least 8 characters.'
+      errors.password = t('common.passwordMin')
     }
     if (password !== passwordConfirmation) {
-      errors.passwordConfirmation = 'The passwords don’t match. Type the same password twice.'
+      errors.passwordConfirmation = t('common.passwordMismatch')
     }
     return errors
   }
@@ -72,9 +74,9 @@ export default function ResetPassword() {
           setFormError(server.token?.[0] ?? server.email?.[0] ?? error.message)
         }
       } else if (error instanceof ApiError && error.status === 429) {
-        setFormError('Too many tries. Wait a minute, then try again.')
+        setFormError(t('reset.tooMany'))
       } else {
-        setFormError('The server could not change your password. Try again in a moment.')
+        setFormError(t('reset.serverError'))
       }
     }
   }
@@ -84,14 +86,14 @@ export default function ResetPassword() {
       <AuthLayout>
         <Card glass aria-labelledby="reset-problem" className="sm:p-4">
           <h1 id="reset-problem" className="text-h2 text-fg-strong">
-            This Reset Link Is Incomplete
+            {t('reset.incompleteTitle')}
           </h1>
           <p className="mt-1 text-body text-fg">
-            Part of the link is missing. Copy the whole link again, or ask for a new one.
+            {t('reset.incompleteBody')}
           </p>
           <p className="mt-1 text-body-sm text-fg-muted">
             <Link to="/login" className="font-semibold text-link underline hover:text-fg-strong">
-              Back to sign in
+              {t('reset.backToSignIn')}
             </Link>
           </p>
         </Card>
@@ -102,12 +104,12 @@ export default function ResetPassword() {
   return (
     <AuthLayout busy={isSubmitting}>
       <Card glass aria-labelledby="reset-title" className="sm:p-4">
-        <Stamp className="-rotate-[5deg]">Fresh start</Stamp>
+        <Stamp className="-rotate-[5deg]">{t('reset.stamp')}</Stamp>
         <h1 id="reset-title" className="text-h1 text-fg-strong">
-          New Password
+          {t('reset.title')}
         </h1>
         <p className="mt-0.5 text-body-sm text-fg-muted">
-          Choose a new password. This signs you out everywhere, for a fresh start.
+          {t('reset.intro')}
         </p>
 
         <hr className="my-2 border-line-soft" />
@@ -115,7 +117,7 @@ export default function ResetPassword() {
         <form onSubmit={handleSubmit} noValidate className="grid gap-2">
           <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
 
-          <Field id="reset-email" label="Email">
+          <Field id="reset-email" label={t('reset.emailLabel')}>
             <input
               id="reset-email"
               name="email"
@@ -127,7 +129,7 @@ export default function ResetPassword() {
             />
           </Field>
 
-          <Field id="password" label="New password" hint="At least 8 characters." error={fieldErrors.password}>
+          <Field id="password" label={t('reset.passwordLabel')} hint={t('common.passwordHint')} error={fieldErrors.password}>
             <input
               id="password"
               name="password"
@@ -141,7 +143,7 @@ export default function ResetPassword() {
             />
           </Field>
 
-          <Field id="passwordConfirmation" label="Confirm new password" error={fieldErrors.passwordConfirmation}>
+          <Field id="passwordConfirmation" label={t('reset.confirmLabel')} error={fieldErrors.passwordConfirmation}>
             <input
               id="passwordConfirmation"
               name="password_confirmation"
@@ -156,7 +158,7 @@ export default function ResetPassword() {
           </Field>
 
           <Button type="submit" busy={isSubmitting} className="mt-1 w-full">
-            {isSubmitting ? 'Saving Password…' : 'Save New Password'}
+            {t(isSubmitting ? 'reset.submitting' : 'reset.submit')}
           </Button>
         </form>
       </Card>

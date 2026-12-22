@@ -1,5 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
+import LangToggle from './LangToggle'
 import ThemeSwitcher from './ThemeSwitcher'
 import { Avatar, Brand, Button, Page } from './ui'
 
@@ -10,6 +12,7 @@ import { Avatar, Brand, Button, Page } from './ui'
 export default function AppShell({ busy = false, children }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const { t } = useLocale()
 
   async function handleLogout() {
     await logout()
@@ -22,7 +25,7 @@ export default function AppShell({ busy = false, children }) {
         href="#main"
         className="sr-only rounded-md bg-accent px-2 py-1 font-semibold text-on-accent focus:not-sr-only focus:absolute focus:top-1 focus:left-1 focus:z-30"
       >
-        Skip to Content
+        {t('shell.skip')}
       </a>
 
       {/* Glass bar, not sticky: it never slides over the glass hero card (one glass layer at a time). */}
@@ -33,6 +36,7 @@ export default function AppShell({ busy = false, children }) {
           </Link>
 
           <div className="flex items-center gap-1.5">
+            <LangToggle />
             <ThemeSwitcher />
             <div className="flex min-w-0 items-center gap-1">
               <Avatar name={user?.name} />
@@ -41,7 +45,7 @@ export default function AppShell({ busy = false, children }) {
               </span>
             </div>
             <Button variant="secondary" size="sm" onClick={handleLogout}>
-              Log Out
+              {t('shell.logout')}
             </Button>
           </div>
         </div>

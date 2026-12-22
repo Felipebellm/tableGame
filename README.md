@@ -129,11 +129,22 @@ Setting the new password signs that account out everywhere.
 docker exec tablegame_app php artisan password:reset-link them@example.com
 ```
 
+## Languages
+
+The interface speaks English and Brazilian Portuguese. The `EN | PT-BR` toggle in the header switches it and remembers the choice. On a first visit the browser decides: Portuguese of any region gets PT-BR, everything else EN.
+
+- **Frontend copy:** `frontend/src/i18n/messages/en.json` and `pt-BR.json`, with the same keys in both.
+- **Server messages:** the frontend sends `Accept-Language`, and Laravel answers in that language. Its Portuguese lives in `backend/lang/pt_BR.json` (the app's own messages) and `backend/lang/pt_BR/validation.php` (the validation rules the API uses).
+
+See DESIGN.md, “Language toggle”, for the rules.
+
 ## Tests
 
 ```sh
 docker compose exec app php artisan test
 ```
+
+The tests always run on an in-memory SQLite database. `phpunit.xml` forces it, and `tests/TestCase.php` refuses to start on anything else, because `RefreshDatabase` drops every table.
 
 ## Notes
 

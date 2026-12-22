@@ -39,7 +39,7 @@ class GameTablePolicy
         return match ($table->roleOf($user)) {
             TableMember::MASTER => Response::allow(),
             null => Response::denyAsNotFound(),
-            default => Response::deny('Only the game master can do this.'),
+            default => Response::deny(__('Only the game master can do this.')),
         };
     }
 }

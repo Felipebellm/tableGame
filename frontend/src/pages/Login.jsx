@@ -4,6 +4,7 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { Alert, Button, Card, Field, Stamp } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { EMAIL_PATTERN, describedBy, focusFirstError, safeNextPath } from '../lib/forms'
 import { useTitle } from '../lib/useTitle'
@@ -11,7 +12,8 @@ import { useTitle } from '../lib/useTitle'
 const FIELD_ORDER = ['email', 'password']
 
 export default function Login() {
-  useTitle('Sign In')
+  const { t } = useLocale()
+  useTitle(t('login.title'))
   const { login, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -32,12 +34,12 @@ export default function Login() {
   function validate() {
     const errors = {}
     if (!email.trim()) {
-      errors.email = 'Enter your email address.'
+      errors.email = t('login.emailRequired')
     } else if (!EMAIL_PATTERN.test(email)) {
-      errors.email = 'Enter an email address like name@example.com.'
+      errors.email = t('common.emailInvalid')
     }
     if (!password) {
-      errors.password = 'Enter your password.'
+      errors.password = t('login.passwordRequired')
     }
     return errors
   }
@@ -59,9 +61,9 @@ export default function Login() {
       navigate(next, { replace: true })
     } catch (error) {
       if (error instanceof ApiError && error.status === 422) {
-        setFormError('That email and password don’t match. Check both and try again.')
+        setFormError(t('login.wrongCredentials'))
       } else {
-        setFormError('The server could not sign you in. Try again in a moment.')
+        setFormError(t('login.serverError'))
       }
     } finally {
       setIsSubmitting(false)
@@ -71,12 +73,12 @@ export default function Login() {
   return (
     <AuthLayout busy={isSubmitting}>
       <Card glass aria-labelledby="login-title" className="sm:p-4">
-        <Stamp className="-rotate-6">Invite only</Stamp>
+        <Stamp className="-rotate-6">{t('login.stamp')}</Stamp>
         <h1 id="login-title" className="text-h1 text-fg-strong">
-          Sign In
+          {t('login.title')}
         </h1>
         <p className="mt-0.5 text-body-sm text-fg-muted">
-          Accounts are by invitation. Use the email address your invitation was sent to.
+          {t('login.intro')}
         </p>
 
         <hr className="my-2 border-line-soft" />
@@ -84,12 +86,12 @@ export default function Login() {
         <form onSubmit={handleSubmit} noValidate className="grid gap-2">
           {passwordWasReset && !formError && (
             <p role="status" className="rounded-md border border-success/60 bg-success/10 px-1.5 py-1 text-body-sm text-fg">
-              Password changed. Sign in with your new password.
+              {t('login.resetDone')}
             </p>
           )}
           <AnimatePresence>{formError && <Alert key="form-error">{formError}</Alert>}</AnimatePresence>
 
-          <Field id="email" label="Email address" error={fieldErrors.email}>
+          <Field id="email" label={t('login.emailLabel')} error={fieldErrors.email}>
             <input
               id="email"
               name="email"
@@ -98,7 +100,7 @@ export default function Login() {
               autoComplete="email"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder="you@example.com…"
+              placeholder={t('login.emailPlaceholder')}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className="field"
@@ -107,7 +109,7 @@ export default function Login() {
             />
           </Field>
 
-          <Field id="password" label="Password" error={fieldErrors.password}>
+          <Field id="password" label={t('login.passwordLabel')} error={fieldErrors.password}>
             <input
               id="password"
               name="password"
@@ -122,17 +124,17 @@ export default function Login() {
           </Field>
 
           <Button type="submit" busy={isSubmitting} className="mt-1 w-full">
-            {isSubmitting ? 'Signing In…' : 'Sign In'}
+            {t(isSubmitting ? 'login.submitting' : 'login.submit')}
           </Button>
         </form>
 
         <p className="mt-2 text-caption text-fg-muted">
-          Forgot your password? Ask the person who invited you for a reset link.
+          {t('login.forgot')}
         </p>
 
         {import.meta.env.DEV && (
           <p className="mt-2 text-caption text-fg-muted">
-            Local dev seed: <span className="font-mono">test@example.com</span> /{' '}
+            {t('login.devSeed')} <span className="font-mono">test@example.com</span> /{' '}
             <span className="font-mono">password</span>
           </p>
         )}

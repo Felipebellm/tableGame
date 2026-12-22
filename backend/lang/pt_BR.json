@@ -1,0 +1,18 @@
+{
+    "An account with this email already exists. Sign in instead.": "Já existe uma conta com este e-mail. Entre com ela.",
+    "Choose a rule system.": "Escolha um sistema de regras.",
+    "Choose one of the listed rule systems.": "Escolha um dos sistemas de regras da lista.",
+    "Fantasy rules compatible with the fifth edition, built from the System Reference Document 5.2.1.": "Regras de fantasia compatíveis com a quinta edição, feitas a partir do System Reference Document 5.2.1.",
+    "Give the table a name.": "Dê um nome à mesa.",
+    "Only the game master can do this.": "Só o mestre da mesa pode fazer isso.",
+    "The game master can’t leave the table. Delete the table instead.": "O mestre não pode sair da mesa. Se quiser, exclua a mesa.",
+    "The provided credentials are incorrect.": "E-mail ou senha incorretos.",
+    "This invitation is for :email. Sign in with that account to join.": "Este convite é para :email. Entre com essa conta para participar.",
+    "This invitation is invalid or has expired.": "Este convite é inválido ou expirou.",
+    "This invitation was already used.": "Este convite já foi usado.",
+    "This person already has an account.": "Essa pessoa já tem uma conta.",
+    "This person is already at the table.": "Essa pessoa já está na mesa.",
+    "This person is not at the table.": "Essa pessoa não está na mesa.",
+    "This reset link is invalid, already used, or expired. Ask for a new one.": "Este link de redefinição é inválido, já foi usado ou expirou. Peça um novo.",
+    "You already have an account. Sign in to join the table.": "Você já tem uma conta. Entre para participar da mesa."
+}

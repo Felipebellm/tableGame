@@ -31,7 +31,7 @@ class PasswordResetController extends Controller
 
         if ($status !== Password::PASSWORD_RESET) {
             throw ValidationException::withMessages([
-                'token' => 'This reset link is invalid, already used, or expired. Ask for a new one.',
+                'token' => __('This reset link is invalid, already used, or expired. Ask for a new one.'),
             ]);
         }
 

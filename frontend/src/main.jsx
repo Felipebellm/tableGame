@@ -7,19 +7,22 @@ import '@fontsource/audiowide/400.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import ThemeProvider from './theme/ThemeProvider.jsx'
+import LocaleProvider from './i18n/LocaleProvider.jsx'
 import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* reducedMotion="user": movement snaps into place when the OS asks for less motion. */}
     <MotionConfig reducedMotion="user">
-      <ThemeProvider>
-        <BrowserRouter>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </BrowserRouter>
-      </ThemeProvider>
+      <LocaleProvider>
+        <ThemeProvider>
+          <BrowserRouter>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </BrowserRouter>
+        </ThemeProvider>
+      </LocaleProvider>
     </MotionConfig>
   </StrictMode>,
 )

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Link } from 'react-router-dom'
+import { useLocale } from '../i18n/LocaleContext'
 import Logo from './Logo'
 import { EASE, buttonClasses, cardVariants } from './styles'
 
@@ -158,6 +159,7 @@ export function Avatar({ name, className = '' }) {
 
 /** Someone's role at a table. The game master's badge carries the accent edge. */
 export function RoleBadge({ role }) {
+  const { t } = useLocale()
   const master = role === 'master'
   return (
     <span
@@ -165,7 +167,7 @@ export function RoleBadge({ role }) {
         master ? 'border-accent text-fg-strong' : 'border-line text-fg-muted'
       }`}
     >
-      {master ? 'Game master' : 'Player'}
+      {t(master ? 'roles.master' : 'roles.player')}
     </span>
   )
 }

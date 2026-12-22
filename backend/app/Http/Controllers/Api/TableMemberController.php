@@ -19,10 +19,10 @@ class TableMemberController extends Controller
         Gate::authorize('view', $table);
 
         $member = $table->membershipOf($user);
-        abort_if(! $member, 404, 'This person is not at the table.');
+        abort_if(! $member, 404, __('This person is not at the table.'));
 
         if ($member->isMaster()) {
-            abort(422, 'The game master can’t leave the table. Delete the table instead.');
+            abort(422, __('The game master can’t leave the table. Delete the table instead.'));
         }
 
         if (! $request->user()->is($user)) {

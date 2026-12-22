@@ -161,6 +161,18 @@ components:
     textColor: "{colors.fg}"
     rounded: "{rounded.lg}"
     padding: 24px
+  lang-toggle:
+    textColor: "{colors.fg-muted}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.md}"
+    padding: 4px
+    height: 44px
+  lang-toggle-selected:
+    backgroundColor: "{colors.contrast}"
+    textColor: "{colors.on-contrast}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.sm}"
+    padding: 0 8px
   role-badge:
     textColor: "{colors.fg-muted}"
     typography: "{typography.caption}"
@@ -369,6 +381,16 @@ Lists of things (tables, people, invitations) are solid: a table on Your Tables 
 
 `ThemeSwitcher`: a disclosure button (`aria-expanded`) opening a solid menu of native radios. Arrow keys preview themes live; Escape returns focus to the button; Tab-out or a click outside closes it. Swatches read each theme's real variables by setting `data-theme` on the swatch itself. The choice is saved in `localStorage` under `tablegame.theme`, applied before first paint, synced across tabs, and copied into `<meta name="theme-color">`. A saved id that no longer exists falls back to Smoked Quartz.
 
+### Language toggle
+
+`LangToggle`, the same switch as the portfolio: `EN | PT-BR` as two toggle buttons (`aria-pressed`) in a group named “Language” / “Idioma”, beside the theme picker on every screen. The current language sits on one `contrast` highlight that slides between the buttons (`layoutId`). Each label carries its own `lang` and its full name as a `title`.
+
+- **First visit:** the browser’s language decides. Portuguese of any region gets PT-BR, everything else EN. A choice made with the toggle is saved in `localStorage` under `tablegame.locale`, always wins, and syncs across tabs.
+- **Before first paint:** the boot script in `index.html` sets `<html lang>`, so the very first request already asks for the right language.
+- **Everything follows `<html lang>`:** screen readers, hyphenation, dates (`Intl.DateTimeFormat`) and the `Accept-Language` header. Laravel answers in the same language: its own messages and validation in `backend/lang/pt_BR`, and the predefined rule system’s description. Data the API returns is refetched when the language changes.
+- **Copy:** lives in `frontend/src/i18n/messages/en.json` and `pt-BR.json`, with the same keys in both. Use `t('key', { name })` from `useLocale()`, never a literal string in a component. Plurals are objects with `one` / `other` (and `zero` when it reads better). A placeholder can be JSX, such as a `<bdi>` name or a `<Link>`. English buttons and headings use Title Case. Portuguese uses sentence case (“Criar mesa”, “Suas mesas”). Poster titles are capitals in both through CSS.
+- **Never translated:** the wordmark, the theme names, the rule system’s name and its licence attribution.
+
 ### Motion (motion.dev)
 
 The app is wrapped in `<MotionConfig reducedMotion="user">`: with the OS setting “reduce motion”, movement snaps into place.
@@ -397,4 +419,5 @@ Only `transform` and `opacity` animate. The backdrop is static.
 - Don't animate layout properties, `box-shadow` or the blur; animate `transform` and `opacity`.
 - Don't add autoplaying loops. The die rolls only while work is in progress.
 - Do keep text selectable, and keep the brand name in `translate="no"`.
+- Do put every new string in both message files. Don't write interface copy as a literal in a component, and don't send the server text it would have to translate without a key in `backend/lang/pt_BR.json`.
 - All art is original. Don't use any real brand's logo, characters or artwork, and don't use D&D branding.

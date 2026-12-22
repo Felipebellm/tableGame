@@ -7,6 +7,7 @@ import InviteForm from '../components/InviteForm'
 import { Avatar, Button, ButtonLink, Card, RoleBadge, Stagger, Stamp } from '../components/ui'
 import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { formatDate } from '../lib/dates'
 import { useApi } from '../lib/useApi'
@@ -17,8 +18,9 @@ export default function TablePage() {
   const { id } = useParams()
   const { user, authFetch } = useAuth()
   const navigate = useNavigate()
+  const { t } = useLocale()
   const table = useApi(`/tables/${id}`)
-  useTitle(table.data?.name ?? 'Table')
+  useTitle(table.data?.name ?? t('table.titleFallback'))
 
   // { kind: 'leave' } or { kind: 'remove', member }
   const [confirm, setConfirm] = useState(null)
@@ -61,7 +63,7 @@ export default function TablePage() {
       setConfirmError(
         error instanceof ApiError && error.status < 500
           ? error.message
-          : 'The server didn’t answer. Try again in a moment.',
+          : t('common.serverRetry'),
       )
     }
   }
@@ -69,12 +71,12 @@ export default function TablePage() {
   return (
     <AppShell>
       <Link to="/" className="mb-2 inline-block rounded-sm text-body-sm text-link underline hover:text-fg-strong">
-        ← Your tables
+        {t('table.back')}
       </Link>
 
       <Stagger className="grid gap-3">
         <Card glass aria-labelledby="table-title">
-          <Stamp className="-rotate-2">{isMaster ? 'Game master' : 'Player'}</Stamp>
+          <Stamp className="-rotate-2">{t(isMaster ? 'roles.master' : 'roles.player')}</Stamp>
           <p className="text-label text-fg-muted">{system.name}</p>
           <h1 id="table-title" className="mt-0.5 text-h1 text-fg-strong wrap-break-word">
             {name}
@@ -83,21 +85,20 @@ export default function TablePage() {
             <p className="mt-1 max-w-prose text-body whitespace-pre-line text-fg wrap-break-word">{description}</p>
           ) : (
             isMaster && (
-              <p className="mt-1 text-body text-fg-muted">No description yet. Add one in the settings.</p>
+              <p className="mt-1 text-body text-fg-muted">{t('table.noDescription')}</p>
             )
           )}
           <p className="mt-1.5 text-body-sm text-fg-muted">
-            You’re {isMaster ? 'the game master' : 'a player'} here. Characters, maps and sessions arrive in the
-            next phases.
+            {t(isMaster ? 'table.youAreMaster' : 'table.youArePlayer')}
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
             {isMaster ? (
               <ButtonLink to={`/tables/${id}/settings`} variant="secondary" size="sm">
-                Table Settings
+                {t('table.settings')}
               </ButtonLink>
             ) : (
               <Button variant="secondary" size="sm" onClick={() => setConfirm({ kind: 'leave' })}>
-                Leave Table
+                {t('table.leave')}
               </Button>
             )}
           </div>
@@ -105,7 +106,7 @@ export default function TablePage() {
 
         <Card aria-labelledby="members-title">
           <h2 id="members-title" className="text-h2 text-fg-strong">
-            At the Table
+            {t('table.membersTitle')}
           </h2>
           <ul className="mt-1.5 divide-y divide-line-soft">
             {members.map((member) => (
@@ -114,10 +115,10 @@ export default function TablePage() {
                 <span className="min-w-0 flex-1">
                   <span title={member.name} className="block truncate text-body text-fg-strong">
                     <bdi>{member.name}</bdi>
-                    {member.id === user.id && <span className="text-fg-muted"> (you)</span>}
+                    {member.id === user.id && <span className="text-fg-muted"> {t('table.you')}</span>}
                   </span>
                   <span className="block text-caption text-fg-muted tabular-nums">
-                    Joined {formatDate(member.joined_at)}
+                    {t('table.joined', { date: formatDate(member.joined_at) })}
                   </span>
                 </span>
                 <RoleBadge role={member.role} />
@@ -125,17 +126,17 @@ export default function TablePage() {
                   <Button
                     variant="secondary"
                     size="sm"
-                    aria-label={`Remove ${member.name}`}
+                    aria-label={t('table.removeAria', { name: member.name })}
                     onClick={() => setConfirm({ kind: 'remove', member })}
                   >
-                    Remove
+                    {t('table.remove')}
                   </Button>
                 )}
               </li>
             ))}
           </ul>
           {isMaster && members.length === 1 && (
-            <p className="mt-1 text-body-sm text-fg-muted">Nobody else yet. Invite your players below.</p>
+            <p className="mt-1 text-body-sm text-fg-muted">{t('table.nobodyYet')}</p>
           )}
         </Card>
 
@@ -144,17 +145,19 @@ export default function TablePage() {
 
       <ConfirmDialog
         open={confirm !== null}
-        title={confirm?.kind === 'leave' ? `Leave ${name}?` : `Remove ${confirm?.member.name}?`}
-        confirmLabel={confirm?.kind === 'leave' ? 'Leave Table' : 'Remove Player'}
-        busyLabel={confirm?.kind === 'leave' ? 'Leaving…' : 'Removing…'}
+        title={
+          confirm?.kind === 'leave'
+            ? t('table.leaveTitle', { name })
+            : t('table.removeTitle', { name: confirm?.member.name })
+        }
+        confirmLabel={t(confirm?.kind === 'leave' ? 'table.leaveConfirm' : 'table.removeConfirm')}
+        busyLabel={t(confirm?.kind === 'leave' ? 'table.leaving' : 'table.removing')}
         busy={confirmBusy}
         error={confirmError}
         onConfirm={handleConfirm}
         onCancel={closeConfirm}
       >
-        {confirm?.kind === 'leave'
-          ? 'You lose your seat at this table. The game master can invite you again.'
-          : 'They lose their seat at this table. You can invite them again later.'}
+        {t(confirm?.kind === 'leave' ? 'table.leaveBody' : 'table.removeBody')}
       </ConfirmDialog>
     </AppShell>
   )
@@ -162,10 +165,11 @@ export default function TablePage() {
 
 /** Loading, missing or failed: the table can't be shown yet. */
 function TableUnavailable({ table }) {
+  const { t } = useLocale()
   if (table.status === 'loading') {
     return (
       <Card glass role="status" className="text-fg-muted">
-        <p className="text-body">Loading the table…</p>
+        <p className="text-body">{t('table.loading')}</p>
       </Card>
     )
   }
@@ -174,21 +178,19 @@ function TableUnavailable({ table }) {
   return (
     <Card glass aria-labelledby="table-problem">
       <h1 id="table-problem" className="text-h2 text-fg-strong">
-        {missing ? 'This Table Isn’t Available' : 'The Table Didn’t Load'}
+        {t(missing ? 'table.missingTitle' : 'table.errorTitle')}
       </h1>
       <p className="mt-1 text-body text-fg">
-        {missing
-          ? 'It was deleted, or you’re not seated at it.'
-          : 'The server didn’t answer. Check your connection and try again.'}
+        {t(missing ? 'table.missingBody' : 'common.serverDown')}
       </p>
       <div className="mt-2 flex flex-wrap gap-1">
         {!missing && (
           <Button variant="secondary" size="sm" onClick={table.reload}>
-            Try Again
+            {t('common.tryAgain')}
           </Button>
         )}
         <ButtonLink to="/" variant="secondary" size="sm">
-          Back to Your Tables
+          {t('common.backToTables')}
         </ButtonLink>
       </div>
     </Card>
@@ -198,6 +200,7 @@ function TableUnavailable({ table }) {
 /** The game master's invite form and the invitations still waiting to be used. */
 function MasterInvites({ tableId }) {
   const { authFetch } = useAuth()
+  const { t } = useLocale()
   const pending = useApi(`/tables/${tableId}/invitations`)
   const [revoking, setRevoking] = useState(null)
   const [revokeError, setRevokeError] = useState('')
@@ -208,7 +211,7 @@ function MasterInvites({ tableId }) {
     try {
       await authFetch(`/tables/${tableId}/invitations/${invitation.id}`, { method: 'DELETE' })
     } catch {
-      setRevokeError(`The invitation for ${invitation.email} couldn’t be cancelled. Try again.`)
+      setRevokeError(t('table.cancelError', { email: invitation.email }))
     } finally {
       setRevoking(null)
       pending.reload()
@@ -221,15 +224,15 @@ function MasterInvites({ tableId }) {
     <>
       <InviteForm
         endpoint={`/tables/${tableId}/invitations`}
-        title="Invite a Player"
-        description="Enter their email to get a one-time link, valid for 7 days. Send it yourself: it works whether or not they have an account yet."
+        title={t('table.inviteTitle')}
+        description={t('table.inviteDescription')}
         onCreated={pending.reload}
       />
 
       {(list.length > 0 || revokeError) && (
         <motion.section variants={cardVariants} initial="hidden" animate="show" aria-labelledby="pending-title" className="card p-3">
           <h2 id="pending-title" className="text-h2 text-fg-strong">
-            Waiting to Join
+            {t('table.pendingTitle')}
           </h2>
           <p aria-live="polite" className="text-body-sm text-danger">
             {revokeError}
@@ -240,17 +243,17 @@ function MasterInvites({ tableId }) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-body text-fg wrap-break-word">{invitation.email}</span>
                   <span className="block text-caption text-fg-muted tabular-nums">
-                    Link valid until {formatDate(invitation.expires_at)}
+                    {t('table.validUntil', { date: formatDate(invitation.expires_at) })}
                   </span>
                 </span>
                 <Button
                   variant="secondary"
                   size="sm"
                   busy={revoking === invitation.id}
-                  aria-label={`Cancel the invitation for ${invitation.email}`}
+                  aria-label={t('table.cancelAria', { email: invitation.email })}
                   onClick={() => revoke(invitation)}
                 >
-                  {revoking === invitation.id ? 'Cancelling…' : 'Cancel Link'}
+                  {t(revoking === invitation.id ? 'table.cancelling' : 'table.cancelLink')}
                 </Button>
               </li>
             ))}

@@ -21,7 +21,7 @@ class InvitationController extends Controller
         $data = $request->validate([
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
         ], [
-            'email.unique' => 'This person already has an account.',
+            'email.unique' => __('This person already has an account.'),
         ]);
 
         [$invitation, $token] = Invitation::issue($data['email'], $request->user());
@@ -40,7 +40,7 @@ class InvitationController extends Controller
     {
         $invitation = Invitation::findPendingByToken($token);
 
-        abort_if(! $invitation, 404, 'This invitation is invalid or has expired.');
+        abort_if(! $invitation, 404, __('This invitation is invalid or has expired.'));
 
         $table = $invitation->table?->load(['system:id,name', 'members' => fn ($query) => $query
             ->where('role', TableMember::MASTER)
@@ -68,7 +68,7 @@ class InvitationController extends Controller
     {
         $invitation = Invitation::findPendingByToken($token);
 
-        abort_if(! $invitation, 404, 'This invitation is invalid or has expired.');
+        abort_if(! $invitation, 404, __('This invitation is invalid or has expired.'));
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -78,11 +78,11 @@ class InvitationController extends Controller
         if (User::where('email', $invitation->email)->exists()) {
             // A table invitation stays usable: the person signs in and joins with it.
             if ($invitation->game_table_id) {
-                abort(409, 'You already have an account. Sign in to join the table.');
+                abort(409, __('You already have an account. Sign in to join the table.'));
             }
 
             $invitation->markAccepted();
-            abort(409, 'An account with this email already exists. Sign in instead.');
+            abort(409, __('An account with this email already exists. Sign in instead.'));
         }
 
         $user = DB::transaction(function () use ($invitation, $data) {
@@ -114,10 +114,10 @@ class InvitationController extends Controller
     {
         $invitation = Invitation::findPendingByToken($token);
 
-        abort_if(! $invitation?->table, 404, 'This invitation is invalid or has expired.');
+        abort_if(! $invitation?->table, 404, __('This invitation is invalid or has expired.'));
 
         if (Str::lower($request->user()->email) !== $invitation->email) {
-            abort(403, "This invitation is for {$invitation->email}. Sign in with that account to join.");
+            abort(403, __('This invitation is for :email. Sign in with that account to join.', ['email' => $invitation->email]));
         }
 
         DB::transaction(function () use ($invitation, $request) {
