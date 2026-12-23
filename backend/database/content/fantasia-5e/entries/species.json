@@ -1,0 +1,2125 @@
+[
+  {
+    "key": "species.dragonborn",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 30,
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-black"
+        },
+        {
+          "index": "draconic-ancestor-blue"
+        },
+        {
+          "index": "draconic-ancestor-brass"
+        },
+        {
+          "index": "draconic-ancestor-bronze"
+        },
+        {
+          "index": "draconic-ancestor-copper"
+        },
+        {
+          "index": "draconic-ancestor-gold"
+        },
+        {
+          "index": "draconic-ancestor-green"
+        },
+        {
+          "index": "draconic-ancestor-red"
+        },
+        {
+          "index": "draconic-ancestor-silver"
+        },
+        {
+          "index": "draconic-ancestor-white"
+        }
+      ],
+      "traits": [
+        {
+          "index": "draconic-ancestry"
+        },
+        {
+          "index": "darkvision-60"
+        },
+        {
+          "index": "draconic-flight"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.dwarf",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 30,
+      "traits": [
+        {
+          "index": "darkvision-120"
+        },
+        {
+          "index": "dwarven-resilience"
+        },
+        {
+          "index": "dwarven-toughness"
+        },
+        {
+          "index": "stonecunning"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.elf",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 30,
+      "traits": [
+        {
+          "index": "darkvision-60"
+        },
+        {
+          "index": "elven-lineage"
+        },
+        {
+          "index": "fey-ancestry"
+        },
+        {
+          "index": "keen-senses"
+        },
+        {
+          "index": "trance"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-drow"
+        },
+        {
+          "index": "elven-lineage-high-elf"
+        },
+        {
+          "index": "elven-lineage-wood-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.gnome",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Small",
+      "speed": 30,
+      "traits": [
+        {
+          "index": "darkvision-60"
+        },
+        {
+          "index": "gnomish-cunning"
+        },
+        {
+          "index": "gnomish-lineage"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "gnomish-lineage-forest-gnome"
+        },
+        {
+          "index": "gnomish-lineage-rock-gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.goliath",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 35,
+      "traits": [
+        {
+          "index": "giant-ancestry"
+        },
+        {
+          "index": "large-form"
+        },
+        {
+          "index": "powerful-build"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-clouds-jaunt"
+        },
+        {
+          "index": "giant-ancestry-fires-burn"
+        },
+        {
+          "index": "giant-ancestry-frosts-chill"
+        },
+        {
+          "index": "giant-ancestry-hills-tumble"
+        },
+        {
+          "index": "giant-ancestry-stones-endurance"
+        },
+        {
+          "index": "giant-ancestry-storms-thunder"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.halfling",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Small",
+      "speed": 30,
+      "traits": [
+        {
+          "index": "brave"
+        },
+        {
+          "index": "halfling-nimbleness"
+        },
+        {
+          "index": "luck"
+        },
+        {
+          "index": "naturally-stealthy"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.human",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size_options": {
+        "choose": 1,
+        "type": "size_categories",
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "size",
+              "size": "Small"
+            },
+            {
+              "option_type": "size",
+              "size": "Medium"
+            }
+          ]
+        }
+      },
+      "speed": 30,
+      "traits": [
+        {
+          "index": "resourceful"
+        },
+        {
+          "index": "skillful"
+        },
+        {
+          "index": "versatile"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.orc",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size": "Medium",
+      "speed": 30,
+      "traits": [
+        {
+          "index": "adrenaline-rush"
+        },
+        {
+          "index": "darkvision-120"
+        },
+        {
+          "index": "relentless-endurance"
+        }
+      ]
+    }
+  },
+  {
+    "key": "species.tiefling",
+    "kind": "species",
+    "data": {
+      "type": "Humanoid",
+      "size_options": {
+        "choose": 1,
+        "type": "size_categories",
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "size",
+              "size": "Small"
+            },
+            {
+              "option_type": "size",
+              "size": "Medium"
+            }
+          ]
+        }
+      },
+      "speed": 30,
+      "traits": [
+        {
+          "index": "darkvision-60"
+        },
+        {
+          "index": "fiendish-legacy"
+        },
+        {
+          "index": "otherworldly-presence"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-abyssal"
+        },
+        {
+          "index": "fiendish-legacy-chthonic"
+        },
+        {
+          "index": "fiendish-legacy-infernal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-black",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "acid"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-acid",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-acid",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-blue",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "lightning"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-lightning",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-lightning",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-brass",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "fire"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-fire",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-fire",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-bronze",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "lightning"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-lightning",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-lightning",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-copper",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "acid"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-acid",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-acid",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-gold",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "fire"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-fire",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-fire",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-green",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "poison"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-poison",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-poison",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-red",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "fire"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-fire",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-fire",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-silver",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "cold"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-cold",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-cold",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.draconic-ancestor-white",
+    "kind": "subspecies",
+    "parent": "species.dragonborn",
+    "data": {
+      "damage_type": {
+        "index": "cold"
+      },
+      "species": {
+        "index": "dragonborn"
+      },
+      "traits": [
+        {
+          "index": "draconic-breath-weapon-cold",
+          "level": 1
+        },
+        {
+          "index": "draconic-damage-resistance-cold",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "key": "subspecies.elven-lineage-drow",
+    "kind": "subspecies",
+    "parent": "species.elf",
+    "data": {
+      "traits": [
+        {
+          "index": "darkvision-120",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-dancing-lights",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-faerie-fire",
+          "level": 3
+        },
+        {
+          "index": "lineage-spell-darkness",
+          "level": 5
+        }
+      ],
+      "species": {
+        "index": "elf"
+      }
+    }
+  },
+  {
+    "key": "subspecies.elven-lineage-high-elf",
+    "kind": "subspecies",
+    "parent": "species.elf",
+    "data": {
+      "traits": [
+        {
+          "index": "high-elf-cantrip-versatility",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-detect-magic",
+          "level": 3
+        },
+        {
+          "index": "lineage-spell-misty-step",
+          "level": 5
+        }
+      ],
+      "species": {
+        "index": "elf"
+      }
+    }
+  },
+  {
+    "key": "subspecies.elven-lineage-wood-elf",
+    "kind": "subspecies",
+    "parent": "species.elf",
+    "data": {
+      "traits": [
+        {
+          "index": "wood-elf-speed-increase",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-druidcraft",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-longstrider",
+          "level": 3
+        },
+        {
+          "index": "lineage-spell-pass-without-trace",
+          "level": 5
+        }
+      ],
+      "species": {
+        "index": "elf"
+      }
+    }
+  },
+  {
+    "key": "subspecies.gnomish-lineage-forest-gnome",
+    "kind": "subspecies",
+    "parent": "species.gnome",
+    "data": {
+      "traits": [
+        {
+          "index": "gnomish-lineage-forest-gnome",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-minor-illusion",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "gnome"
+      }
+    }
+  },
+  {
+    "key": "subspecies.gnomish-lineage-rock-gnome",
+    "kind": "subspecies",
+    "parent": "species.gnome",
+    "data": {
+      "traits": [
+        {
+          "index": "gnomish-lineage-rock-gnome",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-mending",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "gnome"
+      }
+    }
+  },
+  {
+    "key": "subspecies.giant-ancestry-clouds-jaunt",
+    "kind": "subspecies",
+    "parent": "species.goliath",
+    "data": {
+      "traits": [
+        {
+          "index": "giant-ancestry-clouds-jaunt",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "goliath"
+      }
+    }
+  },
+  {
+    "key": "subspecies.giant-ancestry-fires-burn",
+    "kind": "subspecies",
+    "parent": "species.goliath",
+    "data": {
+      "traits": [
+        {
+          "index": "giant-ancestry-fires-burn",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "goliath"
+      }
+    }
+  },
+  {
+    "key": "subspecies.giant-ancestry-frosts-chill",
+    "kind": "subspecies",
+    "parent": "species.goliath",
+    "data": {
+      "traits": [
+        {
+          "index": "giant-ancestry-frosts-chill",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "goliath"
+      }
+    }
+  },
+  {
+    "key": "subspecies.giant-ancestry-hills-tumble",
+    "kind": "subspecies",
+    "parent": "species.goliath",
+    "data": {
+      "traits": [
+        {
+          "index": "giant-ancestry-hills-tumble",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "goliath"
+      }
+    }
+  },
+  {
+    "key": "subspecies.giant-ancestry-stones-endurance",
+    "kind": "subspecies",
+    "parent": "species.goliath",
+    "data": {
+      "traits": [
+        {
+          "index": "giant-ancestry-stones-endurance",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "goliath"
+      }
+    }
+  },
+  {
+    "key": "subspecies.giant-ancestry-storms-thunder",
+    "kind": "subspecies",
+    "parent": "species.goliath",
+    "data": {
+      "traits": [
+        {
+          "index": "giant-ancestry-storms-thunder",
+          "level": 1
+        }
+      ],
+      "species": {
+        "index": "goliath"
+      }
+    }
+  },
+  {
+    "key": "subspecies.fiendish-legacy-abyssal",
+    "kind": "subspecies",
+    "parent": "species.tiefling",
+    "data": {
+      "traits": [
+        {
+          "index": "lineage-resistance-poison",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-poison-spray",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-ray-of-sickness",
+          "level": 3
+        },
+        {
+          "index": "lineage-spell-hold-person",
+          "level": 5
+        }
+      ],
+      "species": {
+        "index": "tiefling"
+      }
+    }
+  },
+  {
+    "key": "subspecies.fiendish-legacy-chthonic",
+    "kind": "subspecies",
+    "parent": "species.tiefling",
+    "data": {
+      "traits": [
+        {
+          "index": "lineage-resistance-necrotic",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-chill-touch",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-false-life",
+          "level": 3
+        },
+        {
+          "index": "lineage-spell-ray-of-enfeeblement",
+          "level": 5
+        }
+      ],
+      "species": {
+        "index": "tiefling"
+      }
+    }
+  },
+  {
+    "key": "subspecies.fiendish-legacy-infernal",
+    "kind": "subspecies",
+    "parent": "species.tiefling",
+    "data": {
+      "traits": [
+        {
+          "index": "lineage-resistance-fire",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-fire-bolt",
+          "level": 1
+        },
+        {
+          "index": "lineage-spell-hellish-rebuke",
+          "level": 3
+        },
+        {
+          "index": "lineage-spell-darkness",
+          "level": 5
+        }
+      ],
+      "species": {
+        "index": "tiefling"
+      }
+    }
+  },
+  {
+    "key": "trait.adrenaline-rush",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "orc"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.brave",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "halfling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-breath-weapon-acid",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-black"
+        },
+        {
+          "index": "draconic-ancestor-copper"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-breath-weapon-cold",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-silver"
+        },
+        {
+          "index": "draconic-ancestor-white"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-breath-weapon-fire",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-brass"
+        },
+        {
+          "index": "draconic-ancestor-gold"
+        },
+        {
+          "index": "draconic-ancestor-red"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-breath-weapon-lightning",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-blue"
+        },
+        {
+          "index": "draconic-ancestor-bronze"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-breath-weapon-poison",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-green"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-damage-resistance-acid",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-black"
+        },
+        {
+          "index": "draconic-ancestor-copper"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-damage-resistance-cold",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-silver"
+        },
+        {
+          "index": "draconic-ancestor-white"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-damage-resistance-fire",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "draconic-ancestor-brass"
+        },
+        {
+          "index": "draconic-ancestor-gold"
+        },
+        {
+          "index": "draconic-ancestor-red"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-damage-resistance-lightning",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-damage-resistance-poison",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.darkvision-60",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        },
+        {
+          "index": "elf"
+        },
+        {
+          "index": "gnome"
+        },
+        {
+          "index": "tiefling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.darkvision-120",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dwarf"
+        },
+        {
+          "index": "orc"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-drow"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-ancestry",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.draconic-flight",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dragonborn"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.dwarven-resilience",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dwarf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.dwarven-toughness",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dwarf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.elven-lineage",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.fey-ancestry",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.fiendish-legacy",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry-clouds-jaunt",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-clouds-jaunt"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry-fires-burn",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-fires-burn"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry-frosts-chill",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-frosts-chill"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry-hills-tumble",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-hills-tumble"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry-stones-endurance",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-stones-endurance"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.giant-ancestry-storms-thunder",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "giant-ancestry-storms-thunder"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.gnomish-cunning",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.gnomish-lineage",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.gnomish-lineage-forest-gnome",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "speak-with-animals"
+          },
+          "uses": "Proficiency Bonus",
+          "recovery": "Long Rest"
+        }
+      ],
+      "species": [
+        {
+          "index": "gnome"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "gnomish-lineage-forest-gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.gnomish-lineage-rock-gnome",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "prestidigitation"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "gnome"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "gnomish-lineage-rock-gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.halfling-nimbleness",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "halfling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.high-elf-cantrip-versatility",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "prestidigitation"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-high-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.keen-senses",
+    "kind": "trait",
+    "data": {
+      "proficiency_choices": {
+        "choose": 1,
+        "type": "proficiencies",
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "insight"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "perception"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "survival"
+              }
+            }
+          ]
+        }
+      },
+      "species": [
+        {
+          "index": "elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.large-form",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-resistance-fire",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-infernal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-resistance-necrotic",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-chthonic"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-resistance-poison",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-abyssal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-chill-touch",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "chill-touch"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-chthonic"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-dancing-lights",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "dancing-lights"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-drow"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-darkness",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "darkness"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        },
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-drow"
+        },
+        {
+          "index": "fiendish-legacy-infernal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-druidcraft",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "druidcraft"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-wood-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-detect-magic",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "detect-magic"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-high-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-faerie-fire",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "faerie-fire"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-drow"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-false-life",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "false-life"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-chthonic"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-fire-bolt",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "fire-bolt"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-infernal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-hellish-rebuke",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "hellish-rebuke"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-infernal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-hold-person",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "hold-person"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-abyssal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-longstrider",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "longstrider"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-wood-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-mending",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "mending"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "gnome"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "gnomish-lineage-rock-gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-minor-illusion",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "minor-illusion"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "gnome"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "gnomish-lineage-forest-gnome"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-misty-step",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "misty-step"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-high-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-pass-without-trace",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "pass-without-trace"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-wood-elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-poison-spray",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "poison-spray"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-abyssal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-ray-of-enfeeblement",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "ray-of-enfeeblement"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-chthonic"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.lineage-spell-ray-of-sickness",
+    "kind": "trait",
+    "data": {
+      "spells": [
+        {
+          "spell": {
+            "index": "ray-of-sickness"
+          }
+        }
+      ],
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "fiendish-legacy-abyssal"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.luck",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "halfling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.naturally-stealthy",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "halfling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.otherworldly-presence",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "tiefling"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.powerful-build",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "goliath"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.relentless-endurance",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "orc"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.resourceful",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "human"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.skillful",
+    "kind": "trait",
+    "data": {
+      "proficiency_choices": {
+        "choose": 1,
+        "type": "proficiencies",
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "acrobatics"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "animal-handling"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "arcana"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "athletics"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "deception"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "history"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "insight"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "intimidation"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "investigation"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "medicine"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "nature"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "perception"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "performance"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "persuasion"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "religion"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "sleight-of-hand"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "stealth"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "survival"
+              }
+            }
+          ]
+        }
+      },
+      "species": [
+        {
+          "index": "human"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.stonecunning",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "dwarf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.trance",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "elf"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.versatile",
+    "kind": "trait",
+    "data": {
+      "species": [
+        {
+          "index": "human"
+        }
+      ]
+    }
+  },
+  {
+    "key": "trait.wood-elf-speed-increase",
+    "kind": "trait",
+    "data": {
+      "speed": 35,
+      "species": [
+        {
+          "index": "elf"
+        }
+      ],
+      "subspecies": [
+        {
+          "index": "elven-lineage-wood-elf"
+        }
+      ]
+    }
+  }
+]

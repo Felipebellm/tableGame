@@ -138,7 +138,7 @@ components:
     height: 1px
   frame-corner:
     backgroundColor: "{colors.ornament}"
-    size: 32px
+    size: 48px
   section-title:
     textColor: "{colors.fg-strong}"
     typography: "{typography.h2}"
@@ -368,7 +368,8 @@ Tailwind's default size scale is removed (`--text-*: initial`), so only these ro
 - **Signed-out screens** (`AuthLayout`): the language and theme buttons top right; in the centre the d20 in its gilded arch, the wordmark and a one-line tagline, then the framed glass panel (up to 28rem wide). The backdrop glow sits behind the die.
 - **Signed-in screens**: a glass header bar with a gilded bottom line, holding the small die and wordmark, the language and theme buttons, the avatar and Log Out; content in a single column up to 48rem (`max-w-3xl`). The header is not sticky, so it never slides over the glass hero panel.
 - **Your Tables**: the framed hero panel, then the tables as a grid of tiles (two columns from `sm`), each with its sigil on the left.
-- **A table**: the framed hero panel with the sigil beside the rubric and gilded title (the sigil hides below `sm`), a die divider, then solid cards for the people and the invitations.
+- **A table**: the framed hero panel with the sigil beside the rubric and gilded title (the sigil hides below `sm`), a die divider, then solid cards for the people and the invitations. Its buttons include the Rules Compendium for the table's system.
+- **Compendium** (`/compendium`, then `/compendium/<system>` and `/compendium/<system>/<entry key>`): a "Compendium" link with the tome glyph in the header (the tome alone below `sm`). A system's page has the framed hero with the section switch (Spells, Classes, Species, Conditions, Rules: links with one sliding `contrast` highlight, like the language switch), the search field and, for spells, level, school and class filters; tab, search and filters live in the URL. The results are one solid card: rows of name plus a muted line of details, two columns from `sm`, grouped under `rubric` headings (spell levels, kinds of rule); then a small Credits card with the licence attribution. An entry's page has the framed hero (nameplate = the kind, rubric = level and school or the system, gilded title), then solid cards: the stats as a label/value list, a die divider, the rules text; a class adds its level table (scrolls sideways, level column pinned), its spellcasting rules and subclasses. Text not yet in the reader's language carries a small language code ("EN") in lists and a notice on its page; a machine translation not yet reviewed carries a notice too. Pages use one `minmax(0, 1fr)` column so wide tables scroll inside their card. Distances from the data show in feet in English and metres in Portuguese (1.5 m per 5 ft).
 - Safe-area insets are applied to `body`.
 
 ## Elevation & Depth
@@ -387,10 +388,11 @@ Rules from the Glass catalog that apply here: glass is the floating layer and co
 - Radii are nearly square, like carved panels: 2px (`rounded-sm`, swatches, the nameplate, role badges), 3px (`rounded-md`, inputs and buttons), 4px (`rounded-lg`, cards and glass), full (avatars).
 - **The d20**: a flat icosahedron view in a 100 × 100 box: a pointy-top hexagon, the front face as an upright triangle, nine faces around it shaded as if lit from above. 88px on signed-out screens inside the arch with a pink neon glow, 32px in the header. `DieGlyph` is its outline at 14px, in `ornament`, for dividers.
 - **The relic arch** (`RelicArch`): a pointed arch drawn as two gilded lines with a small cross at the apex, fading out toward the bottom, behind the die on the signed-out screens.
-- **Frame corners**: a 32px gilded L-bracket with an inner bracket, a filled diamond and a dot at each end, mirrored for the four corners.
+- **Frame corners**: a 48px gilded L-bracket (arms run 43px, so the draw-in reads when a panel opens) with a small inner bracket, a filled diamond and a dot at each end, mirrored for the four corners.
 - **Nameplate** (`plaque`): a solid `base` plate with a gilded border, centred on the hero panel's top edge, its text flanked by two gilded diamonds.
 - **Sigil**: a heater shield (48 × 56) with a `contrast` field, a gilded outline and an inner hairline. The division (plain, per pale, per bend, chief or chevron, shaded with `base`) and the charge (sword, key, sun, moon, tower or star, drawn as a gilded line) come from the table's id, so a table keeps its sigil when renamed and tables made one after another never share a charge.
 - **Crests**: a crown for the game master, a shield for players, 12px, in front of the role name.
+- **Tome** (`BookGlyph`): an open book with a ribbon, drawn as a line in the current text colour; the compendium's mark in the header link and on its system tiles.
 - **Dividers** (`Rule`): two gilded lines fading out from a `DieGlyph` in the middle. Decorative (`aria-hidden`).
 
 ## Components
@@ -452,7 +454,7 @@ The app is wrapped in `<MotionConfig reducedMotion="user">`: with the OS setting
 - Route change: the page fades and lifts 6px in, fades out in 120ms (`AnimatePresence mode="wait"` keyed by path).
 - Cards on a page arrive one after another (`Stagger`, 60ms apart).
 - The d20 winds in with a spring on mount and rolls only while something is loading.
-- Frame corners draw themselves in once when the hero panel or dialog appears (`pathLength`, 0.6s). Skipped under reduced motion.
+- Frame corners draw themselves in once when the hero panel or dialog appears (`pathLength`: outer bracket 0.9s, inner 0.6s). Skipped under reduced motion.
 - Buttons shrink to 98% while pressed.
 - Errors, the invite result and the “Copied” label fade and slide 4–8px.
 - Theme picker: the selected highlight slides between options (`layoutId`).

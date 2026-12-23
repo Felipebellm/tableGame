@@ -1,0 +1,77 @@
+{
+  "condition.blinded": {
+    "name": "Cego",
+    "body": "Enquanto estiver com a condição Cego, você sofre os seguintes efeitos.\n\n**Não Pode Ver.** Você não pode ver e falha automaticamente em qualquer teste de habilidade que exija visão.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Vantagem, e suas jogadas de ataque têm Desvantagem.",
+    "status": "draft"
+  },
+  "condition.charmed": {
+    "name": "Enfeitiçado",
+    "body": "Enquanto estiver com a condição Enfeitiçado, você sofre os seguintes efeitos.\n\n**Não Pode Ferir o Enfeitiçador.** Você não pode atacar o enfeitiçador nem escolhê-lo como alvo de habilidades que causem dano ou efeitos mágicos.\n\n**Vantagem Social.** O enfeitiçador tem Vantagem em testes de habilidade para interagir socialmente com você.",
+    "status": "draft"
+  },
+  "condition.deafened": {
+    "name": "Surdo",
+    "body": "Enquanto estiver com a condição Surdo, você sofre o seguinte efeito.\n\n**Não Pode Ouvir.** Você não pode ouvir e falha automaticamente em qualquer teste de habilidade que exija audição.",
+    "status": "draft"
+  },
+  "condition.exhaustion": {
+    "name": "Exaustão",
+    "body": "Enquanto estiver com a condição Exaustão, você sofre os seguintes efeitos.\n\n**Níveis de Exaustão.** Esta condição é cumulativa. Cada vez que a recebe, você ganha 1 nível de Exaustão. Você morre se seu nível de Exaustão for 6.\n\n**Testes de D20 Afetados.** Quando você fizer um Teste de D20, a rolagem é reduzida em 2 vezes seu nível de Exaustão.\n\n**Deslocamento Reduzido.** Seu Deslocamento é reduzido em um número de metros igual a 1,5 vezes seu nível de Exaustão.\n\n**Removendo Níveis de Exaustão.** Terminar um Descanso Longo remove 1 dos seus níveis de Exaustão. Quando seu nível de Exaustão chega a 0, a condição termina.",
+    "status": "draft"
+  },
+  "condition.frightened": {
+    "name": "Amedrontado",
+    "body": "Enquanto estiver com a condição Amedrontado, você sofre os seguintes efeitos.\n\n**Testes de Habilidade e Ataques Afetados.** Você tem Desvantagem em testes de habilidade e jogadas de ataque enquanto a fonte do medo estiver na sua linha de visão.\n\n**Não Pode se Aproximar.** Você não pode se aproximar voluntariamente da fonte do seu medo.",
+    "status": "draft"
+  },
+  "condition.grappled": {
+    "name": "Agarrado",
+    "body": "Enquanto estiver com a condição Agarrado, você sofre os seguintes efeitos.\n\n**Deslocamento 0.** Seu Deslocamento é 0 e não pode aumentar.\n\n**Ataques Afetados.** Você tem Desvantagem nas jogadas de ataque contra qualquer alvo que não seja o agarrador.\n\n**Movível.** O agarrador pode arrastar ou carregar você quando se move, mas cada metro de movimento custa a ele 1 metro extra, a menos que você seja Miúdo ou duas ou mais categorias de tamanho menor que ele.",
+    "status": "draft"
+  },
+  "condition.incapacitated": {
+    "name": "Incapacitado",
+    "body": "Enquanto estiver com a condição Incapacitado, você sofre os seguintes efeitos.\n\n**Inativo.** Você não pode realizar nenhuma ação, Ação Bônus ou Reação.\n\n**Sem Concentração.** Sua Concentração é interrompida.\n\n**Sem Fala.** Você não pode falar.\n\n**Surpreso.** Se estiver Incapacitado ao rolar Iniciativa, você tem Desvantagem na rolagem.",
+    "status": "draft"
+  },
+  "condition.invisible": {
+    "name": "Invisível",
+    "body": "Enquanto estiver com a condição Invisível, você sofre os seguintes efeitos.\n\n**Surpresa.** Se estiver Invisível ao rolar Iniciativa, você tem Vantagem na rolagem.\n\n**Oculto.** Você não é afetado por nenhum efeito que exija que o alvo seja visto, a menos que o criador do efeito possa vê-lo de alguma forma. Qualquer equipamento que você esteja vestindo ou carregando também fica oculto.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Desvantagem, e suas jogadas de ataque têm Vantagem. Se uma criatura puder vê-lo de alguma forma, você não recebe este benefício contra ela.",
+    "status": "draft"
+  },
+  "condition.paralyzed": {
+    "name": "Paralisado",
+    "body": "Enquanto estiver com a condição Paralisado, você sofre os seguintes efeitos.\n\n**Incapacitado.** Você tem a condição Incapacitado.\n\n**Deslocamento 0.** Seu Deslocamento é 0 e não pode aumentar.\n\n**Testes de Resistência Afetados.** Você falha automaticamente em testes de resistência de Força e Destreza.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Vantagem.\n\n**Acertos Críticos Automáticos.** Qualquer jogada de ataque que atinja você é um Acerto Crítico se o atacante estiver a até 1,5 metro de você.",
+    "status": "draft"
+  },
+  "condition.petrified": {
+    "name": "Petrificado",
+    "body": "Enquanto estiver com a condição Petrificado, você sofre os seguintes efeitos.\n\n**Transformado em Substância Inanimada.** Você é transformado, junto com quaisquer objetos não mágicos que esteja vestindo e carregando, em uma substância sólida inanimada (geralmente pedra). Seu peso é multiplicado por dez, e você para de envelhecer.\n\n**Incapacitado.** Você tem a condição Incapacitado.\n\n**Deslocamento 0.** Seu Deslocamento é 0 e não pode aumentar.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Vantagem.\n\n**Testes de Resistência Afetados.** Você falha automaticamente em testes de resistência de Força e Destreza.\n\n**Resistência a Dano.** Você tem Resistência a todos os danos.\n\n**Imunidade a Veneno.** Você tem Imunidade à condição Envenenado.\n\n**Testes de Resistência Afetados.** Você falha automaticamente em testes de resistência de Força e Destreza.\n\n**Resistência a Dano.** Você tem Resistência a todos os danos.\n\n**Imunidade a Veneno.** Você tem Imunidade à condição Envenenado.",
+    "status": "draft"
+  },
+  "condition.poisoned": {
+    "name": "Envenenado",
+    "body": "Enquanto estiver com a condição Envenenado, você sofre o seguinte efeito.\n\n**Testes de Habilidade e Ataques Afetados.** Você tem Desvantagem em jogadas de ataque e testes de habilidade.",
+    "status": "draft"
+  },
+  "condition.prone": {
+    "name": "Caído",
+    "body": "Enquanto estiver com a condição Caído, você sofre os seguintes efeitos.\n\n**Movimento Restrito.** Suas únicas opções de movimento são rastejar ou gastar uma quantidade de movimento igual à metade do seu Deslocamento (arredondada para baixo) para se levantar e, assim, encerrar a condição. Se seu Deslocamento for 0, você não pode se levantar.\n\n**Ataques Afetados.** Você tem Desvantagem nas jogadas de ataque. Uma jogada de ataque contra você tem Vantagem se o atacante estiver a até 1,5 metro de você. Caso contrário, essa jogada de ataque tem Desvantagem.",
+    "status": "draft"
+  },
+  "condition.restrained": {
+    "name": "Impedido",
+    "body": "Enquanto estiver com a condição Impedido, você sofre os seguintes efeitos.\n\n**Deslocamento 0.** Seu Deslocamento é 0 e não pode aumentar.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Vantagem, e suas jogadas de ataque têm Desvantagem.\n\n**Testes de Resistência Afetados.** Você tem Desvantagem em testes de resistência de Destreza.",
+    "status": "draft"
+  },
+  "condition.stunned": {
+    "name": "Atordoado",
+    "body": "Enquanto estiver com a condição Atordoado, você sofre os seguintes efeitos.\n\n**Incapacitado.** Você tem a condição Incapacitado.\n\n**Testes de Resistência Afetados.** Você falha automaticamente em testes de resistência de Força e Destreza.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Vantagem.",
+    "status": "draft"
+  },
+  "condition.unconscious": {
+    "name": "Inconsciente",
+    "body": "Enquanto estiver com a condição Inconsciente, você sofre os seguintes efeitos.\n\n**Inerte.** Você tem as condições Incapacitado e Caído, e solta o que estiver segurando.\n\n**Quando esta condição termina, você permanece Caído.\n\n**Deslocamento 0.** Seu Deslocamento é 0 e não pode aumentar.\n\n**Ataques Afetados.** As jogadas de ataque contra você têm Vantagem.\n\n**Testes de Resistência Afetados.** Você falha automaticamente em testes de resistência de Força e Destreza.\n\n**Acertos Críticos Automáticos.** Qualquer jogada de ataque que atinja você é um Acerto Crítico se o atacante estiver a até 1,5 metro de você.\n\n**Alheio.** Você não percebe o que acontece ao seu redor.",
+    "status": "draft"
+  }
+}

@@ -9,7 +9,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class RuleSystem extends Model
 {
-    protected $fillable = ['slug', 'name', 'description', 'is_predefined', 'source', 'attribution', 'owner_id'];
+    protected $fillable = ['slug', 'name', 'description', 'is_predefined', 'source', 'attribution', 'owner_id', 'source_locale'];
+
+    protected $attributes = [
+        'source_locale' => 'en',
+    ];
 
     protected function casts(): array
     {
@@ -24,6 +28,22 @@ class RuleSystem extends Model
         $query->where(function (Builder $query) use ($user) {
             $query->where('is_predefined', true)->orWhere('owner_id', $user->id);
         });
+    }
+
+    /**
+     * Who may read the system's content: everyone for a predefined system; for a custom one, its
+     * owner and anyone sitting at a table that plays it.
+     */
+    public function isVisibleTo(User $user): bool
+    {
+        return $this->is_predefined
+            || ($this->owner_id !== null && (int) $this->owner_id === (int) $user->id)
+            || $this->tables()->withMember($user)->exists();
+    }
+
+    public function entries(): HasMany
+    {
+        return $this->hasMany(SystemEntry::class);
     }
 
     public function owner(): BelongsTo

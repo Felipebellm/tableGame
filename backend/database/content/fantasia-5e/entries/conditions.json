@@ -1,0 +1,62 @@
+[
+  {
+    "key": "condition.blinded",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.charmed",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.deafened",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.exhaustion",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.frightened",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.grappled",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.incapacitated",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.invisible",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.paralyzed",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.petrified",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.poisoned",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.prone",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.restrained",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.stunned",
+    "kind": "condition"
+  },
+  {
+    "key": "condition.unconscious",
+    "kind": "condition"
+  }
+]

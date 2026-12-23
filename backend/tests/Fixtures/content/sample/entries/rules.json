@@ -1,0 +1,7 @@
+[
+  { "key": "condition.prone", "kind": "condition" },
+  { "key": "condition.blinded", "kind": "condition" },
+  { "key": "class.fighter", "kind": "class", "data": { "hit_die": "d10" } },
+  { "key": "class.fighter.second-wind", "kind": "class-feature", "parent": "class.fighter", "sort": 1, "data": { "level": 1 } },
+  { "key": "class.fighter.action-surge", "kind": "class-feature", "parent": "class.fighter", "sort": 2, "data": { "level": 2 } }
+]

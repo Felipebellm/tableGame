@@ -1,0 +1,524 @@
+{
+  "species.dragonborn": {
+    "name": "Draconato",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Médio"
+    },
+    "status": "draft"
+  },
+  "species.dwarf": {
+    "name": "Anão",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Médio"
+    },
+    "status": "draft"
+  },
+  "species.elf": {
+    "name": "Elfo",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Médio"
+    },
+    "status": "draft"
+  },
+  "species.gnome": {
+    "name": "Gnomo",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Pequeno"
+    },
+    "status": "draft"
+  },
+  "species.goliath": {
+    "name": "Golias",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Médio"
+    },
+    "status": "draft"
+  },
+  "species.halfling": {
+    "name": "Halfling",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Pequeno"
+    },
+    "status": "draft"
+  },
+  "species.human": {
+    "name": "Humano",
+    "fields": {
+      "type": "Humanoide",
+      "size_options.desc": "Escolha um tamanho quando selecionar esta espécie.",
+      "size_options.from.options.0.size": "Pequeno",
+      "size_options.from.options.1.size": "Médio"
+    },
+    "status": "draft"
+  },
+  "species.orc": {
+    "name": "Orc",
+    "fields": {
+      "type": "Humanoide",
+      "size": "Médio"
+    },
+    "status": "draft"
+  },
+  "species.tiefling": {
+    "name": "Tiefling",
+    "fields": {
+      "type": "Humanoide",
+      "size_options.desc": "Escolha um tamanho quando selecionar esta espécie.",
+      "size_options.from.options.0.size": "Pequeno",
+      "size_options.from.options.1.size": "Médio"
+    },
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-black": {
+    "name": "Ancestral Dracônico: Negro",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-blue": {
+    "name": "Ancestral Dracônico: Azul",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-brass": {
+    "name": "Ancestral Dracônico: Latão",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-bronze": {
+    "name": "Ancestral Dracônico: Bronze",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-copper": {
+    "name": "Ancestral Dracônico: Cobre",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-gold": {
+    "name": "Ancestral Dracônico: Ouro",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-green": {
+    "name": "Ancestral Dracônico: Verde",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-red": {
+    "name": "Ancestral Dracônico: Vermelho",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-silver": {
+    "name": "Ancestral Dracônico: Prata",
+    "status": "draft"
+  },
+  "subspecies.draconic-ancestor-white": {
+    "name": "Ancestral Dracônico: Branco",
+    "status": "draft"
+  },
+  "subspecies.elven-lineage-drow": {
+    "name": "Linhagem Élfica: Drow",
+    "status": "draft"
+  },
+  "subspecies.elven-lineage-high-elf": {
+    "name": "Linhagem Élfica: Alto Elfo",
+    "status": "draft"
+  },
+  "subspecies.elven-lineage-wood-elf": {
+    "name": "Linhagem Élfica: Elfo da Floresta",
+    "status": "draft"
+  },
+  "subspecies.gnomish-lineage-forest-gnome": {
+    "name": "Linhagem Gnômica: Gnomo da Floresta",
+    "status": "draft"
+  },
+  "subspecies.gnomish-lineage-rock-gnome": {
+    "name": "Linhagem Gnômica: Gnomo das Rochas",
+    "status": "draft"
+  },
+  "subspecies.giant-ancestry-clouds-jaunt": {
+    "name": "Ancestral Gigante: Salto das Nuvens",
+    "status": "draft"
+  },
+  "subspecies.giant-ancestry-fires-burn": {
+    "name": "Ancestral Gigante: Queimadura do Fogo",
+    "status": "draft"
+  },
+  "subspecies.giant-ancestry-frosts-chill": {
+    "name": "Ancestral Gigante: Calafrio do Gelo",
+    "status": "draft"
+  },
+  "subspecies.giant-ancestry-hills-tumble": {
+    "name": "Ancestral Gigante: Tombo da Colina",
+    "status": "draft"
+  },
+  "subspecies.giant-ancestry-stones-endurance": {
+    "name": "Ancestral Gigante: Resistência da Pedra",
+    "status": "draft"
+  },
+  "subspecies.giant-ancestry-storms-thunder": {
+    "name": "Ancestral Gigante: Trovão da Tempestade",
+    "status": "draft"
+  },
+  "subspecies.fiendish-legacy-abyssal": {
+    "name": "Legado Corruptor: Abissal",
+    "status": "draft"
+  },
+  "subspecies.fiendish-legacy-chthonic": {
+    "name": "Legado Corruptor: Ctônico",
+    "status": "draft"
+  },
+  "subspecies.fiendish-legacy-infernal": {
+    "name": "Legado Corruptor: Infernal",
+    "status": "draft"
+  },
+  "trait.adrenaline-rush": {
+    "name": "Surto de Adrenalina",
+    "body": "Você pode realizar a ação Disparada como uma Ação Bônus. Quando fizer isso, você ganha uma quantidade de Pontos de Vida Temporários igual ao seu Bônus de Proficiência.\n\nVocê pode usar este traço um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Curto ou Longo.",
+    "status": "draft"
+  },
+  "trait.brave": {
+    "name": "Bravura",
+    "body": "Você tem Vantagem em testes de resistência que realizar para evitar ou encerrar a condição Amedrontado.",
+    "status": "draft"
+  },
+  "trait.draconic-breath-weapon-acid": {
+    "name": "Arma de Sopro: Ácido",
+    "body": "Quando realizar a ação Ataque no seu turno, você pode substituir um dos seus ataques por uma exalação de energia mágica em um Cone de 4,5 metros ou em uma Linha de 9 metros com 1,5 metro de largura (escolha o formato a cada vez). Cada criatura nessa área deve realizar um teste de resistência de Destreza (CD 8 mais seu modificador de Constituição e Bônus de Proficiência). Se falhar na resistência, a criatura sofre 1d10 de dano ácido. Se for bem-sucedida, a criatura sofre metade desse dano. Esse dano aumenta em 1d10 quando você alcança os níveis de personagem 5 (2d10), 11 (3d10) e 17 (4d10).\n\nVocê pode usar esta Arma de Sopro um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.draconic-breath-weapon-cold": {
+    "name": "Arma de Sopro: Frio",
+    "body": "Quando realizar a ação Ataque no seu turno, você pode substituir um dos seus ataques por uma exalação de energia mágica em um Cone de 4,5 metros ou em uma Linha de 9 metros com 1,5 metro de largura (escolha o formato a cada vez). Cada criatura nessa área deve realizar um teste de resistência de Destreza (CD 8 mais seu modificador de Constituição e Bônus de Proficiência). Se falhar na resistência, a criatura sofre 1d10 de dano de frio. Se for bem-sucedida, a criatura sofre metade desse dano. Esse dano aumenta em 1d10 quando você alcança os níveis de personagem 5 (2d10), 11 (3d10) e 17 (4d10).\n\nVocê pode usar esta Arma de Sopro um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.draconic-breath-weapon-fire": {
+    "name": "Arma de Sopro: Fogo",
+    "body": "Quando realizar a ação Ataque no seu turno, você pode substituir um dos seus ataques por uma exalação de energia mágica em um Cone de 4,5 metros ou em uma Linha de 9 metros com 1,5 metro de largura (escolha o formato a cada vez). Cada criatura nessa área deve realizar um teste de resistência de Destreza (CD 8 mais seu modificador de Constituição e Bônus de Proficiência). Se falhar na resistência, a criatura sofre 1d10 de dano de fogo. Se for bem-sucedida, a criatura sofre metade desse dano. Esse dano aumenta em 1d10 quando você alcança os níveis de personagem 5 (2d10), 11 (3d10) e 17 (4d10).\n\nVocê pode usar esta Arma de Sopro um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.draconic-breath-weapon-lightning": {
+    "name": "Arma de Sopro: Elétrico",
+    "body": "Quando realizar a ação Ataque no seu turno, você pode substituir um dos seus ataques por uma exalação de energia mágica em um Cone de 4,5 metros ou em uma Linha de 9 metros com 1,5 metro de largura (escolha o formato a cada vez). Cada criatura nessa área deve realizar um teste de resistência de Destreza (CD 8 mais seu modificador de Constituição e Bônus de Proficiência). Se falhar na resistência, a criatura sofre 1d10 de dano elétrico. Se for bem-sucedida, a criatura sofre metade desse dano. Esse dano aumenta em 1d10 quando você alcança os níveis de personagem 5 (2d10), 11 (3d10) e 17 (4d10).\n\nVocê pode usar esta Arma de Sopro um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.draconic-breath-weapon-poison": {
+    "name": "Arma de Sopro: Veneno",
+    "body": "Quando realizar a ação Ataque no seu turno, você pode substituir um dos seus ataques por uma exalação de energia mágica em um Cone de 4,5 metros ou em uma Linha de 9 metros com 1,5 metro de largura (escolha o formato a cada vez). Cada criatura nessa área deve realizar um teste de resistência de Destreza (CD 8 mais seu modificador de Constituição e Bônus de Proficiência). Se falhar na resistência, a criatura sofre 1d10 de dano de veneno. Se for bem-sucedida, a criatura sofre metade desse dano. Esse dano aumenta em 1d10 quando você alcança os níveis de personagem 5 (2d10), 11 (3d10) e 17 (4d10).\n\nVocê pode usar esta Arma de Sopro um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.draconic-damage-resistance-acid": {
+    "name": "Resistência a Dano: Ácido",
+    "body": "Você tem Resistência a dano ácido, conforme determinado pelo seu traço Ancestral Dracônico.",
+    "status": "draft"
+  },
+  "trait.draconic-damage-resistance-cold": {
+    "name": "Resistência a Dano: Frio",
+    "body": "Você tem Resistência a dano de frio, conforme determinado pelo seu traço Ancestral Dracônico.",
+    "status": "draft"
+  },
+  "trait.draconic-damage-resistance-fire": {
+    "name": "Resistência a Dano: Fogo",
+    "body": "Você tem Resistência a dano de fogo, conforme determinado pelo seu traço Ancestral Dracônico.",
+    "status": "draft"
+  },
+  "trait.draconic-damage-resistance-lightning": {
+    "name": "Resistência a Dano: Elétrico",
+    "body": "Você tem Resistência a dano elétrico, conforme determinado pelo seu traço Ancestral Dracônico.",
+    "status": "draft"
+  },
+  "trait.draconic-damage-resistance-poison": {
+    "name": "Resistência a Dano: Veneno",
+    "body": "Você tem Resistência a dano de veneno, conforme determinado pelo seu traço Ancestral Dracônico.",
+    "status": "draft"
+  },
+  "trait.darkvision-60": {
+    "name": "Visão no Escuro (18 metros)",
+    "body": "Você tem Visão no Escuro com alcance de 18 metros.",
+    "status": "draft"
+  },
+  "trait.darkvision-120": {
+    "name": "Visão no Escuro (36 metros)",
+    "body": "Você tem Visão no Escuro com alcance de 36 metros.",
+    "status": "draft"
+  },
+  "trait.draconic-ancestry": {
+    "name": "Ancestral Dracônico",
+    "body": "Sua linhagem provém de um progenitor dracônico. Escolha o tipo de dragão na tabela Ancestrais Dracônicos. Sua escolha afeta seus traços Arma de Sopro e Resistência a Dano, assim como sua aparência.\n\nAncestrais Dracônicos\n\nDragão / Tipo de Dano\n\nNegro / Ácido\n\nAzul / Elétrico\n\nLatão / Fogo\n\nBronze / Elétrico\n\nCobre / Ácido\n\nVerde / Veneno\n\nOuro / Fogo\n\nVermelho / Fogo\n\nPrata / Frio\n\nBranco / Frio",
+    "status": "draft"
+  },
+  "trait.draconic-flight": {
+    "name": "Voo Dracônico",
+    "body": "Quando alcança o nível de personagem 5, você pode canalizar magia dracônica para conceder a si mesmo voo temporário. Como uma Ação Bônus, você faz brotar asas espectrais nas costas, que duram 10 minutos, até você recolher as asas (nenhuma ação é necessária) ou até ter a condição Incapacitado. Durante esse tempo, você tem um Deslocamento de Voo igual ao seu Deslocamento. Suas asas parecem ser feitas da mesma energia que sua Arma de Sopro. Depois de usar este traço, você não pode usá-lo novamente até terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.dwarven-resilience": {
+    "name": "Resiliência Anã",
+    "body": "Você tem Resistência a dano de veneno. Você também tem Vantagem em testes de resistência que realizar para evitar ou encerrar a condição Envenenado.",
+    "status": "draft"
+  },
+  "trait.dwarven-toughness": {
+    "name": "Robustez Anã",
+    "body": "Seu máximo de Pontos de Vida aumenta em 1, e aumenta em 1 novamente sempre que você sobe de nível.",
+    "status": "draft"
+  },
+  "trait.elven-lineage": {
+    "name": "Linhagem Élfica",
+    "body": "Você faz parte de uma linhagem que lhe concede habilidades sobrenaturais. Escolha uma linhagem na tabela Linhagens Élficas. Você ganha o benefício de nível 1 dessa linhagem.\n\nQuando alcança os níveis de personagem 3 e 5, você aprende uma magia de nível superior, como mostrado na tabela.\n\nVocê sempre tem essa magia preparada. Você pode conjurá-la uma vez sem um espaço de magia e recupera a capacidade de conjurá-la dessa forma ao terminar um Descanso Longo. Você também pode conjurar a magia usando qualquer espaço de magia que tenha do nível apropriado.\n\nLinhagens Élficas\n\nDrow\n\nNível 1. O alcance da sua Visão no Escuro aumenta para 36 metros. Você também conhece o truque Globos de Luz.\n\nNível 3. Fogo das Fadas\n\nNível 5. Escuridão\n\nAlto Elfo\n\nNível 1. Você conhece o truque Prestidigitação. Sempre que terminar um Descanso Longo, você pode substituir esse truque por um truque diferente da lista de magias de Mago.\n\nNível 3. Detectar Magia\n\nNível 5. Passo Nebuloso\n\nElfo da Floresta\n\nNível 1. Seu Deslocamento aumenta para 10,5 metros. Você também conhece o truque Druidismo.\n\nNível 3. Passos Longos\n\nNível 5. Passos sem Pegadas\n\nInteligência, Sabedoria ou Carisma é a sua habilidade de conjuração para as magias que conjurar com este traço (escolha a habilidade quando selecionar a linhagem).",
+    "status": "draft"
+  },
+  "trait.fey-ancestry": {
+    "name": "Ancestral Feérico",
+    "body": "Você tem Vantagem em testes de resistência que realizar para evitar ou encerrar a condição Enfeitiçado.",
+    "status": "draft"
+  },
+  "trait.fiendish-legacy": {
+    "name": "Legado Corruptor",
+    "body": "Você é o herdeiro de um legado que lhe concede habilidades sobrenaturais. Escolha um legado na tabela Legados Corruptores. Você ganha o benefício de nível 1 do legado escolhido.\n\nQuando alcança os níveis de personagem 3 e 5, você aprende uma magia de nível superior, como mostrado na tabela.\n\nVocê sempre tem essa magia preparada. Você pode conjurá-la uma vez sem um espaço de magia e recupera a capacidade de conjurá-la dessa forma ao terminar um Descanso Longo. Você também pode conjurar a magia usando qualquer espaço de magia que tenha do nível apropriado.\n\nInteligência, Sabedoria ou Carisma é a sua habilidade de conjuração para as magias que conjurar com este traço (escolha a habilidade quando selecionar o legado).\n\nLegados Corruptores\n\nAbissal.\n\nNível 1. Você tem Resistência a dano de veneno. Você também conhece o truque Rajada de Veneno.\n\nNível 3. Raio Nauseante\n\nNível 5. Imobilizar Pessoa\n\nCtônico.\n\nNível 1. Você tem Resistência a dano necrótico. Você também conhece o truque Toque Arrepiante.\n\nNível 3. Vitalidade Falsa\n\nNível 5. Raio do Enfraquecimento\n\nInfernal.\n\nNível 1. Você tem Resistência a dano de fogo. Você também conhece o truque Raio de Fogo.\n\nNível 3. Repreensão Infernal\n\nNível 5. Escuridão",
+    "status": "draft"
+  },
+  "trait.giant-ancestry": {
+    "name": "Ancestral Gigante",
+    "body": "Você descende de Gigantes. Escolha um dos seguintes benefícios, uma dádiva sobrenatural da sua ancestralidade; você pode usar o benefício escolhido um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo:\n\nSalto das Nuvens (Gigante das Nuvens). Como uma Ação Bônus, você se teletransporta magicamente até 9 metros para um espaço desocupado que possa ver.\n\nQueimadura do Fogo (Gigante do Fogo). Quando atingir um alvo com uma jogada de ataque e causar dano a ele, você também pode causar 1d10 de dano de fogo a esse alvo.\n\nCalafrio do Gelo (Gigante do Gelo). Quando atingir um alvo com uma jogada de ataque e causar dano a ele, você também pode causar 1d6 de dano de frio a esse alvo e reduzir o Deslocamento dele em 3 metros até o início do seu próximo turno.\n\nTombo da Colina (Gigante da Colina). Quando atingir uma criatura Grande ou menor com uma jogada de ataque e causar dano a ela, você pode impor a esse alvo a condição Caído.\n\nResistência da Pedra (Gigante de Pedra). Quando sofrer dano, você pode usar uma Reação para jogar 1d12. Adicione seu modificador de Constituição ao número obtido e reduza o dano nesse total.\n\nTrovão da Tempestade (Gigante da Tempestade). Quando sofrer dano de uma criatura a até 18 metros de você, você pode usar uma Reação para causar 1d8 de dano trovejante a essa criatura.",
+    "status": "draft"
+  },
+  "trait.giant-ancestry-clouds-jaunt": {
+    "name": "Ancestral Gigante: Salto das Nuvens",
+    "body": "Como uma Ação Bônus, você se teletransporta magicamente até 9 metros para um espaço desocupado que possa ver.",
+    "status": "draft"
+  },
+  "trait.giant-ancestry-fires-burn": {
+    "name": "Ancestral Gigante: Queimadura do Fogo",
+    "body": "Quando atingir um alvo com uma jogada de ataque e causar dano a ele, você também pode causar 1d10 de dano de fogo a esse alvo.",
+    "status": "draft"
+  },
+  "trait.giant-ancestry-frosts-chill": {
+    "name": "Ancestral Gigante: Calafrio do Gelo",
+    "body": "Quando atingir um alvo com uma jogada de ataque e causar dano a ele, você também pode causar 1d6 de dano de frio a esse alvo e reduzir o Deslocamento dele em 3 metros até o início do seu próximo turno.",
+    "status": "draft"
+  },
+  "trait.giant-ancestry-hills-tumble": {
+    "name": "Ancestral Gigante: Tombo da Colina",
+    "body": "Quando atingir uma criatura Grande ou menor com uma jogada de ataque e causar dano a ela, você pode impor a esse alvo a condição Caído.",
+    "status": "draft"
+  },
+  "trait.giant-ancestry-stones-endurance": {
+    "name": "Ancestral Gigante: Resistência da Pedra",
+    "body": "Quando sofrer dano, você pode usar uma Reação para jogar 1d12. Adicione seu modificador de Constituição ao número obtido e reduza o dano nesse total.",
+    "status": "draft"
+  },
+  "trait.giant-ancestry-storms-thunder": {
+    "name": "Ancestral Gigante: Trovão da Tempestade",
+    "body": "Quando sofrer dano de uma criatura a até 18 metros de você, você pode usar uma Reação para causar 1d8 de dano trovejante a essa criatura.",
+    "status": "draft"
+  },
+  "trait.gnomish-cunning": {
+    "name": "Esperteza Gnômica",
+    "body": "Você tem Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma.",
+    "status": "draft"
+  },
+  "trait.gnomish-lineage": {
+    "name": "Linhagem Gnômica",
+    "body": "Você faz parte de uma linhagem que lhe concede habilidades sobrenaturais. Escolha uma das seguintes opções; qualquer que seja a escolhida, Inteligência, Sabedoria ou Carisma é a sua habilidade de conjuração para as magias que conjurar com este traço (escolha a habilidade quando selecionar a linhagem):\n\nGnomo da Floresta. Você conhece o truque Ilusão Menor. Você também sempre tem a magia Falar com Animais preparada. Você pode conjurá-la sem um espaço de magia um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo. Você também pode usar qualquer espaço de magia que tenha para conjurar a magia.\n\nGnomo das Rochas. Você conhece os truques Consertar e Prestidigitação. Além disso, você pode gastar 10 minutos conjurando Prestidigitação para criar um dispositivo mecânico Miúdo (CA 5, 1 PV), como um brinquedo, um acendedor ou uma caixa de música. Quando cria o dispositivo, você determina sua função escolhendo um efeito de Prestidigitação; o dispositivo produz esse efeito sempre que você ou outra criatura usar uma Ação Bônus para ativá-lo com um toque. Se o efeito escolhido tiver opções, você escolhe uma delas para o dispositivo ao criá-lo.\n\nPor exemplo, se escolher o efeito de acender ou apagar da magia, você determina se o dispositivo acende ou apaga fogo; o dispositivo não faz as duas coisas. Você pode ter três desses dispositivos existindo ao mesmo tempo, e cada um se desfaz 8 horas após sua criação ou quando você o desmonta com um toque usando a ação Utilizar.",
+    "status": "draft"
+  },
+  "trait.gnomish-lineage-forest-gnome": {
+    "name": "Linhagem Gnômica: Gnomo da Floresta",
+    "body": "Você sempre tem a magia Falar com Animais preparada. Você pode conjurá-la sem um espaço de magia um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo. Você também pode usar qualquer espaço de magia que tenha para conjurar a magia.",
+    "fields": {
+      "spells.0.uses": "Bônus de Proficiência",
+      "spells.0.recovery": "Descanso Longo"
+    },
+    "status": "draft"
+  },
+  "trait.gnomish-lineage-rock-gnome": {
+    "name": "Linhagem Gnômica: Gnomo das Rochas",
+    "body": "Você conhece o truque Prestidigitação. Além disso, você pode gastar 10 minutos conjurando Prestidigitação para criar um dispositivo mecânico Miúdo (CA 5, 1 PV), como um brinquedo, um acendedor ou uma caixa de música. Quando cria o dispositivo, você determina sua função escolhendo um efeito de Prestidigitação; o dispositivo produz esse efeito sempre que você ou outra criatura usar uma Ação Bônus para ativá-lo com um toque. Se o efeito escolhido tiver opções, você escolhe uma delas para o dispositivo ao criá-lo. Por exemplo, se escolher o efeito de acender ou apagar da magia, você determina se o dispositivo acende ou apaga fogo; o dispositivo não faz as duas coisas. Você pode ter três desses dispositivos existindo ao mesmo tempo, e cada um se desfaz 8 horas após sua criação ou quando você o desmonta com um toque usando a ação Utilizar.",
+    "status": "draft"
+  },
+  "trait.halfling-nimbleness": {
+    "name": "Agilidade Halfling",
+    "body": "Você pode se mover através do espaço de qualquer criatura que seja um tamanho maior que você, mas não pode parar no mesmo espaço.",
+    "status": "draft"
+  },
+  "trait.high-elf-cantrip-versatility": {
+    "name": "Alto Elfo: Versatilidade de Truques",
+    "body": "Você conhece o truque Prestidigitação. Sempre que terminar um Descanso Longo, você pode substituir esse truque por um truque diferente da lista de magias de Mago.",
+    "status": "draft"
+  },
+  "trait.keen-senses": {
+    "name": "Sentidos Aguçados",
+    "body": "Você tem proficiência na perícia Intuição, Percepção ou Sobrevivência.",
+    "fields": {
+      "proficiency_choices.desc": "Escolha uma das seguintes perícias: Intuição, Percepção ou Sobrevivência."
+    },
+    "status": "draft"
+  },
+  "trait.large-form": {
+    "name": "Forma Grande",
+    "body": "A partir do nível de personagem 5, você pode mudar seu tamanho para Grande como uma Ação Bônus se estiver em um espaço grande o suficiente. Essa transformação dura 10 minutos ou até você encerrá-la (nenhuma ação é necessária). Durante esse período, você tem Vantagem em testes de Força e seu Deslocamento aumenta em 3 metros. Depois de usar este traço, você não pode usá-lo novamente até terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.lineage-resistance-fire": {
+    "name": "Resistência a Dano: Fogo",
+    "body": "Você tem Resistência a dano de fogo.",
+    "status": "draft"
+  },
+  "trait.lineage-resistance-necrotic": {
+    "name": "Resistência a Dano: Necrótico",
+    "body": "Você tem Resistência a dano necrótico.",
+    "status": "draft"
+  },
+  "trait.lineage-resistance-poison": {
+    "name": "Resistência a Dano: Veneno",
+    "body": "Você tem Resistência a dano de veneno.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-chill-touch": {
+    "name": "Toque Arrepiante",
+    "body": "Você conhece a magia Toque Arrepiante.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-dancing-lights": {
+    "name": "Globos de Luz",
+    "body": "Você conhece a magia Globos de Luz.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-darkness": {
+    "name": "Escuridão",
+    "body": "Você conhece a magia Escuridão.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-druidcraft": {
+    "name": "Druidismo",
+    "body": "Você conhece o truque Druidismo.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-detect-magic": {
+    "name": "Detectar Magia",
+    "body": "Você conhece a magia Detectar Magia.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-faerie-fire": {
+    "name": "Fogo das Fadas",
+    "body": "Você conhece a magia Fogo das Fadas.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-false-life": {
+    "name": "Vitalidade Falsa",
+    "body": "Você conhece a magia Vitalidade Falsa.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-fire-bolt": {
+    "name": "Raio de Fogo",
+    "body": "Você conhece a magia Raio de Fogo.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-hellish-rebuke": {
+    "name": "Repreensão Infernal",
+    "body": "Você conhece a magia Repreensão Infernal.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-hold-person": {
+    "name": "Imobilizar Pessoa",
+    "body": "Você conhece a magia Imobilizar Pessoa.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-longstrider": {
+    "name": "Passos Longos",
+    "body": "Você aprende a magia Passos Longos.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-mending": {
+    "name": "Consertar",
+    "body": "Você conhece o truque Consertar.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-minor-illusion": {
+    "name": "Ilusão Menor",
+    "body": "Você conhece a magia Ilusão Menor.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-misty-step": {
+    "name": "Passo Nebuloso",
+    "body": "Você conhece a magia Passo Nebuloso.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-pass-without-trace": {
+    "name": "Passos sem Pegadas",
+    "body": "Você aprende a magia Passos sem Pegadas.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-poison-spray": {
+    "name": "Rajada de Veneno",
+    "body": "Você conhece a magia Rajada de Veneno.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-ray-of-enfeeblement": {
+    "name": "Raio do Enfraquecimento",
+    "body": "Você conhece a magia Raio do Enfraquecimento.",
+    "status": "draft"
+  },
+  "trait.lineage-spell-ray-of-sickness": {
+    "name": "Raio Nauseante",
+    "body": "Você conhece a magia Raio Nauseante.",
+    "status": "draft"
+  },
+  "trait.luck": {
+    "name": "Sorte",
+    "body": "Quando obtiver um 1 no d20 de um Teste de D20, você pode jogar o dado novamente e deve usar o novo resultado.",
+    "status": "draft"
+  },
+  "trait.naturally-stealthy": {
+    "name": "Furtividade Natural",
+    "body": "Você pode realizar a ação Esconder mesmo quando estiver obscurecido apenas por uma criatura que seja pelo menos um tamanho maior que você.",
+    "status": "draft"
+  },
+  "trait.otherworldly-presence": {
+    "name": "Presença Transcendental",
+    "body": "Você conhece o truque Taumaturgia. Quando o conjura com este traço, a magia usa a mesma habilidade de conjuração que você usa para seu traço Legado Corruptor.",
+    "status": "draft"
+  },
+  "trait.powerful-build": {
+    "name": "Compleição Poderosa",
+    "body": "Você tem Vantagem em qualquer teste de habilidade que realizar para encerrar a condição Agarrado. Você também conta como um tamanho maior ao determinar sua capacidade de carga.",
+    "status": "draft"
+  },
+  "trait.relentless-endurance": {
+    "name": "Resistência Implacável",
+    "body": "Quando for reduzido a 0 Pontos de Vida, mas não for morto imediatamente, você pode cair para 1 Ponto de Vida em vez disso. Depois de usar este traço, você não pode fazer isso novamente até terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.resourceful": {
+    "name": "Engenhoso",
+    "body": "Você ganha Inspiração Heroica sempre que terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.skillful": {
+    "name": "Habilidoso",
+    "body": "Você ganha proficiência em uma perícia à sua escolha.",
+    "fields": {
+      "proficiency_choices.desc": "Escolha qualquer perícia."
+    },
+    "status": "draft"
+  },
+  "trait.stonecunning": {
+    "name": "Especialização em Rochas",
+    "body": "Como uma Ação Bônus, você ganha Sentido Sísmico com alcance de 18 metros por 10 minutos. Você precisa estar sobre uma superfície de pedra ou tocando uma superfície de pedra para usar esse Sentido Sísmico. A pedra pode ser natural ou trabalhada.\n\nVocê pode usar essa Ação Bônus um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos gastos ao terminar um Descanso Longo.",
+    "status": "draft"
+  },
+  "trait.trance": {
+    "name": "Transe",
+    "body": "Você não precisa dormir, e magia não pode colocá-lo para dormir. Você pode terminar um Descanso Longo em 4 horas se passar essas horas em uma meditação semelhante a um transe, durante a qual mantém a consciência.",
+    "status": "draft"
+  },
+  "trait.versatile": {
+    "name": "Versátil",
+    "body": "Você ganha um talento de Origem à sua escolha (veja \"Talentos\"). Habilidoso é recomendado.",
+    "status": "draft"
+  },
+  "trait.wood-elf-speed-increase": {
+    "name": "Elfo da Floresta: Aumento de Deslocamento",
+    "body": "Seu Deslocamento aumenta para 10,5 metros.",
+    "status": "draft"
+  }
+}

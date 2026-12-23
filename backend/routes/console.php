@@ -1,6 +1,10 @@
 <?php
 
+use App\Content\ContentImportException;
+use App\Content\SystemContentImporter;
+use App\Content\TranslationProgress;
 use App\Models\Invitation;
+use App\Models\RuleSystem;
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -55,3 +59,63 @@ Artisan::command('password:reset-link {email}', function (string $email) {
 
     return 0;
 })->purpose('Create a one-time password reset link to send to someone by hand');
+
+Artisan::command('system:import {slug} {--path= : Content folder; defaults to database/content/<slug>}', function (string $slug, SystemContentImporter $importer) {
+    $system = RuleSystem::where('slug', $slug)->where('is_predefined', true)->first();
+
+    if (! $system) {
+        $this->error("No predefined rule system has the slug {$slug}.");
+
+        return 1;
+    }
+
+    $path = rtrim($this->option('path') ?: database_path("content/{$slug}"), '/\\');
+
+    try {
+        $report = $importer->import($system, $path);
+    } catch (ContentImportException $exception) {
+        $this->error('Nothing was imported. Fix these first:');
+        foreach ($exception->problems as $problem) {
+            $this->line('  - '.$problem);
+        }
+
+        return 1;
+    }
+
+    $entries = $report['entries'];
+    $this->info("Imported {$system->name}.");
+    $this->line("Entries: {$entries['created']} new, {$entries['updated']} changed, {$entries['unchanged']} unchanged.");
+    foreach ($report['texts'] as $locale => $texts) {
+        $this->line("Text {$locale}: {$texts['written']} written, {$texts['unchanged']} unchanged.");
+    }
+    if ($entries['not_in_files'] > 0) {
+        $this->warn("{$entries['not_in_files']} entries are in the database but not in the files. They were kept.");
+    }
+
+    return 0;
+})->purpose('Import a predefined rule system\'s content and translations from its JSON files');
+
+Artisan::command('system:translations {slug}', function (string $slug) {
+    $system = RuleSystem::where('slug', $slug)->first();
+
+    if (! $system) {
+        $this->error("No rule system has the slug {$slug}.");
+
+        return 1;
+    }
+
+    $rows = TranslationProgress::of($system);
+
+    if (! $rows) {
+        $this->line('This system has no content yet.');
+
+        return 0;
+    }
+
+    $this->table(
+        ['Kind', 'Language', 'Entries', 'Reviewed', 'Draft', 'Stale', 'Missing'],
+        array_map(fn (array $row) => array_values($row), $rows),
+    );
+
+    return 0;
+})->purpose('Show how much of a rule system is translated, kind by kind');

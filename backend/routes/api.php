@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\GameTableController;
 use App\Http\Controllers\Api\InvitationController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\RuleSystemController;
+use App\Http\Controllers\Api\SystemEntryController;
 use App\Http\Controllers\Api\TableInvitationController;
 use App\Http\Controllers\Api\TableMemberController;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +33,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/tables/{table}/members/{user}', [TableMemberController::class, 'destroy']);
 
     Route::scopeBindings()->group(function () {
+        // A system's content, in the reader's language. {entry} is the entry's key, e.g. spell.fireball.
+        Route::get('/systems/{system}/entries', [SystemEntryController::class, 'index']);
+        Route::get('/systems/{system}/entries/{entry:key}', [SystemEntryController::class, 'show']);
+
         Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
         Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);
         Route::delete('/tables/{table}/invitations/{invitation}', [TableInvitationController::class, 'destroy']);

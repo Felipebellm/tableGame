@@ -1,0 +1,346 @@
+[
+  {
+    "key": "ability.str",
+    "kind": "ability",
+    "data": {
+      "skills": [
+        {
+          "index": "athletics"
+        }
+      ]
+    }
+  },
+  {
+    "key": "ability.dex",
+    "kind": "ability",
+    "data": {
+      "skills": [
+        {
+          "index": "acrobatics"
+        },
+        {
+          "index": "sleight-of-hand"
+        },
+        {
+          "index": "stealth"
+        }
+      ]
+    }
+  },
+  {
+    "key": "ability.con",
+    "kind": "ability"
+  },
+  {
+    "key": "ability.int",
+    "kind": "ability",
+    "data": {
+      "skills": [
+        {
+          "index": "arcana"
+        },
+        {
+          "index": "history"
+        },
+        {
+          "index": "investigation"
+        },
+        {
+          "index": "nature"
+        },
+        {
+          "index": "religion"
+        }
+      ]
+    }
+  },
+  {
+    "key": "ability.wis",
+    "kind": "ability",
+    "data": {
+      "skills": [
+        {
+          "index": "animal-handling"
+        },
+        {
+          "index": "insight"
+        },
+        {
+          "index": "medicine"
+        },
+        {
+          "index": "perception"
+        },
+        {
+          "index": "survival"
+        }
+      ]
+    }
+  },
+  {
+    "key": "ability.cha",
+    "kind": "ability",
+    "data": {
+      "skills": [
+        {
+          "index": "deception"
+        },
+        {
+          "index": "intimidation"
+        },
+        {
+          "index": "performance"
+        },
+        {
+          "index": "persuasion"
+        }
+      ]
+    }
+  },
+  {
+    "key": "skill.acrobatics",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "dex"
+      }
+    }
+  },
+  {
+    "key": "skill.animal-handling",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "wis"
+      }
+    }
+  },
+  {
+    "key": "skill.arcana",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "int"
+      }
+    }
+  },
+  {
+    "key": "skill.athletics",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "str"
+      }
+    }
+  },
+  {
+    "key": "skill.deception",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "cha"
+      }
+    }
+  },
+  {
+    "key": "skill.history",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "int"
+      }
+    }
+  },
+  {
+    "key": "skill.insight",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "wis"
+      }
+    }
+  },
+  {
+    "key": "skill.intimidation",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "cha"
+      }
+    }
+  },
+  {
+    "key": "skill.investigation",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "int"
+      }
+    }
+  },
+  {
+    "key": "skill.medicine",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "wis"
+      }
+    }
+  },
+  {
+    "key": "skill.nature",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "int"
+      }
+    }
+  },
+  {
+    "key": "skill.perception",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "wis"
+      }
+    }
+  },
+  {
+    "key": "skill.performance",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "cha"
+      }
+    }
+  },
+  {
+    "key": "skill.persuasion",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "cha"
+      }
+    }
+  },
+  {
+    "key": "skill.religion",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "int"
+      }
+    }
+  },
+  {
+    "key": "skill.sleight-of-hand",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "dex"
+      }
+    }
+  },
+  {
+    "key": "skill.stealth",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "dex"
+      }
+    }
+  },
+  {
+    "key": "skill.survival",
+    "kind": "skill",
+    "data": {
+      "ability_score": {
+        "index": "wis"
+      }
+    }
+  },
+  {
+    "key": "damage-type.acid",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.bludgeoning",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.cold",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.fire",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.force",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.lightning",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.necrotic",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.piercing",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.poison",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.psychic",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.radiant",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.slashing",
+    "kind": "damage-type"
+  },
+  {
+    "key": "damage-type.thunder",
+    "kind": "damage-type"
+  },
+  {
+    "key": "magic-school.abjuration",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.conjuration",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.divination",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.enchantment",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.evocation",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.illusion",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.necromancy",
+    "kind": "magic-school"
+  },
+  {
+    "key": "magic-school.transmutation",
+    "kind": "magic-school"
+  }
+]

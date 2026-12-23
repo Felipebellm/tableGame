@@ -1,0 +1,7 @@
+{
+  "condition.prone": { "name": "Prone", "summary": "Lying on the ground." },
+  "condition.blinded": { "name": "Blinded", "summary": "Cannot see.", "body": "A blinded creature **cannot see**." },
+  "class.fighter": { "name": "Fighter", "summary": "A master of weapons.", "fields": { "primary_ability": "Strength or Dexterity" } },
+  "class.fighter.second-wind": { "name": "Second Wind", "summary": "Regain some hit points." },
+  "class.fighter.action-surge": { "name": "Action Surge", "summary": "Take one more action." }
+}

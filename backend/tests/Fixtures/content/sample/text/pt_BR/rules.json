@@ -1,0 +1,6 @@
+{
+  "condition.blinded": { "name": "Cego", "summary": "Não consegue ver.", "body": "Uma criatura cega **não consegue ver**.", "status": "reviewed" },
+  "class.fighter": { "name": "Guerreiro", "summary": "Um mestre das armas.", "fields": { "primary_ability": "Força ou Destreza" } },
+  "class.fighter.second-wind": { "name": "Retomar o Fôlego", "summary": "Recupera alguns pontos de vida." },
+  "class.fighter.action-surge": { "name": "Surto de Ação", "summary": "Faz mais uma ação." }
+}

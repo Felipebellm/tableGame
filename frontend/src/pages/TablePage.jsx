@@ -8,6 +8,7 @@ import { Rule, Sigil } from '../components/Ornaments'
 import { Avatar, Button, ButtonLink, Card, Plaque, RoleBadge, SectionTitle, Stagger } from '../components/ui'
 import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
+import { compendiumPath } from '../lib/compendium'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { formatDate } from '../lib/dates'
@@ -99,11 +100,15 @@ export default function TablePage() {
             {t(isMaster ? 'table.youAreMaster' : 'table.youArePlayer')}
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
-            {isMaster ? (
+            {isMaster && (
               <ButtonLink to={`/tables/${id}/settings`} variant="secondary" size="sm">
                 {t('table.settings')}
               </ButtonLink>
-            ) : (
+            )}
+            <ButtonLink to={compendiumPath(system.id)} variant="secondary" size="sm">
+              {t('table.compendium')}
+            </ButtonLink>
+            {!isMaster && (
               <Button variant="secondary" size="sm" onClick={() => setConfirm({ kind: 'leave' })}>
                 {t('table.leave')}
               </Button>

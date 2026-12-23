@@ -93,6 +93,9 @@ echo "==> [7/7] Running migrations..."
 # well-known test@example.com/password account, which must never exist in
 # production.
 docker exec tablegame_app php artisan migrate --force --no-interaction
+# Predefined rule system content (backend/database/content). Checks every file before writing and
+# writes nothing on a problem, which fails the deploy here; unchanged files change nothing.
+docker exec tablegame_app php artisan system:import fantasia-5e --no-interaction
 docker exec tablegame_app php artisan config:cache
 docker exec tablegame_app php artisan route:cache
 

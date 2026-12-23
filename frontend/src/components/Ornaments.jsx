@@ -3,12 +3,18 @@ import { motion, useReducedMotion } from 'motion/react'
 
 /*
  * Future Medieval ornaments for the app layer: frame corners, the die divider, role crests,
- * the relic arch and table sigils. All decorative (aria-hidden); the page text says the same
+ * the compendium's tome, the relic arch and table sigils. All decorative (aria-hidden); the page text says the same
  * thing. Colours come from theme tokens through Tailwind classes, never a hex value.
  */
 
-// One corner bracket in a 32 x 32 box, drawn for the top-left corner and mirrored for the others.
-const CORNER_LINES = ['M1 24 V1 H24', 'M5.5 13 V5.5 H13']
+// One corner bracket in a 48 x 48 box (1 unit = 1px), drawn for the top-left corner and mirrored
+// for the others. The outer arms run long so the draw-in reads when a card opens; the inner
+// bracket and the diamond stay small.
+const CORNER_LINES = ['M1 44 V1 H44', 'M5.5 13 V5.5 H13']
+const CORNER_DRAW = [
+  { duration: 0.9, delay: 0.15 },
+  { duration: 0.6, delay: 0.3 },
+]
 const CORNERS = [
   'top-0 left-0',
   'top-0 right-0 -scale-x-100',
@@ -24,8 +30,8 @@ export function FrameCorners() {
       key={place}
       aria-hidden="true"
       focusable="false"
-      viewBox="0 0 32 32"
-      className={`pointer-events-none absolute size-4 overflow-visible stroke-ornament ${place}`}
+      viewBox="0 0 48 48"
+      className={`pointer-events-none absolute size-6 overflow-visible stroke-ornament ${place}`}
       fill="none"
     >
       {CORNER_LINES.map((d, index) => (
@@ -36,12 +42,12 @@ export function FrameCorners() {
           strokeLinecap="square"
           initial={reduce ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
-          transition={{ duration: 0.6, delay: 0.15 + index * 0.1, ease: 'easeOut' }}
+          transition={{ ...CORNER_DRAW[index], ease: 'easeOut' }}
         />
       ))}
       <path d="M9 6 L12 9 L9 12 L6 9 Z" className="fill-ornament" stroke="none" />
-      <circle cx="1" cy="27" r="1.25" className="fill-ornament" stroke="none" />
-      <circle cx="27" cy="1" r="1.25" className="fill-ornament" stroke="none" />
+      <circle cx="1" cy="47" r="1.25" className="fill-ornament" stroke="none" />
+      <circle cx="47" cy="1" r="1.25" className="fill-ornament" stroke="none" />
     </svg>
   ))
 }
@@ -91,6 +97,29 @@ export function RoleCrest({ role, className = '' }) {
       ) : (
         <path d="M7 1 L12.5 3 V7 C12.5 10 10.2 12 7 13.2 C3.8 12 1.5 10 1.5 7 V3 Z M7 3 V11.4 C9 10.5 10.8 9.2 10.8 7 V4.2 Z" fillRule="evenodd" />
       )}
+    </svg>
+  )
+}
+
+/**
+ * An open tome with a ribbon: the compendium's mark, in the nav link and on its system tiles.
+ * Drawn as a line in the current text colour, so it follows the link's hover colour.
+ */
+export function BookGlyph({ size = 16, className = '' }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 20 20"
+      width={size}
+      height={size}
+      className={`shrink-0 fill-none stroke-current ${className}`}
+      strokeWidth="1.4"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <path d="M10 5.5 C8 4 5 3.6 2 4.2 V15.6 C5 15 8 15.4 10 16.8 C12 15.4 15 15 18 15.6 V4.2 C15 3.6 12 4 10 5.5 Z M10 5.5 V16.8" />
+      <path d="M13.5 4.4 V9.5 L14.8 8.4 L16.1 9.5 V4.2" />
     </svg>
   )
 }

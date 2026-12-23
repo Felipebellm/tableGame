@@ -1,7 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import LangToggle from './LangToggle'
+import { BookGlyph } from './Ornaments'
 import ThemeSwitcher from './ThemeSwitcher'
 import { Avatar, Brand, Button, Page } from './ui'
 
@@ -35,7 +36,16 @@ export default function AppShell({ busy = false, children }) {
             <Brand rolling={busy} />
           </Link>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            {/* Below sm only the tome shows; the name stays for screen readers and as a tooltip. */}
+            <NavLink
+              to="/compendium"
+              title={t('compendium.nav')}
+              className="inline-flex min-h-5.5 min-w-5.5 items-center justify-center gap-0.5 rounded-md px-0.5 text-body-sm font-semibold text-fg-muted transition-colors duration-150 hover:text-fg-strong aria-[current=page]:text-ornament"
+            >
+              <BookGlyph size={20} />
+              <span className="sr-only sm:not-sr-only">{t('compendium.nav')}</span>
+            </NavLink>
             <LangToggle />
             <ThemeSwitcher />
             <div className="flex min-w-0 items-center gap-1">

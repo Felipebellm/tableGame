@@ -1,0 +1,200 @@
+{
+  "ability.str": {
+    "name": "STR",
+    "body": "Physical might",
+    "fields": {
+      "full_name": "Strength"
+    }
+  },
+  "ability.dex": {
+    "name": "DEX",
+    "body": "Agility, reflexes, and balance",
+    "fields": {
+      "full_name": "Dexterity"
+    }
+  },
+  "ability.con": {
+    "name": "CON",
+    "body": "Health and stamina",
+    "fields": {
+      "full_name": "Constitution"
+    }
+  },
+  "ability.int": {
+    "name": "INT",
+    "body": "Reasoning and memory",
+    "fields": {
+      "full_name": "Intelligence"
+    }
+  },
+  "ability.wis": {
+    "name": "WIS",
+    "body": "Perceptiveness and mental fortitude",
+    "fields": {
+      "full_name": "Wisdom"
+    }
+  },
+  "ability.cha": {
+    "name": "CHA",
+    "body": "Confidence, poise, and charm",
+    "fields": {
+      "full_name": "Charisma"
+    }
+  },
+  "skill.acrobatics": {
+    "name": "Acrobatics",
+    "body": "Stay on your feet in a tricky situation, or perform an acrobatic stunt."
+  },
+  "skill.animal-handling": {
+    "name": "Animal Handling",
+    "body": "Calm or train an animal, or get an animal to behave in a certain way."
+  },
+  "skill.arcana": {
+    "name": "Arcana",
+    "body": "Recall lore about spells, magic items, and the planes of existence."
+  },
+  "skill.athletics": {
+    "name": "Athletics",
+    "body": "Jump farther than normal, stay afloat in rough water, or break something."
+  },
+  "skill.deception": {
+    "name": "Deception",
+    "body": "Tell a convincing lie, or wear a disguise convincingly."
+  },
+  "skill.history": {
+    "name": "History",
+    "body": "Recall lore about historical events, people, nations, and cultures."
+  },
+  "skill.insight": {
+    "name": "Insight",
+    "body": "Discern a person’s mood and intentions."
+  },
+  "skill.intimidation": {
+    "name": "Intimidation",
+    "body": "Awe or threaten someone into doing what you want."
+  },
+  "skill.investigation": {
+    "name": "Investigation",
+    "body": "Find obscure information in books, or deduce how something works."
+  },
+  "skill.medicine": {
+    "name": "Medicine",
+    "body": "Diagnose an illness, or determine what killed the recently slain."
+  },
+  "skill.nature": {
+    "name": "Nature",
+    "body": "Recall lore about terrain, plants, animals, and weather."
+  },
+  "skill.perception": {
+    "name": "Perception",
+    "body": "Using a combination of senses, notice something that’s easy to miss."
+  },
+  "skill.performance": {
+    "name": "Performance",
+    "body": "Act, tell a story, perform music, or dance."
+  },
+  "skill.persuasion": {
+    "name": "Persuasion",
+    "body": "Honestly and graciously convince someone of something."
+  },
+  "skill.religion": {
+    "name": "Religion",
+    "body": "Recall lore about gods, religious rituals, and holy symbols."
+  },
+  "skill.sleight-of-hand": {
+    "name": "Sleight of Hand",
+    "body": "Pick a pocket, conceal a handheld object, or perform legerdemain."
+  },
+  "skill.stealth": {
+    "name": "Stealth",
+    "body": "Escape notice by moving quietly and hiding behind things."
+  },
+  "skill.survival": {
+    "name": "Survival",
+    "body": "Follow tracks, forage, find a trail, or avoid natural hazards."
+  },
+  "damage-type.acid": {
+    "name": "Acid",
+    "body": "Corrosive liquids, digestive enzymes"
+  },
+  "damage-type.bludgeoning": {
+    "name": "Bludgeoning",
+    "body": "Blunt objects, constriction, falling"
+  },
+  "damage-type.cold": {
+    "name": "Cold",
+    "body": "Freezing water, icy blasts"
+  },
+  "damage-type.fire": {
+    "name": "Fire",
+    "body": "Flames, unbearable heat"
+  },
+  "damage-type.force": {
+    "name": "Force",
+    "body": "Pure magical energy"
+  },
+  "damage-type.lightning": {
+    "name": "Lightning",
+    "body": "Electricity"
+  },
+  "damage-type.necrotic": {
+    "name": "Necrotic",
+    "body": "Life-draining energy"
+  },
+  "damage-type.piercing": {
+    "name": "Piercing",
+    "body": "Fangs, puncturing objects"
+  },
+  "damage-type.poison": {
+    "name": "Poison",
+    "body": "Toxic gas, venom"
+  },
+  "damage-type.psychic": {
+    "name": "Psychic",
+    "body": "Mind-rending energy"
+  },
+  "damage-type.radiant": {
+    "name": "Radiant",
+    "body": "Holy energy, searing radiation"
+  },
+  "damage-type.slashing": {
+    "name": "Slashing",
+    "body": "Claws, cutting objects"
+  },
+  "damage-type.thunder": {
+    "name": "Thunder",
+    "body": "Concussive sound"
+  },
+  "magic-school.abjuration": {
+    "name": "Abjuration",
+    "body": "Prevents or reverses harmful effects"
+  },
+  "magic-school.conjuration": {
+    "name": "Conjuration",
+    "body": "Transports creatures or objects"
+  },
+  "magic-school.divination": {
+    "name": "Divination",
+    "body": "Reveals information"
+  },
+  "magic-school.enchantment": {
+    "name": "Enchantment",
+    "body": "Influences minds"
+  },
+  "magic-school.evocation": {
+    "name": "Evocation",
+    "body": "Channels energy to create effects that are often destructive"
+  },
+  "magic-school.illusion": {
+    "name": "Illusion",
+    "body": "Deceives the mind or senses"
+  },
+  "magic-school.necromancy": {
+    "name": "Necromancy",
+    "body": "Manipulates life and death"
+  },
+  "magic-school.transmutation": {
+    "name": "Transmutation",
+    "body": "Transforms creatures or objects"
+  }
+}

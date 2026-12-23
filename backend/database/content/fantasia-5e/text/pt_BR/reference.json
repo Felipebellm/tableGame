@@ -1,0 +1,245 @@
+{
+  "ability.str": {
+    "name": "FOR",
+    "body": "Potência física",
+    "fields": {
+      "full_name": "Força"
+    },
+    "status": "draft"
+  },
+  "ability.dex": {
+    "name": "DES",
+    "body": "Agilidade, reflexos, e equilíbrio",
+    "fields": {
+      "full_name": "Destreza"
+    },
+    "status": "draft"
+  },
+  "ability.con": {
+    "name": "CON",
+    "body": "Saúde e resistência",
+    "fields": {
+      "full_name": "Constituição"
+    },
+    "status": "draft"
+  },
+  "ability.int": {
+    "name": "INT",
+    "body": "Raciocínio e memória",
+    "fields": {
+      "full_name": "Inteligência"
+    },
+    "status": "draft"
+  },
+  "ability.wis": {
+    "name": "SAB",
+    "body": "Perspicácia e fortitude mental",
+    "fields": {
+      "full_name": "Sabedoria"
+    },
+    "status": "draft"
+  },
+  "ability.cha": {
+    "name": "CAR",
+    "body": "Confiança, elegância e charme",
+    "fields": {
+      "full_name": "Carisma"
+    },
+    "status": "draft"
+  },
+  "skill.acrobatics": {
+    "name": "Acrobacia",
+    "body": "Manter-se de pé em uma situação difícil ou realizar uma manobra acrobática.",
+    "status": "draft"
+  },
+  "skill.animal-handling": {
+    "name": "Adestrar Animais",
+    "body": "Acalmar ou treinar um animal, ou fazer com que um animal se comporte de determinada maneira.",
+    "status": "draft"
+  },
+  "skill.arcana": {
+    "name": "Arcanismo",
+    "body": "Lembrar conhecimentos sobre magias, itens mágicos e os planos da existência.",
+    "status": "draft"
+  },
+  "skill.athletics": {
+    "name": "Atletismo",
+    "body": "Saltar mais longe que o normal, manter-se à tona em águas revoltas ou quebrar algo.",
+    "status": "draft"
+  },
+  "skill.deception": {
+    "name": "Enganação",
+    "body": "Contar uma mentira convincente ou usar um disfarce de forma convincente.",
+    "status": "draft"
+  },
+  "skill.history": {
+    "name": "História",
+    "body": "Lembrar conhecimentos sobre eventos históricos, pessoas, nações e culturas.",
+    "status": "draft"
+  },
+  "skill.insight": {
+    "name": "Intuição",
+    "body": "Discernir o humor e as intenções de uma pessoa.",
+    "status": "draft"
+  },
+  "skill.intimidation": {
+    "name": "Intimidação",
+    "body": "Impressionar ou ameaçar alguém para que faça o que você quer.",
+    "status": "draft"
+  },
+  "skill.investigation": {
+    "name": "Investigação",
+    "body": "Encontrar informações obscuras em livros ou deduzir como algo funciona.",
+    "status": "draft"
+  },
+  "skill.medicine": {
+    "name": "Medicina",
+    "body": "Diagnosticar uma doença ou determinar o que matou alguém recentemente.",
+    "status": "draft"
+  },
+  "skill.nature": {
+    "name": "Natureza",
+    "body": "Lembrar conhecimentos sobre terrenos, plantas, animais e clima.",
+    "status": "draft"
+  },
+  "skill.perception": {
+    "name": "Percepção",
+    "body": "Usando uma combinação de sentidos, perceber algo que passaria facilmente despercebido.",
+    "status": "draft"
+  },
+  "skill.performance": {
+    "name": "Atuação",
+    "body": "Atuar, contar uma história, tocar música ou dançar.",
+    "status": "draft"
+  },
+  "skill.persuasion": {
+    "name": "Persuasão",
+    "body": "Convencer alguém de algo com honestidade e gentileza.",
+    "status": "draft"
+  },
+  "skill.religion": {
+    "name": "Religião",
+    "body": "Lembrar conhecimentos sobre deuses, rituais religiosos e símbolos sagrados.",
+    "status": "draft"
+  },
+  "skill.sleight-of-hand": {
+    "name": "Prestidigitação",
+    "body": "Bater uma carteira, ocultar um objeto na mão ou fazer truques de prestidigitação.",
+    "status": "draft"
+  },
+  "skill.stealth": {
+    "name": "Furtividade",
+    "body": "Passar despercebido movendo-se em silêncio e escondendo-se atrás das coisas.",
+    "status": "draft"
+  },
+  "skill.survival": {
+    "name": "Sobrevivência",
+    "body": "Seguir rastros, forragear, encontrar uma trilha ou evitar perigos naturais.",
+    "status": "draft"
+  },
+  "damage-type.acid": {
+    "name": "Ácido",
+    "body": "Líquidos corrosivos, enzimas digestivas",
+    "status": "draft"
+  },
+  "damage-type.bludgeoning": {
+    "name": "Concussão",
+    "body": "Objetos contundentes, constrição, queda",
+    "status": "draft"
+  },
+  "damage-type.cold": {
+    "name": "Frio",
+    "body": "Água congelante, rajadas de gelo",
+    "status": "draft"
+  },
+  "damage-type.fire": {
+    "name": "Fogo",
+    "body": "Chamas, calor insuportável",
+    "status": "draft"
+  },
+  "damage-type.force": {
+    "name": "Energia",
+    "body": "Energia mágica pura",
+    "status": "draft"
+  },
+  "damage-type.lightning": {
+    "name": "Elétrico",
+    "body": "Eletricidade",
+    "status": "draft"
+  },
+  "damage-type.necrotic": {
+    "name": "Necrótico",
+    "body": "Energia que suga a vida",
+    "status": "draft"
+  },
+  "damage-type.piercing": {
+    "name": "Perfurante",
+    "body": "Presas, objetos perfurantes",
+    "status": "draft"
+  },
+  "damage-type.poison": {
+    "name": "Veneno",
+    "body": "Gás tóxico, veneno",
+    "status": "draft"
+  },
+  "damage-type.psychic": {
+    "name": "Psíquico",
+    "body": "Energia alucinante",
+    "status": "draft"
+  },
+  "damage-type.radiant": {
+    "name": "Radiante",
+    "body": "Energia sagrada, radiação abrasadora",
+    "status": "draft"
+  },
+  "damage-type.slashing": {
+    "name": "Cortante",
+    "body": "Garras, objetos cortantes",
+    "status": "draft"
+  },
+  "damage-type.thunder": {
+    "name": "Trovejante",
+    "body": "Som de concussão",
+    "status": "draft"
+  },
+  "magic-school.abjuration": {
+    "name": "Abjuração",
+    "body": "Previne ou reverte efeitos nocivos",
+    "status": "draft"
+  },
+  "magic-school.conjuration": {
+    "name": "Conjuração",
+    "body": "Transporta criaturas ou objetos",
+    "status": "draft"
+  },
+  "magic-school.divination": {
+    "name": "Adivinhação",
+    "body": "Revela informações",
+    "status": "draft"
+  },
+  "magic-school.enchantment": {
+    "name": "Encantamento",
+    "body": "Influencia mentes",
+    "status": "draft"
+  },
+  "magic-school.evocation": {
+    "name": "Evocação",
+    "body": "Canaliza energia para criar efeitos que costumam ser destrutivos",
+    "status": "draft"
+  },
+  "magic-school.illusion": {
+    "name": "Ilusão",
+    "body": "Engana a mente ou os sentidos",
+    "status": "draft"
+  },
+  "magic-school.necromancy": {
+    "name": "Necromancia",
+    "body": "Manipula a vida e a morte",
+    "status": "draft"
+  },
+  "magic-school.transmutation": {
+    "name": "Transmutação",
+    "body": "Transforma criaturas ou objetos",
+    "status": "draft"
+  }
+}
