@@ -16,6 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // First, so validation, policy and abort() messages are all in the asked-for language.
         $middleware->api(prepend: [SetLocaleFromHeader::class]);
+
+        // The app has no login page to redirect a guest to (the React app shows its own), so
+        // never build one: without this, a guest request that doesn't ask for JSON looks up a
+        // 'login' route, fails, and answers 500. With no redirect it gets the JSON 401 below.
+        $middleware->redirectGuestsTo(fn () => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
