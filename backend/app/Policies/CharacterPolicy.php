@@ -9,7 +9,8 @@ use Illuminate\Auth\Access\Response;
 
 /**
  * A sheet is its player's: they see and change it. The table's game master sees every sheet but
- * doesn't change them. Other players see only the party list. People not at the table get a 404.
+ * doesn't change them; they grant levels, and the player then levels up. Other players see only
+ * the party list. People not at the table get a 404.
  */
 class CharacterPolicy
 {
@@ -32,6 +33,16 @@ class CharacterPolicy
     public function delete(User $user, Character $character): Response
     {
         return $this->ownerOnly($user, $character);
+    }
+
+    /** Granting a level (or taking an unused one back) is the game master's call. */
+    public function grant(User $user, Character $character): Response
+    {
+        return match ($character->table->roleOf($user)) {
+            null => Response::denyAsNotFound(),
+            TableMember::MASTER => Response::allow(),
+            default => Response::deny(__('Only the game master can grant a level.')),
+        };
     }
 
     private function ownerOnly(User $user, Character $character): Response

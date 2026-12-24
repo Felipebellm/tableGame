@@ -10,14 +10,18 @@ use App\Models\Character;
 use App\Models\GameTable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 /**
  * The characters at a table. Anyone at the table sees who plays whom; a sheet is seen by its
- * player and the game master, and changed by its player only.
+ * player and the game master, and changed by its player only. The game master grants levels; the
+ * player takes them, one at a time, with the choices each asks for.
  */
 class CharacterController extends Controller
 {
+    private const MAX_LEVEL = 20;
+
     /** The table's party: names, classes and players, not the sheets. */
     public function index(GameTable $table)
     {
@@ -102,6 +106,83 @@ class CharacterController extends Controller
         return $this->sheet($character, $this->rulesFor($table));
     }
 
+    /** The game master grants the character its next level; its player then takes it. */
+    public function grant(GameTable $table, Character $character)
+    {
+        Gate::authorize('grant', $character);
+        // In one statement, so pressing twice can't go past 20.
+        $granted = Character::query()->whereKey($character->id)->where('granted_level', '<', self::MAX_LEVEL)->increment('granted_level');
+        abort_if($granted === 0, 422, __('Characters stop at level 20.'));
+        $character->refresh();
+
+        return $this->sheet($character, $this->rulesFor($table));
+    }
+
+    /** The game master takes back a level the player hasn't taken yet. */
+    public function takeBack(GameTable $table, Character $character)
+    {
+        Gate::authorize('grant', $character);
+        $taken = Character::query()->whereKey($character->id)->whereColumn('granted_level', '>', 'level')->decrement('granted_level');
+        abort_if($taken === 0, 409, __('There is no level waiting to take back.'));
+        $character->refresh();
+
+        return $this->sheet($character, $this->rulesFor($table));
+    }
+
+    /** What the next level brings and asks for, for the player taking it. */
+    public function levelUpOptions(GameTable $table, Character $character)
+    {
+        Gate::authorize('update', $character);
+        $this->ensureLevelWaiting($character);
+
+        $character->load('table.system');
+
+        return response()->json([
+            'name' => $character->name,
+            ...$this->rulesFor($table)->levelUpOptions($character, App::getLocale()),
+            // For links into the compendium.
+            'system_id' => $table->rule_system_id,
+        ]);
+    }
+
+    /** Take the next level with the player's choices. */
+    public function levelUp(Request $request, GameTable $table, Character $character)
+    {
+        Gate::authorize('update', $character);
+        $rules = $this->rulesFor($table);
+
+        $input = $request->validate([
+            'hit_points' => ['required', 'string'],
+            'subclass' => ['nullable', 'string', 'max:120'],
+            'feat' => ['nullable', 'string', 'max:120'],
+            'increase' => ['nullable', 'array'],
+            'increase.*' => ['nullable', 'integer'],
+            'feat_skills' => ['nullable', 'array'],
+            'feat_skills.*' => ['string', 'max:120'],
+            'fighting_style' => ['nullable', 'string', 'max:120'],
+        ], [
+            'hit_points.required' => __('Take the fixed hit points or roll for them.'),
+        ]);
+
+        // One level at a time, even when the button is pressed twice.
+        [$character, $result] = DB::transaction(function () use ($character, $rules, $input) {
+            $locked = Character::query()->lockForUpdate()->findOrFail($character->id);
+            $this->ensureLevelWaiting($locked);
+            $locked->setRelation('table', $character->table);
+
+            $result = $rules->levelUp($locked, $input);
+            $locked->update(['level' => $locked->level + 1, 'build' => $result['build']]);
+
+            return [$locked, $result];
+        });
+
+        // The sheet as usual (not wrapped in "data"), and what this level gave.
+        return response()->json([
+            ...$this->sheet($character, $rules)->resolve($request),
+            'level_up' => ['level' => $character->level, 'hit_points' => $result['hit_points']],
+        ]);
+    }
+
     public function destroy(GameTable $table, Character $character)
     {
         Gate::authorize('delete', $character);
@@ -109,6 +190,11 @@ class CharacterController extends Controller
         $character->delete();
 
         return response()->noContent();
+    }
+
+    private function ensureLevelWaiting(Character $character): void
+    {
+        abort_if($character->granted_level <= $character->level, 409, __('No level is waiting: the game master grants the next one.'));
     }
 
     private function rulesFor(GameTable $table): CharacterRules

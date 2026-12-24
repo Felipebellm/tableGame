@@ -44,6 +44,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/tables/{table}/characters/{character}', [CharacterController::class, 'show']);
         Route::patch('/tables/{table}/characters/{character}', [CharacterController::class, 'update']);
         Route::delete('/tables/{table}/characters/{character}', [CharacterController::class, 'destroy']);
+        Route::post('/tables/{table}/characters/{character}/grant', [CharacterController::class, 'grant']);
+        Route::delete('/tables/{table}/characters/{character}/grant', [CharacterController::class, 'takeBack']);
+        Route::get('/tables/{table}/characters/{character}/level-up', [CharacterController::class, 'levelUpOptions']);
+        Route::post('/tables/{table}/characters/{character}/level-up', [CharacterController::class, 'levelUp'])->middleware('throttle:30,1');
 
         Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
         Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);

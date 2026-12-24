@@ -234,6 +234,11 @@ function PartyCard({ tableId }) {
                   <span className="block truncate text-caption text-fg-muted">
                     {character.mine ? t('characters.party.yours') : t('characters.party.playedBy', { name: character.player.name })}
                   </span>
+                  {character.granted_level > character.level && (
+                    <span className="mt-0.5 block text-caption font-semibold text-accent">
+                      {t(character.can_level_up ? 'characters.party.levelReady' : 'characters.party.levelWaiting', { level: character.level + 1 })}
+                    </span>
+                  )}
                 </span>
               </>
             )

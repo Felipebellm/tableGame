@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { EntryLink, EntryLinks } from '../components/CompendiumParts'
@@ -8,7 +8,7 @@ import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { gearText, signed } from '../lib/characters'
+import { gearText, levelUpPath, resourceValue, signed } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { describedBy } from '../lib/forms'
 import { useApi } from '../lib/useApi'
@@ -16,7 +16,8 @@ import { useTitle } from '../lib/useTitle'
 
 /**
  * A character sheet: what the character is, its six abilities, the numbers used in play and
- * where each comes from. Its player can rename or delete it; the game master only reads it.
+ * where each comes from. Its player can rename or delete it and take the levels the game master
+ * grants; the game master reads it and grants levels.
  */
 export default function CharacterSheet() {
   const { id, characterId } = useParams()
@@ -47,9 +48,10 @@ function Sheet({ character, tableId, onChange }) {
   const systemId = character.system_id
   const context = { t, names, entry, systemId }
 
+  const className = names[sheet.class]?.name
   const identity = [
     t('characters.sheet.levelN', { level: sheet.level }),
-    names[sheet.class]?.name,
+    sheet.subclass ? t('characters.sheet.classWithSubclass', { class: className, subclass: names[sheet.subclass]?.name ?? '' }) : className,
     // A lineage's name already says its species ("Elven Lineage: High Elf").
     (sheet.subspecies && names[sheet.subspecies]?.name) || names[sheet.species]?.name,
   ]
@@ -73,6 +75,8 @@ function Sheet({ character, tableId, onChange }) {
             <span>{t('characters.sheet.readOnly')}</span>
           </p>
         )}
+        <JustLeveled />
+        <LevelStatus character={character} tableId={tableId} onChange={onChange} />
         {character.can_edit && <OwnerActions character={character} tableId={tableId} onChange={onChange} />}
       </Card>
 
@@ -99,6 +103,7 @@ function Sheet({ character, tableId, onChange }) {
       </Card>
 
       <CombatCard sheet={sheet} context={context} />
+      {Object.keys(sheet.resources ?? {}).length > 0 && <ResourcesCard resources={sheet.resources} t={t} />}
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <SkillsCard sheet={sheet} names={names} t={t} />
@@ -109,8 +114,148 @@ function Sheet({ character, tableId, onChange }) {
       </div>
 
       <FeaturesCard sheet={sheet} context={context} />
+      {sheet.levels?.length > 0 && <LevelsCard sheet={sheet} context={context} />}
       <GearCard sheet={sheet} context={context} />
     </Stagger>
+  )
+}
+
+/** Right after a level is taken: what it gave, read out once. */
+function JustLeveled() {
+  const { t } = useLocale()
+  const taken = useLocation().state?.levelUp
+  if (!taken) {
+    return null
+  }
+  const { method, value, gain } = taken.hit_points
+  return (
+    <p role="status" className="mt-1.5 flex max-w-prose items-start gap-1 rounded-md border border-accent/60 bg-accent/10 px-1 py-0.5 text-body-sm text-fg">
+      <span aria-hidden="true" className="mt-[0.45em] size-0.5 shrink-0 rotate-45 bg-accent" />
+      <span>
+        {t('characters.sheet.leveled', { level: taken.level })}{' '}
+        {t(method === 'roll' ? 'characters.sheet.leveledRoll' : 'characters.sheet.leveledFixed', { value, gain })}
+      </span>
+    </p>
+  )
+}
+
+/**
+ * Levels: the player sees one waiting and takes it; the game master grants the next one, sees
+ * what's still waiting and can take back a level not yet taken.
+ */
+function LevelStatus({ character, tableId, onChange }) {
+  const { t } = useLocale()
+  const { authFetch } = useAuth()
+  const [busy, setBusy] = useState(null)
+  const [error, setError] = useState('')
+  const waiting = character.granted_level - character.level
+  const showWaiting = waiting > 0 && !character.can_level_up
+  if (!character.can_level_up && !character.can_grant && !showWaiting) {
+    return null
+  }
+
+  async function send(method) {
+    setBusy(method)
+    setError('')
+    try {
+      await authFetch(`/tables/${tableId}/characters/${character.id}/grant`, { method })
+      onChange()
+    } catch (problem) {
+      setError(problem instanceof ApiError && problem.status !== 500 ? problem.message : t('common.serverRetry'))
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <div className="mt-1.5 grid gap-1">
+      {character.can_level_up && (
+        <p className="text-body-sm text-fg">{t('characters.sheet.levelReady', { count: waiting, level: character.granted_level })}</p>
+      )}
+      {showWaiting && (
+        <p className="text-body-sm text-fg-muted">
+          {t('characters.sheet.levelWaiting', { count: waiting, level: character.granted_level, player: character.player.name })}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-1">
+        {character.can_level_up && (
+          <ButtonLink to={levelUpPath(tableId, character.id)} size="sm">
+            {t('characters.sheet.levelUp', { level: character.level + 1 })}
+          </ButtonLink>
+        )}
+        {character.can_grant && (
+          <Button variant={character.can_level_up ? 'secondary' : 'primary'} size="sm" busy={busy === 'POST'} disabled={busy !== null} onClick={() => send('POST')}>
+            {t('characters.sheet.grant', { level: character.granted_level + 1 })}
+          </Button>
+        )}
+        {character.can_take_back && (
+          <Button variant="secondary" size="sm" busy={busy === 'DELETE'} disabled={busy !== null} onClick={() => send('DELETE')}>
+            {t('characters.sheet.takeBack', { level: character.granted_level })}
+          </Button>
+        )}
+      </div>
+      {error && (
+        <p role="alert" className="text-body-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Rages, Sneak Attack, Focus Points and the like, from the class table at this level. */
+function ResourcesCard({ resources, t }) {
+  const distance = useDistance()
+  return (
+    <Card aria-labelledby="resources-title">
+      <SectionTitle id="resources-title">{t('characters.sheet.resources')}</SectionTitle>
+      <dl className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-4">
+        {Object.entries(resources).map(([key, value]) => (
+          <div key={key} className="flex flex-col rounded-md border border-line-soft bg-sunken p-1 text-center">
+            <dt className="order-2 text-caption font-semibold text-fg-muted">{t(`characters.resources.${key}`)}</dt>
+            <dd className="order-1 font-title text-h2 text-fg-strong tabular-nums">{resourceValue(key, value, distance)}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  )
+}
+
+/** Each level after the first: its hit points (fixed or the roll, for the game master to see) and choices. */
+function LevelsCard({ sheet, context }) {
+  const { t, names, entry, systemId } = context
+  const abilityName = (ability) => names[`ability.${ability}`]?.name ?? ability.toUpperCase()
+  return (
+    <Card aria-labelledby="levels-title">
+      <SectionTitle id="levels-title">{t('characters.sheet.history')}</SectionTitle>
+      <ol className="mt-1.5 divide-y divide-line-soft">
+        {sheet.levels.map((step) => {
+          const hp = step.hit_points
+          const picked = [step.subclass, step.feat, ...(step.skills ?? []), step.fighting_style].filter(Boolean).map(entry)
+          const increase = Object.entries(step.increase ?? {}).map(([ability, plus]) => `${abilityName(ability)} +${plus}`)
+          return (
+            <li key={step.level} className="grid gap-x-2 gap-y-0.5 py-1 sm:grid-cols-[minmax(0,6rem)_minmax(0,1fr)]">
+              <span className="text-label text-fg-strong">{t('characters.sheet.levelN', { level: step.level })}</span>
+              <span className="min-w-0 text-body text-fg">
+                <span className="tabular-nums">
+                  {t(hp.method === 'roll' ? 'characters.sheet.historyRoll' : 'characters.sheet.historyFixed', {
+                    value: hp.value,
+                    gain: hp.gain,
+                    die: sheet.hit_dice.die,
+                  })}
+                </span>
+                {picked.length > 0 && (
+                  <span className="block">
+                    <EntryLinks systemId={systemId} entries={picked} />
+                    {increase.length > 0 && <span className="text-fg-muted"> ({increase.join(', ')})</span>}
+                  </span>
+                )}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </Card>
   )
 }
 
@@ -251,11 +396,11 @@ function ProficienciesCard({ sheet, context }) {
   )
 }
 
-/** Class features, species traits and the origin feat, linked to the compendium. */
+/** Class and subclass features, species traits and feats, linked to the compendium. */
 function FeaturesCard({ sheet, context }) {
   const { t, entry, systemId } = context
-  const sources = ['class', 'species', 'subspecies', 'background'].filter((from) => sheet.features.some((feature) => feature.from === from))
-  const sourceName = { class: sheet.class, species: sheet.species, subspecies: sheet.subspecies, background: sheet.background }
+  const sources = ['class', 'subclass', 'species', 'subspecies', 'background', 'feat'].filter((from) => sheet.features.some((feature) => feature.from === from))
+  const sourceName = { class: sheet.class, subclass: sheet.subclass, species: sheet.species, subspecies: sheet.subspecies, background: sheet.background }
   return (
     <Card aria-labelledby="features-title">
       <SectionTitle id="features-title">{t('characters.sheet.features')}</SectionTitle>
@@ -269,8 +414,11 @@ function FeaturesCard({ sheet, context }) {
               {sheet.features
                 .filter((feature) => feature.from === from)
                 .map((feature) => (
-                  <li key={feature.key} className="text-body">
+                  <li key={`${feature.key}-${feature.level}`} className="flex items-baseline justify-between gap-1 text-body">
                     <EntryLink systemId={systemId} entry={entry(feature.key)} />
+                    {feature.level > 1 && (
+                      <span className="shrink-0 text-caption text-fg-muted tabular-nums">{t('characters.sheet.levelN', { level: feature.level })}</span>
+                    )}
                   </li>
                 ))}
             </ul>

@@ -7,6 +7,7 @@ import CharacterSheet from './pages/CharacterSheet'
 import Compendium from './pages/Compendium'
 import CompendiumEntry from './pages/CompendiumEntry'
 import Home from './pages/Home'
+import LevelUp from './pages/LevelUp'
 import Login from './pages/Login'
 import NewCharacter from './pages/NewCharacter'
 import NewTable from './pages/NewTable'
@@ -35,6 +36,7 @@ function App() {
         <Route path="/tables/:id/settings" element={signedIn(<TableSettings />)} />
         <Route path="/tables/:id/characters/new" element={signedIn(<NewCharacter />)} />
         <Route path="/tables/:id/characters/:characterId" element={signedIn(<CharacterSheet />)} />
+        <Route path="/tables/:id/characters/:characterId/level-up" element={signedIn(<LevelUp />)} />
         <Route path="/compendium" element={signedIn(<Compendium />)} />
         <Route path="/compendium/:systemId" element={signedIn(<SystemCompendium />)} />
         <Route path="/compendium/:systemId/:key" element={signedIn(<CompendiumEntry />)} />

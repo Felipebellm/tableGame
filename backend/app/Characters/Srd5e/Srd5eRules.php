@@ -10,7 +10,6 @@ use App\Models\SystemEntry;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Validation\ValidationException;
 
 /**
  * Character creation and the character sheet by the SRD 5.2.1 (2024) rules, for Fantasia 5E.
@@ -18,13 +17,17 @@ use Illuminate\Validation\ValidationException;
  * A new character is level 1: a class, a species (and its lineage when it has them), a
  * background, six ability scores (standard array, point buy or 4d6 drop the lowest) raised by
  * the background, the class's skill choices and one starting-gear option from the class and
- * from the background. Everything else on the sheet follows from those choices.
+ * from the background. Each level after that (see Srd5eLevelUp) adds hit points and, at some
+ * levels, a subclass, a feat or a fighting style. Everything else on the sheet follows from
+ * those choices.
  *
  * Not yet: species choices (a Human's extra skill and feat), languages, the origin feat's own
  * choices, picking spells, and the gear inside "a musical instrument of your choice".
  */
 class Srd5eRules implements CharacterRules
 {
+    use ReadsEntries;
+
     public const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 
     public const METHODS = ['standard', 'point-buy', 'roll'];
@@ -127,35 +130,22 @@ class Srd5eRules implements CharacterRules
 
     public function sheet(Character $character, string $locale): array
     {
-        $system = $character->table->system;
-        $build = $character->build;
-        $level = $character->level;
+        $state = $this->state($character);
+        ['system' => $system, 'build' => $build, 'level' => $level, 'class' => $class, 'background' => $background] = $state;
+        $scores = $state['scores'];
+        $modifiers = array_map(fn (int $score) => self::modifier($score), $scores);
 
-        $picked = $this->entries($system, array_filter([$build['class'], $build['species'], $build['subspecies'], $build['background']]));
-        $class = $picked[$build['class']];
-        $species = $picked[$build['species']];
-        $subspecies = $build['subspecies'] ? $picked[$build['subspecies']] ?? null : null;
-        $background = $picked[$build['background']];
-
-        $scores = [];
-        $modifiers = [];
-        foreach (self::ABILITIES as $ability) {
-            $scores[$ability] = $build['abilities']['base'][$ability] + ($build['abilities']['bonus'][$ability] ?? 0);
-            $modifiers[$ability] = self::modifier($scores[$ability]);
-        }
-
-        $row = collect($class->data['levels'] ?? [])->firstWhere('level', $level) ?? [];
+        $row = $this->row($class, $level);
         $proficiency = $row['prof_bonus'] ?? 2;
         $saves = array_column($class->data['saving_throws'] ?? [], 'index');
-        $feat = $background->data['feat']['key'] ?? null;
+        $feats = array_column($state['feats'], 'key');
 
-        // Skills: every skill of the system, with its ability, proficient from the class or background.
-        $backgroundSkills = $this->keys($background->data['proficiencies'] ?? [], 'skill.');
-        $proficientSkills = array_merge($build['skills'], $backgroundSkills);
+        // Skills: every skill of the system, with its ability, proficient from the class,
+        // background or a feat.
         $skills = $system->entries()->where('kind', 'skill')->get()
-            ->map(function (SystemEntry $skill) use ($modifiers, $proficientSkills, $proficiency) {
+            ->map(function (SystemEntry $skill) use ($modifiers, $state, $proficiency) {
                 $ability = $skill->data['ability_score']['index'] ?? 'str';
-                $proficient = in_array($skill->key, $proficientSkills, true);
+                $proficient = in_array($skill->key, $state['skills'], true);
 
                 return [
                     'key' => $skill->key,
@@ -174,36 +164,45 @@ class Srd5eRules implements CharacterRules
         ];
         $items = $this->entries($system, collect($gear)->flatten(1)->where('type', 'item')->pluck('key')->unique()->all());
 
-        $features = collect($row['features'] ?? [])->map(fn ($key) => ['key' => $key, 'from' => 'class'])
-            ->merge($this->traits($species, $level, 'species'))
-            ->merge($subspecies ? $this->traits($subspecies, $level, 'subspecies') : [])
-            ->when($feat, fn (Collection $list) => $list->push(['key' => $feat, 'from' => 'background']))
+        $features = collect($state['features'])
+            ->merge($this->traits($state['species'], $level, 'species'))
+            ->merge($state['subspecies'] ? $this->traits($state['subspecies'], $level, 'subspecies') : [])
+            ->merge($state['feats'])
             ->values();
 
         $spellcasting = null;
         if (isset($class->data['spellcasting']['spellcasting_ability']['index']) && isset($row['spellcasting'])) {
             $ability = $class->data['spellcasting']['spellcasting_ability']['index'];
-            $slots = [];
-            foreach (range(1, 9) as $spellLevel) {
-                if (($row['spellcasting']["spell_slots_level_{$spellLevel}"] ?? 0) > 0) {
-                    $slots[(string) $spellLevel] = $row['spellcasting']["spell_slots_level_{$spellLevel}"];
-                }
-            }
             $spellcasting = [
                 'ability' => $ability,
                 'save_dc' => 8 + $proficiency + $modifiers[$ability],
                 'attack_bonus' => $proficiency + $modifiers[$ability],
                 'cantrips' => $row['spellcasting']['cantrips_known'] ?? 0,
                 'prepared' => $row['spellcasting']['prepared_spells'] ?? 0,
-                'slots' => (object) $slots,
+                'slots' => (object) self::slots($row),
             ];
         }
+
+        // Level 1 gives the whole hit die; every level after, what was rolled or the fixed
+        // value. Constitution counts at every level, so raising it raises them all.
+        $hitDie = $class->data['hit_die'] ?? 8;
+        $history = array_map(fn (array $step) => [
+            'level' => $step['level'],
+            'hit_points' => $step['hit_points'] + ['gain' => max(1, $step['hit_points']['value'] + $modifiers['con'])],
+            'subclass' => $step['subclass'] ?? null,
+            'feat' => $step['feat']['key'] ?? null,
+            'increase' => (object) ($step['feat']['increase'] ?? []),
+            'skills' => $step['feat']['skills'] ?? [],
+            'fighting_style' => $step['fighting_style'] ?? null,
+        ], $build['levels'] ?? []);
+        $hitPoints = max(1, $hitDie + $modifiers['con']) + array_sum(array_column(array_column($history, 'hit_points'), 'gain'));
 
         $sheet = [
             'level' => $level,
             'class' => $class->key,
-            'species' => $species->key,
-            'subspecies' => $subspecies?->key,
+            'subclass' => $state['subclass']?->key,
+            'species' => $state['species']->key,
+            'subspecies' => $state['subspecies']?->key,
             'background' => $background->key,
             'size' => $build['size'],
             'proficiency_bonus' => $proficiency,
@@ -215,26 +214,146 @@ class Srd5eRules implements CharacterRules
                 'save' => $modifiers[$ability] + (in_array($ability, $saves, true) ? $proficiency : 0),
                 'save_proficient' => in_array($ability, $saves, true),
             ], self::ABILITIES),
-            'hit_points' => ['max' => max(1, ($class->data['hit_die'] ?? 8) + $modifiers['con'])],
-            'hit_dice' => ['die' => $class->data['hit_die'] ?? 8, 'count' => $level],
+            'hit_points' => ['max' => $hitPoints],
+            'hit_dice' => ['die' => $hitDie, 'count' => $level],
             'armor_class' => $this->armorClass($items->values(), $modifiers, $features->pluck('key')->all()),
-            'initiative' => $modifiers['dex'] + ($feat === 'feat.alert' ? $proficiency : 0),
-            'speed' => $species->data['speed'] ?? 30,
+            'initiative' => $modifiers['dex'] + (in_array('feat.alert', $feats, true) ? $proficiency : 0),
+            'speed' => $state['species']->data['speed'] ?? 30,
             'passive_perception' => 10 + $perception,
             // Plain arrays, not collections: keysIn() below walks arrays only.
             'skills' => $skills->all(),
             'spellcasting' => $spellcasting,
+            // Rages, Sneak Attack dice, Focus Points and the like, at this level.
+            'resources' => $row['class_specific'] ?? [],
             'features' => $features->all(),
             'proficiencies' => $this->proficiencies($class, $background, $system),
             'equipment' => $gear,
+            'levels' => $history,
             'abilities_rolled' => $build['abilities']['rolls'],
             'ability_method' => $build['abilities']['method'],
         ];
 
         $sheet['names'] = $this->names($system, $this->keysIn($sheet), $locale);
-        $sheet['size_name'] = $this->sizeName($species, $build['size'], $locale, $system->source_locale);
+        $sheet['size_name'] = $this->sizeName($state['species'], $build['size'], $locale, $system->source_locale);
 
         return $sheet;
+    }
+
+    public function levelUpOptions(Character $character, string $locale): array
+    {
+        return (new Srd5eLevelUp($this))->options($character, $locale);
+    }
+
+    public function levelUp(Character $character, array $input): array
+    {
+        return (new Srd5eLevelUp($this))->apply($character, $input);
+    }
+
+    /**
+     * Where a character stands at its level: its entries, ability scores, class and subclass
+     * features, feats (the background's and those taken since) and skill proficiencies.
+     *
+     * @return array<string, mixed>
+     */
+    public function state(Character $character): array
+    {
+        $system = $character->table->system;
+        $build = $character->build;
+        $steps = $build['levels'] ?? [];
+        $subclassKey = collect($steps)->pluck('subclass')->filter()->first();
+
+        $picked = $this->entries($system, array_filter([$build['class'], $build['species'], $build['subspecies'], $build['background'], $subclassKey]));
+        $class = $picked[$build['class']];
+        $subclass = $subclassKey ? $picked[$subclassKey] ?? null : null;
+        $background = $picked[$build['background']];
+
+        $scores = [];
+        foreach (self::ABILITIES as $ability) {
+            $scores[$ability] = $build['abilities']['base'][$ability] + ($build['abilities']['bonus'][$ability] ?? 0);
+        }
+
+        $feats = [];
+        if (isset($background->data['feat']['key'])) {
+            $feats[] = ['key' => $background->data['feat']['key'], 'from' => 'background', 'level' => 1];
+        }
+        $skills = array_merge($build['skills'], $this->keys($background->data['proficiencies'] ?? [], 'skill.'));
+
+        foreach ($steps as $step) {
+            foreach ($step['feat']['increase'] ?? [] as $ability => $amount) {
+                $scores[$ability] += $amount;
+            }
+            foreach (array_filter([$step['feat']['key'] ?? null, $step['fighting_style'] ?? null]) as $feat) {
+                $feats[] = ['key' => $feat, 'from' => 'feat', 'level' => $step['level']];
+            }
+            $skills = array_merge($skills, $step['feat']['skills'] ?? []);
+        }
+
+        return [
+            'system' => $system,
+            'build' => $build,
+            'level' => $character->level,
+            'class' => $class,
+            'subclass' => $subclass,
+            'species' => $picked[$build['species']],
+            'subspecies' => $build['subspecies'] ? $picked[$build['subspecies']] ?? null : null,
+            'background' => $background,
+            'scores' => $scores,
+            'feats' => $feats,
+            'skills' => array_values(array_unique($skills)),
+            'features' => $this->classFeatures($class, $subclass, 1, $character->level),
+        ];
+    }
+
+    /** The class table's row for $level: proficiency bonus, features, spell slots and the rest. */
+    public function row(SystemEntry $class, int $level): array
+    {
+        return collect($class->data['levels'] ?? [])->firstWhere('level', $level) ?? [];
+    }
+
+    /**
+     * The class's and subclass's features gained from level $from to $to, by key, without the
+     * placeholders that stand for a choice (the subclass, a feat): the choice shows instead.
+     *
+     * @return list<array{key: string, from: string, level: int}>
+     */
+    public function classFeatures(SystemEntry $class, ?SystemEntry $subclass, int $from, int $to): array
+    {
+        $features = [];
+        foreach (['class' => $class, 'subclass' => $subclass] as $source => $entry) {
+            foreach ($entry?->data['levels'] ?? [] as $row) {
+                if ($row['level'] < $from || $row['level'] > $to) {
+                    continue;
+                }
+                foreach ($row['features'] ?? [] as $key) {
+                    if (! self::isPlaceholder($key)) {
+                        $features[$key] ??= ['key' => $key, 'from' => $source, 'level' => $row['level']];
+                    }
+                }
+            }
+        }
+
+        return array_values($features);
+    }
+
+    /** "Fighter Subclass", "Ability Score Improvement", "Epic Boon": a choice, not a feature. */
+    public static function isPlaceholder(string $key): bool
+    {
+        return str_ends_with($key, '-subclass')
+            || str_ends_with($key, '-ability-score-improvement')
+            || str_ends_with($key, '-epic-boon');
+    }
+
+    /** Spell slots in a class table row, by spell level: ["1" => 4, "2" => 2]. */
+    public static function slots(array $row): array
+    {
+        $slots = [];
+        foreach (range(1, 9) as $spellLevel) {
+            if (($row['spellcasting']["spell_slots_level_{$spellLevel}"] ?? 0) > 0) {
+                $slots[(string) $spellLevel] = $row['spellcasting']["spell_slots_level_{$spellLevel}"];
+            }
+        }
+
+        return $slots;
     }
 
     public static function modifier(int $score): int
@@ -432,7 +551,7 @@ class Srd5eRules implements CharacterRules
      *
      * @param  Collection<int, SystemEntry>  $items
      * @param  array<string, int>  $modifiers
-     * @param  list<string>  $features
+     * @param  list<string>  $features  the keys of the character's features, traits and feats
      */
     private function armorClass(Collection $items, array $modifiers, array $features): array
     {
@@ -453,7 +572,10 @@ class Srd5eRules implements CharacterRules
         $shieldBonus = $shield ? ($shield->data['armor_class']['base'] ?? 2) : 0;
 
         if ($worn) {
-            return ['value' => $worn['value'] + $shieldBonus, 'armor' => $worn['key'], 'shield' => $shield?->key, 'from' => 'armor'];
+            // The Defense fighting style: +1 while wearing armor.
+            $defense = in_array('feat.defense', $features, true) ? 1 : 0;
+
+            return ['value' => $worn['value'] + $shieldBonus + $defense, 'armor' => $worn['key'], 'shield' => $shield?->key, 'from' => 'armor', 'defense' => $defense === 1];
         }
         if (in_array('feature.barbarian-unarmored-defense', $features, true)) {
             return ['value' => 10 + $modifiers['dex'] + $modifiers['con'] + $shieldBonus, 'armor' => null, 'shield' => $shield?->key, 'from' => 'feature.barbarian-unarmored-defense'];
@@ -512,64 +634,8 @@ class Srd5eRules implements CharacterRules
         return $fields['size'] ?? $size;
     }
 
-    /* ---------- content ---------- */
-
-    /** @return Collection<string, SystemEntry> */
-    private function entries(RuleSystem $system, array $keys): Collection
-    {
-        return $keys === [] ? collect() : $system->entries()->whereIn('key', array_values($keys))->get()->keyBy('key');
-    }
-
-    /**
-     * Names of the entries the sheet points at, in $locale (falling back to the original). An
-     * ability also gets its short form ("STR") next to its full name.
-     *
-     * @return array<string, array{name: string, kind: string, short?: string}>
-     */
-    private function names(RuleSystem $system, array $keys, string $locale): array
-    {
-        $names = [];
-        foreach ($system->entries()->whereIn('key', $keys)->with('translations')->get() as $entry) {
-            $text = $entry->textFor($locale, $system->source_locale);
-            $name = ['name' => $text?->fields['full_name'] ?? $text?->name ?? $entry->key, 'kind' => $entry->kind];
-            if ($entry->kind === 'ability') {
-                $name['short'] = $text?->name;
-            }
-            $names[$entry->key] = $name;
-        }
-
-        return $names;
-    }
-
-    /** Every entry key anywhere in the sheet, so their names can be sent along. */
-    private function keysIn(array $sheet): array
-    {
-        $keys = [];
-        array_walk_recursive($sheet, function ($value) use (&$keys) {
-            if (is_string($value) && preg_match('/^[a-z-]+\.[a-z0-9._-]+$/', $value)) {
-                $keys[$value] = true;
-            }
-        });
-
-        return array_keys($keys);
-    }
-
-    /** Entry keys from a list of references, optionally only those starting with $prefix. */
-    private function keys(array $references, string $prefix): array
-    {
-        return array_values(array_filter(
-            array_map(fn ($reference) => is_array($reference) ? ($reference['key'] ?? null) : null, $references),
-            fn ($key) => is_string($key) && str_starts_with($key, $prefix),
-        ));
-    }
-
     private function rollKey(GameTable $table, User $user): string
     {
         return "ability-rolls:{$table->id}:{$user->id}";
-    }
-
-    private function fail(string $field, string $message): never
-    {
-        throw ValidationException::withMessages([$field => $message]);
     }
 }

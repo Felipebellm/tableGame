@@ -139,7 +139,7 @@ class CharacterTest extends TestCase
         $sheet = $this->create($fighter)->assertCreated()->json('sheet');
 
         // Chain mail: 16, no Dexterity.
-        $this->assertSame(['value' => 16, 'armor' => 'equipment.chain-mail', 'shield' => null, 'from' => 'armor'], $sheet['armor_class']);
+        $this->assertSame(['value' => 16, 'armor' => 'equipment.chain-mail', 'shield' => null, 'from' => 'armor', 'defense' => false], $sheet['armor_class']);
         // d10 + Constitution 15 (+2).
         $this->assertSame(12, $sheet['hit_points']['max']);
         $this->assertNull($sheet['spellcasting']);

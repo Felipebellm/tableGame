@@ -153,7 +153,7 @@
       "chooseLineage": "Escolha uma linhagem",
       "name": "Nome do personagem",
       "namePlaceholder": "ex.: Ilvara Sussurro-da-Lua",
-      "reviewHint": "Você pode renomear o personagem depois. As escolhas ficam fixas depois de criado; subir de nível vem na próxima etapa."
+      "reviewHint": "Você pode renomear o personagem depois. As escolhas ficam fixas depois de criado; ele cresce conforme o mestre concede níveis."
     },
     "steps": {
       "class": "Classe",
@@ -268,7 +268,9 @@
         "class": "{name}",
         "species": "{name}",
         "subspecies": "{name}",
-        "background": "Talento de origem ({name})"
+        "background": "Talento de origem ({name})",
+        "subclass": "{name}",
+        "feat": "Talentos"
       },
       "gear": "Equipamento inicial",
       "noGear": "Nenhum equipamento inicial.",
@@ -288,7 +290,26 @@
       "missingBody": "Ele foi excluído ou é de uma mesa em que você não está.",
       "privateTitle": "Esta ficha é privada",
       "privateBody": "Só o jogador dono e o mestre podem vê-la.",
-      "errorTitle": "A ficha não carregou"
+      "errorTitle": "A ficha não carregou",
+      "classWithSubclass": "{class} ({subclass})",
+      "leveled": "Nível {level} adquirido.",
+      "leveledRoll": "Você rolou {value}: +{gain} pontos de vida.",
+      "leveledFixed": "Valor fixo {value}: +{gain} pontos de vida.",
+      "levelReady": {
+        "one": "O mestre concedeu o nível {level}. Faça as escolhas dele para adquiri-lo.",
+        "other": "O mestre concedeu níveis até o {level}. Adquira um de cada vez."
+      },
+      "levelWaiting": {
+        "one": "O nível {level} foi concedido. {player} ainda não o adquiriu.",
+        "other": "Níveis até o {level} foram concedidos. {player} tem {count} para adquirir."
+      },
+      "levelUp": "Subir para o nível {level}",
+      "grant": "Conceder nível {level}",
+      "takeBack": "Retirar nível {level}",
+      "resources": "Recursos de classe",
+      "history": "Histórico de níveis",
+      "historyRoll": "Pontos de vida: rolou {value} no d{die}, +{gain}",
+      "historyFixed": "Pontos de vida: fixo {value}, +{gain}"
     },
     "party": {
       "title": "O grupo",
@@ -297,7 +318,84 @@
       "error": "O grupo não carregou.",
       "empty": "Nenhum personagem ainda. Crie o seu para entrar no grupo.",
       "yours": "Seu personagem",
-      "playedBy": "Jogado por {name}"
+      "playedBy": "Jogado por {name}",
+      "levelReady": "Nível {level} pronto para adquirir",
+      "levelWaiting": "Nível {level} concedido, ainda não adquirido"
+    },
+    "resources": {
+      "rage_count": "Fúrias",
+      "rage_damage_bonus": "Dano de Fúria",
+      "weapon_mastery": "Maestrias em Arma",
+      "bardic_inspiration_die": "Inspiração de Bardo",
+      "channel_divinity_charges": "Canalizar Divindade",
+      "wild_shape_uses": "Forma Selvagem",
+      "second_wind_uses": "Retomar o Fôlego",
+      "martial_arts_die": "Artes Marciais",
+      "focus_points": "Pontos de Foco",
+      "unarmored_movement_bonus": "Movimento sem Armadura",
+      "favored_enemies": "Inimigo Favorito",
+      "sneak_attack": "Ataque Furtivo",
+      "sorcery_points": "Pontos de Feitiçaria",
+      "eldritch_invocations": "Invocações Místicas"
+    },
+    "levelUp": {
+      "title": "Subir de nível",
+      "backToSheet": "← Voltar à ficha",
+      "backToSheetShort": "Voltar à ficha",
+      "heading": "{name}: nível {level}",
+      "intro": "Veja o que o novo nível traz e faça as escolhas dele. O servidor confere tudo com as regras.",
+      "loading": "Carregando o próximo nível…",
+      "gains": "O que o nível {level} traz",
+      "noFeatures": "Nenhuma característica nova neste nível; seus pontos de vida ainda aumentam.",
+      "hp": {
+        "title": "Pontos de vida",
+        "intro": "Fique com o valor fixo ou role seu d{die}. Seu modificador de Constituição ({con}) é somado nos dois casos.",
+        "fixed": "Ficar com o fixo {value}",
+        "fixedGain": "+{gain} pontos de vida",
+        "roll": "Rolar o d{die}",
+        "rollGain": "De +{low} a +{high} pontos de vida. Rolado uma vez, ao confirmar; o mestre vê a rolagem."
+      },
+      "subclass": "Subclasse",
+      "subclassIntro": "Sua subclasse molda sua classe daqui em diante. Ela é escolhida uma vez.",
+      "subclassGives": "Neste nível:",
+      "feat": "Talento",
+      "featIntro": "Escolha {asi} ou outro talento cujos pré-requisitos você cumpre.",
+      "featChoicesLater": "A escolha das magias deste talento vem numa próxima etapa.",
+      "increase": "Aumento de atributo",
+      "increaseHint": "Nenhum valor pode passar de {max}.",
+      "splits": {
+        "2": "+2 em um valor",
+        "1-1": "+1 em dois valores"
+      },
+      "abilityScore": "{ability} ({score})",
+      "featSkills": "Escolha {count} perícias",
+      "featSkillsCount": "{picked} de {count} escolhidas",
+      "known": "(já tem proficiência)",
+      "fightingStyle": "Estilo de luta",
+      "fightingStyleIntro": "{feature}: escolha um talento de estilo de luta.",
+      "confirmTitle": "Adquirir o nível {level}?",
+      "final": "As escolhas de um nível são definitivas depois de adquiri-lo.",
+      "take": "Adquirir nível {level}",
+      "taking": "Adquirindo o nível…",
+      "confirmRoll": "Seu d{die} é rolado agora, uma vez. As escolhas deste nível são definitivas.",
+      "confirmFixed": "As escolhas deste nível são definitivas.",
+      "fixErrors": "Algumas escolhas precisam de outra olhada.",
+      "errors": {
+        "hitPoints": "Fique com os pontos de vida fixos ou role o dado.",
+        "subclass": "Escolha uma subclasse.",
+        "feat": "Escolha um talento.",
+        "increase": "Escolha quais valores o talento aumenta.",
+        "skills": "Escolha {count} perícias.",
+        "fightingStyle": "Escolha um estilo de luta."
+      },
+      "unavailable": {
+        "missingTitle": "Este personagem não está disponível",
+        "missingBody": "Ele foi excluído ou pertence a uma mesa da qual você não participa.",
+        "notYoursTitle": "Só o jogador dono sobe de nível",
+        "notYoursBody": "O mestre concede os níveis; o jogador dono do personagem os adquire e faz as escolhas.",
+        "noLevelTitle": "Nenhum nível pendente",
+        "noLevelBody": "O mestre concede o próximo nível. Quando ele fizer isso, aparece na ficha."
+      }
     }
   },
   "settings": {

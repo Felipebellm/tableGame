@@ -42,6 +42,25 @@ interface CharacterRules
      */
     public function sheet(Character $character, string $locale): array;
 
+    /**
+     * What the character's next level brings and the choices it asks for, with the names of the
+     * entries it points at in $locale.
+     *
+     * @return array<string, mixed>
+     */
+    public function levelUpOptions(Character $character, string $locale): array;
+
+    /**
+     * Check the choices for the next level and return the build with it added (`build`), and
+     * the hit points it gave (`hit_points`: method, value, gain). Dice are rolled here, once.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array{build: array<string, mixed>, hit_points: array{method: string, value: int, gain: int}}
+     *
+     * @throws ValidationException
+     */
+    public function levelUp(Character $character, array $input): array;
+
     /** The system this set of rules is for. */
     public static function supports(RuleSystem $system): bool;
 }

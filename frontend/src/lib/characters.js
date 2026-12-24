@@ -111,3 +111,43 @@ export function gearText(item, { t, names }) {
   const name = byKey(names, item.key)?.name ?? item.key
   return item.count > 1 ? t('characters.gear.count', { count: item.count, name }) : name
 }
+
+export const levelUpPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/level-up`
+
+/**
+ * A class resource as the class table writes it: "d8" for a die, "5d6" for Sneak Attack, "+3"
+ * for a bonus, a distance for Unarmored Movement, a plain count for the rest.
+ */
+export function resourceValue(key, value, distance) {
+  if (key === 'sneak_attack') {
+    return `${value.dice_count}d${value.dice_value}`
+  }
+  if (key.endsWith('_die')) {
+    return `d${value}`
+  }
+  if (key === 'unarmored_movement_bonus') {
+    return `+${distance(value)}`
+  }
+  if (key === 'rage_damage_bonus') {
+    return signed(value)
+  }
+  return String(value)
+}
+
+/** Ways a feat's increase can split: [[2], [1, 1]] → '2' and '1-1'. */
+export const splitName = (split) => split.join('-')
+
+/**
+ * A feat's increase as the player set it up: { split: '2' | '1-1' | '1', first, second } →
+ * { ability: amount }.
+ */
+export function increaseOf({ split, first, second }) {
+  const increase = {}
+  if (split === '2' && first) increase[first] = 2
+  if (split === '1' && first) increase[first] = 1
+  if (split === '1-1') {
+    if (first) increase[first] = 1
+    if (second && second !== first) increase[second] = 1
+  }
+  return increase
+}

@@ -153,7 +153,7 @@
       "chooseLineage": "Choose a lineage",
       "name": "Character name",
       "namePlaceholder": "e.g. Ilvara Moonwhisper",
-      "reviewHint": "You can rename the character later. Its choices are fixed once it is created; levelling up comes next."
+      "reviewHint": "You can rename the character later. Its choices are fixed once it is created; it grows as the game master grants levels."
     },
     "steps": {
       "class": "Class",
@@ -268,7 +268,9 @@
         "class": "{name}",
         "species": "{name}",
         "subspecies": "{name}",
-        "background": "Origin feat ({name})"
+        "background": "Origin feat ({name})",
+        "subclass": "{name}",
+        "feat": "Feats"
       },
       "gear": "Starting Equipment",
       "noGear": "No starting gear.",
@@ -288,7 +290,26 @@
       "missingBody": "It was deleted, or it belongs to a table you’re not at.",
       "privateTitle": "This Sheet Is Private",
       "privateBody": "Only its player and the game master can see it.",
-      "errorTitle": "The Sheet Didn’t Load"
+      "errorTitle": "The Sheet Didn’t Load",
+      "classWithSubclass": "{class} ({subclass})",
+      "leveled": "Level {level} taken.",
+      "leveledRoll": "You rolled {value}: +{gain} hit points.",
+      "leveledFixed": "Fixed {value}: +{gain} hit points.",
+      "levelReady": {
+        "one": "The game master granted level {level}. Make its choices to take it.",
+        "other": "The game master granted levels up to {level}. Take them one at a time."
+      },
+      "levelWaiting": {
+        "one": "Level {level} is granted. {player} hasn’t taken it yet.",
+        "other": "Levels up to {level} are granted. {player} has {count} to take."
+      },
+      "levelUp": "Level Up to {level}",
+      "grant": "Grant Level {level}",
+      "takeBack": "Take Back Level {level}",
+      "resources": "Class Resources",
+      "history": "Level History",
+      "historyRoll": "Hit points: rolled {value} on the d{die}, +{gain}",
+      "historyFixed": "Hit points: fixed {value}, +{gain}"
     },
     "party": {
       "title": "The Party",
@@ -297,7 +318,84 @@
       "error": "The party didn’t load.",
       "empty": "No characters yet. Create yours to join the party.",
       "yours": "Your character",
-      "playedBy": "Played by {name}"
+      "playedBy": "Played by {name}",
+      "levelReady": "Level {level} is ready to take",
+      "levelWaiting": "Level {level} granted, not taken yet"
+    },
+    "resources": {
+      "rage_count": "Rages",
+      "rage_damage_bonus": "Rage Damage",
+      "weapon_mastery": "Weapon Masteries",
+      "bardic_inspiration_die": "Bardic Inspiration",
+      "channel_divinity_charges": "Channel Divinity",
+      "wild_shape_uses": "Wild Shape",
+      "second_wind_uses": "Second Wind",
+      "martial_arts_die": "Martial Arts",
+      "focus_points": "Focus Points",
+      "unarmored_movement_bonus": "Unarmored Movement",
+      "favored_enemies": "Favored Enemy",
+      "sneak_attack": "Sneak Attack",
+      "sorcery_points": "Sorcery Points",
+      "eldritch_invocations": "Eldritch Invocations"
+    },
+    "levelUp": {
+      "title": "Level Up",
+      "backToSheet": "← Back to the Sheet",
+      "backToSheetShort": "Back to the Sheet",
+      "heading": "{name}: Level {level}",
+      "intro": "See what the new level brings, then make its choices. The server checks them against the rules.",
+      "loading": "Loading the next level…",
+      "gains": "What Level {level} Brings",
+      "noFeatures": "No new features at this level; your hit points still go up.",
+      "hp": {
+        "title": "Hit Points",
+        "intro": "Take the fixed value or roll your d{die}. Your Constitution modifier ({con}) is added either way.",
+        "fixed": "Take the Fixed {value}",
+        "fixedGain": "+{gain} hit points",
+        "roll": "Roll the d{die}",
+        "rollGain": "+{low} to +{high} hit points. Rolled once, when you confirm; the game master sees the roll."
+      },
+      "subclass": "Subclass",
+      "subclassIntro": "Your subclass shapes your class from here on. You choose it once.",
+      "subclassGives": "At this level:",
+      "feat": "Feat",
+      "featIntro": "Take {asi} or another feat you qualify for.",
+      "featChoicesLater": "Choosing this feat’s spells comes in a later step.",
+      "increase": "Ability increase",
+      "increaseHint": "No score can go above {max}.",
+      "splits": {
+        "2": "+2 to one score",
+        "1-1": "+1 to two scores"
+      },
+      "abilityScore": "{ability} ({score})",
+      "featSkills": "Choose {count} skills",
+      "featSkillsCount": "{picked} of {count} chosen",
+      "known": "(already proficient)",
+      "fightingStyle": "Fighting Style",
+      "fightingStyleIntro": "{feature}: choose a fighting style feat.",
+      "confirmTitle": "Take Level {level}?",
+      "final": "Choices for a level are final once you take it.",
+      "take": "Take Level {level}",
+      "taking": "Taking the level…",
+      "confirmRoll": "Your d{die} is rolled now, once. Your choices for this level are final.",
+      "confirmFixed": "Your choices for this level are final.",
+      "fixErrors": "Some choices need another look.",
+      "errors": {
+        "hitPoints": "Take the fixed hit points or roll for them.",
+        "subclass": "Choose a subclass.",
+        "feat": "Choose a feat.",
+        "increase": "Choose which scores the feat raises.",
+        "skills": "Choose {count} skills.",
+        "fightingStyle": "Choose a fighting style."
+      },
+      "unavailable": {
+        "missingTitle": "This Character Isn’t Available",
+        "missingBody": "It was deleted, or it belongs to a table you’re not at.",
+        "notYoursTitle": "Only Its Player Levels Up",
+        "notYoursBody": "The game master grants levels; the character’s player takes them and makes the choices.",
+        "noLevelTitle": "No Level Is Waiting",
+        "noLevelBody": "The game master grants the next level. When they do, it shows on the sheet."
+      }
     }
   },
   "settings": {
