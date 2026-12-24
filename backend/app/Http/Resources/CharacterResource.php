@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\Character;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * A character. In the party list: who plays it and what it is. With the sheet (`withSheet`):
+ * every number worked out by the table's rules. Load `user` first.
+ *
+ * @mixin Character
+ */
+class CharacterResource extends JsonResource
+{
+    // Spell slot levels are numeric keys ({"1": 2}); keep them as an object.
+    public bool $preserveKeys = true;
+
+    private ?array $sheet = null;
+
+    public function withSheet(array $sheet): static
+    {
+        $this->sheet = $sheet;
+
+        return $this;
+    }
+
+    public function toArray(Request $request): array
+    {
+        $user = $request->user();
+
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'level' => $this->level,
+            // For links into the compendium of the table's rule system.
+            'system_id' => $this->relationLoaded('table') ? $this->table->rule_system_id : null,
+            'class' => $this->build['class'] ?? null,
+            'species' => $this->build['species'] ?? null,
+            'subspecies' => $this->build['subspecies'] ?? null,
+            'background' => $this->build['background'] ?? null,
+            'player' => ['id' => $this->user->id, 'name' => $this->user->name],
+            'mine' => (int) $this->user_id === (int) $user->id,
+            'can_edit' => $user->can('update', $this->resource),
+            'can_view' => $user->can('view', $this->resource),
+            'sheet' => $this->when($this->sheet !== null, fn () => $this->sheet),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+        ];
+    }
+}

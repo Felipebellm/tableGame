@@ -8,6 +8,7 @@ import { Rule, Sigil } from '../components/Ornaments'
 import { Avatar, Button, ButtonLink, Card, Plaque, RoleBadge, SectionTitle, Stagger } from '../components/ui'
 import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
+import { characterPath } from '../lib/characters'
 import { compendiumPath } from '../lib/compendium'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
@@ -116,6 +117,8 @@ export default function TablePage() {
           </div>
         </Card>
 
+        <PartyCard tableId={id} />
+
         <Card aria-labelledby="members-title">
           <SectionTitle id="members-title">{t('table.membersTitle')}</SectionTitle>
           <ul className="mt-1.5 divide-y divide-line-soft">
@@ -172,6 +175,86 @@ export default function TablePage() {
         {t(confirm?.kind === 'leave' ? 'table.leaveBody' : 'table.removeBody')}
       </ConfirmDialog>
     </AppShell>
+  )
+}
+
+/**
+ * The party: every character at the table and who plays it. A sheet opens for its player and
+ * the game master; anyone at the table can make a character of their own.
+ */
+function PartyCard({ tableId }) {
+  const { t } = useLocale()
+  const party = useApi(`/tables/${tableId}/characters`)
+  const characters = party.data?.data ?? []
+  const names = party.data?.names ?? {}
+
+  return (
+    <Card aria-labelledby="party-title">
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <SectionTitle id="party-title">{t('characters.party.title')}</SectionTitle>
+        <ButtonLink to={`/tables/${tableId}/characters/new`} size="sm">
+          {t('characters.party.create')}
+        </ButtonLink>
+      </div>
+
+      {party.status === 'loading' && (
+        <p role="status" className="mt-1 text-body text-fg-muted">
+          {t('characters.party.loading')}
+        </p>
+      )}
+      {party.status === 'error' && (
+        <p role="alert" className="mt-1 text-body-sm text-danger">
+          {t('characters.party.error')}{' '}
+          <button type="button" onClick={party.reload} className="font-semibold underline">
+            {t('common.tryAgainInline')}
+          </button>
+        </p>
+      )}
+      {party.status === 'ready' && characters.length === 0 && (
+        <p className="mt-1 text-body text-fg-muted">{t('characters.party.empty')}</p>
+      )}
+      {characters.length > 0 && (
+        <ul className="mt-1.5 grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {characters.map((character) => {
+            const details = [
+              t('characters.sheet.levelN', { level: character.level }),
+              names[character.class],
+              names[character.subspecies] ?? names[character.species],
+            ]
+              .filter(Boolean)
+              .join(' · ')
+            const content = (
+              <>
+                <Avatar name={character.name} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-body font-semibold text-fg-strong">
+                    <bdi>{character.name}</bdi>
+                  </span>
+                  <span className="block text-caption text-fg-muted">{details}</span>
+                  <span className="block truncate text-caption text-fg-muted">
+                    {character.mine ? t('characters.party.yours') : t('characters.party.playedBy', { name: character.player.name })}
+                  </span>
+                </span>
+              </>
+            )
+            return (
+              <li key={character.id}>
+                {character.can_view ? (
+                  <Link
+                    to={characterPath(tableId, character.id)}
+                    className="flex items-center gap-1.5 rounded-md border border-line-soft bg-sunken p-1 transition-colors duration-150 hover:border-fg-muted"
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div className="flex items-center gap-1.5 rounded-md border border-line-soft p-1">{content}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </Card>
   )
 }
 

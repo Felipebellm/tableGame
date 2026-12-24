@@ -48,6 +48,11 @@ class GameTable extends Model
         return $this->hasMany(Invitation::class);
     }
 
+    public function characters(): HasMany
+    {
+        return $this->hasMany(Character::class);
+    }
+
     public function membershipOf(User $user): ?TableMember
     {
         if ($this->relationLoaded('members')) {

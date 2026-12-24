@@ -1,0 +1,575 @@
+<?php
+
+namespace App\Characters\Srd5e;
+
+use App\Characters\CharacterRules;
+use App\Models\Character;
+use App\Models\GameTable;
+use App\Models\RuleSystem;
+use App\Models\SystemEntry;
+use App\Models\User;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Character creation and the character sheet by the SRD 5.2.1 (2024) rules, for Fantasia 5E.
+ *
+ * A new character is level 1: a class, a species (and its lineage when it has them), a
+ * background, six ability scores (standard array, point buy or 4d6 drop the lowest) raised by
+ * the background, the class's skill choices and one starting-gear option from the class and
+ * from the background. Everything else on the sheet follows from those choices.
+ *
+ * Not yet: species choices (a Human's extra skill and feat), languages, the origin feat's own
+ * choices, picking spells, and the gear inside "a musical instrument of your choice".
+ */
+class Srd5eRules implements CharacterRules
+{
+    public const ABILITIES = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+
+    public const METHODS = ['standard', 'point-buy', 'roll'];
+
+    public const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
+
+    /** What each score costs in a point buy, and the points there are to spend. */
+    public const POINT_BUY_COST = [8 => 0, 9 => 1, 10 => 2, 11 => 3, 12 => 4, 13 => 5, 14 => 7, 15 => 9];
+
+    public const POINT_BUY_BUDGET = 27;
+
+    public const MAX_SCORE = 20;
+
+    /** Rolled scores wait this long (seconds) for the character to be created. */
+    private const ROLL_TTL = 86400;
+
+    public static function supports(RuleSystem $system): bool
+    {
+        return $system->slug === 'fantasia-5e';
+    }
+
+    public function build(GameTable $table, User $user, array $input): array
+    {
+        $system = $table->system;
+
+        $class = $this->choose($system, $input['class'] ?? null, 'class', 'class', __('Choose one of the classes.'));
+        $species = $this->choose($system, $input['species'] ?? null, 'species', 'species', __('Choose one of the species.'));
+        $background = $this->choose($system, $input['background'] ?? null, 'background', 'background', __('Choose one of the backgrounds.'));
+
+        $lineages = $system->entries()->where('parent_id', $species->id)->where('kind', 'subspecies')->pluck('key')->all();
+        $subspecies = $input['subspecies'] ?? null;
+        if ($lineages !== [] && ! in_array($subspecies, $lineages, true)) {
+            $this->fail('subspecies', __('Choose one of this species\' lineages.'));
+        }
+        if ($lineages === []) {
+            $subspecies = null;
+        }
+
+        $sizes = array_column($species->data['size_options']['from']['options'] ?? [], 'size');
+        $size = $sizes === [] ? ($species->data['size'] ?? null) : ($input['size'] ?? null);
+        if ($sizes !== [] && ! in_array($size, $sizes, true)) {
+            $this->fail('size', __('Choose a size for this species.'));
+        }
+
+        [$base, $rolls] = $this->checkScores($table, $user, $input['ability_method'] ?? null, $input['abilities'] ?? []);
+        $bonus = $this->checkBonus($background, $input['background_bonus'] ?? [], $base);
+        $skills = $this->checkSkills($class, $background, $input['skills'] ?? []);
+
+        $equipment = [
+            'class' => $this->checkOption($class->data['starting_equipment_options'][0] ?? null, $input['class_equipment'] ?? null, 'class_equipment'),
+            'background' => $this->checkOption($background->data['equipment_options'][0] ?? null, $input['background_equipment'] ?? null, 'background_equipment'),
+        ];
+
+        if ($rolls !== null) {
+            // Used up: the next character rolls again.
+            Cache::forget($this->rollKey($table, $user));
+        }
+
+        return [
+            'class' => $class->key,
+            'species' => $species->key,
+            'subspecies' => $subspecies,
+            'size' => $size,
+            'background' => $background->key,
+            'abilities' => [
+                'method' => $input['ability_method'],
+                'base' => $base,
+                'bonus' => $bonus,
+                // Kept on the sheet, so the game master can see the dice and how often they were rolled.
+                'rolls' => $rolls,
+            ],
+            'skills' => $skills,
+            'equipment' => $equipment,
+        ];
+    }
+
+    public function rollAbilities(GameTable $table, User $user): array
+    {
+        $sets = [];
+        foreach (self::ABILITIES as $_) {
+            $dice = [random_int(1, 6), random_int(1, 6), random_int(1, 6), random_int(1, 6)];
+            rsort($dice);
+            // 4d6, drop the lowest.
+            $sets[] = ['dice' => $dice, 'total' => $dice[0] + $dice[1] + $dice[2]];
+        }
+
+        $key = $this->rollKey($table, $user);
+        $count = (Cache::get($key)['count'] ?? 0) + 1;
+        $roll = ['sets' => $sets, 'count' => $count];
+        Cache::put($key, $roll, self::ROLL_TTL);
+
+        return $roll;
+    }
+
+    /** The roll waiting for $user's next character at $table, if any. */
+    public function pendingRoll(GameTable $table, User $user): ?array
+    {
+        return Cache::get($this->rollKey($table, $user));
+    }
+
+    public function sheet(Character $character, string $locale): array
+    {
+        $system = $character->table->system;
+        $build = $character->build;
+        $level = $character->level;
+
+        $picked = $this->entries($system, array_filter([$build['class'], $build['species'], $build['subspecies'], $build['background']]));
+        $class = $picked[$build['class']];
+        $species = $picked[$build['species']];
+        $subspecies = $build['subspecies'] ? $picked[$build['subspecies']] ?? null : null;
+        $background = $picked[$build['background']];
+
+        $scores = [];
+        $modifiers = [];
+        foreach (self::ABILITIES as $ability) {
+            $scores[$ability] = $build['abilities']['base'][$ability] + ($build['abilities']['bonus'][$ability] ?? 0);
+            $modifiers[$ability] = self::modifier($scores[$ability]);
+        }
+
+        $row = collect($class->data['levels'] ?? [])->firstWhere('level', $level) ?? [];
+        $proficiency = $row['prof_bonus'] ?? 2;
+        $saves = array_column($class->data['saving_throws'] ?? [], 'index');
+        $feat = $background->data['feat']['key'] ?? null;
+
+        // Skills: every skill of the system, with its ability, proficient from the class or background.
+        $backgroundSkills = $this->keys($background->data['proficiencies'] ?? [], 'skill.');
+        $proficientSkills = array_merge($build['skills'], $backgroundSkills);
+        $skills = $system->entries()->where('kind', 'skill')->get()
+            ->map(function (SystemEntry $skill) use ($modifiers, $proficientSkills, $proficiency) {
+                $ability = $skill->data['ability_score']['index'] ?? 'str';
+                $proficient = in_array($skill->key, $proficientSkills, true);
+
+                return [
+                    'key' => $skill->key,
+                    'ability' => $ability,
+                    'proficient' => $proficient,
+                    'modifier' => $modifiers[$ability] + ($proficient ? $proficiency : 0),
+                ];
+            })
+            ->sortBy('key')
+            ->values();
+        $perception = $skills->firstWhere('key', 'skill.perception')['modifier'] ?? $modifiers['wis'];
+
+        $gear = [
+            'class' => $this->optionItems($class->data['starting_equipment_options'][0] ?? null, $build['equipment']['class']),
+            'background' => $this->optionItems($background->data['equipment_options'][0] ?? null, $build['equipment']['background']),
+        ];
+        $items = $this->entries($system, collect($gear)->flatten(1)->where('type', 'item')->pluck('key')->unique()->all());
+
+        $features = collect($row['features'] ?? [])->map(fn ($key) => ['key' => $key, 'from' => 'class'])
+            ->merge($this->traits($species, $level, 'species'))
+            ->merge($subspecies ? $this->traits($subspecies, $level, 'subspecies') : [])
+            ->when($feat, fn (Collection $list) => $list->push(['key' => $feat, 'from' => 'background']))
+            ->values();
+
+        $spellcasting = null;
+        if (isset($class->data['spellcasting']['spellcasting_ability']['index']) && isset($row['spellcasting'])) {
+            $ability = $class->data['spellcasting']['spellcasting_ability']['index'];
+            $slots = [];
+            foreach (range(1, 9) as $spellLevel) {
+                if (($row['spellcasting']["spell_slots_level_{$spellLevel}"] ?? 0) > 0) {
+                    $slots[(string) $spellLevel] = $row['spellcasting']["spell_slots_level_{$spellLevel}"];
+                }
+            }
+            $spellcasting = [
+                'ability' => $ability,
+                'save_dc' => 8 + $proficiency + $modifiers[$ability],
+                'attack_bonus' => $proficiency + $modifiers[$ability],
+                'cantrips' => $row['spellcasting']['cantrips_known'] ?? 0,
+                'prepared' => $row['spellcasting']['prepared_spells'] ?? 0,
+                'slots' => (object) $slots,
+            ];
+        }
+
+        $sheet = [
+            'level' => $level,
+            'class' => $class->key,
+            'species' => $species->key,
+            'subspecies' => $subspecies?->key,
+            'background' => $background->key,
+            'size' => $build['size'],
+            'proficiency_bonus' => $proficiency,
+            'abilities' => array_map(fn (string $ability) => [
+                'key' => "ability.{$ability}",
+                'index' => $ability,
+                'score' => $scores[$ability],
+                'modifier' => $modifiers[$ability],
+                'save' => $modifiers[$ability] + (in_array($ability, $saves, true) ? $proficiency : 0),
+                'save_proficient' => in_array($ability, $saves, true),
+            ], self::ABILITIES),
+            'hit_points' => ['max' => max(1, ($class->data['hit_die'] ?? 8) + $modifiers['con'])],
+            'hit_dice' => ['die' => $class->data['hit_die'] ?? 8, 'count' => $level],
+            'armor_class' => $this->armorClass($items->values(), $modifiers, $features->pluck('key')->all()),
+            'initiative' => $modifiers['dex'] + ($feat === 'feat.alert' ? $proficiency : 0),
+            'speed' => $species->data['speed'] ?? 30,
+            'passive_perception' => 10 + $perception,
+            // Plain arrays, not collections: keysIn() below walks arrays only.
+            'skills' => $skills->all(),
+            'spellcasting' => $spellcasting,
+            'features' => $features->all(),
+            'proficiencies' => $this->proficiencies($class, $background, $system),
+            'equipment' => $gear,
+            'abilities_rolled' => $build['abilities']['rolls'],
+            'ability_method' => $build['abilities']['method'],
+        ];
+
+        $sheet['names'] = $this->names($system, $this->keysIn($sheet), $locale);
+        $sheet['size_name'] = $this->sizeName($species, $build['size'], $locale, $system->source_locale);
+
+        return $sheet;
+    }
+
+    public static function modifier(int $score): int
+    {
+        return (int) floor(($score - 10) / 2);
+    }
+
+    /* ---------- checking the choices ---------- */
+
+    private function choose(RuleSystem $system, mixed $key, string $kind, string $field, string $message): SystemEntry
+    {
+        $entry = is_string($key)
+            ? $system->entries()->where('key', $key)->where('kind', $kind)->whereNull('parent_id')->first()
+            : null;
+
+        return $entry ?? $this->fail($field, $message);
+    }
+
+    /**
+     * The base scores, in ability order, and the dice they came from when rolled.
+     *
+     * @return array{0: array<string, int>, 1: ?array}
+     */
+    private function checkScores(GameTable $table, User $user, mixed $method, mixed $input): array
+    {
+        if (! in_array($method, self::METHODS, true)) {
+            $this->fail('ability_method', __('Choose how to set the ability scores.'));
+        }
+
+        $base = [];
+        foreach (self::ABILITIES as $ability) {
+            $value = is_array($input) ? ($input[$ability] ?? null) : null;
+            if (! is_int($value)) {
+                $this->fail('abilities', __('Give every ability a score.'));
+            }
+            $base[$ability] = $value;
+        }
+        $sorted = array_values($base);
+        rsort($sorted);
+
+        $rolls = null;
+        if ($method === 'standard' && $sorted !== self::STANDARD_ARRAY) {
+            $this->fail('abilities', __('Use each standard array score once: 15, 14, 13, 12, 10 and 8.'));
+        }
+        if ($method === 'point-buy') {
+            $spent = 0;
+            foreach ($base as $value) {
+                if (! array_key_exists($value, self::POINT_BUY_COST)) {
+                    $this->fail('abilities', __('With point buy, every score is from 8 to 15.'));
+                }
+                $spent += self::POINT_BUY_COST[$value];
+            }
+            if ($spent > self::POINT_BUY_BUDGET) {
+                $this->fail('abilities', __('These scores cost :spent points; you have :budget.', ['spent' => $spent, 'budget' => self::POINT_BUY_BUDGET]));
+            }
+        }
+        if ($method === 'roll') {
+            $rolls = $this->pendingRoll($table, $user);
+            $totals = array_column($rolls['sets'] ?? [], 'total');
+            rsort($totals);
+            if ($rolls === null || $totals !== $sorted) {
+                $this->fail('abilities', __('Use the scores you rolled, each once.'));
+            }
+        }
+
+        return [$base, $rolls];
+    }
+
+    /**
+     * The background's increase: +2 to one of its three abilities and +1 to another, or +1 to all
+     * three. No score goes above 20.
+     *
+     * @param  array<string, int>  $base
+     * @return array<string, int>
+     */
+    private function checkBonus(SystemEntry $background, mixed $input, array $base): array
+    {
+        $allowed = array_column($background->data['ability_scores'] ?? [], 'index');
+        $bonus = array_filter(is_array($input) ? $input : [], fn ($value) => $value !== 0 && $value !== null);
+        $values = array_values($bonus);
+        rsort($values);
+
+        $valid = in_array($values, [[2, 1], [1, 1, 1]], true)
+            && array_diff(array_keys($bonus), $allowed) === [];
+        if (! $valid) {
+            $this->fail('background_bonus', __('Raise one of your background\'s abilities by 2 and another by 1, or all three by 1.'));
+        }
+        foreach ($bonus as $ability => $value) {
+            if ($base[$ability] + $value > self::MAX_SCORE) {
+                $this->fail('background_bonus', __('No ability score can go above 20.'));
+            }
+        }
+
+        return $bonus;
+    }
+
+    /** @return list<string> the class skills picked, sorted */
+    private function checkSkills(SystemEntry $class, SystemEntry $background, mixed $input): array
+    {
+        $choice = $this->skillChoice($class);
+        if ($choice === null) {
+            return [];
+        }
+
+        $picked = is_array($input) ? array_values(array_unique(array_filter($input, 'is_string'))) : [];
+        if (count($picked) !== $choice['choose'] || array_diff($picked, $choice['from']) !== []) {
+            $this->fail('skills', __('Choose :count skills from your class\'s list.', ['count' => $choice['choose']]));
+        }
+        if (array_intersect($picked, $this->keys($background->data['proficiencies'] ?? [], 'skill.')) !== []) {
+            $this->fail('skills', __('Your background already gives one of these skills; choose another.'));
+        }
+        sort($picked);
+
+        return $picked;
+    }
+
+    /**
+     * The class's skill choice: how many, and from which skills.
+     *
+     * @return array{choose: int, from: list<string>}|null
+     */
+    public function skillChoice(SystemEntry $class): ?array
+    {
+        foreach ($class->data['proficiency_choices'] ?? [] as $choice) {
+            $from = $this->keys(array_column($choice['from']['options'] ?? [], 'item'), '');
+            if ($from !== [] && collect($from)->every(fn ($key) => str_starts_with($key, 'skill.'))) {
+                return ['choose' => (int) $choice['choose'], 'from' => $from];
+            }
+        }
+
+        return null;
+    }
+
+    private function checkOption(?array $choice, mixed $index, string $field): ?int
+    {
+        $count = count($choice['from']['options'] ?? []);
+        if ($count === 0) {
+            return null;
+        }
+        if (! is_int($index) || $index < 0 || $index >= $count) {
+            $this->fail($field, __('Choose one of the starting equipment options.'));
+        }
+
+        return $index;
+    }
+
+    /* ---------- working out the sheet ---------- */
+
+    /**
+     * The gear in one starting-equipment option, flattened: items with how many, coins, and
+     * "one of" choices (an artisan's tool of your choice) by the entries they choose from.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function optionItems(?array $choice, ?int $index): array
+    {
+        $option = $index === null ? null : ($choice['from']['options'][$index] ?? null);
+
+        return $option ? $this->flatten($option) : [];
+    }
+
+    private function flatten(array $option): array
+    {
+        return match ($option['option_type'] ?? null) {
+            'multiple' => collect($option['items'] ?? [])->flatMap(fn ($item) => $this->flatten($item))->all(),
+            // "A Holy Symbol" names a category: the player picks one item of it.
+            'counted_reference' => str_starts_with($option['of']['key'] ?? '', 'equipment-category.')
+                ? [['type' => 'choice', 'from' => [$option['of']['key']], 'count' => $option['count'] ?? 1]]
+                : [['type' => 'item', 'key' => $option['of']['key'] ?? null, 'count' => $option['count'] ?? 1]],
+            'money' => [['type' => 'money', 'amount' => $option['count'] ?? 0, 'unit' => $option['unit'] ?? 'gp']],
+            'choice' => [['type' => 'choice', 'from' => $this->choiceKeys($option['choice'] ?? []), 'count' => $option['choice']['choose'] ?? 1]],
+            default => [],
+        };
+    }
+
+    /** The entries a "choose one" draws from: a whole category, or several categories or items. */
+    private function choiceKeys(array $choice): array
+    {
+        $from = $choice['from'] ?? [];
+        if (isset($from['equipment_category']['key'])) {
+            return [$from['equipment_category']['key']];
+        }
+
+        return collect($from['options'] ?? [])
+            ->flatMap(fn ($option) => ($option['option_type'] ?? null) === 'choice'
+                ? $this->choiceKeys($option['choice'] ?? [])
+                : array_filter([$option['item']['key'] ?? $option['of']['key'] ?? null]))
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Armor Class from the starting gear: the best armor worn plus a shield; without armor, a
+     * Barbarian's or Monk's Unarmored Defense, or 10 + Dexterity.
+     *
+     * @param  Collection<int, SystemEntry>  $items
+     * @param  array<string, int>  $modifiers
+     * @param  list<string>  $features
+     */
+    private function armorClass(Collection $items, array $modifiers, array $features): array
+    {
+        $isShield = fn (SystemEntry $item) => collect($item->data['equipment_categories'] ?? [])->contains('index', 'shields');
+        $armored = $items->filter(fn (SystemEntry $item) => isset($item->data['armor_class']));
+        $shield = $armored->first($isShield);
+
+        $worn = $armored->reject($isShield)
+            ->map(function (SystemEntry $armor) use ($modifiers) {
+                $ac = $armor->data['armor_class'];
+                $dex = empty($ac['dex_bonus']) ? 0 : (empty($ac['max_bonus']) ? $modifiers['dex'] : min($modifiers['dex'], $ac['max_bonus']));
+
+                return ['key' => $armor->key, 'value' => $ac['base'] + $dex];
+            })
+            ->sortByDesc('value')
+            ->first();
+
+        $shieldBonus = $shield ? ($shield->data['armor_class']['base'] ?? 2) : 0;
+
+        if ($worn) {
+            return ['value' => $worn['value'] + $shieldBonus, 'armor' => $worn['key'], 'shield' => $shield?->key, 'from' => 'armor'];
+        }
+        if (in_array('feature.barbarian-unarmored-defense', $features, true)) {
+            return ['value' => 10 + $modifiers['dex'] + $modifiers['con'] + $shieldBonus, 'armor' => null, 'shield' => $shield?->key, 'from' => 'feature.barbarian-unarmored-defense'];
+        }
+        if (in_array('feature.monk-unarmored-defense', $features, true) && ! $shield) {
+            return ['value' => 10 + $modifiers['dex'] + $modifiers['wis'], 'armor' => null, 'shield' => null, 'from' => 'feature.monk-unarmored-defense'];
+        }
+
+        return ['value' => 10 + $modifiers['dex'] + $shieldBonus, 'armor' => null, 'shield' => $shield?->key, 'from' => 'unarmored'];
+    }
+
+    /** A species' or lineage's traits up to the character's level. */
+    private function traits(SystemEntry $entry, int $level, string $from): array
+    {
+        return collect($entry->data['traits'] ?? [])
+            ->filter(fn ($trait) => ($trait['level'] ?? 1) <= $level)
+            ->map(fn ($trait) => ['key' => "trait.{$trait['index']}", 'from' => $from])
+            ->values()
+            ->all();
+    }
+
+    /** Armor, weapon and tool proficiencies from the class and the background, by entry key. */
+    private function proficiencies(SystemEntry $class, SystemEntry $background, RuleSystem $system): array
+    {
+        $keys = array_merge(
+            $this->keys($class->data['proficiencies'] ?? [], ''),
+            $this->keys($background->data['proficiencies'] ?? [], ''),
+        );
+        $keys = array_values(array_unique(array_filter($keys, fn ($key) => ! str_starts_with($key, 'skill.') && ! str_starts_with($key, 'ability.'))));
+        $entries = $this->entries($system, $keys);
+
+        $groups = ['armor' => [], 'weapons' => [], 'tools' => []];
+        foreach ($keys as $key) {
+            $entry = $entries[$key] ?? null;
+            $group = match (true) {
+                str_contains($key, 'armor') || str_contains($key, 'shields') || isset($entry?->data['armor_class']) => 'armor',
+                str_contains($key, 'weapons') || isset($entry?->data['damage']) => 'weapons',
+                default => 'tools',
+            };
+            $groups[$group][] = $key;
+        }
+
+        return $groups;
+    }
+
+    private function sizeName(SystemEntry $species, ?string $size, string $locale, string $sourceLocale): ?string
+    {
+        $species->loadMissing('translations');
+        $fields = $species->textFor($locale, $sourceLocale)?->fields ?? [];
+        foreach ($species->data['size_options']['from']['options'] ?? [] as $index => $option) {
+            if (($option['size'] ?? null) === $size) {
+                return $fields["size_options.from.options.{$index}.size"] ?? $size;
+            }
+        }
+
+        return $fields['size'] ?? $size;
+    }
+
+    /* ---------- content ---------- */
+
+    /** @return Collection<string, SystemEntry> */
+    private function entries(RuleSystem $system, array $keys): Collection
+    {
+        return $keys === [] ? collect() : $system->entries()->whereIn('key', array_values($keys))->get()->keyBy('key');
+    }
+
+    /**
+     * Names of the entries the sheet points at, in $locale (falling back to the original). An
+     * ability also gets its short form ("STR") next to its full name.
+     *
+     * @return array<string, array{name: string, kind: string, short?: string}>
+     */
+    private function names(RuleSystem $system, array $keys, string $locale): array
+    {
+        $names = [];
+        foreach ($system->entries()->whereIn('key', $keys)->with('translations')->get() as $entry) {
+            $text = $entry->textFor($locale, $system->source_locale);
+            $name = ['name' => $text?->fields['full_name'] ?? $text?->name ?? $entry->key, 'kind' => $entry->kind];
+            if ($entry->kind === 'ability') {
+                $name['short'] = $text?->name;
+            }
+            $names[$entry->key] = $name;
+        }
+
+        return $names;
+    }
+
+    /** Every entry key anywhere in the sheet, so their names can be sent along. */
+    private function keysIn(array $sheet): array
+    {
+        $keys = [];
+        array_walk_recursive($sheet, function ($value) use (&$keys) {
+            if (is_string($value) && preg_match('/^[a-z-]+\.[a-z0-9._-]+$/', $value)) {
+                $keys[$value] = true;
+            }
+        });
+
+        return array_keys($keys);
+    }
+
+    /** Entry keys from a list of references, optionally only those starting with $prefix. */
+    private function keys(array $references, string $prefix): array
+    {
+        return array_values(array_filter(
+            array_map(fn ($reference) => is_array($reference) ? ($reference['key'] ?? null) : null, $references),
+            fn ($key) => is_string($key) && str_starts_with($key, $prefix),
+        ));
+    }
+
+    private function rollKey(GameTable $table, User $user): string
+    {
+        return "ability-rolls:{$table->id}:{$user->id}";
+    }
+
+    private function fail(string $field, string $message): never
+    {
+        throw ValidationException::withMessages([$field => $message]);
+    }
+}

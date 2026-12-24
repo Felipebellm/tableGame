@@ -6,7 +6,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "str"
+            "index": "str",
+            "key": "ability.str"
           }
         ]
       },
@@ -21,37 +22,43 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling"
+                  "index": "skill-animal-handling",
+                  "key": "skill.animal-handling"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature"
+                  "index": "skill-nature",
+                  "key": "skill.nature"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception"
+                  "index": "skill-perception",
+                  "key": "skill.perception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival"
+                  "index": "skill-survival",
+                  "key": "skill.survival"
                 }
               }
             ]
@@ -60,33 +67,42 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "medium-armor"
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
         },
         {
-          "index": "shields"
+          "index": "shields",
+          "key": "equipment.shield"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "martial-weapons"
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
         },
         {
-          "index": "saving-throw-str"
+          "index": "saving-throw-str",
+          "key": "ability.str"
         },
         {
-          "index": "saving-throw-con"
+          "index": "saving-throw-con",
+          "key": "ability.con"
         }
       ],
       "saving_throws": [
         {
-          "index": "str"
+          "index": "str",
+          "key": "ability.str"
         },
         {
-          "index": "con"
+          "index": "con",
+          "key": "ability.con"
         }
       ],
       "starting_equipment_options": [
@@ -103,21 +119,24 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "greataxe"
+                      "index": "greataxe",
+                      "key": "equipment.greataxe"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 4,
                     "of": {
-                      "index": "handaxe"
+                      "index": "handaxe",
+                      "key": "equipment.handaxe"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "explorers-pack"
+                      "index": "explorers-pack",
+                      "key": "equipment.explorers-pack"
                     }
                   },
                   {
@@ -140,23 +159,27 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "str"
+              "index": "str",
+              "key": "ability.str"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "shields"
+            "index": "shields",
+            "key": "equipment.shield"
           },
           {
-            "index": "martial-weapons"
+            "index": "martial-weapons",
+            "key": "equipment-category.martial-weapons"
           }
         ]
       },
       "subclasses": [
         {
-          "index": "path-of-the-berserker"
+          "index": "path-of-the-berserker",
+          "key": "subclass.path-of-the-berserker"
         }
       ],
       "levels": [
@@ -416,7 +439,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "cha"
+            "index": "cha",
+            "key": "ability.cha"
           }
         ]
       },
@@ -431,109 +455,127 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-acrobatics"
+                  "index": "skill-acrobatics",
+                  "key": "skill.acrobatics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling"
+                  "index": "skill-animal-handling",
+                  "key": "skill.animal-handling"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-arcana"
+                  "index": "skill-arcana",
+                  "key": "skill.arcana"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-deception"
+                  "index": "skill-deception",
+                  "key": "skill.deception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history"
+                  "index": "skill-history",
+                  "key": "skill.history"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation"
+                  "index": "skill-investigation",
+                  "key": "skill.investigation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-medicine"
+                  "index": "skill-medicine",
+                  "key": "skill.medicine"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature"
+                  "index": "skill-nature",
+                  "key": "skill.nature"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception"
+                  "index": "skill-perception",
+                  "key": "skill.perception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-performance"
+                  "index": "skill-performance",
+                  "key": "skill.performance"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion"
+                  "index": "skill-persuasion",
+                  "key": "skill.persuasion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-sleight-of-hand"
+                  "index": "skill-sleight-of-hand",
+                  "key": "skill.sleight-of-hand"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth"
+                  "index": "skill-stealth",
+                  "key": "skill.stealth"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival"
+                  "index": "skill-survival",
+                  "key": "skill.survival"
                 }
               }
             ]
@@ -548,61 +590,71 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "bagpipes"
+                  "index": "bagpipes",
+                  "key": "equipment.bagpipes"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "drum"
+                  "index": "drum",
+                  "key": "equipment.drum"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "dulcimer"
+                  "index": "dulcimer",
+                  "key": "equipment.dulcimer"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "flute"
+                  "index": "flute",
+                  "key": "equipment.flute"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "lute"
+                  "index": "lute",
+                  "key": "equipment.lute"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "lyre"
+                  "index": "lyre",
+                  "key": "equipment.lyre"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "horn"
+                  "index": "horn",
+                  "key": "equipment.horn"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "pan-flute"
+                  "index": "pan-flute",
+                  "key": "equipment.pan-flute"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "shawm"
+                  "index": "shawm",
+                  "key": "equipment.shawm"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "viol"
+                  "index": "viol",
+                  "key": "equipment.viol"
                 }
               }
             ]
@@ -611,24 +663,30 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "saving-throw-dex"
+          "index": "saving-throw-dex",
+          "key": "ability.dex"
         },
         {
-          "index": "saving-throw-cha"
+          "index": "saving-throw-cha",
+          "key": "ability.cha"
         }
       ],
       "saving_throws": [
         {
-          "index": "dex"
+          "index": "dex",
+          "key": "ability.dex"
         },
         {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       ],
       "starting_equipment_options": [
@@ -645,21 +703,24 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "leather-armor"
+                      "index": "leather-armor",
+                      "key": "equipment.leather-armor"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 2,
                     "of": {
-                      "index": "dagger"
+                      "index": "dagger",
+                      "key": "equipment.dagger"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "entertainers-pack"
+                      "index": "entertainers-pack",
+                      "key": "equipment.entertainers-pack"
                     }
                   },
                   {
@@ -682,14 +743,16 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "cha"
+              "index": "cha",
+              "key": "ability.cha"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           }
         ],
         "proficiency_choices": [
@@ -702,109 +765,127 @@
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-acrobatics"
+                    "index": "skill-acrobatics",
+                    "key": "skill.acrobatics"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-animal-handling"
+                    "index": "skill-animal-handling",
+                    "key": "skill.animal-handling"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-arcana"
+                    "index": "skill-arcana",
+                    "key": "skill.arcana"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-athletics"
+                    "index": "skill-athletics",
+                    "key": "skill.athletics"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-deception"
+                    "index": "skill-deception",
+                    "key": "skill.deception"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-history"
+                    "index": "skill-history",
+                    "key": "skill.history"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-insight"
+                    "index": "skill-insight",
+                    "key": "skill.insight"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-intimidation"
+                    "index": "skill-intimidation",
+                    "key": "skill.intimidation"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-investigation"
+                    "index": "skill-investigation",
+                    "key": "skill.investigation"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-medicine"
+                    "index": "skill-medicine",
+                    "key": "skill.medicine"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-nature"
+                    "index": "skill-nature",
+                    "key": "skill.nature"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-perception"
+                    "index": "skill-perception",
+                    "key": "skill.perception"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-performance"
+                    "index": "skill-performance",
+                    "key": "skill.performance"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-persuasion"
+                    "index": "skill-persuasion",
+                    "key": "skill.persuasion"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-religion"
+                    "index": "skill-religion",
+                    "key": "skill.religion"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-sleight-of-hand"
+                    "index": "skill-sleight-of-hand",
+                    "key": "skill.sleight-of-hand"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-stealth"
+                    "index": "skill-stealth",
+                    "key": "skill.stealth"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-survival"
+                    "index": "skill-survival",
+                    "key": "skill.survival"
                   }
                 }
               ]
@@ -819,61 +900,71 @@
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "bagpipes"
+                    "index": "bagpipes",
+                    "key": "equipment.bagpipes"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "drum"
+                    "index": "drum",
+                    "key": "equipment.drum"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "dulcimer"
+                    "index": "dulcimer",
+                    "key": "equipment.dulcimer"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "flute"
+                    "index": "flute",
+                    "key": "equipment.flute"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "lute"
+                    "index": "lute",
+                    "key": "equipment.lute"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "lyre"
+                    "index": "lyre",
+                    "key": "equipment.lyre"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "horn"
+                    "index": "horn",
+                    "key": "equipment.horn"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "pan-flute"
+                    "index": "pan-flute",
+                    "key": "equipment.pan-flute"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "shawm"
+                    "index": "shawm",
+                    "key": "equipment.shawm"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "viol"
+                    "index": "viol",
+                    "key": "equipment.viol"
                   }
                 }
               ]
@@ -883,13 +974,15 @@
       },
       "subclasses": [
         {
-          "index": "college-of-lore"
+          "index": "college-of-lore",
+          "key": "subclass.college-of-lore"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       },
       "levels": [
@@ -1353,7 +1446,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "wis"
+            "index": "wis",
+            "key": "ability.wis"
           }
         ]
       },
@@ -1368,31 +1462,36 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history"
+                  "index": "skill-history",
+                  "key": "skill.history"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-medicine"
+                  "index": "skill-medicine",
+                  "key": "skill.medicine"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion"
+                  "index": "skill-persuasion",
+                  "key": "skill.persuasion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               }
             ]
@@ -1401,30 +1500,38 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "medium-armor"
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
         },
         {
-          "index": "shields"
+          "index": "shields",
+          "key": "equipment.shield"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "saving-throw-wis"
+          "index": "saving-throw-wis",
+          "key": "ability.wis"
         },
         {
-          "index": "saving-throw-cha"
+          "index": "saving-throw-cha",
+          "key": "ability.cha"
         }
       ],
       "saving_throws": [
         {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         },
         {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       ],
       "starting_equipment_options": [
@@ -1441,35 +1548,40 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "chain-shirt"
+                      "index": "chain-shirt",
+                      "key": "equipment.chain-shirt"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shield"
+                      "index": "shield",
+                      "key": "equipment.shield"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "mace"
+                      "index": "mace",
+                      "key": "equipment.mace"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "holy-symbols"
+                      "index": "holy-symbols",
+                      "key": "equipment-category.holy-symbols"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "priests-pack"
+                      "index": "priests-pack",
+                      "key": "equipment.priests-pack"
                     }
                   },
                   {
@@ -1492,32 +1604,38 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "wis"
+              "index": "wis",
+              "key": "ability.wis"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           },
           {
-            "index": "medium-armor"
+            "index": "medium-armor",
+            "key": "equipment-category.medium-armor"
           },
           {
-            "index": "shields"
+            "index": "shields",
+            "key": "equipment.shield"
           }
         ]
       },
       "subclasses": [
         {
-          "index": "life-domain"
+          "index": "life-domain",
+          "key": "subclass.life-domain"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         }
       },
       "levels": [
@@ -1977,7 +2095,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "wis"
+            "index": "wis",
+            "key": "ability.wis"
           }
         ]
       },
@@ -1992,49 +2111,57 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-arcana"
+                  "index": "skill-arcana",
+                  "key": "skill.arcana"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling"
+                  "index": "skill-animal-handling",
+                  "key": "skill.animal-handling"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-medicine"
+                  "index": "skill-medicine",
+                  "key": "skill.medicine"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature"
+                  "index": "skill-nature",
+                  "key": "skill.nature"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception"
+                  "index": "skill-perception",
+                  "key": "skill.perception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival"
+                  "index": "skill-survival",
+                  "key": "skill.survival"
                 }
               }
             ]
@@ -2043,30 +2170,38 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "shields"
+          "index": "shields",
+          "key": "equipment.shield"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "herbalism-kit"
+          "index": "herbalism-kit",
+          "key": "equipment.herbalism-kit"
         },
         {
-          "index": "saving-throw-int"
+          "index": "saving-throw-int",
+          "key": "ability.int"
         },
         {
-          "index": "saving-throw-wis"
+          "index": "saving-throw-wis",
+          "key": "ability.wis"
         }
       ],
       "saving_throws": [
         {
-          "index": "int"
+          "index": "int",
+          "key": "ability.int"
         },
         {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         }
       ],
       "starting_equipment_options": [
@@ -2083,42 +2218,48 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "leather-armor"
+                      "index": "leather-armor",
+                      "key": "equipment.leather-armor"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shield"
+                      "index": "shield",
+                      "key": "equipment.shield"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "sickle"
+                      "index": "sickle",
+                      "key": "equipment.sickle"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "quarterstaff"
+                      "index": "quarterstaff",
+                      "key": "equipment.quarterstaff"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "explorers-pack"
+                      "index": "explorers-pack",
+                      "key": "equipment.explorers-pack"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "herbalism-kit"
+                      "index": "herbalism-kit",
+                      "key": "equipment.herbalism-kit"
                     }
                   },
                   {
@@ -2141,29 +2282,34 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "wis"
+              "index": "wis",
+              "key": "ability.wis"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           },
           {
-            "index": "shields"
+            "index": "shields",
+            "key": "equipment.shield"
           }
         ]
       },
       "subclasses": [
         {
-          "index": "circle-of-the-land"
+          "index": "circle-of-the-land",
+          "key": "subclass.circle-of-the-land"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         }
       },
       "levels": [
@@ -2635,13 +2781,15 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "str"
+                  "index": "str",
+                  "key": "ability.str"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "dex"
+                  "index": "dex",
+                  "key": "ability.dex"
                 }
               }
             ]
@@ -2659,55 +2807,64 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-acrobatics"
+                  "index": "skill-acrobatics",
+                  "key": "skill.acrobatics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling"
+                  "index": "skill-animal-handling",
+                  "key": "skill.animal-handling"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history"
+                  "index": "skill-history",
+                  "key": "skill.history"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion"
+                  "index": "skill-persuasion",
+                  "key": "skill.persuasion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception"
+                  "index": "skill-perception",
+                  "key": "skill.perception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival"
+                  "index": "skill-survival",
+                  "key": "skill.survival"
                 }
               }
             ]
@@ -2716,30 +2873,38 @@
       ],
       "proficiencies": [
         {
-          "index": "all-armor"
+          "index": "all-armor",
+          "key": "equipment-category.armor"
         },
         {
-          "index": "shields"
+          "index": "shields",
+          "key": "equipment.shield"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "martial-weapons"
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
         },
         {
-          "index": "saving-throw-str"
+          "index": "saving-throw-str",
+          "key": "ability.str"
         },
         {
-          "index": "saving-throw-con"
+          "index": "saving-throw-con",
+          "key": "ability.con"
         }
       ],
       "saving_throws": [
         {
-          "index": "str"
+          "index": "str",
+          "key": "ability.str"
         },
         {
-          "index": "con"
+          "index": "con",
+          "key": "ability.con"
         }
       ],
       "starting_equipment_options": [
@@ -2756,35 +2921,40 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "chain-mail"
+                      "index": "chain-mail",
+                      "key": "equipment.chain-mail"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "greatsword"
+                      "index": "greatsword",
+                      "key": "equipment.greatsword"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "flail"
+                      "index": "flail",
+                      "key": "equipment.flail"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 8,
                     "of": {
-                      "index": "javelin"
+                      "index": "javelin",
+                      "key": "equipment.javelin"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "dungeoneer-pack"
+                      "index": "dungeoneer-pack",
+                      "key": "equipment.dungeoneer-pack"
                     }
                   },
                   {
@@ -2801,49 +2971,56 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "studded-leather-armor"
+                      "index": "studded-leather-armor",
+                      "key": "equipment.studded-leather-armor"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "scimitar"
+                      "index": "scimitar",
+                      "key": "equipment.scimitar"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shortsword"
+                      "index": "shortsword",
+                      "key": "equipment.shortsword"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "longbow"
+                      "index": "longbow",
+                      "key": "equipment.longbow"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 20,
                     "of": {
-                      "index": "arrows"
+                      "index": "arrows",
+                      "key": "equipment.arrows"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "quiver"
+                      "index": "quiver",
+                      "key": "equipment.quiver"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "dungeoneer-pack"
+                      "index": "dungeoneer-pack",
+                      "key": "equipment.dungeoneer-pack"
                     }
                   },
                   {
@@ -2872,14 +3049,16 @@
               {
                 "option_type": "score_prerequisite",
                 "ability_score": {
-                  "index": "str"
+                  "index": "str",
+                  "key": "ability.str"
                 },
                 "minimum_score": 13
               },
               {
                 "option_type": "score_prerequisite",
                 "ability_score": {
-                  "index": "dex"
+                  "index": "dex",
+                  "key": "ability.dex"
                 },
                 "minimum_score": 13
               }
@@ -2888,22 +3067,27 @@
         },
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           },
           {
-            "index": "medium-armor"
+            "index": "medium-armor",
+            "key": "equipment-category.medium-armor"
           },
           {
-            "index": "shields"
+            "index": "shields",
+            "key": "equipment.shield"
           },
           {
-            "index": "martial-weapons"
+            "index": "martial-weapons",
+            "key": "equipment-category.martial-weapons"
           }
         ]
       },
       "subclasses": [
         {
-          "index": "champion"
+          "index": "champion",
+          "key": "subclass.champion"
         }
       ],
       "levels": [
@@ -3144,10 +3328,12 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "dex"
+            "index": "dex",
+            "key": "ability.dex"
           },
           {
-            "index": "wis"
+            "index": "wis",
+            "key": "ability.wis"
           }
         ]
       },
@@ -3162,37 +3348,43 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-acrobatics"
+                  "index": "skill-acrobatics",
+                  "key": "skill.acrobatics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history"
+                  "index": "skill-history",
+                  "key": "skill.history"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth"
+                  "index": "skill-stealth",
+                  "key": "skill.stealth"
                 }
               }
             ]
@@ -3215,19 +3407,22 @@
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "alchemists-supplies"
+                          "index": "alchemists-supplies",
+                          "key": "equipment.alchemists-supplies"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "brewers-supplies"
+                          "index": "brewers-supplies",
+                          "key": "equipment.brewers-supplies"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "tool-calligraphers-supplies"
+                          "index": "tool-calligraphers-supplies",
+                          "key": "equipment.calligraphers-supplies"
                         }
                       },
                       {
@@ -3341,61 +3536,71 @@
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "bagpipes"
+                          "index": "bagpipes",
+                          "key": "equipment.bagpipes"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "drum"
+                          "index": "drum",
+                          "key": "equipment.drum"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "dulcimer"
+                          "index": "dulcimer",
+                          "key": "equipment.dulcimer"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "flute"
+                          "index": "flute",
+                          "key": "equipment.flute"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "lute"
+                          "index": "lute",
+                          "key": "equipment.lute"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "lyre"
+                          "index": "lyre",
+                          "key": "equipment.lyre"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "horn"
+                          "index": "horn",
+                          "key": "equipment.horn"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "pan-flute"
+                          "index": "pan-flute",
+                          "key": "equipment.pan-flute"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "shawm"
+                          "index": "shawm",
+                          "key": "equipment.shawm"
                         }
                       },
                       {
                         "option_type": "reference",
                         "item": {
-                          "index": "viol"
+                          "index": "viol",
+                          "key": "equipment.viol"
                         }
                       }
                     ]
@@ -3408,30 +3613,38 @@
       ],
       "proficiencies": [
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "scimitars"
+          "index": "scimitars",
+          "key": "equipment.scimitar"
         },
         {
-          "index": "shortswords"
+          "index": "shortswords",
+          "key": "equipment.shortsword"
         },
         {
-          "index": "hand-crossbows"
+          "index": "hand-crossbows",
+          "key": "equipment.hand-crossbow"
         },
         {
-          "index": "saving-throw-dex"
+          "index": "saving-throw-dex",
+          "key": "ability.dex"
         },
         {
-          "index": "saving-throw-str"
+          "index": "saving-throw-str",
+          "key": "ability.str"
         }
       ],
       "saving_throws": [
         {
-          "index": "str"
+          "index": "str",
+          "key": "ability.str"
         },
         {
-          "index": "dex"
+          "index": "dex",
+          "key": "ability.dex"
         }
       ],
       "starting_equipment_options": [
@@ -3448,14 +3661,16 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "spear"
+                      "index": "spear",
+                      "key": "equipment.spear"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 5,
                     "of": {
-                      "index": "dagger"
+                      "index": "dagger",
+                      "key": "equipment.dagger"
                     }
                   },
                   {
@@ -3474,7 +3689,8 @@
                               "from": {
                                 "option_set_type": "equipment_category",
                                 "equipment_category": {
-                                  "index": "artisans-tools"
+                                  "index": "artisans-tools",
+                                  "key": "equipment-category.artisans-tools"
                                 }
                               }
                             }
@@ -3487,7 +3703,8 @@
                               "from": {
                                 "option_set_type": "equipment_category",
                                 "equipment_category": {
-                                  "index": "musical-instruments"
+                                  "index": "musical-instruments",
+                                  "key": "equipment-category.musical-instruments"
                                 }
                               }
                             }
@@ -3500,7 +3717,8 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "explorers-pack"
+                      "index": "explorers-pack",
+                      "key": "equipment.explorers-pack"
                     }
                   },
                   {
@@ -3523,13 +3741,15 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "dex"
+              "index": "dex",
+              "key": "ability.dex"
             },
             "minimum_score": 13
           },
           {
             "ability_score": {
-              "index": "wis"
+              "index": "wis",
+              "key": "ability.wis"
             },
             "minimum_score": 13
           }
@@ -3537,7 +3757,8 @@
       },
       "subclasses": [
         {
-          "index": "warrior-of-the-open-hand"
+          "index": "warrior-of-the-open-hand",
+          "key": "subclass.warrior-of-the-open-hand"
         }
       ],
       "levels": [
@@ -3799,10 +4020,12 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "str"
+            "index": "str",
+            "key": "ability.str"
           },
           {
-            "index": "cha"
+            "index": "cha",
+            "key": "ability.cha"
           }
         ]
       },
@@ -3817,37 +4040,43 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-medicine"
+                  "index": "skill-medicine",
+                  "key": "skill.medicine"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion"
+                  "index": "skill-persuasion",
+                  "key": "skill.persuasion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               }
             ]
@@ -3856,30 +4085,38 @@
       ],
       "proficiencies": [
         {
-          "index": "all-armor"
+          "index": "all-armor",
+          "key": "equipment-category.armor"
         },
         {
-          "index": "shields"
+          "index": "shields",
+          "key": "equipment.shield"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "martial-weapons"
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
         },
         {
-          "index": "saving-throw-wis"
+          "index": "saving-throw-wis",
+          "key": "ability.wis"
         },
         {
-          "index": "saving-throw-cha"
+          "index": "saving-throw-cha",
+          "key": "ability.cha"
         }
       ],
       "saving_throws": [
         {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         },
         {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       ],
       "starting_equipment_options": [
@@ -3896,42 +4133,48 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "chain-mail"
+                      "index": "chain-mail",
+                      "key": "equipment.chain-mail"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shield"
+                      "index": "shield",
+                      "key": "equipment.shield"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "longsword"
+                      "index": "longsword",
+                      "key": "equipment.longsword"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 6,
                     "of": {
-                      "index": "javelin"
+                      "index": "javelin",
+                      "key": "equipment.javelin"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "holy-symbols"
+                      "index": "holy-symbols",
+                      "key": "equipment-category.holy-symbols"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "priests-pack"
+                      "index": "priests-pack",
+                      "key": "equipment.priests-pack"
                     }
                   },
                   {
@@ -3954,41 +4197,49 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "str"
+              "index": "str",
+              "key": "ability.str"
             },
             "minimum_score": 13
           },
           {
             "ability_score": {
-              "index": "cha"
+              "index": "cha",
+              "key": "ability.cha"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           },
           {
-            "index": "medium-armor"
+            "index": "medium-armor",
+            "key": "equipment-category.medium-armor"
           },
           {
-            "index": "shields"
+            "index": "shields",
+            "key": "equipment.shield"
           },
           {
-            "index": "martial-weapons"
+            "index": "martial-weapons",
+            "key": "equipment-category.martial-weapons"
           }
         ]
       },
       "subclasses": [
         {
-          "index": "oath-of-devotion"
+          "index": "oath-of-devotion",
+          "key": "subclass.oath-of-devotion"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       },
       "levels": [
@@ -4461,10 +4712,12 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "dex"
+            "index": "dex",
+            "key": "ability.dex"
           },
           {
-            "index": "wis"
+            "index": "wis",
+            "key": "ability.wis"
           }
         ]
       },
@@ -4479,49 +4732,57 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-animal-handling"
+                  "index": "skill-animal-handling",
+                  "key": "skill.animal-handling"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation"
+                  "index": "skill-investigation",
+                  "key": "skill.investigation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature"
+                  "index": "skill-nature",
+                  "key": "skill.nature"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception"
+                  "index": "skill-perception",
+                  "key": "skill.perception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth"
+                  "index": "skill-stealth",
+                  "key": "skill.stealth"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-survival"
+                  "index": "skill-survival",
+                  "key": "skill.survival"
                 }
               }
             ]
@@ -4530,33 +4791,42 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "medium-armor"
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
         },
         {
-          "index": "shields"
+          "index": "shields",
+          "key": "equipment.shield"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "martial-weapons"
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
         },
         {
-          "index": "saving-throw-dex"
+          "index": "saving-throw-dex",
+          "key": "ability.dex"
         },
         {
-          "index": "saving-throw-str"
+          "index": "saving-throw-str",
+          "key": "ability.str"
         }
       ],
       "saving_throws": [
         {
-          "index": "str"
+          "index": "str",
+          "key": "ability.str"
         },
         {
-          "index": "dex"
+          "index": "dex",
+          "key": "ability.dex"
         }
       ],
       "starting_equipment_options": [
@@ -4573,56 +4843,64 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "studded-leather-armor"
+                      "index": "studded-leather-armor",
+                      "key": "equipment.studded-leather-armor"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "scimitar"
+                      "index": "scimitar",
+                      "key": "equipment.scimitar"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shortsword"
+                      "index": "shortsword",
+                      "key": "equipment.shortsword"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "longbow"
+                      "index": "longbow",
+                      "key": "equipment.longbow"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 20,
                     "of": {
-                      "index": "arrows"
+                      "index": "arrows",
+                      "key": "equipment.arrows"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "quiver"
+                      "index": "quiver",
+                      "key": "equipment.quiver"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "sprig-of-mistletoe"
+                      "index": "sprig-of-mistletoe",
+                      "key": "equipment.sprig-of-mistletoe"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "explorers-pack"
+                      "index": "explorers-pack",
+                      "key": "equipment.explorers-pack"
                     }
                   },
                   {
@@ -4645,29 +4923,35 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "dex"
+              "index": "dex",
+              "key": "ability.dex"
             },
             "minimum_score": 13
           },
           {
             "ability_score": {
-              "index": "wis"
+              "index": "wis",
+              "key": "ability.wis"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           },
           {
-            "index": "medium-armor"
+            "index": "medium-armor",
+            "key": "equipment-category.medium-armor"
           },
           {
-            "index": "shields"
+            "index": "shields",
+            "key": "equipment.shield"
           },
           {
-            "index": "martial-weapons"
+            "index": "martial-weapons",
+            "key": "equipment-category.martial-weapons"
           }
         ],
         "proficiency_choices": [
@@ -4680,49 +4964,57 @@
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-animal-handling"
+                    "index": "skill-animal-handling",
+                    "key": "skill.animal-handling"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-athletics"
+                    "index": "skill-athletics",
+                    "key": "skill.athletics"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-insight"
+                    "index": "skill-insight",
+                    "key": "skill.insight"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-investigation"
+                    "index": "skill-investigation",
+                    "key": "skill.investigation"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-nature"
+                    "index": "skill-nature",
+                    "key": "skill.nature"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-perception"
+                    "index": "skill-perception",
+                    "key": "skill.perception"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-stealth"
+                    "index": "skill-stealth",
+                    "key": "skill.stealth"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-survival"
+                    "index": "skill-survival",
+                    "key": "skill.survival"
                   }
                 }
               ]
@@ -4732,13 +5024,15 @@
       },
       "subclasses": [
         {
-          "index": "hunter"
+          "index": "hunter",
+          "key": "subclass.hunter"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         }
       },
       "levels": [
@@ -5215,7 +5509,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "dex"
+            "index": "dex",
+            "key": "ability.dex"
           }
         ]
       },
@@ -5230,61 +5525,71 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-acrobatics"
+                  "index": "skill-acrobatics",
+                  "key": "skill.acrobatics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-athletics"
+                  "index": "skill-athletics",
+                  "key": "skill.athletics"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-deception"
+                  "index": "skill-deception",
+                  "key": "skill.deception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation"
+                  "index": "skill-investigation",
+                  "key": "skill.investigation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-perception"
+                  "index": "skill-perception",
+                  "key": "skill.perception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion"
+                  "index": "skill-persuasion",
+                  "key": "skill.persuasion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-sleight-of-hand"
+                  "index": "skill-sleight-of-hand",
+                  "key": "skill.sleight-of-hand"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-stealth"
+                  "index": "skill-stealth",
+                  "key": "skill.stealth"
                 }
               }
             ]
@@ -5293,42 +5598,54 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "rapiers"
+          "index": "rapiers",
+          "key": "equipment.rapier"
         },
         {
-          "index": "scimitars"
+          "index": "scimitars",
+          "key": "equipment.scimitar"
         },
         {
-          "index": "shortswords"
+          "index": "shortswords",
+          "key": "equipment.shortsword"
         },
         {
-          "index": "whips"
+          "index": "whips",
+          "key": "equipment.whip"
         },
         {
-          "index": "hand-crossbows"
+          "index": "hand-crossbows",
+          "key": "equipment.hand-crossbow"
         },
         {
-          "index": "tool-thieves-tools"
+          "index": "tool-thieves-tools",
+          "key": "equipment.thieves-tools"
         },
         {
-          "index": "saving-throw-dex"
+          "index": "saving-throw-dex",
+          "key": "ability.dex"
         },
         {
-          "index": "saving-throw-int"
+          "index": "saving-throw-int",
+          "key": "ability.int"
         }
       ],
       "saving_throws": [
         {
-          "index": "dex"
+          "index": "dex",
+          "key": "ability.dex"
         },
         {
-          "index": "int"
+          "index": "int",
+          "key": "ability.int"
         }
       ],
       "starting_equipment_options": [
@@ -5345,56 +5662,64 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "leather-armor"
+                      "index": "leather-armor",
+                      "key": "equipment.leather-armor"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 2,
                     "of": {
-                      "index": "dagger"
+                      "index": "dagger",
+                      "key": "equipment.dagger"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shortsword"
+                      "index": "shortsword",
+                      "key": "equipment.shortsword"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "shortbow"
+                      "index": "shortbow",
+                      "key": "equipment.shortbow"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 20,
                     "of": {
-                      "index": "arrows"
+                      "index": "arrows",
+                      "key": "equipment.arrows"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "quiver"
+                      "index": "quiver",
+                      "key": "equipment.quiver"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "thieves-tools"
+                      "index": "thieves-tools",
+                      "key": "equipment.thieves-tools"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "burglars-pack"
+                      "index": "burglars-pack",
+                      "key": "equipment.burglars-pack"
                     }
                   },
                   {
@@ -5417,17 +5742,20 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "dex"
+              "index": "dex",
+              "key": "ability.dex"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           },
           {
-            "index": "tool-thieves-tools"
+            "index": "tool-thieves-tools",
+            "key": "equipment.thieves-tools"
           }
         ],
         "proficiency_choices": [
@@ -5440,61 +5768,71 @@
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-acrobatics"
+                    "index": "skill-acrobatics",
+                    "key": "skill.acrobatics"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-athletics"
+                    "index": "skill-athletics",
+                    "key": "skill.athletics"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-deception"
+                    "index": "skill-deception",
+                    "key": "skill.deception"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-insight"
+                    "index": "skill-insight",
+                    "key": "skill.insight"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-intimidation"
+                    "index": "skill-intimidation",
+                    "key": "skill.intimidation"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-investigation"
+                    "index": "skill-investigation",
+                    "key": "skill.investigation"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-perception"
+                    "index": "skill-perception",
+                    "key": "skill.perception"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-persuasion"
+                    "index": "skill-persuasion",
+                    "key": "skill.persuasion"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-sleight-of-hand"
+                    "index": "skill-sleight-of-hand",
+                    "key": "skill.sleight-of-hand"
                   }
                 },
                 {
                   "option_type": "reference",
                   "item": {
-                    "index": "skill-stealth"
+                    "index": "skill-stealth",
+                    "key": "skill.stealth"
                   }
                 }
               ]
@@ -5504,7 +5842,8 @@
       },
       "subclasses": [
         {
-          "index": "thief"
+          "index": "thief",
+          "key": "subclass.thief"
         }
       ],
       "levels": [
@@ -5784,7 +6123,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "cha"
+            "index": "cha",
+            "key": "ability.cha"
           }
         ]
       },
@@ -5799,37 +6139,43 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-arcana"
+                  "index": "skill-arcana",
+                  "key": "skill.arcana"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-deception"
+                  "index": "skill-deception",
+                  "key": "skill.deception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-persuasion"
+                  "index": "skill-persuasion",
+                  "key": "skill.persuasion"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               }
             ]
@@ -5838,21 +6184,26 @@
       ],
       "proficiencies": [
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "saving-throw-con"
+          "index": "saving-throw-con",
+          "key": "ability.con"
         },
         {
-          "index": "saving-throw-cha"
+          "index": "saving-throw-cha",
+          "key": "ability.cha"
         }
       ],
       "saving_throws": [
         {
-          "index": "con"
+          "index": "con",
+          "key": "ability.con"
         },
         {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       ],
       "starting_equipment_options": [
@@ -5869,28 +6220,32 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "spear"
+                      "index": "spear",
+                      "key": "equipment.spear"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 2,
                     "of": {
-                      "index": "dagger"
+                      "index": "dagger",
+                      "key": "equipment.dagger"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "crystal"
+                      "index": "crystal",
+                      "key": "equipment.crystal"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "dungeoneer-pack"
+                      "index": "dungeoneer-pack",
+                      "key": "equipment.dungeoneer-pack"
                     }
                   },
                   {
@@ -5913,7 +6268,8 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "cha"
+              "index": "cha",
+              "key": "ability.cha"
             },
             "minimum_score": 13
           }
@@ -5921,13 +6277,15 @@
       },
       "subclasses": [
         {
-          "index": "draconic-sorcery"
+          "index": "draconic-sorcery",
+          "key": "subclass.draconic-sorcery"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       },
       "levels": [
@@ -6391,7 +6749,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "cha"
+            "index": "cha",
+            "key": "ability.cha"
           }
         ]
       },
@@ -6406,43 +6765,50 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-arcana"
+                  "index": "skill-arcana",
+                  "key": "skill.arcana"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-deception"
+                  "index": "skill-deception",
+                  "key": "skill.deception"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history"
+                  "index": "skill-history",
+                  "key": "skill.history"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-intimidation"
+                  "index": "skill-intimidation",
+                  "key": "skill.intimidation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation"
+                  "index": "skill-investigation",
+                  "key": "skill.investigation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature"
+                  "index": "skill-nature",
+                  "key": "skill.nature"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               }
             ]
@@ -6451,24 +6817,30 @@
       ],
       "proficiencies": [
         {
-          "index": "light-armor"
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
         },
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "saving-throw-wis"
+          "index": "saving-throw-wis",
+          "key": "ability.wis"
         },
         {
-          "index": "saving-throw-cha"
+          "index": "saving-throw-cha",
+          "key": "ability.cha"
         }
       ],
       "saving_throws": [
         {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         },
         {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       ],
       "starting_equipment_options": [
@@ -6485,42 +6857,48 @@
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "leather-armor"
+                      "index": "leather-armor",
+                      "key": "equipment.leather-armor"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "sickle"
+                      "index": "sickle",
+                      "key": "equipment.sickle"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 2,
                     "of": {
-                      "index": "dagger"
+                      "index": "dagger",
+                      "key": "equipment.dagger"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "orb"
+                      "index": "orb",
+                      "key": "equipment.orb"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "book"
+                      "index": "book",
+                      "key": "equipment.book"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "scholars-pack"
+                      "index": "scholars-pack",
+                      "key": "equipment.scholars-pack"
                     }
                   },
                   {
@@ -6543,26 +6921,30 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "cha"
+              "index": "cha",
+              "key": "ability.cha"
             },
             "minimum_score": 13
           }
         ],
         "proficiencies": [
           {
-            "index": "light-armor"
+            "index": "light-armor",
+            "key": "equipment-category.light-armor"
           }
         ]
       },
       "subclasses": [
         {
-          "index": "fiend-patron"
+          "index": "fiend-patron",
+          "key": "subclass.fiend-patron"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "cha"
+          "index": "cha",
+          "key": "ability.cha"
         }
       },
       "levels": [
@@ -7028,7 +7410,8 @@
       "primary_ability": {
         "ability_scores": [
           {
-            "index": "int"
+            "index": "int",
+            "key": "ability.int"
           }
         ]
       },
@@ -7043,43 +7426,50 @@
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-arcana"
+                  "index": "skill-arcana",
+                  "key": "skill.arcana"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-history"
+                  "index": "skill-history",
+                  "key": "skill.history"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-insight"
+                  "index": "skill-insight",
+                  "key": "skill.insight"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-investigation"
+                  "index": "skill-investigation",
+                  "key": "skill.investigation"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-medicine"
+                  "index": "skill-medicine",
+                  "key": "skill.medicine"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-nature"
+                  "index": "skill-nature",
+                  "key": "skill.nature"
                 }
               },
               {
                 "option_type": "reference",
                 "item": {
-                  "index": "skill-religion"
+                  "index": "skill-religion",
+                  "key": "skill.religion"
                 }
               }
             ]
@@ -7088,21 +7478,26 @@
       ],
       "proficiencies": [
         {
-          "index": "simple-weapons"
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
         },
         {
-          "index": "saving-throw-int"
+          "index": "saving-throw-int",
+          "key": "ability.int"
         },
         {
-          "index": "saving-throw-wis"
+          "index": "saving-throw-wis",
+          "key": "ability.wis"
         }
       ],
       "saving_throws": [
         {
-          "index": "int"
+          "index": "int",
+          "key": "ability.int"
         },
         {
-          "index": "wis"
+          "index": "wis",
+          "key": "ability.wis"
         }
       ],
       "starting_equipment_options": [
@@ -7119,35 +7514,40 @@
                     "option_type": "counted_reference",
                     "count": 2,
                     "of": {
-                      "index": "dagger"
+                      "index": "dagger",
+                      "key": "equipment.dagger"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "quarterstaff"
+                      "index": "quarterstaff",
+                      "key": "equipment.quarterstaff"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "robe"
+                      "index": "robe",
+                      "key": "equipment.robe"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "spellbook"
+                      "index": "spellbook",
+                      "key": "equipment.spellbook"
                     }
                   },
                   {
                     "option_type": "counted_reference",
                     "count": 1,
                     "of": {
-                      "index": "scholars-pack"
+                      "index": "scholars-pack",
+                      "key": "equipment.scholars-pack"
                     }
                   },
                   {
@@ -7170,7 +7570,8 @@
         "prerequisites": [
           {
             "ability_score": {
-              "index": "int"
+              "index": "int",
+              "key": "ability.int"
             },
             "minimum_score": 13
           }
@@ -7178,13 +7579,15 @@
       },
       "subclasses": [
         {
-          "index": "evoker"
+          "index": "evoker",
+          "key": "subclass.evoker"
         }
       ],
       "spellcasting": {
         "level": 1,
         "spellcasting_ability": {
-          "index": "int"
+          "index": "int",
+          "key": "ability.int"
         }
       },
       "levels": [

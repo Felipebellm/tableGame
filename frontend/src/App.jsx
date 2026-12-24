@@ -3,10 +3,12 @@ import { AnimatePresence } from 'motion/react'
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import AcceptInvite from './pages/AcceptInvite'
+import CharacterSheet from './pages/CharacterSheet'
 import Compendium from './pages/Compendium'
 import CompendiumEntry from './pages/CompendiumEntry'
 import Home from './pages/Home'
 import Login from './pages/Login'
+import NewCharacter from './pages/NewCharacter'
 import NewTable from './pages/NewTable'
 import ResetPassword from './pages/ResetPassword'
 import SystemCompendium from './pages/SystemCompendium'
@@ -31,6 +33,8 @@ function App() {
         <Route path="/tables/new" element={signedIn(<NewTable />)} />
         <Route path="/tables/:id" element={signedIn(<TablePage />)} />
         <Route path="/tables/:id/settings" element={signedIn(<TableSettings />)} />
+        <Route path="/tables/:id/characters/new" element={signedIn(<NewCharacter />)} />
+        <Route path="/tables/:id/characters/:characterId" element={signedIn(<CharacterSheet />)} />
         <Route path="/compendium" element={signedIn(<Compendium />)} />
         <Route path="/compendium/:systemId" element={signedIn(<SystemCompendium />)} />
         <Route path="/compendium/:systemId/:key" element={signedIn(<CompendiumEntry />)} />

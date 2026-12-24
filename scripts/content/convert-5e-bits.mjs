@@ -16,8 +16,8 @@
  *   - name, description, summary -> the entry's name, body, summary
  *   - every other text string    -> `fields`, keyed by its path in the record ("dc.dc_type")
  *   - data keeps the record minus its prose; references keep only their `index`, plus, in the
- *     groups that mix kinds (backgrounds, feats, equipment), the `key` of the entry they point at:
- *     a starting-gear list holds items and whole categories side by side
+ *     records that mix kinds (classes, backgrounds, feats, equipment), the `key` of the entry they
+ *     point at: a starting-gear list holds items and whole categories side by side
  *
  * Re-running is safe for review work: a Portuguese text marked "reviewed" in the existing files is
  * kept as it is. Drafts and the English are regenerated from the source.
@@ -375,6 +375,8 @@ async function build(sourceDir) {
           kind: 'class',
           key: `class.${record.index}`,
           omit: ['class_levels', 'spells'],
+          // Proficiencies and starting gear mix kinds too, and character creation reads them.
+          keyOf,
           extra: { levels: levelTable((level) => level.class?.index === record.index && !level.subclass) },
         }),
       ),

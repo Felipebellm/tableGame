@@ -1,0 +1,438 @@
+import { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import AppShell from '../components/AppShell'
+import ConfirmDialog from '../components/ConfirmDialog'
+import { EntryLink, EntryLinks } from '../components/CompendiumParts'
+import { Rule } from '../components/Ornaments'
+import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '../components/ui'
+import { useAuth } from '../context/AuthContext'
+import { useLocale } from '../i18n/LocaleContext'
+import { ApiError } from '../lib/api'
+import { gearText, signed } from '../lib/characters'
+import { useDistance } from '../lib/compendium'
+import { describedBy } from '../lib/forms'
+import { useApi } from '../lib/useApi'
+import { useTitle } from '../lib/useTitle'
+
+/**
+ * A character sheet: what the character is, its six abilities, the numbers used in play and
+ * where each comes from. Its player can rename or delete it; the game master only reads it.
+ */
+export default function CharacterSheet() {
+  const { id, characterId } = useParams()
+  const { t } = useLocale()
+  const result = useApi(`/tables/${id}/characters/${characterId}`)
+  useTitle(result.data?.name ?? t('characters.sheet.title'))
+
+  return (
+    <AppShell busy={result.status === 'loading'}>
+      <Link to={`/tables/${id}`} className="mb-2 inline-block rounded-sm text-body-sm text-link underline hover:text-fg-strong">
+        {t('characters.backToTableShort')}
+      </Link>
+      {result.status === 'ready' ? (
+        <Sheet character={result.data} tableId={id} onChange={result.reload} />
+      ) : (
+        <SheetUnavailable result={result} tableId={id} />
+      )}
+    </AppShell>
+  )
+}
+
+function Sheet({ character, tableId, onChange }) {
+  const { t } = useLocale()
+  const sheet = character.sheet
+  const names = sheet.names
+  // { key, name } for the shared compendium links.
+  const entry = (key) => key && { key, name: names[key]?.name ?? key, missing: !names[key] }
+  const systemId = character.system_id
+  const context = { t, names, entry, systemId }
+
+  const identity = [
+    t('characters.sheet.levelN', { level: sheet.level }),
+    names[sheet.class]?.name,
+    // A lineage's name already says its species ("Elven Lineage: High Elf").
+    (sheet.subspecies && names[sheet.subspecies]?.name) || names[sheet.species]?.name,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return (
+    <Stagger className="grid grid-cols-1 gap-3">
+      <Card glass aria-labelledby="character-title">
+        <Plaque>{t('characters.sheet.title')}</Plaque>
+        <p className="rubric pt-1">{identity}</p>
+        <h1 id="character-title" className="mt-0.5 text-h1 text-relic wrap-break-word">
+          {character.name}
+        </h1>
+        <p className="mt-1 text-body-sm text-fg-muted">
+          {t('characters.sheet.byline', { background: names[sheet.background]?.name ?? '', player: character.player.name })}
+        </p>
+        {!character.can_edit && (
+          <p className="mt-1.5 flex max-w-prose items-start gap-1 rounded-md border border-line-soft bg-sunken px-1 py-0.5 text-body-sm text-fg-muted">
+            <span aria-hidden="true" className="mt-[0.45em] size-0.5 shrink-0 rotate-45 bg-ornament" />
+            <span>{t('characters.sheet.readOnly')}</span>
+          </p>
+        )}
+        {character.can_edit && <OwnerActions character={character} tableId={tableId} onChange={onChange} />}
+      </Card>
+
+      <Card aria-labelledby="abilities-title">
+        <SectionTitle id="abilities-title">{t('characters.sheet.abilities')}</SectionTitle>
+        <ul className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-6">
+          {sheet.abilities.map((ability) => (
+            <li key={ability.key} className="rounded-md border border-line-soft bg-sunken p-1 text-center">
+              <span className="block text-caption font-semibold tracking-wider text-fg-muted uppercase">
+                <abbr title={names[ability.key]?.name} className="no-underline">
+                  {names[ability.key]?.short ?? ability.index.toUpperCase()}
+                </abbr>
+              </span>
+              <span className="block font-title text-h1 text-fg-strong tabular-nums">{signed(ability.modifier)}</span>
+              <span className="block text-body-sm text-fg tabular-nums">{ability.score}</span>
+              <span className="mt-0.5 block text-caption text-fg-muted tabular-nums">
+                {t('characters.sheet.saveBonus', { bonus: signed(ability.save) })}
+                {ability.save_proficient && <ProficientMark label={t('characters.sheet.proficient')} />}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {sheet.abilities_rolled && <RolledNote rolls={sheet.abilities_rolled} t={t} />}
+      </Card>
+
+      <CombatCard sheet={sheet} context={context} />
+
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <SkillsCard sheet={sheet} names={names} t={t} />
+        <div className="grid grid-cols-1 content-start gap-3">
+          {sheet.spellcasting && <SpellcastingCard spellcasting={sheet.spellcasting} context={context} />}
+          <ProficienciesCard sheet={sheet} context={context} />
+        </div>
+      </div>
+
+      <FeaturesCard sheet={sheet} context={context} />
+      <GearCard sheet={sheet} context={context} />
+    </Stagger>
+  )
+}
+
+function ProficientMark({ label }) {
+  return (
+    <span title={label} className="ml-0.5 inline-block size-0.75 rotate-45 bg-ornament align-middle">
+      <span className="sr-only">{label}</span>
+    </span>
+  )
+}
+
+/** The dice behind rolled scores, so the game master can see them and how often they were rolled. */
+function RolledNote({ rolls, t }) {
+  return (
+    <p className="mt-1.5 text-caption text-fg-muted tabular-nums">
+      {t('characters.sheet.rolled', { count: rolls.count })}{' '}
+      {rolls.sets.map((set) => `${set.total} (${set.dice.join(', ')})`).join(' · ')}
+    </p>
+  )
+}
+
+/** The numbers used every round: Armor Class, hit points, initiative, speed and the like. */
+function CombatCard({ sheet, context }) {
+  const { t, entry, systemId } = context
+  const distance = useDistance()
+  const ac = sheet.armor_class
+  const acSource =
+    ac.from === 'armor'
+      ? [entry(ac.armor), ac.shield && entry(ac.shield)].filter(Boolean)
+      : ac.from === 'unarmored'
+        ? null
+        : [entry(ac.from)]
+
+  const stats = [
+    {
+      label: t('characters.sheet.armorClass'),
+      value: ac.value,
+      note: acSource ? <EntryLinks systemId={systemId} entries={acSource} /> : t('characters.sheet.unarmored'),
+    },
+    { label: t('characters.sheet.hitPoints'), value: sheet.hit_points.max, note: t('characters.sheet.hitDice', { count: sheet.hit_dice.count, die: sheet.hit_dice.die }) },
+    { label: t('characters.sheet.initiative'), value: signed(sheet.initiative) },
+    { label: t('characters.sheet.speed'), value: distance(sheet.speed) },
+    { label: t('characters.sheet.proficiencyBonus'), value: signed(sheet.proficiency_bonus) },
+    { label: t('characters.sheet.passivePerception'), value: sheet.passive_perception },
+    { label: t('characters.sheet.size'), value: sheet.size_name ?? sheet.size },
+  ]
+
+  return (
+    <Card aria-labelledby="combat-title">
+      <SectionTitle id="combat-title">{t('characters.sheet.combat')}</SectionTitle>
+      <dl className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-7">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col rounded-md border border-line-soft bg-sunken p-1 text-center">
+            <dt className="order-2 text-caption font-semibold text-fg-muted">{stat.label}</dt>
+            <dd className="order-1 font-title text-h2 text-fg-strong tabular-nums">{stat.value}</dd>
+            {stat.note && <dd className="order-3 text-caption text-fg-muted">{stat.note}</dd>}
+          </div>
+        ))}
+      </dl>
+    </Card>
+  )
+}
+
+function SkillsCard({ sheet, names, t }) {
+  const { locale } = useLocale()
+  const skills = [...sheet.skills].sort((a, b) => (names[a.key]?.name ?? a.key).localeCompare(names[b.key]?.name ?? b.key, locale))
+  const short = (ability) => names[`ability.${ability}`]?.short ?? ability.toUpperCase()
+  return (
+    <Card aria-labelledby="skills-title">
+      <SectionTitle id="skills-title">{t('characters.sheet.skills')}</SectionTitle>
+      <ul className="mt-1.5 divide-y divide-line-soft">
+        {skills.map((skill) => (
+          <li key={skill.key} className="flex items-baseline gap-1 py-0.5">
+            <span className="w-3 shrink-0 text-right font-semibold text-fg-strong tabular-nums">{signed(skill.modifier)}</span>
+            <span className={`min-w-0 flex-1 text-body ${skill.proficient ? 'font-semibold text-fg-strong' : 'text-fg'}`}>
+              {names[skill.key]?.name ?? skill.key}
+              {skill.proficient && <ProficientMark label={t('characters.sheet.proficient')} />}
+            </span>
+            <span className="text-caption text-fg-muted">{short(skill.ability)}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  )
+}
+
+function SpellcastingCard({ spellcasting, context }) {
+  const { t, entry, systemId } = context
+  const slots = Object.entries(spellcasting.slots ?? {})
+  const rows = [
+    { label: t('characters.sheet.spellAbility'), value: <EntryLink systemId={systemId} entry={entry(`ability.${spellcasting.ability}`)} /> },
+    { label: t('characters.sheet.spellSave'), value: spellcasting.save_dc },
+    { label: t('characters.sheet.spellAttack'), value: signed(spellcasting.attack_bonus) },
+    { label: t('characters.sheet.cantrips'), value: spellcasting.cantrips || null },
+    { label: t('characters.sheet.prepared'), value: spellcasting.prepared || null },
+    {
+      label: t('characters.sheet.slots'),
+      value: slots.map(([level, count]) => t('characters.sheet.slotLevel', { level, count })).join(' · ') || null,
+    },
+  ].filter((row) => row.value !== null)
+  return (
+    <Card aria-labelledby="spellcasting-title">
+      <SectionTitle id="spellcasting-title">{t('characters.sheet.spellcasting')}</SectionTitle>
+      <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+        {rows.map((row) => (
+          <div key={row.label} className="contents">
+            <dt className="text-label text-fg-muted">{row.label}</dt>
+            <dd className="min-w-0 text-body text-fg tabular-nums">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-1 text-caption text-fg-muted">{t('characters.sheet.spellsLater')}</p>
+    </Card>
+  )
+}
+
+function ProficienciesCard({ sheet, context }) {
+  const { t, entry, systemId } = context
+  const groups = ['armor', 'weapons', 'tools'].filter((group) => sheet.proficiencies[group]?.length > 0)
+  return (
+    <Card aria-labelledby="proficiencies-title">
+      <SectionTitle id="proficiencies-title">{t('characters.sheet.proficiencies')}</SectionTitle>
+      {groups.length === 0 ? (
+        <p className="mt-1 text-body text-fg-muted">{t('characters.sheet.noProficiencies')}</p>
+      ) : (
+        <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,8rem)_minmax(0,1fr)]">
+          {groups.map((group) => (
+            <div key={group} className="contents">
+              <dt className="text-label text-fg-muted">{t(`characters.sheet.proficiencyGroups.${group}`)}</dt>
+              <dd className="min-w-0 text-body text-fg">
+                <EntryLinks systemId={systemId} entries={sheet.proficiencies[group].map(entry)} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </Card>
+  )
+}
+
+/** Class features, species traits and the origin feat, linked to the compendium. */
+function FeaturesCard({ sheet, context }) {
+  const { t, entry, systemId } = context
+  const sources = ['class', 'species', 'subspecies', 'background'].filter((from) => sheet.features.some((feature) => feature.from === from))
+  const sourceName = { class: sheet.class, species: sheet.species, subspecies: sheet.subspecies, background: sheet.background }
+  return (
+    <Card aria-labelledby="features-title">
+      <SectionTitle id="features-title">{t('characters.sheet.features')}</SectionTitle>
+      <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {sources.map((from) => (
+          <section key={from} aria-labelledby={`features-${from}`}>
+            <h3 id={`features-${from}`} className="rubric border-b border-line-soft pb-0.5">
+              {t(`characters.sheet.featureSources.${from}`, { name: entry(sourceName[from])?.name ?? '' })}
+            </h3>
+            <ul className="mt-0.5 grid gap-0.5">
+              {sheet.features
+                .filter((feature) => feature.from === from)
+                .map((feature) => (
+                  <li key={feature.key} className="text-body">
+                    <EntryLink systemId={systemId} entry={entry(feature.key)} />
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </Card>
+  )
+}
+
+function GearCard({ sheet, context }) {
+  const { t, names, entry } = context
+  const parts = [
+    ['class', sheet.class],
+    ['background', sheet.background],
+  ].filter(([from]) => sheet.equipment[from]?.length > 0)
+  return (
+    <Card aria-labelledby="gear-title">
+      <SectionTitle id="gear-title">{t('characters.sheet.gear')}</SectionTitle>
+      {parts.length === 0 ? (
+        <p className="mt-1 text-body text-fg-muted">{t('characters.sheet.noGear')}</p>
+      ) : (
+        <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+          {parts.map(([from, key]) => (
+            <div key={from} className="contents">
+              <dt className="text-label text-fg-muted">{entry(key)?.name}</dt>
+              <dd className="min-w-0 text-body text-fg">{sheet.equipment[from].map((item) => gearText(item, { t, names })).join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="mt-1 text-caption text-fg-muted">{t('characters.sheet.gearLater')}</p>
+    </Card>
+  )
+}
+
+/** Rename and delete, for the character's player. */
+function OwnerActions({ character, tableId, onChange }) {
+  const { t } = useLocale()
+  const { authFetch } = useAuth()
+  const navigate = useNavigate()
+  const [renaming, setRenaming] = useState(false)
+  const [name, setName] = useState(character.name)
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+  const path = `/tables/${tableId}/characters/${character.id}`
+
+  async function rename(event) {
+    event.preventDefault()
+    if (!name.trim()) {
+      setError(t('characters.sheet.nameRequired'))
+      return
+    }
+    setSaving(true)
+    setError('')
+    try {
+      await authFetch(path, { method: 'PATCH', body: JSON.stringify({ name: name.trim() }) })
+      setRenaming(false)
+      onChange()
+    } catch (problem) {
+      setError(problem instanceof ApiError && problem.status === 422 ? (problem.data?.errors?.name?.[0] ?? problem.message) : t('common.serverRetry'))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function remove() {
+    setDeleting(true)
+    setDeleteError('')
+    try {
+      await authFetch(path, { method: 'DELETE' })
+      navigate(`/tables/${tableId}`, { replace: true })
+    } catch {
+      setDeleting(false)
+      setDeleteError(t('common.serverRetry'))
+    }
+  }
+
+  return (
+    <>
+      <Rule className="my-1.5" />
+      {renaming ? (
+        <form onSubmit={rename} noValidate className="grid max-w-md gap-1">
+          <Field id="rename" label={t('characters.sheet.nameLabel')} error={error}>
+            <input
+              id="rename"
+              type="text"
+              maxLength={80}
+              autoComplete="off"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              className="field"
+              aria-invalid={Boolean(error)}
+              aria-describedby={describedBy('rename', { error })}
+            />
+          </Field>
+          <div className="flex flex-wrap gap-1">
+            <Button type="submit" size="sm" busy={saving}>
+              {t(saving ? 'characters.sheet.saving' : 'characters.sheet.save')}
+            </Button>
+            <Button type="button" variant="secondary" size="sm" onClick={() => { setRenaming(false); setName(character.name); setError('') }}>
+              {t('common.cancel')}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div className="flex flex-wrap gap-1">
+          <Button variant="secondary" size="sm" onClick={() => setRenaming(true)}>
+            {t('characters.sheet.rename')}
+          </Button>
+          <Button variant="danger" size="sm" onClick={() => setConfirm(true)}>
+            {t('characters.sheet.delete')}
+          </Button>
+        </div>
+      )}
+      <ConfirmDialog
+        open={confirm}
+        title={t('characters.sheet.deleteTitle', { name: character.name })}
+        confirmLabel={t('characters.sheet.deleteConfirm')}
+        busyLabel={t('characters.sheet.deleting')}
+        busy={deleting}
+        error={deleteError}
+        onConfirm={remove}
+        onCancel={() => { setConfirm(false); setDeleteError('') }}
+      >
+        {t('characters.sheet.deleteBody')}
+      </ConfirmDialog>
+    </>
+  )
+}
+
+function SheetUnavailable({ result, tableId }) {
+  const { t } = useLocale()
+  if (result.status === 'loading') {
+    return (
+      <Card glass role="status" className="text-fg-muted">
+        <p className="text-body">{t('characters.sheet.loading')}</p>
+      </Card>
+    )
+  }
+  const status = result.error instanceof ApiError ? result.error.status : 0
+  const key = status === 404 ? 'missing' : status === 403 ? 'private' : 'error'
+  return (
+    <Card glass aria-labelledby="sheet-problem">
+      <h1 id="sheet-problem" className="text-h2 text-fg-strong">
+        {t(`characters.sheet.${key}Title`)}
+      </h1>
+      <p className="mt-1 text-body text-fg">{key === 'error' ? t('common.serverDown') : t(`characters.sheet.${key}Body`)}</p>
+      <div className="mt-2 flex flex-wrap gap-1">
+        {key === 'error' && (
+          <Button variant="secondary" size="sm" onClick={result.reload}>
+            {t('common.tryAgain')}
+          </Button>
+        )}
+        <ButtonLink to={`/tables/${tableId}`} variant="secondary" size="sm">
+          {t('characters.backToTableShort')}
+        </ButtonLink>
+      </div>
+    </Card>
+  )
+}
+

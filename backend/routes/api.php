@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CharacterController;
 use App\Http\Controllers\Api\GameTableController;
 use App\Http\Controllers\Api\InvitationController;
 use App\Http\Controllers\Api\PasswordResetController;
@@ -36,6 +37,13 @@ Route::middleware('auth:sanctum')->group(function () {
         // A system's content, in the reader's language. {entry} is the entry's key, e.g. spell.fireball.
         Route::get('/systems/{system}/entries', [SystemEntryController::class, 'index']);
         Route::get('/systems/{system}/entries/{entry:key}', [SystemEntryController::class, 'show']);
+
+        Route::get('/tables/{table}/characters', [CharacterController::class, 'index']);
+        Route::post('/tables/{table}/characters', [CharacterController::class, 'store']);
+        Route::post('/tables/{table}/characters/rolls', [CharacterController::class, 'roll'])->middleware('throttle:30,1');
+        Route::get('/tables/{table}/characters/{character}', [CharacterController::class, 'show']);
+        Route::patch('/tables/{table}/characters/{character}', [CharacterController::class, 'update']);
+        Route::delete('/tables/{table}/characters/{character}', [CharacterController::class, 'destroy']);
 
         Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
         Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);
