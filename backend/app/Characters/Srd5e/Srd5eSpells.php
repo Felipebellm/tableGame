@@ -17,13 +17,16 @@ use Illuminate\Support\Collection;
  *   gives spells always prepared, which don't count against the limit;
  * - a Bard from level 10 (Magical Secrets) also prepares from the Cleric, Druid and Wizard lists;
  * - each Magic Initiate gives two cantrips and one level 1 spell from one list, with its own
- *   spellcasting ability.
+ *   spellcasting ability;
+ * - a species' lineage (Elf, Gnome, Tiefling) gives cantrips and, at levels 3 and 5, spells always
+ *   prepared, cast with one ability the player picks; a High Elf may trade its cantrip for another
+ *   Wizard cantrip. These don't count against the class's limits either.
  *
  * Choices are kept whenever the player saves them; there may be fewer than the limits allow, and
  * the sheet says what's missing. Rests aren't tracked, so changing is allowed at any time.
  *
- * Not yet: species spells (a High Elf's cantrip, a Tiefling's legacy), Divine Order and Primal
- * Order's extra cantrip, Mystic Arcanum, Spell Mastery and Signature Spells.
+ * Not yet: Divine Order and Primal Order's extra cantrip, Mystic Arcanum, Spell Mastery and
+ * Signature Spells.
  */
 class Srd5eSpells
 {
@@ -88,6 +91,18 @@ class Srd5eSpells
 
     private const INITIATE_CANTRIPS = 2;
 
+    /** Species traits whose spells are cast with one ability, chosen with the lineage. */
+    public const SPECIES_ABILITY_TRAITS = ['trait.elven-lineage', 'trait.gnomish-lineage', 'trait.fiendish-legacy'];
+
+    /** Intelligence, Wisdom or Charisma, as for Magic Initiate. */
+    public const SPECIES_ABILITIES = self::INITIATE_ABILITIES;
+
+    /** Species spells written only in a trait's text: a Tiefling's Thaumaturgy. */
+    private const TRAIT_SPELLS = ['trait.otherworldly-presence' => ['spell.thaumaturgy']];
+
+    /** A High Elf may trade the lineage's cantrip for another from this class's list. */
+    private const SWAP_CANTRIP = ['trait.high-elf-cantrip-versatility' => 'wizard'];
+
     public function __construct(private Srd5eRules $rules) {}
 
     /**
@@ -140,6 +155,70 @@ class Srd5eSpells
             'found' => [],
             'land' => null,
             'initiate' => [],
+            'species' => ['ability' => null, 'cantrip' => null],
+        ];
+    }
+
+    /**
+     * What the species and its lineage give: cantrips known and spells always prepared up to the
+     * character's level (each cast once per Long Rest without a slot, or Proficiency Bonus times
+     * for a Forest Gnome), the spells later levels bring, the trait that sets their ability, and
+     * the cantrip a High Elf may trade, with $swap as the one traded for. Null without any.
+     *
+     * Each spell names the entry it comes from: the lineage, or the species itself (Thaumaturgy).
+     *
+     * @return ?array{lineage: string, trait: string, cantrips: list<array>, spells: list<array>, upcoming: list<array>, swap: ?array}
+     */
+    public function species(array $state, ?string $swap = null): ?array
+    {
+        $traits = [];
+        foreach (array_filter([$state['species'], $state['subspecies']]) as $entry) {
+            foreach ($entry->data['traits'] ?? [] as $trait) {
+                $traits["trait.{$trait['index']}"] = ['from' => $entry->key, 'level' => (int) ($trait['level'] ?? 1)];
+            }
+        }
+        $abilityTrait = array_values(array_intersect(self::SPECIES_ABILITY_TRAITS, array_keys($traits)))[0] ?? null;
+        if ($abilityTrait === null) {
+            return null;
+        }
+
+        $entries = $this->entries($state['system'], array_keys($traits));
+        $given = [];
+        $swapping = null;
+        foreach ($traits as $key => $trait) {
+            $spells = array_map(fn ($spell) => [
+                'key' => "spell.{$spell['spell']['index']}",
+                'uses' => ($spell['uses'] ?? null) === 'Proficiency Bonus' ? 'proficiency' : 'once',
+            ], ($entries[$key] ?? null)?->data['spells'] ?? []);
+            foreach (self::TRAIT_SPELLS[$key] ?? [] as $spellKey) {
+                $spells[] = ['key' => $spellKey, 'uses' => 'once'];
+            }
+            foreach ($spells as $spell) {
+                if (isset(self::SWAP_CANTRIP[$key])) {
+                    $swapping = ['trait' => $key, 'default' => $spell['key'], 'list' => self::SWAP_CANTRIP[$key]];
+                    $spell['key'] = $swap ?? $spell['key'];
+                }
+                $given[] = $spell + ['from' => $trait['from'], 'trait' => $key, 'level' => $trait['level']];
+            }
+        }
+        if ($given === []) {
+            return null;
+        }
+
+        $levels = $this->entries($state['system'], array_column($given, 'key'))->map(fn (SystemEntry $spell) => (int) ($spell->data['level'] ?? 0));
+        $now = array_filter($given, fn ($spell) => $spell['level'] <= $state['level']);
+        $only = fn (array $spell, array $fields) => array_intersect_key($spell, array_flip($fields));
+
+        return [
+            'lineage' => $state['subspecies']->key ?? $state['species']->key,
+            'trait' => $abilityTrait,
+            'cantrips' => array_values(array_map(fn ($spell) => $only($spell, ['key', 'from', 'trait']),
+                array_filter($now, fn ($spell) => ($levels[$spell['key']] ?? 0) === 0))),
+            'spells' => array_values(array_map(fn ($spell) => $only($spell, ['key', 'from', 'trait', 'uses']),
+                array_filter($now, fn ($spell) => ($levels[$spell['key']] ?? 0) > 0))),
+            'upcoming' => array_values(array_map(fn ($spell) => $only($spell, ['key', 'from', 'level']),
+                array_filter($given, fn ($spell) => $spell['level'] > $state['level']))),
+            'swap' => $swapping,
         ];
     }
 
@@ -196,6 +275,10 @@ class Srd5eSpells
         $spells = $this->spells($state);
         $initiates = $this->initiates($state);
         $hasLand = in_array(self::LAND_FEATURE, array_column($state['features'], 'key'), true);
+        $species = $this->species($state, $chosen['species']['cantrip'] ?? null);
+        if ($species['swap'] ?? null) {
+            $species['swap']['options'] = $this->ofLists($spells, [$species['swap']['list']], 0, 0);
+        }
 
         $options = [
             'class' => $state['class']->key,
@@ -214,6 +297,7 @@ class Srd5eSpells
                 'cantrips' => $this->ofLists($spells, [$list], 0, 0),
                 'spells' => $this->ofLists($spells, [$list], 1, 1),
             ]])->all(),
+            'species' => $species,
             'scores' => $state['scores'],
         ];
 
@@ -225,7 +309,7 @@ class Srd5eSpells
         );
         $options['names'] = $this->names($state['system'], $keys, $locale);
         // By key: only() would read the dots in "spell.fire-bolt" as a path.
-        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $chosen])))
+        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $species ?? [], $chosen])))
             ->map(fn (SystemEntry $spell) => [
                 'level' => (int) ($spell->data['level'] ?? 0),
                 'school' => $spell->data['school']['index'] ?? null,
@@ -254,7 +338,28 @@ class Srd5eSpells
         }
         $always = array_column($this->always($state, $land), 'key');
 
-        $cantrips = $this->pick($input['cantrips'] ?? [], $this->ofLists($spells, $limits['lists'], 0, 0), $limits['cantrips'], $always, 'cantrips',
+        // The species' spells first: a class choice can't repeat one.
+        $speciesChoice = ['ability' => null, 'cantrip' => null];
+        $species = $this->species($state);
+        if ($species !== null) {
+            $given = is_array($input['species'] ?? null) ? $input['species'] : [];
+            $ability = $given['ability'] ?? null;
+            if ($ability !== null && ! in_array($ability, self::SPECIES_ABILITIES, true)) {
+                $this->fail('species', __('Species spells use Intelligence, Wisdom or Charisma.'));
+            }
+            $cantrip = $given['cantrip'] ?? null;
+            if ($cantrip !== null && ($species['swap'] === null || ! in_array($cantrip, $this->ofLists($spells, [$species['swap']['list']], 0, 0), true))) {
+                $this->fail('species', __('Choose a cantrip from the Wizard spell list.'));
+            }
+            // Keeping the lineage's own cantrip is no trade.
+            $cantrip = $cantrip === ($species['swap']['default'] ?? null) ? null : $cantrip;
+            $speciesChoice = ['ability' => $ability, 'cantrip' => $cantrip];
+            $species = $this->species($state, $cantrip);
+        }
+        $speciesCantrips = array_column($species['cantrips'] ?? [], 'key');
+        $speciesSpells = array_column($species['spells'] ?? [], 'key');
+
+        $cantrips = $this->pick($input['cantrips'] ?? [], $this->ofLists($spells, $limits['lists'], 0, 0), $limits['cantrips'], [...$always, ...$speciesCantrips], 'cantrips',
             __('Choose up to :count cantrips from your class\'s list.', ['count' => $limits['cantrips']]));
 
         $spellbook = [];
@@ -271,7 +376,7 @@ class Srd5eSpells
             $prepareFrom = array_values(array_unique([...$spellbook, ...$chosen['found']]));
         }
 
-        $prepared = $this->pick($input['prepared'] ?? [], $prepareFrom, $limits['prepared'], $always, 'prepared', $limits['spellbook'] !== null
+        $prepared = $this->pick($input['prepared'] ?? [], $prepareFrom, $limits['prepared'], [...$always, ...$speciesSpells], 'prepared', $limits['spellbook'] !== null
             ? __('Prepare up to :count spells from your spellbook.', ['count' => $limits['prepared']])
             : __('Prepare up to :count spells from your class\'s list, of levels you have slots for.', ['count' => $limits['prepared']]));
 
@@ -309,6 +414,7 @@ class Srd5eSpells
             'found' => $chosen['found'],
             'land' => $hasLand ? $land : null,
             'initiate' => $initiate,
+            'species' => $speciesChoice,
         ];
 
         return $build;
@@ -352,8 +458,9 @@ class Srd5eSpells
     }
 
     /**
-     * The spells part of the sheet: what's chosen, always prepared and from Magic Initiate (with
-     * its save DC and attack bonus), the limits and what's still missing. Null without any spell.
+     * The spells part of the sheet: what's chosen, always prepared, from Magic Initiate and from
+     * the species (each with its save DC and attack bonus), the limits and what's still missing.
+     * Null without any spell.
      *
      * @param  array<string, int>  $modifiers
      */
@@ -361,16 +468,20 @@ class Srd5eSpells
     {
         $limits = $this->limits($state);
         $initiates = $this->initiates($state);
-        if (! $limits['caster'] && $initiates === []) {
+        $chosen = self::chosen($state['build']);
+        $species = $this->species($state, $chosen['species']['cantrip'] ?? null);
+        if (! $limits['caster'] && $initiates === [] && $species === null) {
             return null;
         }
 
-        $chosen = self::chosen($state['build']);
         $always = $this->always($state, $chosen['land']);
         $alwaysKeys = array_column($always, 'key');
-        // Spells that came to be always prepared (a new subclass table row) stop counting.
-        $prepared = array_values(array_diff($chosen['prepared'], $alwaysKeys));
-        $cantrips = array_values(array_diff($chosen['cantrips'], $alwaysKeys));
+        $speciesCantrips = array_column($species['cantrips'] ?? [], 'key');
+        $speciesSpells = array_column($species['spells'] ?? [], 'key');
+        // Spells that came to be always prepared or known otherwise (a new subclass table row, a
+        // lineage spell at level 3) stop counting.
+        $prepared = array_values(array_diff($chosen['prepared'], $alwaysKeys, $speciesSpells));
+        $cantrips = array_values(array_diff($chosen['cantrips'], $alwaysKeys, $speciesCantrips));
         $spellbook = $limits['spellbook'] !== null ? array_values(array_unique([...$chosen['spellbook'], ...$chosen['found']])) : null;
 
         $initiate = [];
@@ -389,15 +500,34 @@ class Srd5eSpells
             ];
         }
 
+        $speciesSheet = null;
+        if ($species !== null) {
+            $ability = $chosen['species']['ability'] ?? null;
+            $speciesSheet = [
+                'lineage' => $species['lineage'],
+                'trait' => $species['trait'],
+                'ability' => $ability,
+                'save_dc' => $ability ? 8 + $proficiency + $modifiers[$ability] : null,
+                'attack_bonus' => $ability ? $proficiency + $modifiers[$ability] : null,
+                'cantrips' => $speciesCantrips,
+                // How many times each can be cast per Long Rest without a slot.
+                'spells' => array_map(fn ($spell) => ['key' => $spell['key'], 'uses' => $spell['uses'] === 'proficiency' ? $proficiency : 1], $species['spells']),
+                'upcoming' => $species['upcoming'],
+                'complete' => $ability !== null,
+            ];
+        }
+
         $missing = [
             'cantrips' => max(0, $limits['cantrips'] - count($cantrips)),
             'prepared' => max(0, $limits['prepared'] - count($prepared)),
             'spellbook' => $limits['spellbook'] !== null ? max(0, $limits['spellbook']['size'] - count($chosen['spellbook'])) : 0,
             'land' => in_array(self::LAND_FEATURE, array_column($state['features'], 'key'), true) && $chosen['land'] === null,
             'initiate' => collect($initiate)->contains('complete', false),
+            'species' => $speciesSheet !== null && ! $speciesSheet['complete'],
         ];
 
-        $all = array_merge($cantrips, $prepared, $spellbook ?? [], $alwaysKeys, ...array_map(fn ($one) => [...$one['cantrips'], $one['spell']], $initiate));
+        $all = array_merge($cantrips, $prepared, $spellbook ?? [], $alwaysKeys, $speciesCantrips, $speciesSpells, array_column($species['upcoming'] ?? [], 'key'),
+            ...array_map(fn ($one) => [...$one['cantrips'], $one['spell']], $initiate));
         $levels = $this->entries($state['system'], array_values(array_unique(array_filter($all))))
             ->map(fn (SystemEntry $spell) => (int) ($spell->data['level'] ?? 0))->all();
 
@@ -409,6 +539,7 @@ class Srd5eSpells
             'always' => $always,
             'land' => $chosen['land'],
             'initiate' => $initiate,
+            'species' => $speciesSheet,
             'limits' => [
                 'cantrips' => $limits['cantrips'],
                 'prepared' => $limits['prepared'],
@@ -416,7 +547,7 @@ class Srd5eSpells
                 'max_level' => $limits['max_level'],
             ],
             'missing' => $missing,
-            'complete' => $missing['cantrips'] === 0 && $missing['prepared'] === 0 && $missing['spellbook'] === 0 && ! $missing['land'] && ! $missing['initiate'],
+            'complete' => $missing['cantrips'] === 0 && $missing['prepared'] === 0 && $missing['spellbook'] === 0 && ! $missing['land'] && ! $missing['initiate'] && ! $missing['species'],
             'levels' => (object) $levels,
         ];
     }

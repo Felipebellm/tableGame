@@ -74,6 +74,11 @@ class Srd5eLevelUp
                 'con_modifier' => Srd5eRules::modifier($state['scores']['con']),
             ],
             'features' => $this->rules->classFeatures($class, $state['subclass'], $level, $level),
+            // A lineage's spell for this level (Faerie Fire for a Drow at 3).
+            'species_spells' => array_values(array_column(array_filter(
+                (new Srd5eSpells($this->rules))->species($state)['upcoming'] ?? [],
+                fn ($spell) => $spell['level'] === $level,
+            ), 'key')),
             'subclass' => $choices['subclass'],
             'feat' => $choices['feat'],
             'fighting_style' => $choices['fighting_style'],

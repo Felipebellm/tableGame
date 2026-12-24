@@ -314,19 +314,20 @@
       "changeSpells": "Alterar magias",
       "spellsMissing": {
         "cantrips": {
-          "one": "1 truque",
+          "one": "{count} truque",
           "other": "{count} truques"
         },
         "prepared": {
-          "one": "1 magia preparada",
+          "one": "{count} magia preparada",
           "other": "{count} magias preparadas"
         },
         "spellbook": {
-          "one": "1 magia do grimório",
+          "one": "{count} magia do grimório",
           "other": "{count} magias do grimório"
         },
         "land": "o tipo de terreno",
-        "initiate": "as escolhas de {feat}"
+        "initiate": "as escolhas de {feat}",
+        "species": "o atributo de conjuração ({trait})"
       },
       "spellsToChoose": "Ainda falta escolher: {list}.",
       "spellsToChooseOther": "O jogador ainda precisa escolher: {list}.",
@@ -335,7 +336,8 @@
       "alwaysFrom": "Sempre preparadas, por {from}.",
       "initiateNumbers": "{ability} · CD de resistência {dc} · Ataque de magia {attack}",
       "spellbook": {
-        "one": "Grimório (1 magia)",
+        "zero": "Grimório (0 magias)",
+        "one": "Grimório ({count} magia)",
         "other": "Grimório ({count} magias)"
       },
       "spellbookEmpty": "O grimório ainda está vazio.",
@@ -343,7 +345,11 @@
       "addFound": "Adicionar uma magia encontrada no jogo",
       "foundOption": "{name} (nível {level})",
       "addFoundButton": "Adicionar ao grimório",
-      "spellsSaved": "Magias salvas."
+      "spellsSaved": "Magias salvas.",
+      "speciesUses": {
+        "one": "uma vez por Descanso Longo sem gastar espaço",
+        "other": "{count} vezes por Descanso Longo sem gastar espaço"
+      }
     },
     "party": {
       "title": "O grupo",
@@ -430,7 +436,8 @@
         "noLevelTitle": "Nenhum nível pendente",
         "noLevelBody": "O mestre concede o próximo nível. Quando ele fizer isso, aparece na ficha."
       },
-      "spellsAfter": "Depois de adquirir o nível, escolha as novas magias pela ficha."
+      "spellsAfter": "Depois de adquirir o nível, escolha as novas magias pela ficha.",
+      "speciesSpell": "Magia da espécie"
     },
     "spells": {
       "title": "Magias",
@@ -470,7 +477,17 @@
       "saveHint": "O servidor confere cada magia com suas listas e limites.",
       "save": "Salvar magias",
       "notYoursTitle": "Só o jogador dono escolhe as magias",
-      "notYoursBody": "O mestre lê as magias na ficha; o jogador dono do personagem as escolhe."
+      "notYoursBody": "O mestre lê as magias na ficha; o jogador dono do personagem as escolhe.",
+      "introOther": "Escolha como você conjura as magias que sua espécie ou seus talentos dão. Dá para salvar e voltar depois; altere quando sua mesa permitir.",
+      "knownFrom": "conhecido ({from})",
+      "speciesIntro": "Você conhece estes truques e sempre tem estas magias preparadas.",
+      "speciesNotCounted": "Elas não contam nos limites da sua classe.",
+      "speciesAbility": "Atributo de conjuração destas magias",
+      "usesOnce": "uma vez por Descanso Longo sem gastar espaço",
+      "usesProficiency": "tantas vezes quanto seu Bônus de Proficiência por Descanso Longo, sem gastar espaço",
+      "speciesSwap": "Truque da sua linhagem: {default} ou qualquer outro truque da lista do {list}. As regras permitem trocar após cada Descanso Longo.",
+      "speciesLater": "Mais adiante: {list}.",
+      "atLevel": "{name} no nível {level}"
     }
   },
   "settings": {

@@ -211,6 +211,7 @@ class CharacterController extends Controller
             'spellbook.*' => ['string', 'max:120'],
             'land' => ['nullable', 'string', 'max:40'],
             'initiate' => ['nullable', 'array'],
+            'species' => ['nullable', 'array'],
         ]);
 
         $character->load('table.system');

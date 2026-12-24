@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Artisan;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
-/** Choosing spells by the Fantasia 5E rules: class lists, the Wizard's spellbook, Magic Initiate. */
+/** Choosing spells by the Fantasia 5E rules: class lists, the Wizard's spellbook, Magic Initiate, species. */
 class SpellsTest extends TestCase
 {
     use RefreshDatabase;
@@ -62,10 +62,11 @@ class SpellsTest extends TestCase
         ]);
     }
 
-    private function fighter(): int
+    /** A soldier fighter: Wisdom 12 (+1). A dwarf, unless $species says otherwise. */
+    private function fighter(array $species = ['species' => 'species.dwarf']): int
     {
-        return $this->createCharacter([
-            'class' => 'class.fighter', 'species' => 'species.dwarf', 'background' => 'background.soldier',
+        return $this->createCharacter($species + [
+            'class' => 'class.fighter', 'background' => 'background.soldier',
             'abilities' => ['str' => 15, 'dex' => 13, 'con' => 14, 'int' => 8, 'wis' => 12, 'cha' => 10],
             'background_bonus' => ['str' => 2, 'con' => 1],
             'skills' => ['skill.perception', 'skill.survival'],
@@ -126,7 +127,8 @@ class SpellsTest extends TestCase
         // Nothing chosen yet: the sheet says what's missing.
         $spells = $this->getJson($this->url($id))->json('sheet.spells');
         $this->assertFalse($spells['complete']);
-        $this->assertSame(['cantrips' => 3, 'prepared' => 4, 'spellbook' => 6, 'land' => false, 'initiate' => true], $spells['missing']);
+        // A High Elf also casts its lineage's spells with an ability to choose.
+        $this->assertSame(['cantrips' => 3, 'prepared' => 4, 'spellbook' => 6, 'land' => false, 'initiate' => true, 'species' => true], $spells['missing']);
     }
 
     public function test_the_wizard_fills_the_spellbook_prepares_from_it_and_takes_magic_initiate(): void
@@ -137,6 +139,7 @@ class SpellsTest extends TestCase
             'spellbook' => self::BOOK,
             'prepared' => ['spell.magic-missile', 'spell.shield', 'spell.sleep', 'spell.mage-armor'],
             'initiate' => ['background' => ['ability' => 'int', 'cantrips' => ['spell.prestidigitation', 'spell.ray-of-frost'], 'spell' => 'spell.thunderwave']],
+            'species' => ['ability' => 'int'],
         ];
 
         $this->choose($id, ['cantrips' => ['spell.sacred-flame']] + $valid)->assertUnprocessable()->assertJsonValidationErrors('cantrips');
@@ -247,5 +250,97 @@ class SpellsTest extends TestCase
         $this->assertNull($this->getJson($this->url($id))->json('sheet.spells'));
         $this->getJson($this->url($id, '/spells'))->assertOk()->assertJsonPath('limits.caster', false)->assertJsonPath('cantrips', []);
         $this->choose($id, ['cantrips' => ['spell.fire-bolt']])->assertUnprocessable()->assertJsonValidationErrors('cantrips');
+    }
+
+    public function test_a_drow_fighter_casts_its_lineage_spells(): void
+    {
+        $id = $this->fighter(['species' => 'species.elf', 'subspecies' => 'subspecies.elven-lineage-drow']);
+        Sanctum::actingAs($this->player);
+
+        // Not a caster, but the lineage gives a cantrip now and spells at levels 3 and 5.
+        $spells = $this->getJson($this->url($id))->assertOk()->json('sheet.spells');
+        $this->assertSame(['spell.dancing-lights'], $spells['species']['cantrips']);
+        $this->assertSame([], $spells['species']['spells']);
+        $this->assertSame([
+            ['key' => 'spell.faerie-fire', 'from' => 'subspecies.elven-lineage-drow', 'level' => 3],
+            ['key' => 'spell.darkness', 'from' => 'subspecies.elven-lineage-drow', 'level' => 5],
+        ], $spells['species']['upcoming']);
+        $this->assertSame('trait.elven-lineage', $spells['species']['trait']);
+        $this->assertTrue($spells['missing']['species']);
+        $this->assertFalse($spells['complete']);
+        $this->getJson($this->url($id, '/spells'))->assertOk()
+            ->assertJsonPath('limits.caster', false)
+            ->assertJsonPath('species.cantrips', [['key' => 'spell.dancing-lights', 'from' => 'subspecies.elven-lineage-drow', 'trait' => 'trait.lineage-spell-dancing-lights']])
+            ->assertJsonPath('species.swap', null);
+
+        $this->choose($id, ['species' => ['ability' => 'str']])->assertUnprocessable()->assertJsonValidationErrors('species');
+        $this->choose($id, ['species' => ['ability' => 'wis', 'cantrip' => 'spell.fire-bolt']])->assertUnprocessable()->assertJsonValidationErrors('species');
+        $spells = $this->choose($id, ['species' => ['ability' => 'wis']])->assertOk()->json('sheet.spells');
+        // 8 + proficiency 2 + Wisdom 1.
+        $this->assertSame(11, $spells['species']['save_dc']);
+        $this->assertSame(3, $spells['species']['attack_bonus']);
+        $this->assertTrue($spells['complete']);
+
+        // Level 3 brings Faerie Fire, said before the level is taken, cast once per Long Rest.
+        $this->levelTo($id, 2);
+        Sanctum::actingAs($this->master);
+        $this->postJson($this->url($id, '/grant'))->assertOk();
+        Sanctum::actingAs($this->player);
+        $this->getJson($this->url($id, '/level-up'))->assertOk()->assertJsonPath('species_spells', ['spell.faerie-fire']);
+        $this->postJson($this->url($id, '/level-up'), ['hit_points' => 'fixed', 'subclass' => 'subclass.champion'])->assertOk();
+        $spells = $this->getJson($this->url($id))->json('sheet.spells');
+        $this->assertSame([['key' => 'spell.faerie-fire', 'uses' => 1]], $spells['species']['spells']);
+        $this->assertSame(1, $spells['levels']['spell.faerie-fire']);
+        $this->assertSame('wis', $spells['species']['ability']);
+    }
+
+    public function test_a_high_elf_can_trade_its_cantrip_for_another_wizard_cantrip(): void
+    {
+        $id = $this->wizard();
+        Sanctum::actingAs($this->player);
+
+        $options = $this->getJson($this->url($id, '/spells'))->assertOk()->json('species');
+        $this->assertSame(['trait' => 'trait.high-elf-cantrip-versatility', 'default' => 'spell.prestidigitation', 'list' => 'wizard'],
+            array_diff_key($options['swap'], ['options' => true]));
+        $this->assertContains('spell.fire-bolt', $options['swap']['options']);
+        $this->assertNotContains('spell.sacred-flame', $options['swap']['options']);
+
+        $this->choose($id, ['species' => ['cantrip' => 'spell.sacred-flame']])->assertUnprocessable()->assertJsonValidationErrors('species');
+        // Known from the lineage, so not one of the class's three.
+        $this->choose($id, ['species' => ['cantrip' => 'spell.fire-bolt'], 'cantrips' => ['spell.fire-bolt']])->assertUnprocessable()->assertJsonValidationErrors('cantrips');
+        $this->choose($id, ['cantrips' => ['spell.prestidigitation']])->assertUnprocessable()->assertJsonValidationErrors('cantrips');
+
+        $spells = $this->choose($id, ['species' => ['ability' => 'int', 'cantrip' => 'spell.fire-bolt'], 'cantrips' => ['spell.prestidigitation']])
+            ->assertOk()->json('sheet.spells');
+        $this->assertSame(['spell.fire-bolt'], $spells['species']['cantrips']);
+        $this->assertSame(['spell.prestidigitation'], $spells['cantrips']);
+        $this->assertSame(13, $spells['species']['save_dc']);
+        $this->getJson($this->url($id, '/spells'))->assertJsonPath('chosen.species', ['ability' => 'int', 'cantrip' => 'spell.fire-bolt']);
+
+        // Going back to Prestidigitation is no trade at all.
+        $this->choose($id, ['species' => ['ability' => 'int', 'cantrip' => 'spell.prestidigitation']])->assertOk();
+        $this->getJson($this->url($id, '/spells'))->assertJsonPath('chosen.species', ['ability' => 'int', 'cantrip' => null]);
+    }
+
+    public function test_a_tiefling_and_a_forest_gnome_have_their_lineage_spells(): void
+    {
+        $tiefling = $this->fighter(['species' => 'species.tiefling', 'subspecies' => 'subspecies.fiendish-legacy-infernal', 'size' => 'Medium']);
+        Sanctum::actingAs($this->player);
+        $species = $this->getJson($this->url($tiefling, '/spells'))->assertOk()->json('species');
+        // Thaumaturgy comes with the species (Otherworldly Presence), Fire Bolt with the legacy.
+        $this->assertSame([
+            ['key' => 'spell.thaumaturgy', 'from' => 'species.tiefling', 'trait' => 'trait.otherworldly-presence'],
+            ['key' => 'spell.fire-bolt', 'from' => 'subspecies.fiendish-legacy-infernal', 'trait' => 'trait.lineage-spell-fire-bolt'],
+        ], $species['cantrips']);
+        $this->assertSame('trait.fiendish-legacy', $species['trait']);
+        $this->assertSame(['spell.hellish-rebuke', 'spell.darkness'], array_column($species['upcoming'], 'key'));
+
+        // A Forest Gnome casts Speak with Animals Proficiency Bonus times without a slot.
+        $gnome = $this->fighter(['species' => 'species.gnome', 'subspecies' => 'subspecies.gnomish-lineage-forest-gnome']);
+        Sanctum::actingAs($this->player);
+        $spells = $this->getJson($this->url($gnome))->json('sheet.spells');
+        $this->assertSame(['spell.minor-illusion'], $spells['species']['cantrips']);
+        $this->assertSame([['key' => 'spell.speak-with-animals', 'uses' => 2]], $spells['species']['spells']);
+        $this->assertSame('trait.gnomish-lineage', $spells['species']['trait']);
     }
 }

@@ -247,7 +247,13 @@ function GainsCard({ options, context }) {
   const [before, after] = changes.resources
   const slots = (list) => Object.entries(list ?? {}).map(([level, count]) => t('characters.sheet.slotLevel', { level, count })).join(' · ') || '—'
 
+  const speciesSpells = options.species_spells ?? []
   const rows = [
+    // A lineage's spell for this level, always prepared from now on.
+    speciesSpells.length > 0 && {
+      label: t('characters.levelUp.speciesSpell'),
+      value: <EntryLinks systemId={systemId} entries={speciesSpells.map(entry)} />,
+    },
     changes.proficiency_bonus[0] !== changes.proficiency_bonus[1] && {
       label: t('characters.sheet.proficiencyBonus'),
       value: `${signed(changes.proficiency_bonus[0])} → ${signed(changes.proficiency_bonus[1])}`,
@@ -280,7 +286,7 @@ function GainsCard({ options, context }) {
           <EntryLinks systemId={systemId} entries={options.features.map((feature) => entry(feature.key))} />
         </p>
       ) : (
-        !options.subclass && !options.feat && !options.fighting_style && <p className="mt-1 text-body text-fg-muted">{t('characters.levelUp.noFeatures')}</p>
+        !options.subclass && !options.feat && !options.fighting_style && speciesSpells.length === 0 && <p className="mt-1 text-body text-fg-muted">{t('characters.levelUp.noFeatures')}</p>
       )}
       {rows.length > 0 && (
         <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">

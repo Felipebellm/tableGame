@@ -13,9 +13,10 @@ import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
 
 /**
- * Choosing spells: cantrips, a Wizard's spellbook, prepared spells, a Circle of the Land's land and
- * each Magic Initiate. Saved as they are, even with fewer than the limits; the server checks the
- * lists and counts again. Its player may change them at any time.
+ * Choosing spells: cantrips, a Wizard's spellbook, prepared spells, a Circle of the Land's land,
+ * each Magic Initiate and the species' spellcasting ability (and a High Elf's cantrip). Saved as
+ * they are, even with fewer than the limits; the server checks the lists and counts again. Its
+ * player may change them at any time.
  */
 export default function Spells() {
   const { id, characterId } = useParams()
@@ -62,6 +63,7 @@ function SpellsForm({ options, tableId, characterId }) {
       }),
     ),
   )
+  const [species, setSpecies] = useState({ ability: chosen.species?.ability ?? null, cantrip: chosen.species?.cantrip ?? null })
   const [errors, setErrors] = useState({})
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
@@ -78,6 +80,22 @@ function SpellsForm({ options, tableId, characterId }) {
     return keys
   }, [always, land, options.land])
 
+  // The species' cantrips (with a High Elf's current pick) and spells: known, so not class picks.
+  const speciesNow = useMemo(() => {
+    const grant = options.species
+    const known = new Map()
+    for (const spell of grant?.cantrips ?? []) {
+      const key = spell.trait === grant.swap?.trait ? (species.cantrip ?? grant.swap.default) : spell.key
+      known.set(key, t('characters.spells.knownFrom', { from: names[spell.from]?.name ?? '' }))
+    }
+    for (const spell of grant?.spells ?? []) {
+      known.set(spell.key, t('characters.spells.alwaysFrom', { from: names[spell.from]?.name ?? '' }))
+    }
+    return known
+  }, [options.species, species.cantrip, names, t])
+  const locked = { ...lockedBy(alwaysNow, names, t), ...Object.fromEntries(speciesNow) }
+  const classPick = (key) => !alwaysNow.has(key) && !speciesNow.has(key)
+
   function changeBook(next) {
     setSpellbook(next)
     // A spell taken out of the book can't stay prepared.
@@ -92,11 +110,12 @@ function SpellsForm({ options, tableId, characterId }) {
       await authFetch(`/tables/${tableId}/characters/${characterId}/spells`, {
         method: 'PUT',
         body: JSON.stringify({
-          cantrips: cantrips.filter((key) => !alwaysNow.has(key)),
-          prepared: prepared.filter((key) => !alwaysNow.has(key)),
+          cantrips: cantrips.filter(classPick),
+          prepared: prepared.filter(classPick),
           spellbook: hasBook ? spellbook : null,
           land,
           initiate,
+          species,
         }),
       })
       navigate(characterPath(tableId, characterId), { state: { spellsSaved: true } })
@@ -111,7 +130,9 @@ function SpellsForm({ options, tableId, characterId }) {
     }
   }
 
-  const nothing = !limits.caster && options.initiate.length === 0
+  const nothing = !limits.caster && options.initiate.length === 0 && !options.species
+  // Lists to narrow down: the class's, Magic Initiate's, a High Elf's cantrips.
+  const filterable = limits.caster || options.initiate.length > 0 || Boolean(options.species?.swap)
 
   return (
     <form onSubmit={save} noValidate>
@@ -122,8 +143,8 @@ function SpellsForm({ options, tableId, characterId }) {
           <h1 id="spells-title" className="mt-0.5 text-h1 text-relic wrap-break-word">
             {t('characters.spells.heading', { name: options.name })}
           </h1>
-          <p className="mt-1 max-w-prose text-body text-fg">{t(nothing ? 'characters.spells.none' : 'characters.spells.intro')}</p>
-          {!nothing && (
+          <p className="mt-1 max-w-prose text-body text-fg">{t(nothing ? 'characters.spells.none' : limits.caster ? 'characters.spells.intro' : 'characters.spells.introOther')}</p>
+          {filterable && (
             <div className="mt-1.5 max-w-sm">
               <Field id="spell-filter" label={t('characters.spells.filter')}>
                 <input id="spell-filter" type="search" value={query} onChange={(event) => setQuery(event.target.value)} className="field" autoComplete="off" />
@@ -139,9 +160,9 @@ function SpellsForm({ options, tableId, characterId }) {
               id="cantrips"
               headings={false}
               keys={options.cantrips}
-              selected={cantrips.filter((key) => !alwaysNow.has(key))}
+              selected={cantrips.filter(classPick)}
               limit={limits.cantrips}
-              locked={lockedBy(alwaysNow, names, t)}
+              locked={locked}
               onChange={setCantrips}
               error={errors.cantrips}
               context={context}
@@ -184,9 +205,9 @@ function SpellsForm({ options, tableId, characterId }) {
               <SpellList
                 id="prepared"
                 keys={[...new Set([...preparePool, ...[...alwaysNow.keys()].filter((key) => options.spell_info[key]?.level > 0)])]}
-                selected={prepared.filter((key) => !alwaysNow.has(key))}
+                selected={prepared.filter(classPick)}
                 limit={limits.prepared}
-                locked={lockedBy(alwaysNow, names, t)}
+                locked={locked}
                 onChange={setPrepared}
                 error={errors.prepared}
                 context={context}
@@ -229,6 +250,17 @@ function SpellsForm({ options, tableId, characterId }) {
             context={context}
           />
         ))}
+
+        {options.species && (
+          <SpeciesCard
+            species={options.species}
+            value={species}
+            onChange={setSpecies}
+            caster={limits.caster}
+            error={errors.species}
+            context={context}
+          />
+        )}
 
         <Card aria-labelledby="save-title">
           <SectionTitle id="save-title">{t('characters.spells.saveTitle')}</SectionTitle>
@@ -323,15 +355,8 @@ function SpellList({ id, keys, selected, limit, locked = {}, onChange, error, co
 }
 
 function SpellRow({ spellKey, checked, disabled, tag, onToggle, name, single, context }) {
-  const { t, names, schools, info, systemId } = context
-  const spell = info[spellKey] ?? {}
-  const meta = [
-    schools[`magic-school.${spell.school}`]?.name,
-    spell.ritual && t('compendium.spell.ritual'),
-    spell.concentration && t('compendium.spell.concentration'),
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  const { names } = context
+  const meta = spellMeta(spellKey, context, false)
   const spellName = names[spellKey]?.name ?? spellKey
   return (
     <li className="flex items-start gap-1 py-0.5">
@@ -354,18 +379,7 @@ function SpellRow({ spellKey, checked, disabled, tag, onToggle, name, single, co
           )}
         </span>
       </label>
-      <a
-        href={entryPath(systemId, spellKey)}
-        target="_blank"
-        rel="noopener"
-        className="shrink-0 rounded-sm px-0.5 text-caption text-link underline hover:text-fg-strong"
-      >
-        {t('characters.spells.read')}
-        <span className="sr-only">
-          {' '}
-          {spellName} ({t('characters.new.newTab')})
-        </span>
-      </a>
+      <ReadLink spellKey={spellKey} spellName={spellName} context={context} />
     </li>
   )
 }
@@ -406,23 +420,13 @@ function InitiateCard({ feat, value, usedLists, onChange, lists, error, context 
         </fieldset>
       )}
 
-      <fieldset className="mt-1.5">
-        <legend className="text-label text-fg">{t('characters.spells.initiateAbility')}</legend>
-        <div className="mt-0.5 flex flex-wrap gap-1">
-          {['int', 'wis', 'cha'].map((ability) => (
-            <label key={ability} className="flex cursor-pointer items-center gap-1 rounded-md border border-line bg-sunken px-1.5 py-1 has-checked:border-accent">
-              <input
-                type="radio"
-                name={`${fieldId}-ability`}
-                checked={value.ability === ability}
-                onChange={() => onChange({ ...value, ability })}
-                className="size-2 accent-(--tg-accent)"
-              />
-              <span className="text-body text-fg-strong">{names[`ability.${ability}`]?.name ?? ability}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <AbilityChoice
+        name={`${fieldId}-ability`}
+        legend={t('characters.spells.initiateAbility')}
+        value={value.ability}
+        onChange={(ability) => onChange({ ...value, ability })}
+        names={names}
+      />
 
       {list && lists[list] && (
         <>
@@ -447,6 +451,132 @@ function InitiateCard({ feat, value, usedLists, onChange, lists, error, context 
       )}
       <FieldError id={`${fieldId}-error`} error={error} />
     </Card>
+  )
+}
+
+/** Intelligence, Wisdom or Charisma, as radios: the spellcasting ability for spells outside the class. */
+function AbilityChoice({ name, legend, value, onChange, names }) {
+  return (
+    <fieldset className="mt-1.5">
+      <legend className="text-label text-fg">{legend}</legend>
+      <div className="mt-0.5 flex flex-wrap gap-1">
+        {['int', 'wis', 'cha'].map((ability) => (
+          <label key={ability} className="flex cursor-pointer items-center gap-1 rounded-md border border-line bg-sunken px-1.5 py-1 has-checked:border-accent">
+            <input type="radio" name={name} checked={value === ability} onChange={() => onChange(ability)} className="size-2 accent-(--tg-accent)" />
+            <span className="text-body text-fg-strong">{names[`ability.${ability}`]?.name ?? ability}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+/**
+ * The species' spells: the ability to cast them with, what they are now (cantrips known, spells
+ * always prepared and how often they're cast without a slot), a High Elf's cantrip to trade, and
+ * the spells later levels bring.
+ */
+function SpeciesCard({ species, value, onChange, caster, error, context }) {
+  const { t, names } = context
+  const swap = species.swap
+  const name = (key) => names[key]?.name ?? key
+  const known = [
+    ...species.cantrips.filter((spell) => spell.trait !== swap?.trait).map((spell) => ({ key: spell.key })),
+    ...species.spells.map((spell) => ({ key: spell.key, note: t(spell.uses === 'proficiency' ? 'characters.spells.usesProficiency' : 'characters.spells.usesOnce') })),
+  ]
+  return (
+    <Card aria-labelledby="species-title" aria-describedby={error ? 'species-error' : undefined}>
+      <SectionTitle id="species-title">{name(species.lineage)}</SectionTitle>
+      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">
+        {t('characters.spells.speciesIntro')}
+        {caster && ` ${t('characters.spells.speciesNotCounted')}`}
+      </p>
+
+      <AbilityChoice
+        name="species-ability"
+        legend={t('characters.spells.speciesAbility')}
+        value={value.ability}
+        onChange={(ability) => onChange({ ...value, ability })}
+        names={names}
+      />
+
+      {known.length > 0 && (
+        <ul className="mt-1.5 grid grid-cols-1 gap-x-2 sm:grid-cols-2">
+          {known.map((spell) => (
+            <KnownSpell key={spell.key} spellKey={spell.key} note={spell.note} context={context} />
+          ))}
+        </ul>
+      )}
+
+      {swap && (
+        <>
+          <p className="mt-1.5 max-w-prose text-body-sm text-fg-muted">
+            {t('characters.spells.speciesSwap', { default: name(swap.default), list: name(`class.${swap.list}`) })}
+          </p>
+          <SpellList
+            id="species-cantrip"
+            headings={false}
+            keys={swap.options}
+            selected={[value.cantrip ?? swap.default]}
+            limit={1}
+            single
+            onChange={([cantrip]) => onChange({ ...value, cantrip: cantrip ?? swap.default })}
+            context={context}
+          />
+        </>
+      )}
+
+      {species.upcoming.length > 0 && (
+        <p className="mt-1.5 max-w-prose text-caption text-fg-muted">
+          {t('characters.spells.speciesLater', {
+            list: species.upcoming.map((spell) => t('characters.spells.atLevel', { name: name(spell.key), level: spell.level })).join(', '),
+          })}
+        </p>
+      )}
+      <FieldError id="species-error" error={error} />
+    </Card>
+  )
+}
+
+/** A spell the character has without choosing it: its name, details, a note and a link to read it. */
+function KnownSpell({ spellKey, note, context }) {
+  const { names } = context
+  const spellName = names[spellKey]?.name ?? spellKey
+  return (
+    <li className="flex items-start gap-1 py-0.5">
+      <span className="min-w-0 flex-1 px-0.5">
+        <span className="block text-body text-fg-strong">{spellName}</span>
+        <span className="block text-caption text-fg-muted">{[spellMeta(spellKey, context), note].filter(Boolean).join(' · ')}</span>
+      </span>
+      <ReadLink spellKey={spellKey} spellName={spellName} context={context} />
+    </li>
+  )
+}
+
+/** A spell's level, school, Ritual and Concentration, as one line. */
+function spellMeta(spellKey, { t, schools, info }, withLevel = true) {
+  const spell = info[spellKey] ?? {}
+  return [
+    withLevel && spell.level !== undefined && (spell.level === 0 ? t('compendium.spell.cantrip') : t('compendium.spell.level', { level: spell.level })),
+    schools[`magic-school.${spell.school}`]?.name,
+    spell.ritual && t('compendium.spell.ritual'),
+    spell.concentration && t('compendium.spell.concentration'),
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
+/** "Read": the spell's compendium page, in a new tab so the choices stay. */
+function ReadLink({ spellKey, spellName, context }) {
+  const { t, systemId } = context
+  return (
+    <a href={entryPath(systemId, spellKey)} target="_blank" rel="noopener" className="shrink-0 rounded-sm px-0.5 text-caption text-link underline hover:text-fg-strong">
+      {t('characters.spells.read')}
+      <span className="sr-only">
+        {' '}
+        {spellName} ({t('characters.new.newTab')})
+      </span>
+    </a>
   )
 }
 

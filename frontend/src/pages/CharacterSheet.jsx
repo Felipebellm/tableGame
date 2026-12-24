@@ -283,6 +283,7 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
     missing.spellbook > 0 && t('characters.sheet.spellsMissing.spellbook', { count: missing.spellbook }),
     missing.land && t('characters.sheet.spellsMissing.land'),
     missing.initiate && t('characters.sheet.spellsMissing.initiate', { feat: names['feat.magic-initiate']?.name ?? '' }),
+    missing.species && t('characters.sheet.spellsMissing.species', { trait: names[spells.species.trait]?.name ?? '' }),
   ].filter(Boolean)
   const byLevel = (keys) => {
     const groups = new Map()
@@ -361,7 +362,67 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
           )}
         </section>
       ))}
+
+      {spells.species && <SpeciesSpells species={spells.species} context={context} />}
     </Card>
+  )
+}
+
+/**
+ * The species' spells: cast with their own ability, cantrips known, spells always prepared with
+ * how often each is cast without a slot, and what later levels bring.
+ */
+function SpeciesSpells({ species, context }) {
+  const { t, names, entry, systemId } = context
+  return (
+    <section aria-labelledby="species-spells" className="mt-2 border-t border-line-soft pt-1.5">
+      <h3 id="species-spells" className="rubric">
+        {names[species.lineage]?.name}
+      </h3>
+      {species.ability && (
+        <p className="mt-0.5 text-body-sm text-fg-muted tabular-nums">
+          {t('characters.sheet.initiateNumbers', {
+            ability: names[`ability.${species.ability}`]?.name ?? species.ability,
+            dc: species.save_dc,
+            attack: signed(species.attack_bonus),
+          })}
+        </p>
+      )}
+      {species.cantrips.length + species.spells.length > 0 && (
+        <dl className="mt-1 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]">
+          {species.cantrips.length > 0 && (
+            <div className="contents">
+              <dt className="text-label text-fg-muted">{t('characters.sheet.cantrips')}</dt>
+              <dd className="min-w-0 text-body text-fg">
+                <EntryLinks systemId={systemId} entries={species.cantrips.map(entry)} />
+              </dd>
+            </div>
+          )}
+          {species.spells.length > 0 && (
+            <div className="contents">
+              <dt className="text-label text-fg-muted">{t('characters.sheet.alwaysPrepared')}</dt>
+              <dd className="min-w-0 text-body text-fg">
+                <ul className="grid gap-0.5">
+                  {species.spells.map((spell) => (
+                    <li key={spell.key}>
+                      <EntryLink systemId={systemId} entry={entry(spell.key)} />
+                      <span className="text-body-sm text-fg-muted"> · {t('characters.sheet.speciesUses', { count: spell.uses })}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {species.upcoming.length > 0 && (
+        <p className="mt-1 text-caption text-fg-muted">
+          {t('characters.spells.speciesLater', {
+            list: species.upcoming.map((spell) => t('characters.spells.atLevel', { name: names[spell.key]?.name ?? spell.key, level: spell.level })).join(', '),
+          })}
+        </p>
+      )}
+    </section>
   )
 }
 

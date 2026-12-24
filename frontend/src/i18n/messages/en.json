@@ -326,7 +326,8 @@
           "other": "{count} spellbook spells"
         },
         "land": "the land",
-        "initiate": "the {feat} choices"
+        "initiate": "the {feat} choices",
+        "species": "the {trait} spellcasting ability"
       },
       "spellsToChoose": "Still to choose: {list}.",
       "spellsToChooseOther": "Its player still has to choose: {list}.",
@@ -335,6 +336,7 @@
       "alwaysFrom": "Always prepared, from {from}.",
       "initiateNumbers": "{ability} · Spell save DC {dc} · Spell attack {attack}",
       "spellbook": {
+        "zero": "Spellbook (0 spells)",
         "one": "Spellbook (1 spell)",
         "other": "Spellbook ({count} spells)"
       },
@@ -343,7 +345,11 @@
       "addFound": "Add a spell found in play",
       "foundOption": "{name} (level {level})",
       "addFoundButton": "Add to Spellbook",
-      "spellsSaved": "Spells saved."
+      "spellsSaved": "Spells saved.",
+      "speciesUses": {
+        "one": "once per Long Rest without a slot",
+        "other": "{count} times per Long Rest without a slot"
+      }
     },
     "party": {
       "title": "The Party",
@@ -430,7 +436,8 @@
         "noLevelTitle": "No Level Is Waiting",
         "noLevelBody": "The game master grants the next level. When they do, it shows on the sheet."
       },
-      "spellsAfter": "After taking the level, choose the new spells from the sheet."
+      "spellsAfter": "After taking the level, choose the new spells from the sheet.",
+      "speciesSpell": "Species Spell"
     },
     "spells": {
       "title": "Spells",
@@ -470,7 +477,17 @@
       "saveHint": "The server checks every spell against your lists and limits.",
       "save": "Save Spells",
       "notYoursTitle": "Only Its Player Chooses Spells",
-      "notYoursBody": "The game master reads the spells on the sheet; the character’s player chooses them."
+      "notYoursBody": "The game master reads the spells on the sheet; the character’s player chooses them.",
+      "introOther": "Choose how you cast the spells your species or feats give you. You can save and come back; change them whenever your table allows.",
+      "knownFrom": "known ({from})",
+      "speciesIntro": "You know these cantrips and always have these spells prepared.",
+      "speciesNotCounted": "They don’t count against your class’s limits.",
+      "speciesAbility": "Spellcasting ability for these spells",
+      "usesOnce": "once per Long Rest without a spell slot",
+      "usesProficiency": "as many times as your Proficiency Bonus per Long Rest, without a spell slot",
+      "speciesSwap": "Your lineage’s cantrip: {default} or any other cantrip from the {list} list. The rules let you change it after each Long Rest.",
+      "speciesLater": "Later: {list}.",
+      "atLevel": "{name} at level {level}"
     }
   },
   "settings": {

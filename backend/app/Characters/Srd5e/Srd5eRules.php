@@ -223,7 +223,7 @@ class Srd5eRules implements CharacterRules
             // Plain arrays, not collections: keysIn() below walks arrays only.
             'skills' => $skills->all(),
             'spellcasting' => $spellcasting,
-            // The spells chosen, always prepared and from Magic Initiate (see Srd5eSpells).
+            // The spells chosen, always prepared, from Magic Initiate and the species (see Srd5eSpells).
             'spells' => (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency),
             // Rages, Sneak Attack dice, Focus Points and the like, at this level.
             'resources' => $row['class_specific'] ?? [],
