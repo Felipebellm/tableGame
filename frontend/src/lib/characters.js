@@ -151,3 +151,5 @@ export function increaseOf({ split, first, second }) {
   }
   return increase
 }
+
+export const spellsPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/spells`

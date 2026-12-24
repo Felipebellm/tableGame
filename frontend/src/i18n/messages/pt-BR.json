@@ -255,7 +255,6 @@
       "prepared": "Magias preparadas",
       "slots": "Espaços de magia",
       "slotLevel": "Nível {level}: {count}",
-      "spellsLater": "Escolher suas magias vem numa próxima etapa.",
       "proficiencies": "Proficiências",
       "noProficiencies": "Nenhuma proficiência em armadura, arma ou ferramenta.",
       "proficiencyGroups": {
@@ -309,7 +308,42 @@
       "resources": "Recursos de classe",
       "history": "Histórico de níveis",
       "historyRoll": "Pontos de vida: rolou {value} no d{die}, +{gain}",
-      "historyFixed": "Pontos de vida: fixo {value}, +{gain}"
+      "historyFixed": "Pontos de vida: fixo {value}, +{gain}",
+      "spells": "Magias",
+      "chooseSpells": "Escolher magias",
+      "changeSpells": "Alterar magias",
+      "spellsMissing": {
+        "cantrips": {
+          "one": "1 truque",
+          "other": "{count} truques"
+        },
+        "prepared": {
+          "one": "1 magia preparada",
+          "other": "{count} magias preparadas"
+        },
+        "spellbook": {
+          "one": "1 magia do grimório",
+          "other": "{count} magias do grimório"
+        },
+        "land": "o tipo de terreno",
+        "initiate": "as escolhas de {feat}"
+      },
+      "spellsToChoose": "Ainda falta escolher: {list}.",
+      "spellsToChooseOther": "O jogador ainda precisa escolher: {list}.",
+      "preparedLevel": "Nível {level}",
+      "alwaysPrepared": "Sempre preparadas",
+      "alwaysFrom": "Sempre preparadas, por {from}.",
+      "initiateNumbers": "{ability} · CD de resistência {dc} · Ataque de magia {attack}",
+      "spellbook": {
+        "one": "Grimório (1 magia)",
+        "other": "Grimório ({count} magias)"
+      },
+      "spellbookEmpty": "O grimório ainda está vazio.",
+      "removeFound": "Remover",
+      "addFound": "Adicionar uma magia encontrada no jogo",
+      "foundOption": "{name} (nível {level})",
+      "addFoundButton": "Adicionar ao grimório",
+      "spellsSaved": "Magias salvas."
     },
     "party": {
       "title": "O grupo",
@@ -395,7 +429,48 @@
         "notYoursBody": "O mestre concede os níveis; o jogador dono do personagem os adquire e faz as escolhas.",
         "noLevelTitle": "Nenhum nível pendente",
         "noLevelBody": "O mestre concede o próximo nível. Quando ele fizer isso, aparece na ficha."
-      }
+      },
+      "spellsAfter": "Depois de adquirir o nível, escolha as novas magias pela ficha."
+    },
+    "spells": {
+      "title": "Magias",
+      "heading": "{name}: magias",
+      "intro": "Escolha seus truques e magias preparadas. Dá para salvar com menos que o limite e voltar depois; altere quando sua mesa permitir.",
+      "none": "Este personagem não tem magias para escolher.",
+      "loading": "Carregando as magias…",
+      "filter": "Filtrar magias pelo nome",
+      "noMatch": "Nenhuma magia corresponde ao filtro.",
+      "count": "{picked} de {limit} escolhidas",
+      "read": "Ler",
+      "cantrips": "Truques",
+      "spellbook": "Grimório",
+      "spellbookIntro": "Seu grimório guarda até {size} magias de Mago. Você prepara suas magias a partir dele.",
+      "capacity": "Magias de nível {level} ou superior: até {count} por enquanto.",
+      "found": "encontrada no jogo",
+      "prepared": "Magias preparadas",
+      "preparedIntro": "Prepare magias da lista da sua classe, até o nível {level}.",
+      "preparedFromBook": "Prepare magias do seu grimório, até o nível {level}.",
+      "bookFirst": "Adicione magias ao grimório primeiro e depois prepare-as aqui.",
+      "alwaysFrom": "sempre preparada ({from})",
+      "land": "Terreno",
+      "landIntro": "Escolha um tipo de terreno: as magias dele ficam sempre preparadas. As regras permitem trocar após cada Descanso Longo.",
+      "lands": {
+        "arid": "Terreno árido",
+        "polar": "Terreno polar",
+        "temperate": "Terreno temperado",
+        "tropical": "Terreno tropical"
+      },
+      "initiateBackground": "do seu antecedente",
+      "initiateLevel": "do nível {level}",
+      "initiateIntro": "Dois truques e uma magia de nível 1 de uma lista, sempre preparados; você pode conjurar essa magia uma vez por Descanso Longo sem gastar espaço.",
+      "initiateList": "Lista de magias: {list}.",
+      "chooseList": "Lista de magias",
+      "initiateAbility": "Atributo de conjuração destas magias",
+      "saveTitle": "Salvar suas magias",
+      "saveHint": "O servidor confere cada magia com suas listas e limites.",
+      "save": "Salvar magias",
+      "notYoursTitle": "Só o jogador dono escolhe as magias",
+      "notYoursBody": "O mestre lê as magias na ficha; o jogador dono do personagem as escolhe."
     }
   },
   "settings": {

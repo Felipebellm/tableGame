@@ -19,10 +19,10 @@ use Illuminate\Support\Facades\Cache;
  * the background, the class's skill choices and one starting-gear option from the class and
  * from the background. Each level after that (see Srd5eLevelUp) adds hit points and, at some
  * levels, a subclass, a feat or a fighting style. Everything else on the sheet follows from
- * those choices.
+ * those choices, and from the spells chosen on top (see Srd5eSpells).
  *
- * Not yet: species choices (a Human's extra skill and feat), languages, the origin feat's own
- * choices, picking spells, and the gear inside "a musical instrument of your choice".
+ * Not yet: species choices (a Human's extra skill and feat), languages, and the gear inside "a
+ * musical instrument of your choice".
  */
 class Srd5eRules implements CharacterRules
 {
@@ -223,6 +223,8 @@ class Srd5eRules implements CharacterRules
             // Plain arrays, not collections: keysIn() below walks arrays only.
             'skills' => $skills->all(),
             'spellcasting' => $spellcasting,
+            // The spells chosen, always prepared and from Magic Initiate (see Srd5eSpells).
+            'spells' => (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency),
             // Rages, Sneak Attack dice, Focus Points and the like, at this level.
             'resources' => $row['class_specific'] ?? [],
             'features' => $features->all(),
@@ -247,6 +249,26 @@ class Srd5eRules implements CharacterRules
     public function levelUp(Character $character, array $input): array
     {
         return (new Srd5eLevelUp($this))->apply($character, $input);
+    }
+
+    public function spellOptions(Character $character, string $locale): array
+    {
+        return (new Srd5eSpells($this))->options($character, $locale);
+    }
+
+    public function chooseSpells(Character $character, array $input): array
+    {
+        return (new Srd5eSpells($this))->apply($character, $input);
+    }
+
+    public function addFoundSpell(Character $character, mixed $key): array
+    {
+        return (new Srd5eSpells($this))->addFound($character, $key);
+    }
+
+    public function removeFoundSpell(Character $character, string $key): array
+    {
+        return (new Srd5eSpells($this))->removeFound($character, $key);
     }
 
     /**

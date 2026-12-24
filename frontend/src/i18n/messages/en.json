@@ -255,7 +255,6 @@
       "prepared": "Prepared Spells",
       "slots": "Spell Slots",
       "slotLevel": "Level {level}: {count}",
-      "spellsLater": "Choosing your spells comes in a later step.",
       "proficiencies": "Proficiencies",
       "noProficiencies": "No armor, weapon or tool proficiencies.",
       "proficiencyGroups": {
@@ -309,7 +308,42 @@
       "resources": "Class Resources",
       "history": "Level History",
       "historyRoll": "Hit points: rolled {value} on the d{die}, +{gain}",
-      "historyFixed": "Hit points: fixed {value}, +{gain}"
+      "historyFixed": "Hit points: fixed {value}, +{gain}",
+      "spells": "Spells",
+      "chooseSpells": "Choose Spells",
+      "changeSpells": "Change Spells",
+      "spellsMissing": {
+        "cantrips": {
+          "one": "1 cantrip",
+          "other": "{count} cantrips"
+        },
+        "prepared": {
+          "one": "1 prepared spell",
+          "other": "{count} prepared spells"
+        },
+        "spellbook": {
+          "one": "1 spellbook spell",
+          "other": "{count} spellbook spells"
+        },
+        "land": "the land",
+        "initiate": "the {feat} choices"
+      },
+      "spellsToChoose": "Still to choose: {list}.",
+      "spellsToChooseOther": "Its player still has to choose: {list}.",
+      "preparedLevel": "Level {level}",
+      "alwaysPrepared": "Always prepared",
+      "alwaysFrom": "Always prepared, from {from}.",
+      "initiateNumbers": "{ability} · Spell save DC {dc} · Spell attack {attack}",
+      "spellbook": {
+        "one": "Spellbook (1 spell)",
+        "other": "Spellbook ({count} spells)"
+      },
+      "spellbookEmpty": "The spellbook is empty so far.",
+      "removeFound": "Remove",
+      "addFound": "Add a spell found in play",
+      "foundOption": "{name} (level {level})",
+      "addFoundButton": "Add to Spellbook",
+      "spellsSaved": "Spells saved."
     },
     "party": {
       "title": "The Party",
@@ -395,7 +429,48 @@
         "notYoursBody": "The game master grants levels; the character’s player takes them and makes the choices.",
         "noLevelTitle": "No Level Is Waiting",
         "noLevelBody": "The game master grants the next level. When they do, it shows on the sheet."
-      }
+      },
+      "spellsAfter": "After taking the level, choose the new spells from the sheet."
+    },
+    "spells": {
+      "title": "Spells",
+      "heading": "{name}: Spells",
+      "intro": "Choose your cantrips and prepared spells. You can save with fewer than the limits and come back; change them whenever your table allows.",
+      "none": "This character has no spells to choose.",
+      "loading": "Loading the spells…",
+      "filter": "Filter spells by name",
+      "noMatch": "No spell matches the filter.",
+      "count": "{picked} of {limit} chosen",
+      "read": "Read",
+      "cantrips": "Cantrips",
+      "spellbook": "Spellbook",
+      "spellbookIntro": "Your spellbook holds up to {size} Wizard spells. You prepare your spells from it.",
+      "capacity": "Spells of level {level} or higher: up to {count} so far.",
+      "found": "found in play",
+      "prepared": "Prepared Spells",
+      "preparedIntro": "Prepare spells from your class’s list, up to level {level}.",
+      "preparedFromBook": "Prepare spells from your spellbook, up to level {level}.",
+      "bookFirst": "Add spells to your spellbook first, then prepare them here.",
+      "alwaysFrom": "always prepared ({from})",
+      "land": "Land",
+      "landIntro": "Choose a type of land: its spells are always prepared. The rules let you change it after each Long Rest.",
+      "lands": {
+        "arid": "Arid Land",
+        "polar": "Polar Land",
+        "temperate": "Temperate Land",
+        "tropical": "Tropical Land"
+      },
+      "initiateBackground": "from your background",
+      "initiateLevel": "from level {level}",
+      "initiateIntro": "Two cantrips and one level 1 spell from one list, always prepared; you can cast that spell once per Long Rest without a slot.",
+      "initiateList": "Spell list: {list}.",
+      "chooseList": "Spell list",
+      "initiateAbility": "Spellcasting ability for these spells",
+      "saveTitle": "Save Your Spells",
+      "saveHint": "The server checks every spell against your lists and limits.",
+      "save": "Save Spells",
+      "notYoursTitle": "Only Its Player Chooses Spells",
+      "notYoursBody": "The game master reads the spells on the sheet; the character’s player chooses them."
     }
   },
   "settings": {

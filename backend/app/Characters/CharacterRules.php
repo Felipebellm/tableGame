@@ -61,6 +61,43 @@ interface CharacterRules
      */
     public function levelUp(Character $character, array $input): array;
 
+    /**
+     * What the Spells page needs: the limits, the spells that can be chosen, the choices so far
+     * and the names of everything in $locale.
+     *
+     * @return array<string, mixed>
+     */
+    public function spellOptions(Character $character, string $locale): array;
+
+    /**
+     * Check the player's spells and return the build with them.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     *
+     * @throws ValidationException
+     */
+    public function chooseSpells(Character $character, array $input): array;
+
+    /**
+     * Add a spell found in play to the character's spellbook (the game master does), and return
+     * the build. Throws when the character has no spellbook or can't hold that spell.
+     *
+     * @return array<string, mixed>
+     *
+     * @throws ValidationException
+     */
+    public function addFoundSpell(Character $character, mixed $key): array;
+
+    /**
+     * Take a found spell out of the spellbook again, and return the build.
+     *
+     * @return array<string, mixed>
+     *
+     * @throws ValidationException
+     */
+    public function removeFoundSpell(Character $character, string $key): array;
+
     /** The system this set of rules is for. */
     public static function supports(RuleSystem $system): bool;
 }

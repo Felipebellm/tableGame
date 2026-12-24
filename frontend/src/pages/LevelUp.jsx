@@ -292,7 +292,7 @@ function GainsCard({ options, context }) {
           ))}
         </dl>
       )}
-      {changes.spellcasting && <p className="mt-1 text-caption text-fg-muted">{t('characters.sheet.spellsLater')}</p>}
+      {changes.spellcasting && <p className="mt-1 text-caption text-fg-muted">{t('characters.levelUp.spellsAfter')}</p>}
     </Card>
   )
 }

@@ -48,6 +48,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/tables/{table}/characters/{character}/grant', [CharacterController::class, 'takeBack']);
         Route::get('/tables/{table}/characters/{character}/level-up', [CharacterController::class, 'levelUpOptions']);
         Route::post('/tables/{table}/characters/{character}/level-up', [CharacterController::class, 'levelUp'])->middleware('throttle:30,1');
+        Route::get('/tables/{table}/characters/{character}/spells', [CharacterController::class, 'spellOptions']);
+        Route::put('/tables/{table}/characters/{character}/spells', [CharacterController::class, 'chooseSpells']);
+        Route::post('/tables/{table}/characters/{character}/spellbook', [CharacterController::class, 'addFoundSpell']);
+        Route::delete('/tables/{table}/characters/{character}/spellbook/{spell}', [CharacterController::class, 'removeFoundSpell']);
 
         Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
         Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);

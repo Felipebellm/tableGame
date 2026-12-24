@@ -183,6 +183,67 @@ class CharacterController extends Controller
         ]);
     }
 
+    /** The spells the player can choose, and the choices so far. */
+    public function spellOptions(GameTable $table, Character $character)
+    {
+        Gate::authorize('update', $character);
+        $character->load('table.system');
+
+        return response()->json([
+            'name' => $character->name,
+            ...$this->rulesFor($table)->spellOptions($character, App::getLocale()),
+            'system_id' => $table->rule_system_id,
+        ]);
+    }
+
+    /** Save the player's cantrips, spellbook, prepared spells and Magic Initiate choices. */
+    public function chooseSpells(Request $request, GameTable $table, Character $character)
+    {
+        Gate::authorize('update', $character);
+        $rules = $this->rulesFor($table);
+
+        $input = $request->validate([
+            'cantrips' => ['present', 'array'],
+            'cantrips.*' => ['string', 'max:120'],
+            'prepared' => ['present', 'array'],
+            'prepared.*' => ['string', 'max:120'],
+            'spellbook' => ['nullable', 'array'],
+            'spellbook.*' => ['string', 'max:120'],
+            'land' => ['nullable', 'string', 'max:40'],
+            'initiate' => ['nullable', 'array'],
+        ]);
+
+        $character->load('table.system');
+        $character->update(['build' => $rules->chooseSpells($character, $input)]);
+
+        return $this->sheet($character, $rules);
+    }
+
+    /** The game master adds a spell the character found in play to its spellbook. */
+    public function addFoundSpell(Request $request, GameTable $table, Character $character)
+    {
+        Gate::authorize('grant', $character);
+        $rules = $this->rulesFor($table);
+        $key = $request->validate(['spell' => ['required', 'string', 'max:120']])['spell'];
+
+        $character->load('table.system');
+        $character->update(['build' => $rules->addFoundSpell($character, $key)]);
+
+        return $this->sheet($character, $rules);
+    }
+
+    /** The game master takes a found spell back out of the spellbook. */
+    public function removeFoundSpell(GameTable $table, Character $character, string $spell)
+    {
+        Gate::authorize('grant', $character);
+        $rules = $this->rulesFor($table);
+
+        $character->load('table.system');
+        $character->update(['build' => $rules->removeFoundSpell($character, $spell)]);
+
+        return $this->sheet($character, $rules);
+    }
+
     public function destroy(GameTable $table, Character $character)
     {
         Gate::authorize('delete', $character);

@@ -49,6 +49,8 @@ class CharacterResource extends JsonResource
             'can_level_up' => $canEdit && $this->granted_level > $this->level,
             'can_grant' => ($canGrant = $user->can('grant', $this->resource)) && $this->granted_level < 20,
             'can_take_back' => $canGrant && $this->granted_level > $this->level,
+            // The table's game master: grants levels and adds spells found in play.
+            'is_game_master' => $canGrant,
             'sheet' => $this->when($this->sheet !== null, fn () => $this->sheet),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

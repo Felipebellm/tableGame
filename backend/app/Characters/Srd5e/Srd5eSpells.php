@@ -1,0 +1,453 @@
+<?php
+
+namespace App\Characters\Srd5e;
+
+use App\Models\Character;
+use App\Models\SystemEntry;
+use Illuminate\Support\Collection;
+
+/**
+ * Spells by the SRD 5.2.1 rules. The class table sets how many cantrips and prepared spells a
+ * character has and the highest spell level it has slots for; the class's spell list says which
+ * spells. On top of those:
+ *
+ * - a Wizard prepares from a spellbook: six level 1 spells at level 1 and two more each level,
+ *   each of a level it had slots for when gained, plus spells the game master adds as found;
+ * - a subclass's spell table (Life Domain, Oath of Devotion, Draconic, Fiend, Circle of the Land)
+ *   gives spells always prepared, which don't count against the limit;
+ * - a Bard from level 10 (Magical Secrets) also prepares from the Cleric, Druid and Wizard lists;
+ * - each Magic Initiate gives two cantrips and one level 1 spell from one list, with its own
+ *   spellcasting ability.
+ *
+ * Choices are kept whenever the player saves them; there may be fewer than the limits allow, and
+ * the sheet says what's missing. Rests aren't tracked, so changing is allowed at any time.
+ *
+ * Not yet: species spells (a High Elf's cantrip, a Tiefling's legacy), Divine Order and Primal
+ * Order's extra cantrip, Mystic Arcanum, Spell Mastery and Signature Spells.
+ */
+class Srd5eSpells
+{
+    use ReadsEntries;
+
+    /** Subclass spell tables: always prepared from the class level given. Written in the features' text only. */
+    public const SUBCLASS_SPELLS = [
+        'feature.life-domain-spells' => [
+            3 => ['spell.aid', 'spell.bless', 'spell.cure-wounds', 'spell.lesser-restoration'],
+            5 => ['spell.mass-healing-word', 'spell.revivify'],
+            7 => ['spell.aura-of-life', 'spell.death-ward'],
+            9 => ['spell.greater-restoration', 'spell.mass-cure-wounds'],
+        ],
+        'feature.devotion-oath-of-devotion-spells' => [
+            3 => ['spell.protection-from-evil-and-good', 'spell.shield-of-faith'],
+            5 => ['spell.aid', 'spell.zone-of-truth'],
+            9 => ['spell.beacon-of-hope', 'spell.dispel-magic'],
+            13 => ['spell.freedom-of-movement', 'spell.guardian-of-faith'],
+            17 => ['spell.commune', 'spell.flame-strike'],
+        ],
+        'feature.draconic-sorcery-draconic-spells' => [
+            3 => ['spell.alter-self', 'spell.chromatic-orb', 'spell.command', 'spell.dragons-breath'],
+            5 => ['spell.fear', 'spell.fly'],
+            7 => ['spell.arcane-eye', 'spell.charm-monster'],
+            9 => ['spell.legend-lore', 'spell.summon-dragon'],
+        ],
+        'feature.fiend-patron-fiend-spells' => [
+            3 => ['spell.burning-hands', 'spell.command', 'spell.scorching-ray', 'spell.suggestion'],
+            5 => ['spell.fireball', 'spell.stinking-cloud'],
+            7 => ['spell.fire-shield', 'spell.wall-of-fire'],
+            9 => ['spell.geas', 'spell.insect-plague'],
+        ],
+    ];
+
+    /** Circle of the Land: the land chosen (at each Long Rest) picks the table. */
+    public const LAND_FEATURE = 'feature.land-circle-of-the-land-spells';
+
+    public const LAND_SPELLS = [
+        'arid' => [3 => ['spell.blur', 'spell.burning-hands', 'spell.fire-bolt'], 5 => ['spell.fireball'], 7 => ['spell.blight'], 9 => ['spell.wall-of-stone']],
+        'polar' => [3 => ['spell.fog-cloud', 'spell.hold-person', 'spell.ray-of-frost'], 5 => ['spell.sleet-storm'], 7 => ['spell.ice-storm'], 9 => ['spell.cone-of-cold']],
+        'temperate' => [3 => ['spell.misty-step', 'spell.shocking-grasp', 'spell.sleep'], 5 => ['spell.lightning-bolt'], 7 => ['spell.freedom-of-movement'], 9 => ['spell.tree-stride']],
+        'tropical' => [3 => ['spell.acid-splash', 'spell.ray-of-sickness', 'spell.web'], 5 => ['spell.stinking-cloud'], 7 => ['spell.polymorph'], 9 => ['spell.insect-plague']],
+    ];
+
+    /** Classes that prepare from a spellbook, and how it grows. */
+    private const SPELLBOOK_CLASSES = ['class.wizard'];
+
+    private const SPELLBOOK_START = 6;
+
+    private const SPELLBOOK_PER_LEVEL = 2;
+
+    /** Magical Secrets: the Bard's lists open up. */
+    private const MAGICAL_SECRETS = 'feature.bard-magical-secrets';
+
+    private const SECRET_LISTS = ['bard', 'cleric', 'druid', 'wizard'];
+
+    public const INITIATE_FEAT = 'feat.magic-initiate';
+
+    public const INITIATE_LISTS = ['cleric', 'druid', 'wizard'];
+
+    public const INITIATE_ABILITIES = ['int', 'wis', 'cha'];
+
+    private const INITIATE_CANTRIPS = 2;
+
+    public function __construct(private Srd5eRules $rules) {}
+
+    /**
+     * How many spells of each kind the character has, the highest level it can prepare, which
+     * class lists it draws from and, for a Wizard, how big the spellbook is and how many spells of
+     * each level and higher it can hold.
+     */
+    public function limits(array $state): array
+    {
+        $class = $state['class'];
+        $row = $this->rules->row($class, $state['level']);
+        $caster = isset($class->data['spellcasting']) && isset($row['spellcasting']);
+        $maxLevel = $caster ? (int) max([0, ...array_map('intval', array_keys(Srd5eRules::slots($row)))]) : 0;
+        $lists = in_array(self::MAGICAL_SECRETS, array_column($state['features'], 'key'), true)
+            ? self::SECRET_LISTS
+            : [isset($class->data['spellcasting']) ? str_replace('class.', '', $class->key) : null];
+
+        $spellbook = null;
+        if ($caster && in_array($class->key, self::SPELLBOOK_CLASSES, true)) {
+            // A spell gained at a level must be of a level the character had slots for then: so
+            // spells of level s and up can come only from the levels gained since s opened.
+            $capacity = [];
+            foreach (range(1, $maxLevel) as $spellLevel) {
+                $opened = collect($class->data['levels'] ?? [])
+                    ->first(fn ($levelRow) => ($levelRow['spellcasting']["spell_slots_level_{$spellLevel}"] ?? 0) > 0)['level'] ?? 1;
+                $capacity[(string) $spellLevel] = $spellLevel === 1
+                    ? self::SPELLBOOK_START + self::SPELLBOOK_PER_LEVEL * ($state['level'] - 1)
+                    : self::SPELLBOOK_PER_LEVEL * ($state['level'] - $opened + 1);
+            }
+            $spellbook = ['size' => $capacity['1'], 'capacity' => (object) $capacity];
+        }
+
+        return [
+            'caster' => $caster,
+            'cantrips' => $caster ? (int) ($row['spellcasting']['cantrips_known'] ?? 0) : 0,
+            'prepared' => $caster ? (int) ($row['spellcasting']['prepared_spells'] ?? 0) : 0,
+            'max_level' => $maxLevel,
+            'lists' => array_values(array_filter($lists)),
+            'spellbook' => $spellbook,
+        ];
+    }
+
+    /** The saved choices, with every field present. */
+    public static function chosen(array $build): array
+    {
+        return ($build['spells'] ?? []) + [
+            'cantrips' => [],
+            'prepared' => [],
+            'spellbook' => [],
+            'found' => [],
+            'land' => null,
+            'initiate' => [],
+        ];
+    }
+
+    /**
+     * The character's Magic Initiate feats, by where each came from ("background" or the level it
+     * was taken at), with the list a background fixes ("Magic Initiate (Wizard)").
+     *
+     * @return array<string, array{source: string, list: ?string}>
+     */
+    public function initiates(array $state): array
+    {
+        $found = [];
+        foreach ($state['feats'] as $feat) {
+            if ($feat['key'] !== self::INITIATE_FEAT) {
+                continue;
+            }
+            $source = $feat['from'] === 'background' ? 'background' : (string) $feat['level'];
+            $note = $feat['from'] === 'background' ? strtolower($state['background']->data['feat']['note'] ?? '') : '';
+            $found[$source] = ['source' => $source, 'list' => in_array($note, self::INITIATE_LISTS, true) ? $note : null];
+        }
+
+        return $found;
+    }
+
+    /** Spells always prepared from the subclass's table (and the land, for Circle of the Land). */
+    public function always(array $state, ?string $land): array
+    {
+        $features = array_column($state['features'], 'key');
+        $tables = array_intersect_key(self::SUBCLASS_SPELLS, array_flip($features));
+        if ($land !== null && in_array(self::LAND_FEATURE, $features, true)) {
+            $tables[self::LAND_FEATURE] = self::LAND_SPELLS[$land] ?? [];
+        }
+
+        $always = [];
+        foreach ($tables as $feature => $table) {
+            foreach ($table as $level => $keys) {
+                if ($level <= $state['level']) {
+                    foreach ($keys as $key) {
+                        $always[$key] ??= ['key' => $key, 'from' => $feature];
+                    }
+                }
+            }
+        }
+
+        return array_values($always);
+    }
+
+    /** What the Spells page needs: the limits, every spell that can be chosen, and the choices so far. */
+    public function options(Character $character, string $locale): array
+    {
+        $state = $this->rules->state($character);
+        $limits = $this->limits($state);
+        $chosen = self::chosen($state['build']);
+        $spells = $this->spells($state);
+        $initiates = $this->initiates($state);
+        $hasLand = in_array(self::LAND_FEATURE, array_column($state['features'], 'key'), true);
+
+        $options = [
+            'class' => $state['class']->key,
+            'limits' => $limits,
+            'chosen' => $chosen,
+            'cantrips' => $limits['cantrips'] > 0 ? $this->ofLists($spells, $limits['lists'], 0, 0) : [],
+            'spells' => $limits['max_level'] > 0 ? $this->ofLists($spells, $limits['lists'], 1, $limits['max_level']) : [],
+            'always' => $this->always($state, $chosen['land']),
+            'land' => $hasLand ? [
+                'feature' => self::LAND_FEATURE,
+                'options' => collect(self::LAND_SPELLS)->map(fn ($table) => collect($table)
+                    ->filter(fn ($keys, $level) => $level <= $state['level'])->flatten()->values()->all())->all(),
+            ] : null,
+            'initiate' => array_values($initiates),
+            'initiate_lists' => $initiates === [] ? (object) [] : collect(self::INITIATE_LISTS)->mapWithKeys(fn ($list) => [$list => [
+                'cantrips' => $this->ofLists($spells, [$list], 0, 0),
+                'spells' => $this->ofLists($spells, [$list], 1, 1),
+            ]])->all(),
+            'scores' => $state['scores'],
+        ];
+
+        $keys = array_merge(
+            $this->keysIn($options),
+            array_map(fn ($list) => "class.{$list}", self::INITIATE_LISTS),
+            array_map(fn ($ability) => "ability.{$ability}", self::INITIATE_ABILITIES),
+            [self::INITIATE_FEAT],
+        );
+        $options['names'] = $this->names($state['system'], $keys, $locale);
+        // By key: only() would read the dots in "spell.fire-bolt" as a path.
+        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $chosen])))
+            ->map(fn (SystemEntry $spell) => [
+                'level' => (int) ($spell->data['level'] ?? 0),
+                'school' => $spell->data['school']['index'] ?? null,
+                'ritual' => (bool) ($spell->data['ritual'] ?? false),
+                'concentration' => (bool) ($spell->data['concentration'] ?? false),
+            ]);
+
+        return $options;
+    }
+
+    /**
+     * Check the player's spells and return the build with them. Fewer than the limits is fine;
+     * more is not, nor a spell from outside the lists.
+     */
+    public function apply(Character $character, array $input): array
+    {
+        $state = $this->rules->state($character);
+        $limits = $this->limits($state);
+        $chosen = self::chosen($state['build']);
+        $spells = $this->spells($state);
+        $hasLand = in_array(self::LAND_FEATURE, array_column($state['features'], 'key'), true);
+
+        $land = $input['land'] ?? null;
+        if ($land !== null && (! $hasLand || ! array_key_exists($land, self::LAND_SPELLS))) {
+            $this->fail('land', __('Choose one of the lands.'));
+        }
+        $always = array_column($this->always($state, $land), 'key');
+
+        $cantrips = $this->pick($input['cantrips'] ?? [], $this->ofLists($spells, $limits['lists'], 0, 0), $limits['cantrips'], $always, 'cantrips',
+            __('Choose up to :count cantrips from your class\'s list.', ['count' => $limits['cantrips']]));
+
+        $spellbook = [];
+        $prepareFrom = $this->ofLists($spells, $limits['lists'], 1, $limits['max_level']);
+        if ($limits['spellbook'] !== null) {
+            $spellbook = $this->pick($input['spellbook'] ?? [], $prepareFrom, $limits['spellbook']['size'], $chosen['found'], 'spellbook',
+                __('Your spellbook holds up to :count spells from the Wizard list.', ['count' => $limits['spellbook']['size']]));
+            foreach ((array) $limits['spellbook']['capacity'] as $spellLevel => $capacity) {
+                $atOrAbove = count(array_filter($spellbook, fn ($key) => $spells[$key]->data['level'] >= (int) $spellLevel));
+                if ($atOrAbove > $capacity) {
+                    $this->fail('spellbook', __('Your spellbook can hold :count spells of level :level or higher so far.', ['count' => $capacity, 'level' => $spellLevel]));
+                }
+            }
+            $prepareFrom = array_values(array_unique([...$spellbook, ...$chosen['found']]));
+        }
+
+        $prepared = $this->pick($input['prepared'] ?? [], $prepareFrom, $limits['prepared'], $always, 'prepared', $limits['spellbook'] !== null
+            ? __('Prepare up to :count spells from your spellbook.', ['count' => $limits['prepared']])
+            : __('Prepare up to :count spells from your class\'s list, of levels you have slots for.', ['count' => $limits['prepared']]));
+
+        $initiate = [];
+        $usedLists = [];
+        foreach ($this->initiates($state) as $source => $feat) {
+            $given = is_array($input['initiate'][$source] ?? null) ? $input['initiate'][$source] : [];
+            $field = "initiate.{$source}";
+            $list = $feat['list'] ?? ($given['list'] ?? null);
+            if ($list === null) {
+                continue;
+            }
+            if (! in_array($list, self::INITIATE_LISTS, true) || in_array($list, $usedLists, true)) {
+                $this->fail($field, __('Choose a different spell list for each Magic Initiate.'));
+            }
+            $usedLists[] = $list;
+            $ability = $given['ability'] ?? null;
+            if ($ability !== null && ! in_array($ability, self::INITIATE_ABILITIES, true)) {
+                $this->fail($field, __('Magic Initiate uses Intelligence, Wisdom or Charisma.'));
+            }
+            $initiateCantrips = $this->pick($given['cantrips'] ?? [], $this->ofLists($spells, [$list], 0, 0), self::INITIATE_CANTRIPS, [], $field,
+                __('Choose up to two cantrips from that list.'));
+            $spell = $given['spell'] ?? null;
+            if ($spell !== null && ! in_array($spell, $this->ofLists($spells, [$list], 1, 1), true)) {
+                $this->fail($field, __('Choose a level 1 spell from that list.'));
+            }
+            $initiate[$source] = ['list' => $list, 'ability' => $ability, 'cantrips' => $initiateCantrips, 'spell' => $spell];
+        }
+
+        $build = $state['build'];
+        $build['spells'] = [
+            'cantrips' => $cantrips,
+            'prepared' => $prepared,
+            'spellbook' => $spellbook,
+            'found' => $chosen['found'],
+            'land' => $hasLand ? $land : null,
+            'initiate' => $initiate,
+        ];
+
+        return $build;
+    }
+
+    /** The game master adds a spell found in play to a Wizard's spellbook. */
+    public function addFound(Character $character, mixed $key): array
+    {
+        $state = $this->rules->state($character);
+        $limits = $this->limits($state);
+        $chosen = self::chosen($state['build']);
+        if ($limits['spellbook'] === null) {
+            $this->fail('spell', __('Only a character with a spellbook can copy spells into it.'));
+        }
+        $from = $this->ofLists($this->spells($state), $limits['lists'], 1, $limits['max_level']);
+        if (! in_array($key, $from, true) || in_array($key, [...$chosen['spellbook'], ...$chosen['found']], true)) {
+            $this->fail('spell', __('Choose a Wizard spell of a level they have slots for, not already in the spellbook.'));
+        }
+
+        $build = $state['build'];
+        $build['spells'] = ['found' => [...$chosen['found'], $key]] + $chosen;
+
+        return $build;
+    }
+
+    /** The game master takes a found spell out of the spellbook (and so out of the prepared list). */
+    public function removeFound(Character $character, string $key): array
+    {
+        $chosen = self::chosen($character->build);
+        if (! in_array($key, $chosen['found'], true)) {
+            $this->fail('spell', __('That spell wasn\'t added as found.'));
+        }
+
+        $build = $character->build;
+        $build['spells'] = [
+            'found' => array_values(array_diff($chosen['found'], [$key])),
+            'prepared' => array_values(array_diff($chosen['prepared'], [$key])),
+        ] + $chosen;
+
+        return $build;
+    }
+
+    /**
+     * The spells part of the sheet: what's chosen, always prepared and from Magic Initiate (with
+     * its save DC and attack bonus), the limits and what's still missing. Null without any spell.
+     *
+     * @param  array<string, int>  $modifiers
+     */
+    public function sheet(array $state, array $modifiers, int $proficiency): ?array
+    {
+        $limits = $this->limits($state);
+        $initiates = $this->initiates($state);
+        if (! $limits['caster'] && $initiates === []) {
+            return null;
+        }
+
+        $chosen = self::chosen($state['build']);
+        $always = $this->always($state, $chosen['land']);
+        $alwaysKeys = array_column($always, 'key');
+        // Spells that came to be always prepared (a new subclass table row) stop counting.
+        $prepared = array_values(array_diff($chosen['prepared'], $alwaysKeys));
+        $cantrips = array_values(array_diff($chosen['cantrips'], $alwaysKeys));
+        $spellbook = $limits['spellbook'] !== null ? array_values(array_unique([...$chosen['spellbook'], ...$chosen['found']])) : null;
+
+        $initiate = [];
+        foreach ($initiates as $source => $feat) {
+            $choice = $chosen['initiate'][$source] ?? [];
+            $ability = $choice['ability'] ?? null;
+            $initiate[] = [
+                'source' => $source,
+                'list' => $choice['list'] ?? $feat['list'],
+                'ability' => $ability,
+                'save_dc' => $ability ? 8 + $proficiency + $modifiers[$ability] : null,
+                'attack_bonus' => $ability ? $proficiency + $modifiers[$ability] : null,
+                'cantrips' => $choice['cantrips'] ?? [],
+                'spell' => $choice['spell'] ?? null,
+                'complete' => $ability !== null && count($choice['cantrips'] ?? []) === self::INITIATE_CANTRIPS && ($choice['spell'] ?? null) !== null,
+            ];
+        }
+
+        $missing = [
+            'cantrips' => max(0, $limits['cantrips'] - count($cantrips)),
+            'prepared' => max(0, $limits['prepared'] - count($prepared)),
+            'spellbook' => $limits['spellbook'] !== null ? max(0, $limits['spellbook']['size'] - count($chosen['spellbook'])) : 0,
+            'land' => in_array(self::LAND_FEATURE, array_column($state['features'], 'key'), true) && $chosen['land'] === null,
+            'initiate' => collect($initiate)->contains('complete', false),
+        ];
+
+        $all = array_merge($cantrips, $prepared, $spellbook ?? [], $alwaysKeys, ...array_map(fn ($one) => [...$one['cantrips'], $one['spell']], $initiate));
+        $levels = $this->entries($state['system'], array_values(array_unique(array_filter($all))))
+            ->map(fn (SystemEntry $spell) => (int) ($spell->data['level'] ?? 0))->all();
+
+        return [
+            'cantrips' => $cantrips,
+            'prepared' => $prepared,
+            'spellbook' => $spellbook,
+            'found' => $chosen['found'],
+            'always' => $always,
+            'land' => $chosen['land'],
+            'initiate' => $initiate,
+            'limits' => [
+                'cantrips' => $limits['cantrips'],
+                'prepared' => $limits['prepared'],
+                'spellbook' => $limits['spellbook']['size'] ?? null,
+                'max_level' => $limits['max_level'],
+            ],
+            'missing' => $missing,
+            'complete' => $missing['cantrips'] === 0 && $missing['prepared'] === 0 && $missing['spellbook'] === 0 && ! $missing['land'] && ! $missing['initiate'],
+            'levels' => (object) $levels,
+        ];
+    }
+
+    /** @return Collection<string, SystemEntry> every spell of the system, by key */
+    private function spells(array $state): Collection
+    {
+        return $state['system']->entries()->where('kind', 'spell')->get()->keyBy('key');
+    }
+
+    /** Keys of the spells on any of $lists, of level $from to $to, sorted by level then key. */
+    private function ofLists(Collection $spells, array $lists, int $from, int $to): array
+    {
+        return $spells
+            ->filter(fn (SystemEntry $spell) => ($spell->data['level'] ?? 0) >= $from && ($spell->data['level'] ?? 0) <= $to
+                && array_intersect(array_column($spell->data['classes'] ?? [], 'index'), $lists) !== [])
+            ->sortBy(fn (SystemEntry $spell) => sprintf('%d %s', $spell->data['level'] ?? 0, $spell->key))
+            ->keys()
+            ->values()
+            ->all();
+    }
+
+    /** Distinct strings from $input, all in $allowed, none in $excluded, at most $max. */
+    private function pick(mixed $input, array $allowed, int $max, array $excluded, string $field, string $message): array
+    {
+        $picked = is_array($input) ? array_values(array_unique(array_filter($input, 'is_string'))) : [];
+        if (count($picked) > $max || array_diff($picked, $allowed) !== [] || array_intersect($picked, $excluded) !== []) {
+            $this->fail($field, $message);
+        }
+        sort($picked);
+
+        return $picked;
+    }
+}
