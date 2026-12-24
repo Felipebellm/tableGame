@@ -7,11 +7,17 @@ import { Button, ButtonLink, Card, Plaque, SectionTitle, Stagger } from '../comp
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import {
+  armorClass,
+  byKey,
+  byKeys,
   compendiumPath,
   displayName,
   entryPath,
+  equipmentGroup,
+  featPrerequisites,
   kindLabel,
   langTag,
+  price,
   ref,
   refs,
   sectionOf,
@@ -20,6 +26,7 @@ import {
   useDistance,
   useNames,
   useSystems,
+  useWeight,
 } from '../lib/compendium'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
@@ -35,6 +42,7 @@ export default function CompendiumEntry() {
   const names = useNames(systemId)
   const systems = useSystems()
   const distance = useDistance()
+  const weight = useWeight()
   const entry = result.data
   useTitle(entry ? displayName(entry) : t('compendium.title'))
 
@@ -52,7 +60,7 @@ export default function CompendiumEntry() {
     ? { to: entryPath(systemId, entry.parent.key), name: entry.parent.name }
     : { to: compendiumPath(systemId, section), name: t(`compendium.sections.${section}`) }
 
-  const context = { t, names, systemId, distance }
+  const context = { t, names, systemId, distance, weight }
   const stats = statsFor(entry, context)
   const lang = langTag(entry.locale)
   const higherLevel = entry.kind === 'spell' ? entry.fields?.['higher_level'] : null
@@ -106,6 +114,13 @@ function rubricFor(entry, { t, names }) {
     case 'feature':
     case 'trait':
       return data.level ? t('compendium.class.levelN', { level: data.level }) : null
+    case 'feat':
+      return data.type ? t(`compendium.feat.types.${data.type}`) : null
+    case 'equipment': {
+      // The item's list group ("Martial Melee Weapons"), named as its category.
+      const category = byKey(names, `equipment-category.${equipmentGroup(entry)}`)
+      return category?.missing ? null : category?.name
+    }
     default:
       return null
   }
@@ -119,7 +134,7 @@ const fieldList = (fields, pattern) =>
     .map((path) => fields[path])
 
 /** The label and value pairs for an entry's kind. Values may be links to other entries. */
-function statsFor(entry, { t, names, systemId, distance }) {
+function statsFor(entry, { t, names, systemId, distance, weight }) {
   const data = entry.data ?? {}
   const fields = entry.fields ?? {}
   const link = (target) => target && <EntryLink systemId={systemId} entry={target} />
@@ -204,14 +219,106 @@ function statsFor(entry, { t, names, systemId, distance }) {
       return [{ label: t('compendium.ability.skills'), value: links(refs(names, 'skill', data.skills)) }]
     case 'skill':
       return [{ label: t('compendium.skill.ability'), value: link(ref(names, 'ability', data.ability_score)) }]
+    case 'background': {
+      const proficiencies = byKeys(names, data.proficiencies)
+      const skills = proficiencies.filter((target) => target.key.startsWith('skill.'))
+      const tools = proficiencies.filter((target) => !target.key.startsWith('skill.'))
+      const feat = byKey(names, data.feat)
+      const choices = fieldList(fields, /^proficiency_choices\.\d+\.desc$/)
+      return [
+        { label: t('compendium.background.abilityScores'), value: links(byKeys(names, data.ability_scores)) },
+        {
+          label: t('compendium.background.feat'),
+          value: feat && (
+            <>
+              {link(feat)}
+              {fields['feat.note'] && ` (${fields['feat.note']})`}
+            </>
+          ),
+        },
+        { label: t('compendium.background.skills'), value: links(skills) },
+        {
+          label: t('compendium.background.tools'),
+          // A fixed tool, or a choice ("Choose one kind of Gaming Set"), or both.
+          value: (tools.length > 0 || choices.length > 0) && (
+            <>
+              {links(tools)}
+              {tools.length > 0 && choices.length > 0 && '; '}
+              {choices.join(' ')}
+            </>
+          ),
+        },
+        { label: t('compendium.background.equipment'), value: fieldList(fields, /^equipment_options\.\d+\.desc$/).join(' ') },
+      ]
+    }
+    case 'feat':
+      return [
+        { label: t('compendium.feat.type'), value: data.type && t(`compendium.feat.types.${data.type}`) },
+        { label: t('compendium.feat.prerequisite'), value: featPrerequisites(entry, t).join('; ') },
+        { label: t('compendium.feat.repeatable'), value: fields.repeatable },
+      ]
+    case 'equipment':
+      return equipmentStats(entry, { t, names, link, links, distance, weight })
     default:
       return []
   }
 }
 
+/** An item's stats: what every item has (category, price, weight), then weapon, armor, tool and pack details. */
+function equipmentStats(entry, { t, names, link, links, distance, weight }) {
+  const data = entry.data ?? {}
+  const fields = entry.fields ?? {}
+  const damage = (value) =>
+    value && (
+      <>
+        <span className="tabular-nums">{value.damage_dice}</span> {link(byKey(names, value.damage_type))}
+      </>
+    )
+  const span = (range) => range?.long && `${distance(range.normal)} / ${distance(range.long)}`
+  // The broad categories (Weapons, Armor) only repeat the specific one (Martial Melee Weapons).
+  const categories = byKeys(names, data.equipment_categories).filter(
+    (category, _, all) => !(all.length > 1 && ['equipment-category.weapons', 'equipment-category.armor', 'equipment-category.tools'].includes(category.key)),
+  )
+  const uses = (data.utilize ?? [])
+    .map((use, index) => {
+      const name = fields[`utilize.${index}.name`]
+      return name && (use.dc?.dc_value ? t('compendium.equipment.useDc', { use: name, dc: use.dc.dc_value }) : name)
+    })
+    .filter(Boolean)
+  const contents = (data.contents ?? []).map((item) => {
+    const target = byKey(names, item.item)
+    return target && { ...target, name: item.quantity > 1 ? t('compendium.equipment.times', { name: target.name, n: item.quantity }) : target.name }
+  })
+
+  return [
+    { label: t('compendium.equipment.category'), value: links(categories) },
+    { label: t('compendium.equipment.cost'), value: price(t, data.cost) },
+    { label: t('compendium.equipment.weight'), value: weight(data.weight) },
+    { label: t('compendium.equipment.quantity'), value: data.quantity > 1 && data.quantity },
+    { label: t('compendium.equipment.damage'), value: damage(data.damage) },
+    { label: t('compendium.equipment.twoHanded'), value: damage(data.two_handed_damage) },
+    { label: t('compendium.equipment.range'), value: span(data.range) },
+    { label: t('compendium.equipment.thrown'), value: span(data.throw_range) },
+    { label: t('compendium.equipment.properties'), value: links(byKeys(names, data.properties)) },
+    { label: t('compendium.equipment.mastery'), value: link(byKey(names, data.mastery)) },
+    { label: t('compendium.equipment.ammunition'), value: link(byKey(names, data.ammunition)) },
+    { label: t('compendium.equipment.notes'), value: fieldList(fields, /^notes\.\d+$/).join(' ') },
+    { label: t('compendium.equipment.armorClass'), value: armorClass(t, entry) },
+    { label: t('compendium.equipment.strength'), value: data.str_minimum > 0 && t('compendium.equipment.strengthValue', { n: data.str_minimum }) },
+    { label: t('compendium.equipment.stealth'), value: data.stealth_disadvantage && t('compendium.equipment.disadvantage') },
+    { label: t('compendium.equipment.don'), value: [fields.don_time, fields.doff_time].filter(Boolean).join(' / ') },
+    { label: t('compendium.equipment.ability'), value: link(byKey(names, data.ability)) },
+    { label: t('compendium.equipment.utilize'), value: uses.join('; ') },
+    { label: t('compendium.equipment.craft'), value: links(byKeys(names, data.craft)) },
+    { label: t('compendium.equipment.contents'), value: links(contents.filter(Boolean)) },
+    { label: t('compendium.equipment.storage'), value: link(byKey(names, data.storage)) },
+  ]
+}
+
 /** What hangs off an entry, in its own cards: level tables, spellcasting rules, traits, subclasses. */
 function KindSections({ entry, context }) {
   const { t, names, systemId } = context
+  const { locale } = useLocale()
   const data = entry.data ?? {}
   const children = entry.children ?? []
   const ofKind = (kind) => children.filter((child) => child.kind === kind)
@@ -236,6 +343,18 @@ function KindSections({ entry, context }) {
       )
     case 'subspecies':
       return <EntryList id="traits" title={t('compendium.species.traits')} entries={refs(names, 'trait', data.traits)} systemId={systemId} />
+    case 'equipment-category':
+    case 'weapon-property':
+    case 'weapon-mastery':
+      // The items in the category, or the weapons with the property.
+      return (
+        <EntryList
+          id="items"
+          title={t(entry.kind === 'equipment-category' ? 'compendium.equipment.items' : 'compendium.equipment.weapons')}
+          entries={byKeys(names, data.items).sort((a, b) => a.name.localeCompare(b.name, locale))}
+          systemId={systemId}
+        />
+      )
     default:
       // Anything else that has children (a homebrew system's own kinds) lists them plainly.
       return <EntryList id="children" title={t('compendium.class.features')} entries={children} systemId={systemId} />

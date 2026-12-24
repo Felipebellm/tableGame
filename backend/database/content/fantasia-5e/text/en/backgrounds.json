@@ -1,0 +1,31 @@
+{
+  "background.acolyte": {
+    "name": "Acolyte",
+    "fields": {
+      "feat.note": "Cleric",
+      "equipment_options.0.desc": "Choose A or B: (A) Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP",
+      "equipment_options.0.from.options.0.items.1.of.note": "Prayers"
+    }
+  },
+  "background.criminal": {
+    "name": "Criminal",
+    "fields": {
+      "equipment_options.0.desc": "Choose A or B: (A) 2 Daggers, Thieves' Tools, Crowbar, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP"
+    }
+  },
+  "background.sage": {
+    "name": "Sage",
+    "fields": {
+      "feat.note": "Wizard",
+      "equipment_options.0.desc": "Choose A or B: (A) Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP",
+      "equipment_options.0.from.options.0.items.2.of.note": "History"
+    }
+  },
+  "background.soldier": {
+    "name": "Soldier",
+    "fields": {
+      "proficiency_choices.0.desc": "Choose one kind of Gaming Set (see \"Equipment\")",
+      "equipment_options.0.desc": "Choose A or B: (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer's Kit, Quiver, Traveler's Clothes, 14 GP; or (B) 50 GP"
+    }
+  }
+}

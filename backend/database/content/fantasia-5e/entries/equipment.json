@@ -1,0 +1,7675 @@
+[
+  {
+    "key": "equipment.acid",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.alchemists-fire",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.alchemists-supplies",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "craft": [
+        {
+          "index": "acid",
+          "key": "equipment.acid"
+        },
+        {
+          "index": "alchemists-fire",
+          "key": "equipment.alchemists-fire"
+        },
+        {
+          "index": "component-pouch",
+          "key": "equipment.component-pouch"
+        },
+        {
+          "index": "oil",
+          "key": "equipment.oil"
+        },
+        {
+          "index": "paper",
+          "key": "equipment.paper"
+        },
+        {
+          "index": "perfume",
+          "key": "equipment.perfume"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 8
+    }
+  },
+  {
+    "key": "equipment.amulet",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "holy-symbols",
+          "key": "equipment-category.holy-symbols"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.antitoxin",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.arrows",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ammunition",
+          "key": "equipment-category.ammunition"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "quantity": 20,
+      "storage": {
+        "index": "quiver",
+        "key": "equipment.quiver"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.backpack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.bagpipes",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 6
+    }
+  },
+  {
+    "key": "equipment.ball-bearings",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.barrel",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 70
+    }
+  },
+  {
+    "key": "equipment.basket",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 4,
+        "unit": "sp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.battleaxe",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "properties": [
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "topple",
+        "key": "weapon-mastery.topple"
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.bedroll",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 7
+    }
+  },
+  {
+    "key": "equipment.bell",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.blanket",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.block-and-tackle",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.blowgun",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "martial-ranged-weapons",
+          "key": "equipment-category.martial-ranged-weapons"
+        },
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "ammunition": {
+        "index": "needles",
+        "key": "equipment.needles"
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 25,
+        "long": 100
+      },
+      "weight": 1,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "loading",
+          "key": "weapon-property.loading"
+        }
+      ],
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      }
+    }
+  },
+  {
+    "key": "equipment.book",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.bolts",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ammunition",
+          "key": "equipment-category.ammunition"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "quantity": 20,
+      "storage": {
+        "index": "case-crossbow-bolt",
+        "key": "equipment.case-crossbow-bolt"
+      },
+      "weight": 1.5
+    }
+  },
+  {
+    "key": "equipment.bottle-glass",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.breastplate",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 14,
+        "dex_bonus": true,
+        "max_bonus": 2
+      },
+      "cost": {
+        "quantity": 400,
+        "unit": "gp"
+      },
+      "don_time": "5 minutes",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": false,
+      "str_minimum": 0,
+      "weight": 20
+    }
+  },
+  {
+    "key": "equipment.brewers-supplies",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "craft": [
+        {
+          "index": "antitoxin",
+          "key": "equipment.antitoxin"
+        }
+      ],
+      "cost": {
+        "quantity": 20,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 9
+    }
+  },
+  {
+    "key": "equipment.bucket",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "cp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.bullets-firearm",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ammunition",
+          "key": "equipment-category.ammunition"
+        }
+      ],
+      "cost": {
+        "quantity": 3,
+        "unit": "gp"
+      },
+      "quantity": 10,
+      "storage": {
+        "index": "pouch",
+        "key": "equipment.pouch"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.bullets-sling",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ammunition",
+          "key": "equipment-category.ammunition"
+        }
+      ],
+      "cost": {
+        "quantity": 4,
+        "unit": "cp"
+      },
+      "quantity": 20,
+      "storage": {
+        "index": "pouch",
+        "key": "equipment.pouch"
+      },
+      "weight": 1.5
+    }
+  },
+  {
+    "key": "equipment.burglars-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "cost": {
+        "quantity": 16,
+        "unit": "gp"
+      },
+      "contents": [
+        {
+          "item": {
+            "index": "backpack",
+            "key": "equipment.backpack"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "ball-bearings",
+            "key": "equipment.ball-bearings"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "bell",
+            "key": "equipment.bell"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "candle",
+            "key": "equipment.candle"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "crowbar",
+            "key": "equipment.crowbar"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "lantern-hooded",
+            "key": "equipment.lantern-hooded"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "oil",
+            "key": "equipment.oil"
+          },
+          "quantity": 7
+        },
+        {
+          "item": {
+            "index": "rations",
+            "key": "equipment.rations"
+          },
+          "quantity": 5
+        },
+        {
+          "item": {
+            "index": "rope",
+            "key": "equipment.rope"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "waterskin",
+            "key": "equipment.waterskin"
+          },
+          "quantity": 1
+        }
+      ],
+      "weight": 42
+    }
+  },
+  {
+    "key": "equipment.calligraphers-supplies",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "craft": [
+        {
+          "index": "ink",
+          "key": "equipment.ink"
+        },
+        {
+          "index": "spell-scroll-cantrip",
+          "key": "equipment.spell-scroll-cantrip"
+        },
+        {
+          "index": "spell-scroll-level-1",
+          "key": "equipment.spell-scroll-level-1"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.caltrops",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.candle",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "cp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.carpenters-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "str",
+        "key": "ability.str"
+      },
+      "craft": [
+        {
+          "index": "club",
+          "key": "equipment.club"
+        },
+        {
+          "index": "greatclub",
+          "key": "equipment.greatclub"
+        },
+        {
+          "index": "quarterstaff",
+          "key": "equipment.quarterstaff"
+        },
+        {
+          "index": "barrel",
+          "key": "equipment.barrel"
+        },
+        {
+          "index": "chest",
+          "key": "equipment.chest"
+        },
+        {
+          "index": "ladder",
+          "key": "equipment.ladder"
+        },
+        {
+          "index": "pole",
+          "key": "equipment.pole"
+        },
+        {
+          "index": "ram-portable",
+          "key": "equipment.ram-portable"
+        },
+        {
+          "index": "torch",
+          "key": "equipment.torch"
+        }
+      ],
+      "cost": {
+        "quantity": 8,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "str",
+              "key": "ability.str"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 6
+    }
+  },
+  {
+    "key": "equipment.cartographer-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "craft": [
+        {
+          "index": "map",
+          "key": "equipment.map"
+        }
+      ],
+      "cost": {
+        "quantity": 15,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 6
+    }
+  },
+  {
+    "key": "equipment.case-crossbow-bolt",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.case-map-or-scroll",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.chain",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 10
+    }
+  },
+  {
+    "key": "equipment.chain-mail",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "heavy-armor",
+          "key": "equipment-category.heavy-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 16,
+        "dex_bonus": false,
+        "max_bonus": 0
+      },
+      "cost": {
+        "quantity": 75,
+        "unit": "gp"
+      },
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes",
+      "stealth_disadvantage": true,
+      "str_minimum": 13,
+      "weight": 55
+    }
+  },
+  {
+    "key": "equipment.chain-shirt",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 13,
+        "dex_bonus": true,
+        "max_bonus": 2
+      },
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "don_time": "5 minutes",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": false,
+      "str_minimum": 0,
+      "weight": 20
+    }
+  },
+  {
+    "key": "equipment.chest",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 25
+    }
+  },
+  {
+    "key": "equipment.climbers-kit",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "weight": 12
+    }
+  },
+  {
+    "key": "equipment.clothes-fine",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 15,
+        "unit": "gp"
+      },
+      "weight": 6
+    }
+  },
+  {
+    "key": "equipment.clothes-travelers",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 4
+    }
+  },
+  {
+    "key": "equipment.club",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "properties": [
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        }
+      ],
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.cobblers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "climbers-kit",
+          "key": "equipment.climbers-kit"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.component-pouch",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.cooks-utensils",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "rations",
+          "key": "equipment.rations"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 8
+    }
+  },
+  {
+    "key": "equipment.costume",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 4
+    }
+  },
+  {
+    "key": "equipment.crowbar",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.crystal",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "arcane-foci",
+          "key": "equipment-category.arcane-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.dagger",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "mastery": {
+        "index": "nick",
+        "key": "weapon-mastery.nick"
+      },
+      "properties": [
+        {
+          "index": "finesse",
+          "key": "weapon-property.finesse"
+        },
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        },
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        }
+      ],
+      "range": {
+        "normal": 5
+      },
+      "throw_range": {
+        "normal": 20,
+        "long": 60
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.dart",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "simple-ranged-weapons",
+          "key": "equipment-category.simple-ranged-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "cp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 20,
+        "long": 60
+      },
+      "weight": 0.25,
+      "properties": [
+        {
+          "index": "finesse",
+          "key": "weapon-property.finesse"
+        },
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        }
+      ],
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      },
+      "throw_range": {
+        "normal": 20,
+        "long": 60
+      }
+    }
+  },
+  {
+    "key": "equipment.dice",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "gaming-sets",
+          "key": "equipment-category.gaming-sets"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.diplomat-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "cost": {
+        "quantity": 39,
+        "unit": "gp"
+      },
+      "contents": [
+        {
+          "item": {
+            "index": "chest",
+            "key": "equipment.chest"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "clothes-fine",
+            "key": "equipment.clothes-fine"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "ink",
+            "key": "equipment.ink"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "ink-pen",
+            "key": "equipment.ink-pen"
+          },
+          "quantity": 5
+        },
+        {
+          "item": {
+            "index": "lamp",
+            "key": "equipment.lamp"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "case-map-or-scroll",
+            "key": "equipment.case-map-or-scroll"
+          },
+          "quantity": 2
+        },
+        {
+          "item": {
+            "index": "oil",
+            "key": "equipment.oil"
+          },
+          "quantity": 4
+        },
+        {
+          "item": {
+            "index": "paper",
+            "key": "equipment.paper"
+          },
+          "quantity": 5
+        },
+        {
+          "item": {
+            "index": "parchment",
+            "key": "equipment.parchment"
+          },
+          "quantity": 5
+        },
+        {
+          "item": {
+            "index": "perfume",
+            "key": "equipment.perfume"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        }
+      ],
+      "weight": 39
+    }
+  },
+  {
+    "key": "equipment.disguise-kit",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "other-tools",
+          "key": "equipment-category.other-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "costume",
+          "key": "equipment.costume"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.dragonchess",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "gaming-sets",
+          "key": "equipment-category.gaming-sets"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.drum",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 6,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.dulcimer",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 10
+    }
+  },
+  {
+    "key": "equipment.dungeoneer-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "cost": {
+        "quantity": 12,
+        "unit": "gp"
+      },
+      "contents": [
+        {
+          "item": {
+            "index": "backpack",
+            "key": "equipment.backpack"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "caltrops",
+            "key": "equipment.caltrops"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "crowbar",
+            "key": "equipment.crowbar"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "oil",
+            "key": "equipment.oil"
+          },
+          "quantity": 2
+        },
+        {
+          "item": {
+            "index": "rations",
+            "key": "equipment.rations"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "rope",
+            "key": "equipment.rope"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "torch",
+            "key": "equipment.torch"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "waterskin",
+            "key": "equipment.waterskin"
+          },
+          "quantity": 1
+        }
+      ],
+      "weight": 55
+    }
+  },
+  {
+    "key": "equipment.emblem",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "holy-symbols",
+          "key": "equipment-category.holy-symbols"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.entertainers-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "cost": {
+        "quantity": 40,
+        "unit": "gp"
+      },
+      "contents": [
+        {
+          "item": {
+            "index": "backpack",
+            "key": "equipment.backpack"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "bedroll",
+            "key": "equipment.bedroll"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "bell",
+            "key": "equipment.bell"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "lantern-bullseye",
+            "key": "equipment.lantern-bullseye"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "costume",
+            "key": "equipment.costume"
+          },
+          "quantity": 3
+        },
+        {
+          "item": {
+            "index": "mirror",
+            "key": "equipment.mirror"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "oil",
+            "key": "equipment.oil"
+          },
+          "quantity": 8
+        },
+        {
+          "item": {
+            "index": "rations",
+            "key": "equipment.rations"
+          },
+          "quantity": 9
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "waterskin",
+            "key": "equipment.waterskin"
+          },
+          "quantity": 1
+        }
+      ],
+      "weight": 58.5
+    }
+  },
+  {
+    "key": "equipment.explorers-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "contents": [
+        {
+          "item": {
+            "index": "backpack",
+            "key": "equipment.backpack"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "bedroll",
+            "key": "equipment.bedroll"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "oil",
+            "key": "equipment.oil"
+          },
+          "quantity": 2
+        },
+        {
+          "item": {
+            "index": "rations",
+            "key": "equipment.rations"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "rope",
+            "key": "equipment.rope"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "torch",
+            "key": "equipment.torch"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "waterskin",
+            "key": "equipment.waterskin"
+          },
+          "quantity": 1
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 55
+    }
+  },
+  {
+    "key": "equipment.flail",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "mastery": {
+        "index": "sap",
+        "key": "weapon-mastery.sap"
+      }
+    }
+  },
+  {
+    "key": "equipment.flask",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "cp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.flute",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.forgery-kit",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "other-tools",
+          "key": "equipment-category.other-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 15,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.glaive",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 20,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 6,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "reach",
+          "key": "weapon-property.reach"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "graze",
+        "key": "weapon-mastery.graze"
+      }
+    }
+  },
+  {
+    "key": "equipment.glassblowers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "bottle-glass",
+          "key": "equipment.bottle-glass"
+        },
+        {
+          "index": "magnifying-glass",
+          "key": "equipment.magnifying-glass"
+        },
+        {
+          "index": "spyglass",
+          "key": "equipment.spyglass"
+        },
+        {
+          "index": "vial",
+          "key": "equipment.vial"
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.grappling-hook",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 4
+    }
+  },
+  {
+    "key": "equipment.greataxe",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d12",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 7,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "cleave",
+        "key": "weapon-mastery.cleave"
+      }
+    }
+  },
+  {
+    "key": "equipment.greatclub",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 10,
+      "properties": [
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "push",
+        "key": "weapon-mastery.push"
+      }
+    }
+  },
+  {
+    "key": "equipment.greatsword",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "2d6",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 6,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "graze",
+        "key": "weapon-mastery.graze"
+      }
+    }
+  },
+  {
+    "key": "equipment.halberd",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 20,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 6,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "reach",
+          "key": "weapon-property.reach"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "cleave",
+        "key": "weapon-mastery.cleave"
+      }
+    }
+  },
+  {
+    "key": "equipment.half-plate-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 15,
+        "dex_bonus": true,
+        "max_bonus": 2
+      },
+      "cost": {
+        "quantity": 750,
+        "unit": "gp"
+      },
+      "don_time": "5 minutes",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": true,
+      "str_minimum": 0,
+      "weight": 40
+    }
+  },
+  {
+    "key": "equipment.hand-crossbow",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-ranged-weapons",
+          "key": "equipment-category.martial-ranged-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 75,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 30,
+        "long": 120
+      },
+      "weight": 3,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        },
+        {
+          "index": "loading",
+          "key": "weapon-property.loading"
+        }
+      ],
+      "ammunition": {
+        "index": "bolts",
+        "key": "equipment.bolts"
+      },
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      }
+    }
+  },
+  {
+    "key": "equipment.handaxe",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        },
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        }
+      ],
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      },
+      "throw_range": {
+        "normal": 20,
+        "long": 60
+      }
+    }
+  },
+  {
+    "key": "equipment.healers-kit",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.heavy-crossbow",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-ranged-weapons",
+          "key": "equipment-category.martial-ranged-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 100,
+        "long": 400
+      },
+      "weight": 18,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "loading",
+          "key": "weapon-property.loading"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "ammunition": {
+        "index": "bolts",
+        "key": "equipment.bolts"
+      },
+      "mastery": {
+        "index": "push",
+        "key": "weapon-mastery.push"
+      }
+    }
+  },
+  {
+    "key": "equipment.herbalism-kit",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "other-tools",
+          "key": "equipment-category.other-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "antitoxin",
+          "key": "equipment.antitoxin"
+        },
+        {
+          "index": "candle",
+          "key": "equipment.candle"
+        },
+        {
+          "index": "healers-kit",
+          "key": "equipment.healers-kit"
+        },
+        {
+          "index": "potion-of-healing",
+          "key": "equipment.potion-of-healing"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.hide-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 12,
+        "dex_bonus": true,
+        "max_bonus": 2
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "don_time": "5 minutes",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": false,
+      "str_minimum": 0,
+      "weight": 12
+    }
+  },
+  {
+    "key": "equipment.holy-water",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.horn",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 3,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.hunting-trap",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 25
+    }
+  },
+  {
+    "key": "equipment.ink",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.ink-pen",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "cp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.javelin",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        }
+      ],
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      },
+      "throw_range": {
+        "normal": 30,
+        "long": 120
+      }
+    }
+  },
+  {
+    "key": "equipment.jewelers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "crystal",
+          "key": "equipment.crystal"
+        },
+        {
+          "index": "orb",
+          "key": "equipment.orb"
+        },
+        {
+          "index": "quarterstaff",
+          "key": "equipment.quarterstaff"
+        },
+        {
+          "index": "rod",
+          "key": "equipment.rod"
+        },
+        {
+          "index": "staff",
+          "key": "equipment.staff"
+        },
+        {
+          "index": "wand",
+          "key": "equipment.wand"
+        },
+        {
+          "index": "amulet",
+          "key": "equipment.amulet"
+        },
+        {
+          "index": "emblem",
+          "key": "equipment.emblem"
+        },
+        {
+          "index": "reliquary",
+          "key": "equipment.reliquary"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.jug",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "cp"
+      },
+      "weight": 4
+    }
+  },
+  {
+    "key": "equipment.ladder",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "weight": 25
+    }
+  },
+  {
+    "key": "equipment.lamp",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.lance",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "notes": [
+        "Two-handed unless mounted"
+      ],
+      "range": {
+        "normal": 5
+      },
+      "weight": 6,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "reach",
+          "key": "weapon-property.reach"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "topple",
+        "key": "weapon-mastery.topple"
+      }
+    }
+  },
+  {
+    "key": "equipment.lantern-bullseye",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.lantern-hooded",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.leather-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 11,
+        "dex_bonus": true
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "don_time": "1 minute",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": false,
+      "str_minimum": 0,
+      "weight": 10
+    }
+  },
+  {
+    "key": "equipment.leatherworkers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "sling",
+          "key": "equipment.sling"
+        },
+        {
+          "index": "whip",
+          "key": "equipment.whip"
+        },
+        {
+          "index": "hide-armor",
+          "key": "equipment.hide-armor"
+        },
+        {
+          "index": "leather-armor",
+          "key": "equipment.leather-armor"
+        },
+        {
+          "index": "studded-leather-armor",
+          "key": "equipment.studded-leather-armor"
+        },
+        {
+          "index": "backpack",
+          "key": "equipment.backpack"
+        },
+        {
+          "index": "case-crossbow-bolt",
+          "key": "equipment.case-crossbow-bolt"
+        },
+        {
+          "index": "case-map-or-scroll",
+          "key": "equipment.case-map-or-scroll"
+        },
+        {
+          "index": "parchment",
+          "key": "equipment.parchment"
+        },
+        {
+          "index": "pouch",
+          "key": "equipment.pouch"
+        },
+        {
+          "index": "quiver",
+          "key": "equipment.quiver"
+        },
+        {
+          "index": "waterskin",
+          "key": "equipment.waterskin"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.light-crossbow",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "simple-ranged-weapons",
+          "key": "equipment-category.simple-ranged-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 80,
+        "long": 320
+      },
+      "weight": 5,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "loading",
+          "key": "weapon-property.loading"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "ammunition": {
+        "index": "bolts",
+        "key": "equipment.bolts"
+      },
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      }
+    }
+  },
+  {
+    "key": "equipment.light-hammer",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        },
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        }
+      ],
+      "mastery": {
+        "index": "nick",
+        "key": "weapon-mastery.nick"
+      },
+      "throw_range": {
+        "normal": 20,
+        "long": 60
+      }
+    }
+  },
+  {
+    "key": "equipment.lock",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.longbow",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-ranged-weapons",
+          "key": "equipment-category.martial-ranged-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 150,
+        "long": 600
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "ammunition": {
+        "index": "arrows",
+        "key": "equipment.arrows"
+      },
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      }
+    }
+  },
+  {
+    "key": "equipment.longsword",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 15,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 3,
+      "properties": [
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "sap",
+        "key": "weapon-mastery.sap"
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.lute",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 35,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.lyre",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.mace",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "mastery": {
+        "index": "sap",
+        "key": "weapon-mastery.sap"
+      }
+    }
+  },
+  {
+    "key": "equipment.magnifying-glass",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 100,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.manacles",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 6
+    }
+  },
+  {
+    "key": "equipment.masons-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "str",
+        "key": "ability.str"
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "block-and-tackle",
+          "key": "equipment.block-and-tackle"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "str",
+              "key": "ability.str"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 8
+    }
+  },
+  {
+    "key": "equipment.map",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.mirror",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 0.5
+    }
+  },
+  {
+    "key": "equipment.maul",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "2d6",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 10,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "topple",
+        "key": "weapon-mastery.topple"
+      }
+    }
+  },
+  {
+    "key": "equipment.morningstar",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 15,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "mastery": {
+        "index": "sap",
+        "key": "weapon-mastery.sap"
+      }
+    }
+  },
+  {
+    "key": "equipment.musket",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-ranged-weapons",
+          "key": "equipment-category.martial-ranged-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 500,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d12",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 40,
+        "long": 120
+      },
+      "weight": 10,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "loading",
+          "key": "weapon-property.loading"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "ammunition": {
+        "index": "bullets-firearm",
+        "key": "equipment.bullets-firearm"
+      },
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      }
+    }
+  },
+  {
+    "key": "equipment.navigators-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "other-tools",
+          "key": "equipment-category.other-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.needles",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ammunition",
+          "key": "equipment-category.ammunition"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "quantity": 50,
+      "storage": {
+        "index": "pouch",
+        "key": "equipment.pouch"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.net",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.oil",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.orb",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "arcane-foci",
+          "key": "equipment-category.arcane-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 20,
+        "unit": "gp"
+      },
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.padded-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 11,
+        "dex_bonus": true
+      },
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "don_time": "1 minute",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": true,
+      "str_minimum": 0,
+      "weight": 8
+    }
+  },
+  {
+    "key": "equipment.painters-supplies",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "quarterstaff",
+          "key": "equipment.quarterstaff"
+        },
+        {
+          "index": "sprig-of-mistletoe",
+          "key": "equipment.sprig-of-mistletoe"
+        },
+        {
+          "index": "staff",
+          "key": "equipment.staff"
+        },
+        {
+          "index": "yew-wand",
+          "key": "equipment.yew-wand"
+        },
+        {
+          "index": "amulet",
+          "key": "equipment.amulet"
+        },
+        {
+          "index": "emblem",
+          "key": "equipment.emblem"
+        },
+        {
+          "index": "reliquary",
+          "key": "equipment.reliquary"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.pan-flute",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 12,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.paper",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "sp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.parchment",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.perfume",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.pike",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 18,
+      "properties": [
+        {
+          "index": "heavy",
+          "key": "weapon-property.heavy"
+        },
+        {
+          "index": "reach",
+          "key": "weapon-property.reach"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "push",
+        "key": "weapon-mastery.push"
+      }
+    }
+  },
+  {
+    "key": "equipment.pistol",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-ranged-weapons",
+          "key": "equipment-category.martial-ranged-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 250,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 30,
+        "long": 90
+      },
+      "weight": 3,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "loading",
+          "key": "weapon-property.loading"
+        }
+      ],
+      "ammunition": {
+        "index": "bullets-firearm",
+        "key": "equipment.bullets-firearm"
+      },
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      }
+    }
+  },
+  {
+    "key": "equipment.poisoners-kit",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "other-tools",
+          "key": "equipment-category.other-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "poison-basic",
+          "key": "equipment.poison-basic"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.plate-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "heavy-armor",
+          "key": "equipment-category.heavy-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 18,
+        "dex_bonus": false,
+        "max_bonus": 0
+      },
+      "cost": {
+        "quantity": 1500,
+        "unit": "gp"
+      },
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes",
+      "stealth_disadvantage": true,
+      "str_minimum": 15,
+      "weight": 65
+    }
+  },
+  {
+    "key": "equipment.playing-cards",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "gaming-sets",
+          "key": "equipment-category.gaming-sets"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.poison-basic",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 100,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.pole",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "cp"
+      },
+      "weight": 7
+    }
+  },
+  {
+    "key": "equipment.pot-iron",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 10
+    }
+  },
+  {
+    "key": "equipment.potion-of-healing",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "weight": 0.5
+    }
+  },
+  {
+    "key": "equipment.potters-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "int",
+        "key": "ability.int"
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "jug",
+          "key": "equipment.jug"
+        },
+        {
+          "index": "lamp",
+          "key": "equipment.lamp"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "int",
+              "key": "ability.int"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.pouch",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.priests-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "contents": [
+        {
+          "item": {
+            "index": "backpack",
+            "key": "equipment.backpack"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "blanket",
+            "key": "equipment.blanket"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "holy-water",
+            "key": "equipment.holy-water"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "lamp",
+            "key": "equipment.lamp"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "rations",
+            "key": "equipment.rations"
+          },
+          "quantity": 7
+        },
+        {
+          "item": {
+            "index": "robe",
+            "key": "equipment.robe"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        }
+      ],
+      "cost": {
+        "quantity": 33,
+        "unit": "gp"
+      },
+      "weight": 29
+    }
+  },
+  {
+    "key": "equipment.quarterstaff",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "arcane-foci",
+          "key": "equipment-category.arcane-foci"
+        },
+        {
+          "index": "druidic-foci",
+          "key": "equipment-category.druidic-foci"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "properties": [
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "topple",
+        "key": "weapon-mastery.topple"
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.quiver",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.ram-portable",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 4,
+        "unit": "gp"
+      },
+      "weight": 35
+    }
+  },
+  {
+    "key": "equipment.rapier",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "finesse",
+          "key": "weapon-property.finesse"
+        }
+      ],
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      }
+    }
+  },
+  {
+    "key": "equipment.rations",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.reliquary",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "holy-symbols",
+          "key": "equipment-category.holy-symbols"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.ring-mail",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "heavy-armor",
+          "key": "equipment-category.heavy-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 14,
+        "dex_bonus": false,
+        "max_bonus": 0
+      },
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes",
+      "stealth_disadvantage": true,
+      "str_minimum": 0,
+      "weight": 40
+    }
+  },
+  {
+    "key": "equipment.robe",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 4
+    }
+  },
+  {
+    "key": "equipment.rod",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "arcane-foci",
+          "key": "equipment-category.arcane-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.rope",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.sack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "cp"
+      },
+      "weight": 0.5
+    }
+  },
+  {
+    "key": "equipment.scale-mail",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "medium-armor",
+          "key": "equipment-category.medium-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 14,
+        "dex_bonus": true,
+        "max_bonus": 2
+      },
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "don_time": "5 minutes",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": true,
+      "str_minimum": 0,
+      "weight": 45
+    }
+  },
+  {
+    "key": "equipment.scholars-pack",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "equipment-packs",
+          "key": "equipment-category.equipment-packs"
+        }
+      ],
+      "contents": [
+        {
+          "item": {
+            "index": "backpack",
+            "key": "equipment.backpack"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "book",
+            "key": "equipment.book"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "ink",
+            "key": "equipment.ink"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "ink-pen",
+            "key": "equipment.ink-pen"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "lamp",
+            "key": "equipment.lamp"
+          },
+          "quantity": 1
+        },
+        {
+          "item": {
+            "index": "oil",
+            "key": "equipment.oil"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "parchment",
+            "key": "equipment.parchment"
+          },
+          "quantity": 10
+        },
+        {
+          "item": {
+            "index": "tinderbox",
+            "key": "equipment.tinderbox"
+          },
+          "quantity": 1
+        }
+      ],
+      "cost": {
+        "quantity": 40,
+        "unit": "gp"
+      },
+      "weight": 22
+    }
+  },
+  {
+    "key": "equipment.scimitar",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 3,
+      "properties": [
+        {
+          "index": "finesse",
+          "key": "weapon-property.finesse"
+        },
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        }
+      ],
+      "mastery": {
+        "index": "nick",
+        "key": "weapon-mastery.nick"
+      }
+    }
+  },
+  {
+    "key": "equipment.shawm",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.shield",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "shields",
+          "key": "equipment-category.shields"
+        }
+      ],
+      "armor_class": {
+        "base": 2,
+        "dex_bonus": false
+      },
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "str_minimum": 0,
+      "weight": 6
+    }
+  },
+  {
+    "key": "equipment.shortbow",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "simple-ranged-weapons",
+          "key": "equipment-category.simple-ranged-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "ammunition": {
+        "index": "arrows",
+        "key": "equipment.arrows"
+      },
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 80,
+        "long": 320
+      },
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        },
+        {
+          "index": "two-handed",
+          "key": "weapon-property.two-handed"
+        }
+      ],
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      },
+      "weight": 2
+    }
+  },
+  {
+    "key": "equipment.shortsword",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "finesse",
+          "key": "weapon-property.finesse"
+        },
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        }
+      ],
+      "mastery": {
+        "index": "vex",
+        "key": "weapon-mastery.vex"
+      }
+    }
+  },
+  {
+    "key": "equipment.shovel",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.sickle",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "light",
+          "key": "weapon-property.light"
+        }
+      ],
+      "mastery": {
+        "index": "nick",
+        "key": "weapon-mastery.nick"
+      }
+    }
+  },
+  {
+    "key": "equipment.signal-whistle",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "cp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.sling",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "ranged-weapons",
+          "key": "equipment-category.ranged-weapons"
+        },
+        {
+          "index": "simple-ranged-weapons",
+          "key": "equipment-category.simple-ranged-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "ammunition": {
+        "index": "bullets-sling",
+        "key": "equipment.bullets-sling"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 30,
+        "long": 120
+      },
+      "weight": 0,
+      "properties": [
+        {
+          "index": "ammunition",
+          "key": "weapon-property.ammunition"
+        }
+      ],
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      }
+    }
+  },
+  {
+    "key": "equipment.smiths-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "str",
+        "key": "ability.str"
+      },
+      "cost": {
+        "quantity": 20,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "battleaxe",
+          "key": "equipment.battleaxe"
+        },
+        {
+          "index": "dagger",
+          "key": "equipment.dagger"
+        },
+        {
+          "index": "flail",
+          "key": "equipment.flail"
+        },
+        {
+          "index": "glaive",
+          "key": "equipment.glaive"
+        },
+        {
+          "index": "greataxe",
+          "key": "equipment.greataxe"
+        },
+        {
+          "index": "greatsword",
+          "key": "equipment.greatsword"
+        },
+        {
+          "index": "halberd",
+          "key": "equipment.halberd"
+        },
+        {
+          "index": "handaxe",
+          "key": "equipment.handaxe"
+        },
+        {
+          "index": "javelin",
+          "key": "equipment.javelin"
+        },
+        {
+          "index": "lance",
+          "key": "equipment.lance"
+        },
+        {
+          "index": "light-hammer",
+          "key": "equipment.light-hammer"
+        },
+        {
+          "index": "longsword",
+          "key": "equipment.longsword"
+        },
+        {
+          "index": "mace",
+          "key": "equipment.mace"
+        },
+        {
+          "index": "maul",
+          "key": "equipment.maul"
+        },
+        {
+          "index": "sickle",
+          "key": "equipment.sickle"
+        },
+        {
+          "index": "spear",
+          "key": "equipment.spear"
+        },
+        {
+          "index": "trident",
+          "key": "equipment.trident"
+        },
+        {
+          "index": "warhammer",
+          "key": "equipment.warhammer"
+        },
+        {
+          "index": "war-pick",
+          "key": "equipment.war-pick"
+        },
+        {
+          "index": "breastplate",
+          "key": "equipment.breastplate"
+        },
+        {
+          "index": "chain-shirt",
+          "key": "equipment.chain-shirt"
+        },
+        {
+          "index": "half-plate-armor",
+          "key": "equipment.half-plate-armor"
+        },
+        {
+          "index": "scale-mail",
+          "key": "equipment.scale-mail"
+        },
+        {
+          "index": "chain-mail",
+          "key": "equipment.chain-mail"
+        },
+        {
+          "index": "plate-armor",
+          "key": "equipment.plate-armor"
+        },
+        {
+          "index": "ring-mail",
+          "key": "equipment.ring-mail"
+        },
+        {
+          "index": "splint-armor",
+          "key": "equipment.splint-armor"
+        },
+        {
+          "index": "ball-bearings",
+          "key": "equipment.ball-bearings"
+        },
+        {
+          "index": "bucket",
+          "key": "equipment.bucket"
+        },
+        {
+          "index": "caltrops",
+          "key": "equipment.caltrops"
+        },
+        {
+          "index": "chain",
+          "key": "equipment.chain"
+        },
+        {
+          "index": "crowbar",
+          "key": "equipment.crowbar"
+        },
+        {
+          "index": "bullets-firearm",
+          "key": "equipment.bullets-firearm"
+        },
+        {
+          "index": "grappling-hook",
+          "key": "equipment.grappling-hook"
+        },
+        {
+          "index": "pot-iron",
+          "key": "equipment.pot-iron"
+        },
+        {
+          "index": "spikes-iron",
+          "key": "equipment.spikes-iron"
+        },
+        {
+          "index": "bullets-sling",
+          "key": "equipment.bullets-sling"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "str",
+              "key": "ability.str"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 8
+    }
+  },
+  {
+    "key": "equipment.spear",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "simple-melee-weapons",
+          "key": "equipment-category.simple-melee-weapons"
+        },
+        {
+          "index": "simple-weapons",
+          "key": "equipment-category.simple-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d6",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 3,
+      "properties": [
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        },
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "sap",
+        "key": "weapon-mastery.sap"
+      },
+      "throw_range": {
+        "normal": 20,
+        "long": 60
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.spellbook",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "weight": 3
+    }
+  },
+  {
+    "key": "equipment.spell-scroll-cantrip",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.spell-scroll-level-1",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.spikes-iron",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.splint-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "heavy-armor",
+          "key": "equipment-category.heavy-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 17,
+        "dex_bonus": false,
+        "max_bonus": 0
+      },
+      "cost": {
+        "quantity": 200,
+        "unit": "gp"
+      },
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes",
+      "stealth_disadvantage": true,
+      "str_minimum": 15,
+      "weight": 60
+    }
+  },
+  {
+    "key": "equipment.sprig-of-mistletoe",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "druidic-foci",
+          "key": "equipment-category.druidic-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.spyglass",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1000,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.staff",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "arcane-foci",
+          "key": "equipment-category.arcane-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        },
+        {
+          "index": "druidic-foci",
+          "key": "equipment-category.druidic-foci"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "weight": 4
+    }
+  },
+  {
+    "key": "equipment.string",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "sp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.studded-leather-armor",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "armor",
+          "key": "equipment-category.armor"
+        },
+        {
+          "index": "light-armor",
+          "key": "equipment-category.light-armor"
+        }
+      ],
+      "armor_class": {
+        "base": 12,
+        "dex_bonus": true
+      },
+      "cost": {
+        "quantity": 45,
+        "unit": "gp"
+      },
+      "don_time": "1 minute",
+      "doff_time": "1 minute",
+      "stealth_disadvantage": false,
+      "str_minimum": 0,
+      "weight": 13
+    }
+  },
+  {
+    "key": "equipment.tent",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "weight": 20
+    }
+  },
+  {
+    "key": "equipment.thieves-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "other-tools",
+          "key": "equipment-category.other-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 25,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.three-dragon-ante",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "gaming-sets",
+          "key": "equipment-category.gaming-sets"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "wis",
+        "key": "ability.wis"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "wis",
+              "key": "ability.wis"
+            },
+            "dc_value": 20,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.tinderbox",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "sp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.tinkers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 50,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "musket",
+          "key": "equipment.musket"
+        },
+        {
+          "index": "pistol",
+          "key": "equipment.pistol"
+        },
+        {
+          "index": "bell",
+          "key": "equipment.bell"
+        },
+        {
+          "index": "lantern-bullseye",
+          "key": "equipment.lantern-bullseye"
+        },
+        {
+          "index": "flask",
+          "key": "equipment.flask"
+        },
+        {
+          "index": "lantern-hooded",
+          "key": "equipment.lantern-hooded"
+        },
+        {
+          "index": "hunting-trap",
+          "key": "equipment.hunting-trap"
+        },
+        {
+          "index": "lock",
+          "key": "equipment.lock"
+        },
+        {
+          "index": "manacles",
+          "key": "equipment.manacles"
+        },
+        {
+          "index": "mirror",
+          "key": "equipment.mirror"
+        },
+        {
+          "index": "shovel",
+          "key": "equipment.shovel"
+        },
+        {
+          "index": "signal-whistle",
+          "key": "equipment.signal-whistle"
+        },
+        {
+          "index": "tinderbox",
+          "key": "equipment.tinderbox"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 10
+    }
+  },
+  {
+    "key": "equipment.torch",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "cp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.trident",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 4,
+      "properties": [
+        {
+          "index": "thrown",
+          "key": "weapon-property.thrown"
+        },
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "topple",
+        "key": "weapon-mastery.topple"
+      },
+      "throw_range": {
+        "normal": 20,
+        "long": 60
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.vial",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "weight": 0
+    }
+  },
+  {
+    "key": "equipment.viol",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "musical-instruments",
+          "key": "equipment-category.musical-instruments"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "cha",
+        "key": "ability.cha"
+      },
+      "cost": {
+        "quantity": 30,
+        "unit": "gp"
+      },
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "cha",
+              "key": "ability.cha"
+            },
+            "dc_value": 15,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.wand",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "arcane-foci",
+          "key": "equipment-category.arcane-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment.warhammer",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 15,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 5,
+      "properties": [
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "push",
+        "key": "weapon-mastery.push"
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "bludgeoning",
+          "key": "damage-type.bludgeoning"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.war-pick",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 5,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d8",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 2,
+      "properties": [
+        {
+          "index": "versatile",
+          "key": "weapon-property.versatile"
+        }
+      ],
+      "mastery": {
+        "index": "sap",
+        "key": "weapon-mastery.sap"
+      },
+      "two_handed_damage": {
+        "damage_dice": "1d10",
+        "damage_type": {
+          "index": "piercing",
+          "key": "damage-type.piercing"
+        }
+      }
+    }
+  },
+  {
+    "key": "equipment.waterskin",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "sp"
+      },
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.weavers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "padded-armor",
+          "key": "equipment.padded-armor"
+        },
+        {
+          "index": "basket",
+          "key": "equipment.basket"
+        },
+        {
+          "index": "bedroll",
+          "key": "equipment.bedroll"
+        },
+        {
+          "index": "blanket",
+          "key": "equipment.blanket"
+        },
+        {
+          "index": "clothes-fine",
+          "key": "equipment.clothes-fine"
+        },
+        {
+          "index": "net",
+          "key": "equipment.net"
+        },
+        {
+          "index": "robe",
+          "key": "equipment.robe"
+        },
+        {
+          "index": "rope",
+          "key": "equipment.rope"
+        },
+        {
+          "index": "sack",
+          "key": "equipment.sack"
+        },
+        {
+          "index": "string",
+          "key": "equipment.string"
+        },
+        {
+          "index": "tent",
+          "key": "equipment.tent"
+        },
+        {
+          "index": "clothes-travelers",
+          "key": "equipment.clothes-travelers"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        },
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.whip",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "martial-melee-weapons",
+          "key": "equipment-category.martial-melee-weapons"
+        },
+        {
+          "index": "martial-weapons",
+          "key": "equipment-category.martial-weapons"
+        },
+        {
+          "index": "melee-weapons",
+          "key": "equipment-category.melee-weapons"
+        },
+        {
+          "index": "weapons",
+          "key": "equipment-category.weapons"
+        }
+      ],
+      "cost": {
+        "quantity": 2,
+        "unit": "gp"
+      },
+      "damage": {
+        "damage_dice": "1d4",
+        "damage_type": {
+          "index": "slashing",
+          "key": "damage-type.slashing"
+        }
+      },
+      "range": {
+        "normal": 5
+      },
+      "weight": 3,
+      "properties": [
+        {
+          "index": "finesse",
+          "key": "weapon-property.finesse"
+        },
+        {
+          "index": "reach",
+          "key": "weapon-property.reach"
+        }
+      ],
+      "mastery": {
+        "index": "slow",
+        "key": "weapon-mastery.slow"
+      }
+    }
+  },
+  {
+    "key": "equipment.woodcarvers-tools",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "artisans-tools",
+          "key": "equipment-category.artisans-tools"
+        },
+        {
+          "index": "tools",
+          "key": "equipment-category.tools"
+        }
+      ],
+      "ability": {
+        "index": "dex",
+        "key": "ability.dex"
+      },
+      "cost": {
+        "quantity": 1,
+        "unit": "gp"
+      },
+      "craft": [
+        {
+          "index": "club",
+          "key": "equipment.club"
+        },
+        {
+          "index": "greatclub",
+          "key": "equipment.greatclub"
+        },
+        {
+          "index": "quarterstaff",
+          "key": "equipment.quarterstaff"
+        },
+        {
+          "index": "blowgun",
+          "key": "equipment.blowgun"
+        },
+        {
+          "index": "dart",
+          "key": "equipment.dart"
+        },
+        {
+          "index": "hand-crossbow",
+          "key": "equipment.hand-crossbow"
+        },
+        {
+          "index": "heavy-crossbow",
+          "key": "equipment.heavy-crossbow"
+        },
+        {
+          "index": "light-crossbow",
+          "key": "equipment.light-crossbow"
+        },
+        {
+          "index": "longbow",
+          "key": "equipment.longbow"
+        },
+        {
+          "index": "shortbow",
+          "key": "equipment.shortbow"
+        },
+        {
+          "index": "crystal",
+          "key": "equipment.crystal"
+        },
+        {
+          "index": "orb",
+          "key": "equipment.orb"
+        },
+        {
+          "index": "quarterstaff",
+          "key": "equipment.quarterstaff"
+        },
+        {
+          "index": "rod",
+          "key": "equipment.rod"
+        },
+        {
+          "index": "staff",
+          "key": "equipment.staff"
+        },
+        {
+          "index": "wand",
+          "key": "equipment.wand"
+        },
+        {
+          "index": "arrows",
+          "key": "equipment.arrows"
+        },
+        {
+          "index": "bolts",
+          "key": "equipment.bolts"
+        },
+        {
+          "index": "sprig-of-mistletoe",
+          "key": "equipment.sprig-of-mistletoe"
+        },
+        {
+          "index": "staff",
+          "key": "equipment.staff"
+        },
+        {
+          "index": "yew-wand",
+          "key": "equipment.yew-wand"
+        },
+        {
+          "index": "ink-pen",
+          "key": "equipment.ink-pen"
+        },
+        {
+          "index": "needles",
+          "key": "equipment.needles"
+        }
+      ],
+      "utilize": [
+        {
+          "dc": {
+            "dc_type": {
+              "index": "dex",
+              "key": "ability.dex"
+            },
+            "dc_value": 10,
+            "success_type": "none"
+          }
+        }
+      ],
+      "weight": 5
+    }
+  },
+  {
+    "key": "equipment.yew-wand",
+    "kind": "equipment",
+    "data": {
+      "equipment_categories": [
+        {
+          "index": "druidic-foci",
+          "key": "equipment-category.druidic-foci"
+        },
+        {
+          "index": "adventuring-gear",
+          "key": "equipment-category.adventuring-gear"
+        }
+      ],
+      "cost": {
+        "quantity": 10,
+        "unit": "gp"
+      },
+      "weight": 1
+    }
+  },
+  {
+    "key": "equipment-category.adventuring-gear",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.acid",
+        "equipment.alchemists-fire",
+        "equipment.amulet",
+        "equipment.antitoxin",
+        "equipment.backpack",
+        "equipment.ball-bearings",
+        "equipment.barrel",
+        "equipment.basket",
+        "equipment.bedroll",
+        "equipment.bell",
+        "equipment.blanket",
+        "equipment.block-and-tackle",
+        "equipment.book",
+        "equipment.bottle-glass",
+        "equipment.bucket",
+        "equipment.burglars-pack",
+        "equipment.caltrops",
+        "equipment.candle",
+        "equipment.case-crossbow-bolt",
+        "equipment.case-map-or-scroll",
+        "equipment.chain",
+        "equipment.chest",
+        "equipment.climbers-kit",
+        "equipment.clothes-fine",
+        "equipment.clothes-travelers",
+        "equipment.component-pouch",
+        "equipment.costume",
+        "equipment.crowbar",
+        "equipment.crystal",
+        "equipment.diplomat-pack",
+        "equipment.disguise-kit",
+        "equipment.dungeoneer-pack",
+        "equipment.emblem",
+        "equipment.entertainers-pack",
+        "equipment.explorers-pack",
+        "equipment.flask",
+        "equipment.grappling-hook",
+        "equipment.healers-kit",
+        "equipment.holy-water",
+        "equipment.hunting-trap",
+        "equipment.ink",
+        "equipment.ink-pen",
+        "equipment.jug",
+        "equipment.ladder",
+        "equipment.lamp",
+        "equipment.lantern-bullseye",
+        "equipment.lantern-hooded",
+        "equipment.lock",
+        "equipment.magnifying-glass",
+        "equipment.manacles",
+        "equipment.map",
+        "equipment.mirror",
+        "equipment.net",
+        "equipment.oil",
+        "equipment.orb",
+        "equipment.paper",
+        "equipment.parchment",
+        "equipment.perfume",
+        "equipment.poison-basic",
+        "equipment.pole",
+        "equipment.pot-iron",
+        "equipment.potion-of-healing",
+        "equipment.pouch",
+        "equipment.priests-pack",
+        "equipment.quiver",
+        "equipment.ram-portable",
+        "equipment.rations",
+        "equipment.reliquary",
+        "equipment.robe",
+        "equipment.rod",
+        "equipment.rope",
+        "equipment.sack",
+        "equipment.scholars-pack",
+        "equipment.shovel",
+        "equipment.signal-whistle",
+        "equipment.spellbook",
+        "equipment.spell-scroll-cantrip",
+        "equipment.spell-scroll-level-1",
+        "equipment.spikes-iron",
+        "equipment.sprig-of-mistletoe",
+        "equipment.spyglass",
+        "equipment.staff",
+        "equipment.string",
+        "equipment.tent",
+        "equipment.tinderbox",
+        "equipment.torch",
+        "equipment.vial",
+        "equipment.wand",
+        "equipment.waterskin",
+        "equipment.yew-wand"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.ammunition",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.arrows",
+        "equipment.bolts",
+        "equipment.bullets-firearm",
+        "equipment.bullets-sling",
+        "equipment.needles"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.arcane-foci",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.crystal",
+        "equipment.orb",
+        "equipment.quarterstaff",
+        "equipment.rod",
+        "equipment.staff",
+        "equipment.wand"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.armor",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.breastplate",
+        "equipment.chain-mail",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.scale-mail",
+        "equipment.shield",
+        "equipment.splint-armor",
+        "equipment.studded-leather-armor"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.artisans-tools",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.alchemists-supplies",
+        "equipment.brewers-supplies",
+        "equipment.calligraphers-supplies",
+        "equipment.carpenters-tools",
+        "equipment.cartographer-tools",
+        "equipment.cobblers-tools",
+        "equipment.cooks-utensils",
+        "equipment.glassblowers-tools",
+        "equipment.jewelers-tools",
+        "equipment.leatherworkers-tools",
+        "equipment.masons-tools",
+        "equipment.painters-supplies",
+        "equipment.potters-tools",
+        "equipment.smiths-tools",
+        "equipment.tinkers-tools",
+        "equipment.weavers-tools",
+        "equipment.woodcarvers-tools"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.druidic-foci",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.quarterstaff",
+        "equipment.sprig-of-mistletoe",
+        "equipment.staff",
+        "equipment.yew-wand"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.equipment-packs",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.burglars-pack",
+        "equipment.diplomat-pack",
+        "equipment.dungeoneer-pack",
+        "equipment.entertainers-pack",
+        "equipment.explorers-pack",
+        "equipment.priests-pack",
+        "equipment.scholars-pack"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.gaming-sets",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.dice",
+        "equipment.dragonchess",
+        "equipment.playing-cards",
+        "equipment.three-dragon-ante"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.heavy-armor",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.holy-symbols",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.amulet",
+        "equipment.emblem",
+        "equipment.reliquary"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.light-armor",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.martial-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.heavy-crossbow",
+        "equipment.lance",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.martial-melee-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.battleaxe",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.lance",
+        "equipment.longsword",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.pike",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.martial-ranged-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.blowgun",
+        "equipment.hand-crossbow",
+        "equipment.heavy-crossbow",
+        "equipment.longbow",
+        "equipment.musket",
+        "equipment.pistol"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.medium-armor",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.melee-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.battleaxe",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.handaxe",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-hammer",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.pike",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.musical-instruments",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.bagpipes",
+        "equipment.drum",
+        "equipment.dulcimer",
+        "equipment.flute",
+        "equipment.horn",
+        "equipment.lute",
+        "equipment.lyre",
+        "equipment.pan-flute",
+        "equipment.shawm",
+        "equipment.viol"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.other-tools",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.disguise-kit",
+        "equipment.forgery-kit",
+        "equipment.herbalism-kit",
+        "equipment.navigators-tools",
+        "equipment.poisoners-kit",
+        "equipment.thieves-tools"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.ranged-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.blowgun",
+        "equipment.dart",
+        "equipment.hand-crossbow",
+        "equipment.heavy-crossbow",
+        "equipment.light-crossbow",
+        "equipment.longbow",
+        "equipment.musket",
+        "equipment.pistol",
+        "equipment.shortbow",
+        "equipment.sling"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.shields",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.shield"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.simple-melee-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.greatclub",
+        "equipment.handaxe",
+        "equipment.javelin",
+        "equipment.light-hammer",
+        "equipment.mace",
+        "equipment.quarterstaff",
+        "equipment.sickle",
+        "equipment.spear"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.simple-ranged-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.dart",
+        "equipment.light-crossbow",
+        "equipment.shortbow",
+        "equipment.sling"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.simple-weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.greatclub",
+        "equipment.handaxe",
+        "equipment.javelin",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.mace",
+        "equipment.quarterstaff",
+        "equipment.shortbow",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.tools",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.alchemists-supplies",
+        "equipment.bagpipes",
+        "equipment.brewers-supplies",
+        "equipment.calligraphers-supplies",
+        "equipment.carpenters-tools",
+        "equipment.cartographer-tools",
+        "equipment.cobblers-tools",
+        "equipment.cooks-utensils",
+        "equipment.dice",
+        "equipment.disguise-kit",
+        "equipment.dragonchess",
+        "equipment.drum",
+        "equipment.dulcimer",
+        "equipment.flute",
+        "equipment.forgery-kit",
+        "equipment.glassblowers-tools",
+        "equipment.herbalism-kit",
+        "equipment.horn",
+        "equipment.jewelers-tools",
+        "equipment.leatherworkers-tools",
+        "equipment.lute",
+        "equipment.lyre",
+        "equipment.masons-tools",
+        "equipment.navigators-tools",
+        "equipment.painters-supplies",
+        "equipment.pan-flute",
+        "equipment.poisoners-kit",
+        "equipment.playing-cards",
+        "equipment.potters-tools",
+        "equipment.shawm",
+        "equipment.smiths-tools",
+        "equipment.thieves-tools",
+        "equipment.three-dragon-ante",
+        "equipment.tinkers-tools",
+        "equipment.viol",
+        "equipment.weavers-tools",
+        "equipment.woodcarvers-tools"
+      ]
+    }
+  },
+  {
+    "key": "equipment-category.weapons",
+    "kind": "equipment-category",
+    "data": {
+      "items": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.ammunition",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.blowgun",
+        "equipment.hand-crossbow",
+        "equipment.heavy-crossbow",
+        "equipment.light-crossbow",
+        "equipment.longbow",
+        "equipment.musket",
+        "equipment.pistol",
+        "equipment.shortbow",
+        "equipment.sling"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.finesse",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.heavy",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.heavy-crossbow",
+        "equipment.lance",
+        "equipment.longbow",
+        "equipment.maul",
+        "equipment.pike"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.light",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.light-hammer",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.sickle"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.loading",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.blowgun",
+        "equipment.hand-crossbow",
+        "equipment.heavy-crossbow",
+        "equipment.light-crossbow",
+        "equipment.musket",
+        "equipment.pistol"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.reach",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.glaive",
+        "equipment.halberd",
+        "equipment.lance",
+        "equipment.pike",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.thrown",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.handaxe",
+        "equipment.javelin",
+        "equipment.light-hammer",
+        "equipment.spear",
+        "equipment.trident"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.two-handed",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.heavy-crossbow",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.longbow",
+        "equipment.maul",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.shortbow"
+      ]
+    }
+  },
+  {
+    "key": "weapon-property.versatile",
+    "kind": "weapon-property",
+    "data": {
+      "items": [
+        "equipment.battleaxe",
+        "equipment.longsword",
+        "equipment.quarterstaff",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.cleave",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.greataxe",
+        "equipment.halberd"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.graze",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.glaive",
+        "equipment.greatsword"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.nick",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.dagger",
+        "equipment.light-hammer",
+        "equipment.scimitar",
+        "equipment.sickle"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.push",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.greatclub",
+        "equipment.heavy-crossbow",
+        "equipment.pike",
+        "equipment.warhammer"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.sap",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.flail",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.morningstar",
+        "equipment.spear",
+        "equipment.war-pick"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.slow",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.club",
+        "equipment.javelin",
+        "equipment.light-crossbow",
+        "equipment.longbow",
+        "equipment.musket",
+        "equipment.sling",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.topple",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.battleaxe",
+        "equipment.lance",
+        "equipment.maul",
+        "equipment.quarterstaff",
+        "equipment.trident"
+      ]
+    }
+  },
+  {
+    "key": "weapon-mastery.vex",
+    "kind": "weapon-mastery",
+    "data": {
+      "items": [
+        "equipment.blowgun",
+        "equipment.dart",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.pistol",
+        "equipment.rapier",
+        "equipment.shortbow",
+        "equipment.shortsword"
+      ]
+    }
+  }
+]

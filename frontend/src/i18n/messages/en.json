@@ -55,7 +55,10 @@
   "home": {
     "title": "Your Tables",
     "plaqueEmpty": "Session zero",
-    "plaqueCount": { "one": "{count} table", "other": "{count} tables" },
+    "plaqueCount": {
+      "one": "{count} table",
+      "other": "{count} tables"
+    },
     "loading": "Loading your tables…",
     "loadError": "Your tables didn’t load. Check your connection and try again.",
     "welcomeEmpty": "Welcome, {name}. Start a table, invite your players, and session zero is ready.",
@@ -66,7 +69,11 @@
     "newTable": "New Table",
     "inviteTitle": "Invite Someone New",
     "inviteDescription": "For a friend who isn’t at one of your tables yet: the one-time link creates their account. To seat a player at a table, invite them from the table’s page.",
-    "players": { "zero": "No players yet", "one": "{count} player", "other": "{count} players" },
+    "players": {
+      "zero": "No players yet",
+      "one": "{count} player",
+      "other": "{count} players"
+    },
     "masterIs": "Game master {name}"
   },
   "newTable": {
@@ -236,6 +243,9 @@
       "spells": "Spells",
       "classes": "Classes",
       "species": "Species",
+      "backgrounds": "Backgrounds",
+      "feats": "Feats",
+      "equipment": "Equipment",
       "conditions": "Conditions",
       "rules": "Rules"
     },
@@ -246,12 +256,19 @@
     "anySchool": "All schools",
     "anyClass": "All classes",
     "clear": "Clear Filters",
-    "count": { "zero": "Nothing matches", "one": "{count} result", "other": "{count} results" },
+    "count": {
+      "zero": "Nothing matches",
+      "one": "{count} result",
+      "other": "{count} results"
+    },
     "noMatch": "Nothing matches. Try fewer letters, or clear the filters.",
     "loading": "Loading the compendium…",
     "loadError": "The compendium didn’t load. Check your connection and try again.",
     "credits": "Credits",
-    "languageNames": { "en": "English", "pt-BR": "Portuguese" },
+    "languageNames": {
+      "en": "English",
+      "pt-BR": "Portuguese"
+    },
     "notTranslated": "Not translated yet",
     "notTranslatedNotice": "Not translated yet: this text is shown in {language}.",
     "draftNotice": "Machine translation, not reviewed yet. If something reads oddly, compare it with the English.",
@@ -271,15 +288,35 @@
       "ability": "Ability",
       "skill": "Skill",
       "damage-type": "Damage Type",
-      "magic-school": "School of Magic"
+      "magic-school": "School of Magic",
+      "background": "Background",
+      "feat": "Feat",
+      "equipment": "Equipment",
+      "equipment-category": "Equipment Category",
+      "weapon-property": "Weapon Property",
+      "weapon-mastery": "Mastery Property"
     },
     "groups": {
       "ability": "Abilities",
       "skill": "Skills",
       "damage-type": "Damage Types",
-      "magic-school": "Schools of Magic"
+      "magic-school": "Schools of Magic",
+      "weapon-property": "Weapon Properties",
+      "weapon-mastery": "Mastery Properties"
     },
-    "units": { "feet": "{n} ft", "metres": "{n} m" },
+    "units": {
+      "feet": "{n} ft",
+      "metres": "{n} m",
+      "pounds": "{n} lb.",
+      "kilograms": "{n} kg",
+      "coins": {
+        "cp": "{n} CP",
+        "sp": "{n} SP",
+        "ep": "{n} EP",
+        "gp": "{n} GP",
+        "pp": "{n} PP"
+      }
+    },
     "spell": {
       "cantrip": "Cantrip",
       "levelFilter": "Level",
@@ -357,9 +394,78 @@
       "subspecies": "Subspecies",
       "speedValue": "Speed {speed}"
     },
-    "feature": { "level": "Level", "class": "Class", "subclass": "Subclass" },
-    "ability": { "skills": "Skills" },
-    "skill": { "ability": "Ability" },
-    "trait": { "species": "Species" }
+    "feature": {
+      "level": "Level",
+      "class": "Class",
+      "subclass": "Subclass"
+    },
+    "ability": {
+      "skills": "Skills"
+    },
+    "skill": {
+      "ability": "Ability"
+    },
+    "trait": {
+      "species": "Species"
+    },
+    "background": {
+      "abilityScores": "Ability Scores",
+      "feat": "Feat",
+      "skills": "Skill Proficiencies",
+      "tools": "Tool Proficiency",
+      "equipment": "Equipment"
+    },
+    "feat": {
+      "type": "Category",
+      "prerequisite": "Prerequisite",
+      "repeatable": "Repeatable",
+      "minLevel": "Level {level}+",
+      "feature": "{feature} feature",
+      "types": {
+        "origin": "Origin feat",
+        "general": "General feat",
+        "fighting-style": "Fighting Style feat",
+        "epic-boon": "Epic Boon feat"
+      },
+      "groups": {
+        "origin": "Origin Feats",
+        "general": "General Feats",
+        "fighting-style": "Fighting Style Feats",
+        "epic-boon": "Epic Boon Feats"
+      }
+    },
+    "equipment": {
+      "category": "Category",
+      "cost": "Cost",
+      "weight": "Weight",
+      "quantity": "Quantity",
+      "damage": "Damage",
+      "twoHanded": "Two-Handed Damage",
+      "range": "Range",
+      "thrown": "Thrown Range",
+      "properties": "Properties",
+      "mastery": "Mastery",
+      "ammunition": "Ammunition",
+      "notes": "Notes",
+      "armorClass": "Armor Class",
+      "acShort": "AC {ac}",
+      "acBonus": "+{n}",
+      "acDex": "{base} + Dex modifier",
+      "acDexMax": "{base} + Dex modifier (max {max})",
+      "strength": "Strength",
+      "strengthValue": "Strength {n}",
+      "stealth": "Stealth",
+      "disadvantage": "Disadvantage",
+      "don": "Don / Doff",
+      "ability": "Ability",
+      "utilize": "Utilize",
+      "useDc": "{use} (DC {dc})",
+      "craft": "Craft",
+      "contents": "Contents",
+      "storage": "Storage",
+      "times": "{name} ×{n}",
+      "items": "Items",
+      "weapons": "Weapons"
+    }
   }
 }

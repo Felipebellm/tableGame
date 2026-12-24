@@ -1,0 +1,188 @@
+[
+  {
+    "key": "feat.alert",
+    "kind": "feat",
+    "data": {
+      "type": "origin"
+    }
+  },
+  {
+    "key": "feat.magic-initiate",
+    "kind": "feat",
+    "data": {
+      "type": "origin"
+    }
+  },
+  {
+    "key": "feat.savage-attacker",
+    "kind": "feat",
+    "data": {
+      "type": "origin"
+    }
+  },
+  {
+    "key": "feat.skilled",
+    "kind": "feat",
+    "data": {
+      "repeatable": "You can take this feat more than once.",
+      "type": "origin"
+    }
+  },
+  {
+    "key": "feat.ability-score-improvement",
+    "kind": "feat",
+    "data": {
+      "type": "general",
+      "prerequisites": {
+        "minimum_level": 4
+      },
+      "repeatable": "You can take this feat more than once."
+    }
+  },
+  {
+    "key": "feat.grappler",
+    "kind": "feat",
+    "data": {
+      "type": "general",
+      "prerequisites": {
+        "minimum_level": 4
+      },
+      "prerequisite_options": {
+        "type": "ability-scores",
+        "choose": 1,
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "score_prerequisite",
+              "ability_score": {
+                "index": "str",
+                "key": "ability.str"
+              },
+              "minimum_score": 13
+            },
+            {
+              "option_type": "score_prerequisite",
+              "ability_score": {
+                "index": "dex",
+                "key": "ability.dex"
+              },
+              "minimum_score": 13
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "key": "feat.archery",
+    "kind": "feat",
+    "data": {
+      "type": "fighting-style",
+      "prerequisites": {
+        "feature_named": "Fighting Style"
+      }
+    }
+  },
+  {
+    "key": "feat.defense",
+    "kind": "feat",
+    "data": {
+      "type": "fighting-style",
+      "prerequisites": {
+        "feature_named": "Fighting Style"
+      }
+    }
+  },
+  {
+    "key": "feat.great-weapon-fighting",
+    "kind": "feat",
+    "data": {
+      "type": "fighting-style",
+      "prerequisites": {
+        "feature_named": "Fighting Style"
+      }
+    }
+  },
+  {
+    "key": "feat.two-weapon-fighting",
+    "kind": "feat",
+    "data": {
+      "type": "fighting-style",
+      "prerequisites": {
+        "feature_named": "Fighting Style"
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-combat-prowess",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-dimensional-travel",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-fate",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-irresistible-offense",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-spell-recall",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19,
+        "feature_named": "Spellcasting"
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-the-night-spirit",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19
+      }
+    }
+  },
+  {
+    "key": "feat.boon-of-truesight",
+    "kind": "feat",
+    "data": {
+      "type": "epic-boon",
+      "prerequisites": {
+        "minimum_level": 19
+      }
+    }
+  }
+]

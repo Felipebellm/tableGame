@@ -15,7 +15,9 @@
  * name, is text; the rest (dice, codes, numbers) is language-neutral data.
  *   - name, description, summary -> the entry's name, body, summary
  *   - every other text string    -> `fields`, keyed by its path in the record ("dc.dc_type")
- *   - data keeps the record minus its prose; references keep only their `index`
+ *   - data keeps the record minus its prose; references keep only their `index`, plus, in the
+ *     groups that mix kinds (backgrounds, feats, equipment), the `key` of the entry they point at:
+ *     a starting-gear list holds items and whole categories side by side
  *
  * Re-running is safe for review work: a Portuguese text marked "reviewed" in the existing files is
  * kept as it is. Drafts and the English are regenerated from the source.
@@ -123,6 +125,71 @@ function split(en, pt, at, text) {
   return en
 }
 
+/* ---------- references as entry keys ---------- */
+
+// The entry kind behind each kind of source URL (/api/2024/<type>/<index>).
+const URL_KINDS = {
+  'ability-scores': 'ability',
+  skills: 'skill',
+  'damage-types': 'damage-type',
+  'magic-schools': 'magic-school',
+  conditions: 'condition',
+  classes: 'class',
+  subclasses: 'subclass',
+  species: 'species',
+  spells: 'spell',
+  feats: 'feat',
+  backgrounds: 'background',
+  equipment: 'equipment',
+  'equipment-categories': 'equipment-category',
+  'weapon-properties': 'weapon-property',
+  'weapon-mastery-properties': 'weapon-mastery',
+}
+
+/**
+ * The key of the entry a source URL points at, or null. A proficiency is not an entry: it stands
+ * for the skill, tool, category or saving throw it names, so it resolves to that.
+ */
+function keyForUrl(url, proficiencies) {
+  const [, , , type, index] = url.split('/')
+  if (type === 'proficiencies') {
+    if (index.startsWith('saving-throw-')) return `ability.${index.slice('saving-throw-'.length)}`
+    const target = proficiencies.get(index)?.reference?.url
+    return target ? keyForUrl(target, proficiencies) : null
+  }
+  return URL_KINDS[type] ? `${URL_KINDS[type]}.${index}` : null
+}
+
+/** A copy of a source value where every reference also carries the key of what it points at. */
+function withKeys(value, keyOf) {
+  if (Array.isArray(value)) return value.map((item) => withKeys(item, keyOf))
+  if (!isObject(value)) return value
+  const out = {}
+  for (const [field, item] of Object.entries(value)) out[field] = withKeys(item, keyOf)
+  if (typeof value.index === 'string' && typeof value.url === 'string') {
+    const key = keyOf(value.url)
+    if (key) out.key = key
+  }
+  return out
+}
+
+/** Drops (and reports) keys that point at an entry the content doesn't have, such as a magic item. */
+function checkKeys(groups) {
+  const known = new Set(Object.values(groups).flat().map((item) => item.entry.key))
+  const walk = (value, owner) => {
+    if (Array.isArray(value)) return value.forEach((item) => walk(item, owner))
+    if (!isObject(value)) return
+    if (typeof value.key === 'string' && !known.has(value.key)) {
+      warn(`${owner}: points at ${value.key}, which is not imported; kept as a name only`)
+      delete value.key
+    }
+    Object.values(value).forEach((item) => walk(item, owner))
+  }
+  for (const items of Object.values(groups)) {
+    for (const { entry } of items) walk(entry.data, entry.key)
+  }
+}
+
 /** Markdown from the source's line-per-paragraph text, with "A | B" lines made into tables. */
 function toMarkdown(source) {
   if (typeof source !== 'string' || source.trim() === '') {
@@ -152,13 +219,14 @@ function toMarkdown(source) {
 /**
  * One source record as an entry plus its English and Portuguese text.
  * `extra` adds language-neutral data the record doesn't carry itself (class level tables).
+ * `keyOf`, when given, adds to each reference the key of the entry it points at (see withKeys).
  */
-function convert(record, ptRecord, { kind, key, parent = null, sort = 0, omit = [], extra = {} }) {
+function convert(record, ptRecord, { kind, key, parent = null, sort = 0, omit = [], extra = {}, keyOf = null }) {
   const text = { en: {}, pt: {}, missing: [] }
   const body = {}
   for (const [field, value] of Object.entries(record)) {
     if (!['index', 'url', 'updated_at', 'name', 'description', 'summary', ...omit].includes(field)) {
-      body[field] = value
+      body[field] = keyOf ? withKeys(value, keyOf) : value
     }
   }
   const ptBody = ptRecord ?? {}
@@ -213,15 +281,69 @@ function levelRow(level) {
   return row
 }
 
+/*
+ * The source says which category an item is in twice, on the item and in the category's list, and
+ * the two disagree for a few items (Longsword is missing from Martial Melee Weapons' list, Disguise
+ * Kit from Tools' own). An item is taken to be in every category either side names, except for
+ * the mistakes below, which the SRD 5.2.1 tables settle.
+ */
+const CATEGORY_FIXES = {
+  // SRD 5.2.1 Armor table: Hide Armor is Medium Armor. The item says Light; the list is right.
+  'hide-armor': { remove: ['light-armor'] },
+}
+
+/** Gives each English equipment record every category it belongs to (see CATEGORY_FIXES). */
+function mergeCategories(items, categories) {
+  const byItem = new Map()
+  for (const category of categories) {
+    for (const item of category.equipment ?? []) {
+      if (!byItem.has(item.index)) byItem.set(item.index, [])
+      byItem.get(item.index).push(category)
+    }
+  }
+  for (const item of items) {
+    const remove = CATEGORY_FIXES[item.index]?.remove ?? []
+    const own = (item.equipment_categories ?? []).filter((category) => !remove.includes(category.index))
+    for (const category of byItem.get(item.index) ?? []) {
+      if (!remove.includes(category.index) && !own.some((ref) => ref.index === category.index)) {
+        own.push({ index: category.index, name: category.name, url: category.url })
+      }
+    }
+    item.equipment_categories = own
+  }
+}
+
 async function build(sourceDir) {
   const load = (file) => loadSource(file, sourceDir)
-  const [abilities, skills, damageTypes, schools, conditions, species, subspecies, traits, classes, subclasses, features, levels, spells] =
-    await Promise.all(
-      ['Ability-Scores', 'Skills', 'Damage-Types', 'Magic-Schools', 'Conditions', 'Species', 'Subspecies', 'Traits', 'Classes', 'Subclasses', 'Features', 'Levels', 'Spells'].map(load),
-    )
+  const [
+    abilities, skills, damageTypes, schools, conditions, species, subspecies, traits, classes, subclasses, features, levels, spells,
+    backgrounds, feats, equipment, categories, weaponProperties, masteries, proficiencies,
+  ] = await Promise.all(
+    [
+      'Ability-Scores', 'Skills', 'Damage-Types', 'Magic-Schools', 'Conditions', 'Species', 'Subspecies', 'Traits', 'Classes', 'Subclasses', 'Features', 'Levels', 'Spells',
+      'Backgrounds', 'Feats', 'Equipment', 'Equipment-Categories', 'Weapon-Properties', 'Weapon-Mastery-Properties', 'Proficiencies',
+    ].map(load),
+  )
 
-  const simple = (source, kind) =>
-    source.en.map((record) => convert(record, source.pt.get(record.index), { kind, key: `${kind}.${record.index}` }))
+  mergeCategories(equipment.en, categories.en)
+  mergeCategories([...equipment.pt.values()], [...categories.pt.values()])
+  const proficienciesByIndex = byIndex(proficiencies.en)
+  const keyOf = (url) => keyForUrl(url, proficienciesByIndex)
+
+  const simple = (source, kind, options = {}) =>
+    source.en.map((record) => convert(record, source.pt.get(record.index), { kind, key: `${kind}.${record.index}`, ...options }))
+
+  // What each category, weapon property and mastery applies to, so its page can list the items.
+  const itemsWhere = (match) => equipment.en.filter(match).map((item) => `equipment.${item.index}`)
+  const hasRef = (list, index) => (list ?? []).some((ref) => ref.index === index)
+  const listing = (source, kind, match) =>
+    source.en
+      .map((record) => ({ record, items: itemsWhere((item) => match(item, record.index)) }))
+      // A category only magic items use (rings, wands) has nothing to list yet.
+      .filter(({ items }) => items.length)
+      .map(({ record, items }) =>
+        convert(record, source.pt.get(record.index), { kind, key: `${kind}.${record.index}`, omit: ['equipment'], extra: { items } }),
+      )
 
   const levelsByIndex = byIndex(levels.en)
   const levelTable = (match) =>
@@ -279,6 +401,14 @@ async function build(sourceDir) {
       ),
     ],
     spells: simple(spells, 'spell'),
+    backgrounds: simple(backgrounds, 'background', { keyOf }),
+    feats: simple(feats, 'feat', { keyOf }),
+    equipment: [
+      ...simple(equipment, 'equipment', { keyOf }),
+      ...listing(categories, 'equipment-category', (item, index) => hasRef(item.equipment_categories, index)),
+      ...listing(weaponProperties, 'weapon-property', (item, index) => hasRef(item.properties, index)),
+      ...listing(masteries, 'weapon-mastery', (item, index) => item.mastery?.index === index),
+    ],
   }
 }
 
@@ -360,6 +490,7 @@ const sourceFlag = process.argv.indexOf('--source')
 const sourceDir = sourceFlag > -1 ? path.resolve(process.argv[sourceFlag + 1] ?? '') : null
 
 const groups = await build(sourceDir)
+checkKeys(groups)
 const totals = await write(groups)
 await writeLicence(sourceDir)
 

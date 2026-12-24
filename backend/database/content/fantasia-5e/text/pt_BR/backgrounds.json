@@ -1,0 +1,35 @@
+{
+  "background.acolyte": {
+    "name": "Acólito",
+    "fields": {
+      "feat.note": "Clérigo",
+      "equipment_options.0.desc": "Escolha A ou B: (A) Suprimentos de Calígrafo, Livro (preces), Símbolo Sagrado, Pergaminho (10 folhas), Manto, 8 po; ou (B) 50 po",
+      "equipment_options.0.from.options.0.items.1.of.note": "Preces"
+    },
+    "status": "draft"
+  },
+  "background.criminal": {
+    "name": "Criminoso",
+    "fields": {
+      "equipment_options.0.desc": "Escolha A ou B: (A) 2 Adagas, Ferramentas de Ladrão, Pé de cabra, 2 Algibeiras, Roupas de Viajante, 16 po; ou (B) 50 po"
+    },
+    "status": "draft"
+  },
+  "background.sage": {
+    "name": "Sábio",
+    "fields": {
+      "feat.note": "Mago",
+      "equipment_options.0.desc": "Escolha A ou B: (A) Bordão, Suprimentos de Calígrafo, Livro (história), Pergaminho (8 folhas), Manto, 8 po; ou (B) 50 po",
+      "equipment_options.0.from.options.0.items.2.of.note": "História"
+    },
+    "status": "draft"
+  },
+  "background.soldier": {
+    "name": "Soldado",
+    "fields": {
+      "proficiency_choices.0.desc": "Escolha um tipo de Conjunto de Jogo (veja \"Equipamento\")",
+      "equipment_options.0.desc": "Escolha A ou B: (A) Lança, Arco Curto, 20 Flechas, Conjunto de Jogo (o mesmo acima), Kit de Curandeiro, Aljava, Roupas de Viajante, 14 po; ou (B) 50 po"
+    },
+    "status": "draft"
+  }
+}

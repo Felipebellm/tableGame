@@ -56,7 +56,9 @@ export function TranslationNotice({ entry }) {
  * left out, so callers can list every stat a kind may have.
  */
 export function StatList({ items, className = '' }) {
-  const rows = items.filter((item) => item && item.value !== null && item.value !== undefined && item.value !== '')
+  const rows = items.filter(
+    (item) => item && item.value !== null && item.value !== undefined && item.value !== '' && item.value !== false,
+  )
   if (rows.length === 0) {
     return null
   }

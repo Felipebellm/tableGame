@@ -188,6 +188,17 @@ class SystemContentImportTest extends TestCase
             'subclass.life-domain',
             SystemEntry::where('key', 'feature.life-domain-spells')->firstOrFail()->parent->key,
         );
+
+        // Backgrounds, feats and equipment point at other entries by key.
+        $acolyte = SystemEntry::where('key', 'background.acolyte')->firstOrFail();
+        $this->assertSame('feat.magic-initiate', $acolyte->data['feat']['key']);
+        $this->assertSame('Acólito', $this->text('background.acolyte', 'pt_BR')->name);
+        $longsword = SystemEntry::where('key', 'equipment.longsword')->firstOrFail();
+        $this->assertSame('weapon-mastery.sap', $longsword->data['mastery']['key']);
+        $this->assertSame('Espada Longa', $this->text('equipment.longsword', 'pt_BR')->name);
+        // The converter's fix of the source: Hide Armor is Medium Armor in SRD 5.2.1.
+        $hide = SystemEntry::where('key', 'equipment.hide-armor')->firstOrFail();
+        $this->assertSame(['armor', 'medium-armor'], array_column($hide->data['equipment_categories'], 'index'));
     }
 
     public function test_only_predefined_systems_are_imported(): void

@@ -7,9 +7,16 @@ import { Rule } from '../components/Ornaments'
 import { Button, Card, Field, Plaque, SectionTitle, Stagger } from '../components/ui'
 import { useLocale } from '../i18n/LocaleContext'
 import {
+  EQUIPMENT_GROUPS,
+  FEAT_TYPES,
   SECTIONS,
+  byKey,
+  byKeys,
   compendiumPath,
   displayName,
+  equipmentGroup,
+  equipmentMeta,
+  featPrerequisites,
   fold,
   ref,
   searchText,
@@ -19,6 +26,7 @@ import {
   useDistance,
   useNames,
   useSystems,
+  useWeight,
 } from '../lib/compendium'
 import { useCachedApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
@@ -27,7 +35,8 @@ const SLIDE = { type: 'spring', stiffness: 500, damping: 38 }
 const SPELL_FILTERS = ['level', 'school', 'class']
 
 /**
- * One system's compendium: a tab per section (spells, classes, species, conditions, rules), a
+ * One system's compendium: a tab per section (spells, classes, species, backgrounds, feats,
+ * equipment, conditions, rules), a
  * search by name and, for spells, filters by level, school and class. The tab, the search and
  * the filters live in the URL, so Back returns to the same list and a list can be shared.
  */
@@ -270,6 +279,7 @@ function SpellFilters({ names, filters, onChange }) {
 function SectionList({ section, systemId, entries, names }) {
   const { t } = useLocale()
   const distance = useDistance()
+  const weight = useWeight()
 
   if (section.id === 'spells') {
     const levels = [...new Set(entries.map((entry) => entry.data?.level ?? 0))].sort((a, b) => a - b)
@@ -308,6 +318,33 @@ function SectionList({ section, systemId, entries, names }) {
     )
   }
 
+  if (section.id === 'equipment') {
+    return (
+      <GroupedList
+        groups={EQUIPMENT_GROUPS}
+        groupOf={equipmentGroup}
+        // The group titles are the categories' own names, in the reader's language.
+        title={(group) => byKey(names, `equipment-category.${group}`)?.name}
+        entries={entries}
+        systemId={systemId}
+        meta={(entry) => equipmentMeta(entry, { t, names, weight })}
+      />
+    )
+  }
+
+  if (section.id === 'feats') {
+    return (
+      <GroupedList
+        groups={FEAT_TYPES}
+        groupOf={(entry) => entry.data?.type}
+        title={(type) => t(`compendium.feat.groups.${type}`)}
+        entries={entries}
+        systemId={systemId}
+        meta={(entry) => featPrerequisites(entry, t).join(' · ')}
+      />
+    )
+  }
+
   if (section.id === 'rules') {
     return (
       <div className="mt-1.5 grid gap-2">
@@ -341,6 +378,17 @@ function SectionList({ section, systemId, entries, names }) {
         .filter(Boolean)
         .join(' · ')
     }
+    if (entry.kind === 'background') {
+      // "INT, WIS, CHA · Magic Initiate": the ability scores it raises and its origin feat.
+      return [
+        byKeys(names, entry.data?.ability_scores)
+          .map((ability) => ability.name)
+          .join(', '),
+        byKey(names, entry.data?.feat)?.name,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    }
     return null
   }
 
@@ -350,6 +398,29 @@ function SectionList({ section, systemId, entries, names }) {
         <EntryRow key={entry.key} systemId={systemId} entry={entry} meta={meta(entry)} />
       ))}
     </ul>
+  )
+}
+
+/**
+ * Entries under group titles, groups in the given order. An entry whose group isn't in the list
+ * (a homebrew feat type) goes in a last group titled by its own code.
+ */
+function GroupedList({ groups, groupOf, title, entries, systemId, meta }) {
+  const known = new Set(groups)
+  const extra = [...new Set(entries.map(groupOf).filter((group) => !known.has(group)))]
+  return (
+    <div className="mt-1.5 grid gap-2">
+      {[...groups, ...extra]
+        .map((group) => ({ group, items: entries.filter((entry) => groupOf(entry) === group) }))
+        .filter(({ items }) => items.length > 0)
+        .map(({ group, items }) => (
+          <Group key={group ?? 'other'} title={(known.has(group) && title(group)) || group || '—'}>
+            {items.map((entry) => (
+              <EntryRow key={entry.key} systemId={systemId} entry={entry} meta={meta(entry)} />
+            ))}
+          </Group>
+        ))}
+    </div>
   )
 }
 

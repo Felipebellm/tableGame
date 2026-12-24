@@ -55,7 +55,10 @@
   "home": {
     "title": "Suas mesas",
     "plaqueEmpty": "Sessão zero",
-    "plaqueCount": { "one": "{count} mesa", "other": "{count} mesas" },
+    "plaqueCount": {
+      "one": "{count} mesa",
+      "other": "{count} mesas"
+    },
     "loading": "Carregando suas mesas…",
     "loadError": "Suas mesas não carregaram. Verifique sua conexão e tente de novo.",
     "welcomeEmpty": "Boas-vindas, {name}. Crie uma mesa, convide seus jogadores e a sessão zero está pronta.",
@@ -66,7 +69,11 @@
     "newTable": "Nova mesa",
     "inviteTitle": "Convidar alguém novo",
     "inviteDescription": "Para quem ainda não está em nenhuma das suas mesas: o link de uso único cria a conta da pessoa. Para colocar um jogador em uma mesa, convide pela página da mesa.",
-    "players": { "zero": "Nenhum jogador ainda", "one": "{count} jogador", "other": "{count} jogadores" },
+    "players": {
+      "zero": "Nenhum jogador ainda",
+      "one": "{count} jogador",
+      "other": "{count} jogadores"
+    },
     "masterIs": "Mestre: {name}"
   },
   "newTable": {
@@ -236,6 +243,9 @@
       "spells": "Magias",
       "classes": "Classes",
       "species": "Espécies",
+      "backgrounds": "Antecedentes",
+      "feats": "Talentos",
+      "equipment": "Equipamento",
       "conditions": "Condições",
       "rules": "Regras"
     },
@@ -246,12 +256,19 @@
     "anySchool": "Todas as escolas",
     "anyClass": "Todas as classes",
     "clear": "Limpar filtros",
-    "count": { "zero": "Nada encontrado", "one": "{count} resultado", "other": "{count} resultados" },
+    "count": {
+      "zero": "Nada encontrado",
+      "one": "{count} resultado",
+      "other": "{count} resultados"
+    },
     "noMatch": "Nada encontrado. Tente menos letras ou limpe os filtros.",
     "loading": "Carregando o compêndio…",
     "loadError": "O compêndio não carregou. Verifique sua conexão e tente de novo.",
     "credits": "Créditos",
-    "languageNames": { "en": "inglês", "pt-BR": "português" },
+    "languageNames": {
+      "en": "inglês",
+      "pt-BR": "português"
+    },
     "notTranslated": "Ainda não traduzido",
     "notTranslatedNotice": "Ainda não traduzido: este texto aparece em {language}.",
     "draftNotice": "Tradução automática, ainda não revisada. Se algo soar estranho, compare com o original em inglês.",
@@ -271,15 +288,35 @@
       "ability": "Atributo",
       "skill": "Perícia",
       "damage-type": "Tipo de dano",
-      "magic-school": "Escola de magia"
+      "magic-school": "Escola de magia",
+      "background": "Antecedente",
+      "feat": "Talento",
+      "equipment": "Equipamento",
+      "equipment-category": "Categoria de equipamento",
+      "weapon-property": "Propriedade de arma",
+      "weapon-mastery": "Propriedade de maestria"
     },
     "groups": {
       "ability": "Atributos",
       "skill": "Perícias",
       "damage-type": "Tipos de dano",
-      "magic-school": "Escolas de magia"
+      "magic-school": "Escolas de magia",
+      "weapon-property": "Propriedades de arma",
+      "weapon-mastery": "Propriedades de maestria"
     },
-    "units": { "feet": "{n} pés", "metres": "{n} m" },
+    "units": {
+      "feet": "{n} pés",
+      "metres": "{n} m",
+      "pounds": "{n} lb",
+      "kilograms": "{n} kg",
+      "coins": {
+        "cp": "{n} pc",
+        "sp": "{n} pp",
+        "ep": "{n} pe",
+        "gp": "{n} po",
+        "pp": "{n} pl"
+      }
+    },
     "spell": {
       "cantrip": "Truque",
       "levelFilter": "Nível",
@@ -357,9 +394,78 @@
       "subspecies": "Subespécies",
       "speedValue": "Deslocamento {speed}"
     },
-    "feature": { "level": "Nível", "class": "Classe", "subclass": "Subclasse" },
-    "ability": { "skills": "Perícias" },
-    "skill": { "ability": "Atributo" },
-    "trait": { "species": "Espécies" }
+    "feature": {
+      "level": "Nível",
+      "class": "Classe",
+      "subclass": "Subclasse"
+    },
+    "ability": {
+      "skills": "Perícias"
+    },
+    "skill": {
+      "ability": "Atributo"
+    },
+    "trait": {
+      "species": "Espécies"
+    },
+    "background": {
+      "abilityScores": "Valores de atributo",
+      "feat": "Talento",
+      "skills": "Proficiência em perícias",
+      "tools": "Proficiência em ferramenta",
+      "equipment": "Equipamento"
+    },
+    "feat": {
+      "type": "Categoria",
+      "prerequisite": "Pré-requisito",
+      "repeatable": "Repetível",
+      "minLevel": "Nível {level}+",
+      "feature": "Característica {feature}",
+      "types": {
+        "origin": "Talento de origem",
+        "general": "Talento geral",
+        "fighting-style": "Talento de estilo de luta",
+        "epic-boon": "Talento de dádiva épica"
+      },
+      "groups": {
+        "origin": "Talentos de origem",
+        "general": "Talentos gerais",
+        "fighting-style": "Talentos de estilo de luta",
+        "epic-boon": "Talentos de dádiva épica"
+      }
+    },
+    "equipment": {
+      "category": "Categoria",
+      "cost": "Preço",
+      "weight": "Peso",
+      "quantity": "Quantidade",
+      "damage": "Dano",
+      "twoHanded": "Dano com duas mãos",
+      "range": "Alcance",
+      "thrown": "Alcance de arremesso",
+      "properties": "Propriedades",
+      "mastery": "Maestria",
+      "ammunition": "Munição",
+      "notes": "Observações",
+      "armorClass": "Classe de Armadura",
+      "acShort": "CA {ac}",
+      "acBonus": "+{n}",
+      "acDex": "{base} + modificador de Des",
+      "acDexMax": "{base} + modificador de Des (máx. {max})",
+      "strength": "Força",
+      "strengthValue": "Força {n}",
+      "stealth": "Furtividade",
+      "disadvantage": "Desvantagem",
+      "don": "Vestir / Despir",
+      "ability": "Atributo",
+      "utilize": "Usar",
+      "useDc": "{use} (CD {dc})",
+      "craft": "Fabricar",
+      "contents": "Conteúdo",
+      "storage": "Armazenamento",
+      "times": "{name} ×{n}",
+      "items": "Itens",
+      "weapons": "Armas"
+    }
   }
 }

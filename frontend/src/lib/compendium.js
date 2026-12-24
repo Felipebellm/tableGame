@@ -9,8 +9,11 @@ export const SECTIONS = [
   { id: 'spells', kinds: ['spell'] },
   { id: 'classes', kinds: ['class'] },
   { id: 'species', kinds: ['species'] },
+  { id: 'backgrounds', kinds: ['background'] },
+  { id: 'feats', kinds: ['feat'] },
+  { id: 'equipment', kinds: ['equipment'] },
   { id: 'conditions', kinds: ['condition'] },
-  { id: 'rules', kinds: ['ability', 'skill', 'damage-type', 'magic-school'] },
+  { id: 'rules', kinds: ['ability', 'skill', 'damage-type', 'magic-school', 'weapon-property', 'weapon-mastery'] },
 ]
 
 const SECTION_OF_KIND = {
@@ -18,6 +21,7 @@ const SECTION_OF_KIND = {
   feature: 'classes',
   subspecies: 'species',
   trait: 'species',
+  'equipment-category': 'equipment',
   ...Object.fromEntries(SECTIONS.flatMap((section) => section.kinds.map((kind) => [kind, section.id]))),
 }
 
@@ -34,8 +38,22 @@ export const entryPath = (systemId, key) => `/compendium/${systemId}/${encodeURI
 /** The rule systems the reader can open, with their names and licence credits. */
 export const useSystems = () => useCachedApi('/systems')
 
-// Kinds whose names other entries point to: a spell's school and classes, a species' traits.
-const NAME_KINDS = ['ability', 'skill', 'damage-type', 'magic-school', 'class', 'species', 'trait']
+// Kinds whose names other entries point to: a spell's school and classes, a species' traits, a
+// background's feat and gear, a weapon's properties.
+const NAME_KINDS = [
+  'ability',
+  'skill',
+  'damage-type',
+  'magic-school',
+  'class',
+  'species',
+  'trait',
+  'feat',
+  'equipment',
+  'equipment-category',
+  'weapon-property',
+  'weapon-mastery',
+]
 
 /**
  * Names of the entries other entries point to, in the reader's language: { 'magic-school.evocation':
@@ -65,6 +83,21 @@ export function ref(names, kind, value) {
 }
 
 export const refs = (names, kind, values) => (values ?? []).map((value) => ref(names, kind, value)).filter(Boolean)
+
+/**
+ * The entry an entry key points to ('equipment.robe'), or a stand-in named after it. Data that
+ * mixes kinds (a background's gear: items and whole categories) carries the key itself, either
+ * as a string or as a reference's `key`.
+ */
+export function byKey(names, value) {
+  const key = typeof value === 'string' ? value : value?.key
+  if (!key) {
+    return null
+  }
+  return names[key] ?? { key, name: key.slice(key.indexOf('.') + 1).replaceAll('-', ' '), missing: true }
+}
+
+export const byKeys = (names, values) => (values ?? []).map((value) => byKey(names, value)).filter(Boolean)
 
 /** The API's locale (pt_BR) as a page language tag (pt-BR), for lang attributes. */
 export const langTag = (entryLocale) => entryLocale?.replace('_', '-')
@@ -107,6 +140,109 @@ export function useDistance() {
     }
     return t('compendium.units.feet', { n: new Intl.NumberFormat(locale).format(Number(feet)) })
   }
+}
+
+/**
+ * A weight the data gives in pounds, in the reader's units: pounds in English, kilograms in
+ * Portuguese (half a kilogram per pound, the SRD's Portuguese convention).
+ */
+export function useWeight() {
+  const { locale, t } = useLocale()
+  return (pounds) => {
+    if (pounds === null || pounds === undefined || pounds === '' || Number(pounds) === 0) {
+      return ''
+    }
+    const format = (n) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n)
+    return locale === 'pt-BR'
+      ? t('compendium.units.kilograms', { n: format(Number(pounds) * 0.5) })
+      : t('compendium.units.pounds', { n: format(Number(pounds)) })
+  }
+}
+
+/** "15 GP", "15 po": a price from the data ({ quantity, unit }). */
+export function price(t, cost) {
+  if (!cost?.unit) {
+    return ''
+  }
+  const label = t(`compendium.units.coins.${cost.unit}`, { n: cost.quantity })
+  return label.startsWith('compendium.') ? `${cost.quantity} ${cost.unit}` : label
+}
+
+/**
+ * The equipment list's groups, in order, as category indexes. An item sits in the first group it
+ * belongs to: a holy symbol amulet under Holy Symbols, not under Adventuring Gear.
+ */
+export const EQUIPMENT_GROUPS = [
+  'simple-melee-weapons',
+  'simple-ranged-weapons',
+  'martial-melee-weapons',
+  'martial-ranged-weapons',
+  'light-armor',
+  'medium-armor',
+  'heavy-armor',
+  'shields',
+  'ammunition',
+  'equipment-packs',
+  'arcane-foci',
+  'druidic-foci',
+  'holy-symbols',
+  'artisans-tools',
+  'gaming-sets',
+  'musical-instruments',
+  'other-tools',
+  'adventuring-gear',
+]
+
+const categoriesOf = (entry) => (entry.data?.equipment_categories ?? []).map((category) => category.index)
+
+export function equipmentGroup(entry) {
+  const categories = categoriesOf(entry)
+  return EQUIPMENT_GROUPS.find((group) => categories.includes(group)) ?? 'adventuring-gear'
+}
+
+/** "16", "11 + Dex modifier", "12 + Dex modifier (max 2)", or "+2" for a shield. */
+export function armorClass(t, entry) {
+  const ac = entry.data?.armor_class
+  if (!ac) {
+    return ''
+  }
+  if (categoriesOf(entry).includes('shields')) {
+    return t('compendium.equipment.acBonus', { n: ac.base })
+  }
+  if (!ac.dex_bonus) {
+    return String(ac.base)
+  }
+  return ac.max_bonus
+    ? t('compendium.equipment.acDexMax', { base: ac.base, max: ac.max_bonus })
+    : t('compendium.equipment.acDex', { base: ac.base })
+}
+
+/**
+ * One line about an item for lists: a weapon's damage, an armor's AC, otherwise its weight; then
+ * its price. "1d8 Slashing · 15 GP", "AC 16 · 75 GP", "5 lb. · 2 GP".
+ */
+export function equipmentMeta(entry, { t, names, weight }) {
+  const data = entry.data ?? {}
+  const first = data.damage
+    ? [data.damage.damage_dice, byKey(names, data.damage.damage_type)?.name].filter(Boolean).join(' ')
+    : data.armor_class
+      ? t('compendium.equipment.acShort', { ac: armorClass(t, entry) })
+      : weight(data.weight)
+  return [first, price(t, data.cost)].filter(Boolean).join(' · ')
+}
+
+/** Feat types in the order the rules present them. */
+export const FEAT_TYPES = ['origin', 'general', 'fighting-style', 'epic-boon']
+
+/** What a feat asks for: "Level 4+", "Strength or Dexterity 13+", "Fighting Style feature". */
+export function featPrerequisites(entry, t) {
+  const data = entry.data ?? {}
+  const fields = entry.fields ?? {}
+  return [
+    data.prerequisites?.minimum_level && t('compendium.feat.minLevel', { level: data.prerequisites.minimum_level }),
+    fields['prerequisite_options.desc'],
+    fields['prerequisites.feature_named'] && t('compendium.feat.feature', { feature: fields['prerequisites.feature_named'] }),
+  ].filter(Boolean)
 }
 
 /** "Spell", "Class Feature": a kind's name. A kind the interface doesn't know (homebrew) shows as is. */

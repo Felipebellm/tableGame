@@ -1,0 +1,953 @@
+{
+  "equipment.acid": {
+    "name": "Acid",
+    "body": "When you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+  },
+  "equipment.alchemists-fire": {
+    "name": "Alchemist's Fire",
+    "body": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist's Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
+  },
+  "equipment.alchemists-supplies": {
+    "name": "Alchemist's Supplies",
+    "fields": {
+      "utilize.0.name": "Identify a substance",
+      "utilize.1.name": "Start a fire"
+    }
+  },
+  "equipment.amulet": {
+    "name": "Amulet",
+    "body": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+  },
+  "equipment.antitoxin": {
+    "name": "Antitoxin",
+    "body": "As a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+  },
+  "equipment.arrows": {
+    "name": "Arrows"
+  },
+  "equipment.backpack": {
+    "name": "Backpack",
+    "body": "A Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+  },
+  "equipment.bagpipes": {
+    "name": "Bagpipes",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.ball-bearings": {
+    "name": "Ball Bearings",
+    "body": "As a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-footsquare area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+  },
+  "equipment.barrel": {
+    "name": "Barrel",
+    "body": "A Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+  },
+  "equipment.basket": {
+    "name": "Basket",
+    "body": "A Basket holds up to 40 pounds within 2 cubic feet."
+  },
+  "equipment.battleaxe": {
+    "name": "Battleaxe"
+  },
+  "equipment.bedroll": {
+    "name": "Bedroll",
+    "body": "A Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
+  },
+  "equipment.bell": {
+    "name": "Bell",
+    "body": "When rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+  },
+  "equipment.blanket": {
+    "name": "Blanket",
+    "body": "While wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
+  },
+  "equipment.block-and-tackle": {
+    "name": "Block and Tackle",
+    "body": "A Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+  },
+  "equipment.blowgun": {
+    "name": "Blowgun"
+  },
+  "equipment.book": {
+    "name": "Book",
+    "body": "A Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+  },
+  "equipment.bolts": {
+    "name": "Bolts"
+  },
+  "equipment.bottle-glass": {
+    "name": "Bottle, Glass",
+    "body": "A Glass Bottle holds up to 11/2 pints."
+  },
+  "equipment.breastplate": {
+    "name": "Breastplate",
+    "fields": {
+      "don_time": "5 minutes",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.brewers-supplies": {
+    "name": "Brewer's Supplies",
+    "fields": {
+      "utilize.0.name": "Detect poisoned drink",
+      "utilize.1.name": "Identify alcohol"
+    }
+  },
+  "equipment.bucket": {
+    "name": "Bucket",
+    "body": "A Bucket holds up to half a cubic foot of contents."
+  },
+  "equipment.bullets-firearm": {
+    "name": "Bullets, Firearm"
+  },
+  "equipment.bullets-sling": {
+    "name": "Bullets, Sling"
+  },
+  "equipment.burglars-pack": {
+    "name": "Burglar's Pack",
+    "body": "A Burglar's Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+  },
+  "equipment.calligraphers-supplies": {
+    "name": "Calligrapher's Supplies",
+    "fields": {
+      "utilize.0.name": "Write text with impressive flourishes that guard against forgery"
+    }
+  },
+  "equipment.caltrops": {
+    "name": "Caltrops",
+    "body": "As a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+  },
+  "equipment.candle": {
+    "name": "Candle",
+    "body": "For 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+  },
+  "equipment.carpenters-tools": {
+    "name": "Carpenter's Tools",
+    "fields": {
+      "utilize.0.name": ": Seal or pry open a door or container"
+    }
+  },
+  "equipment.cartographer-tools": {
+    "name": "Cartographer's Tools",
+    "fields": {
+      "utilize.0.name": "Draft a map of a small area"
+    }
+  },
+  "equipment.case-crossbow-bolt": {
+    "name": "Case, Crossbow Bolt",
+    "body": "A Crossbow Bolt Case holds up to 20 Bolts."
+  },
+  "equipment.case-map-or-scroll": {
+    "name": "Case, Map or Scroll",
+    "body": "A Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+  },
+  "equipment.chain": {
+    "name": "Chain",
+    "body": "As a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+  },
+  "equipment.chain-mail": {
+    "name": "Chain Mail",
+    "fields": {
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes"
+    }
+  },
+  "equipment.chain-shirt": {
+    "name": "Chain Shirt",
+    "fields": {
+      "don_time": "5 minutes",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.chest": {
+    "name": "Chest",
+    "body": "A Chest holds up to 12 cubic feet of contents."
+  },
+  "equipment.climbers-kit": {
+    "name": "Climber's Kit",
+    "body": "A Climber's Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber's Kit to anchor yourself; when you do, you can't fall more than 25 feet from the anchor point, and you can't move more than 25 feet from there without undoing the anchor as a Bonus Action."
+  },
+  "equipment.clothes-fine": {
+    "name": "Clothes, Fine",
+    "body": "Fine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+  },
+  "equipment.clothes-travelers": {
+    "name": "Clothes, Traveler's",
+    "body": "Traveler's Clothes are resilient garments designed for travel in various environments."
+  },
+  "equipment.club": {
+    "name": "Club"
+  },
+  "equipment.cobblers-tools": {
+    "name": "Cobbler's Tools",
+    "fields": {
+      "utilize.0.name": "Modify footwear to give Advantage on the wearer's next Dexterity (Acrobatics) check"
+    }
+  },
+  "equipment.component-pouch": {
+    "name": "Component Pouch",
+    "body": "A Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+  },
+  "equipment.cooks-utensils": {
+    "name": "Cook's Utensils",
+    "fields": {
+      "utilize.0.name": "Improve food's flavor",
+      "utilize.1.name": "Detect spoiled or poisoned food"
+    }
+  },
+  "equipment.costume": {
+    "name": "Costume",
+    "body": "While wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+  },
+  "equipment.crowbar": {
+    "name": "Crowbar",
+    "body": "Using a Crowbar gives you Advantage on Strength checks where the Crowbar's leverage can be applied."
+  },
+  "equipment.crystal": {
+    "name": "Crystal"
+  },
+  "equipment.dagger": {
+    "name": "Dagger"
+  },
+  "equipment.dart": {
+    "name": "Dart"
+  },
+  "equipment.dice": {
+    "name": "Dice",
+    "fields": {
+      "utilize.0.name": "Discern whether someone is cheating",
+      "utilize.1.name": "Win the game"
+    }
+  },
+  "equipment.diplomat-pack": {
+    "name": "Diplomat's Pack",
+    "body": "A Diplomat's Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+  },
+  "equipment.disguise-kit": {
+    "name": "Disguise Kit",
+    "fields": {
+      "utilize.0.name": "Apply makeup"
+    }
+  },
+  "equipment.dragonchess": {
+    "name": "Dragonchess",
+    "fields": {
+      "utilize.0.name": "Discern whether someone is cheating",
+      "utilize.1.name": "Win the game"
+    }
+  },
+  "equipment.drum": {
+    "name": "Drum",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.dulcimer": {
+    "name": "Dulcimer",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.dungeoneer-pack": {
+    "name": "Dungeoneer's Pack",
+    "body": "A Dungeoneer's Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+  },
+  "equipment.emblem": {
+    "name": "Emblem",
+    "body": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+  },
+  "equipment.entertainers-pack": {
+    "name": "Entertainer's Pack",
+    "body": "An Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin."
+  },
+  "equipment.explorers-pack": {
+    "name": "Explorer's Pack",
+    "body": "An Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+  },
+  "equipment.flail": {
+    "name": "Flail"
+  },
+  "equipment.flask": {
+    "name": "Flask",
+    "body": "A Flask holds up to 1 pint."
+  },
+  "equipment.flute": {
+    "name": "Flute",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.forgery-kit": {
+    "name": "Forgery Kit",
+    "fields": {
+      "utilize.0.name": "Mimic 10 or fewer words of someone else's handwriting",
+      "utilize.1.name": "Duplicate a wax seal"
+    }
+  },
+  "equipment.glaive": {
+    "name": "Glaive"
+  },
+  "equipment.glassblowers-tools": {
+    "name": "Glassblower's Tools"
+  },
+  "equipment.grappling-hook": {
+    "name": "Grappling Hook",
+    "body": "As a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+  },
+  "equipment.greataxe": {
+    "name": "Greataxe"
+  },
+  "equipment.greatclub": {
+    "name": "Greatclub"
+  },
+  "equipment.greatsword": {
+    "name": "Greatsword"
+  },
+  "equipment.halberd": {
+    "name": "Halberd"
+  },
+  "equipment.half-plate-armor": {
+    "name": "Half Plate Armor",
+    "fields": {
+      "don_time": "5 minutes",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.hand-crossbow": {
+    "name": "Hand Crossbow"
+  },
+  "equipment.handaxe": {
+    "name": "Handaxe"
+  },
+  "equipment.healers-kit": {
+    "name": "Healer's Kit",
+    "body": "A Healer's Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
+  },
+  "equipment.heavy-crossbow": {
+    "name": "Heavy Crossbow"
+  },
+  "equipment.herbalism-kit": {
+    "name": "Herbalism Kit",
+    "fields": {
+      "utilize.0.name": "Identify a plant"
+    }
+  },
+  "equipment.hide-armor": {
+    "name": "Hide Armor",
+    "fields": {
+      "don_time": "5 minutes",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.holy-water": {
+    "name": "Holy Water",
+    "body": "When you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+  },
+  "equipment.horn": {
+    "name": "Horn",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.hunting-trap": {
+    "name": "Hunting Trap",
+    "body": "As a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+  },
+  "equipment.ink": {
+    "name": "Ink",
+    "body": "Ink comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+  },
+  "equipment.ink-pen": {
+    "name": "Ink Pen",
+    "body": "Using Ink, an Ink Pen is used to write or draw."
+  },
+  "equipment.javelin": {
+    "name": "Javelin"
+  },
+  "equipment.jewelers-tools": {
+    "name": "Jeweler's Tools",
+    "fields": {
+      "utilize.0.name": " Discern a gem's value"
+    }
+  },
+  "equipment.jug": {
+    "name": "Jug",
+    "body": "A Jug holds up to 1 gallon."
+  },
+  "equipment.ladder": {
+    "name": "Ladder",
+    "body": "A Ladder is 10 feet tall. You must climb to move up or down it. Lamp (5 SP)"
+  },
+  "equipment.lamp": {
+    "name": "Lamp",
+    "body": "A Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet"
+  },
+  "equipment.lance": {
+    "name": "Lance",
+    "fields": {
+      "notes.0": "Two-handed unless mounted"
+    }
+  },
+  "equipment.lantern-bullseye": {
+    "name": "Lantern, Bullseye",
+    "body": "A Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+  },
+  "equipment.lantern-hooded": {
+    "name": "Lantern, Hooded",
+    "body": "A Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+  },
+  "equipment.leather-armor": {
+    "name": "Leather Armor",
+    "fields": {
+      "don_time": "1 minute",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.leatherworkers-tools": {
+    "name": "Leatherworker's Tools",
+    "fields": {
+      "utilize.0.name": "Add a design to a leather item"
+    }
+  },
+  "equipment.light-crossbow": {
+    "name": "Light Crossbow"
+  },
+  "equipment.light-hammer": {
+    "name": "Light Hammer"
+  },
+  "equipment.lock": {
+    "name": "Lock",
+    "body": "A Lock comes with a key. Without the key, a creature can use Thieves' Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+  },
+  "equipment.longbow": {
+    "name": "Longbow"
+  },
+  "equipment.longsword": {
+    "name": "Longsword"
+  },
+  "equipment.lute": {
+    "name": "Lute",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.lyre": {
+    "name": "Lyre",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.mace": {
+    "name": "Mace"
+  },
+  "equipment.magnifying-glass": {
+    "name": "Magnifying Glass",
+    "body": "A Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+  },
+  "equipment.manacles": {
+    "name": "Manacles",
+    "body": "As a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\n\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves' Tools to pick the Manacles' lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+  },
+  "equipment.masons-tools": {
+    "name": "Mason's Tools",
+    "fields": {
+      "utilize.0.name": ": Chisel a symbol or hole in stone"
+    }
+  },
+  "equipment.map": {
+    "name": "Map",
+    "body": "If you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+  },
+  "equipment.mirror": {
+    "name": "Mirror",
+    "body": "A handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+  },
+  "equipment.maul": {
+    "name": "Maul"
+  },
+  "equipment.morningstar": {
+    "name": "Morningstar"
+  },
+  "equipment.musket": {
+    "name": "Musket"
+  },
+  "equipment.navigators-tools": {
+    "name": "Navigator's Tools",
+    "fields": {
+      "utilize.0.name": "Plot a course",
+      "utilize.1.name": "Determine position by stargazing"
+    }
+  },
+  "equipment.needles": {
+    "name": "Needles"
+  },
+  "equipment.net": {
+    "name": "Net",
+    "body": "When you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\n\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+  },
+  "equipment.oil": {
+    "name": "Oil",
+    "body": "You can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n\n**Dousing a Creature or an Object.** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n\n**Dousing a Space.** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n\n**Fuel.**  Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn't need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours"
+  },
+  "equipment.orb": {
+    "name": "Orb"
+  },
+  "equipment.padded-armor": {
+    "name": "Padded Armor",
+    "fields": {
+      "don_time": "1 minute",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.painters-supplies": {
+    "name": "Painter's Supplies",
+    "fields": {
+      "utilize.0.name": "Paint a recognizable image of something you've seen"
+    }
+  },
+  "equipment.pan-flute": {
+    "name": "Pan flute",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.paper": {
+    "name": "Paper",
+    "body": "One sheet of Paper can hold about 250 handwritten words."
+  },
+  "equipment.parchment": {
+    "name": "Parchment",
+    "body": "One sheet of Parchment can hold about 250 handwritten words."
+  },
+  "equipment.perfume": {
+    "name": "Perfume",
+    "body": "Perfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+  },
+  "equipment.pike": {
+    "name": "Pike"
+  },
+  "equipment.pistol": {
+    "name": "Pistol"
+  },
+  "equipment.poisoners-kit": {
+    "name": "Poisoner's Kit",
+    "fields": {
+      "utilize.0.name": "Detect a poisoned object"
+    }
+  },
+  "equipment.plate-armor": {
+    "name": "Plate Armor",
+    "fields": {
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes"
+    }
+  },
+  "equipment.playing-cards": {
+    "name": "Playing Cards",
+    "fields": {
+      "utilize.0.name": "Discern whether someone is cheating",
+      "utilize.1.name": "Win the game"
+    }
+  },
+  "equipment.poison-basic": {
+    "name": "Poison, Basic",
+    "body": "As a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+  },
+  "equipment.pole": {
+    "name": "Pole",
+    "body": "A Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+  },
+  "equipment.pot-iron": {
+    "name": "Pot, Iron",
+    "body": "An Iron Pot holds up to 1 gallon."
+  },
+  "equipment.potion-of-healing": {
+    "name": "Potion of Healing",
+    "body": "This potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+  },
+  "equipment.potters-tools": {
+    "name": "Potter's Tools",
+    "fields": {
+      "utilize.0.name": "Discern what a ceramic object held in the past 24 hours"
+    }
+  },
+  "equipment.pouch": {
+    "name": "Pouch",
+    "body": "A Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+  },
+  "equipment.priests-pack": {
+    "name": "Priest's Pack",
+    "body": "A Priest's Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+  },
+  "equipment.quarterstaff": {
+    "name": "Quarterstaff"
+  },
+  "equipment.quiver": {
+    "name": "Quiver",
+    "body": "A Quiver holds up to 20 Arrows."
+  },
+  "equipment.ram-portable": {
+    "name": "Ram, Portable",
+    "body": "You can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+  },
+  "equipment.rapier": {
+    "name": "Rapier"
+  },
+  "equipment.rations": {
+    "name": "Rations",
+    "body": "Rations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" in \"Rules Glossary\" for the risks of not eating."
+  },
+  "equipment.reliquary": {
+    "name": "Reliquary",
+    "body": "A Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield."
+  },
+  "equipment.ring-mail": {
+    "name": "Ring Mail",
+    "fields": {
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes"
+    }
+  },
+  "equipment.robe": {
+    "name": "Robe",
+    "body": "A Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
+  },
+  "equipment.rod": {
+    "name": "Rod"
+  },
+  "equipment.rope": {
+    "name": "Rope",
+    "body": "As a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n\nYou can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature's legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
+  },
+  "equipment.sack": {
+    "name": "Sack",
+    "body": "A Sack holds up to 30 pounds within 1 cubic foot."
+  },
+  "equipment.scale-mail": {
+    "name": "Scale Mail",
+    "fields": {
+      "don_time": "5 minutes",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.scholars-pack": {
+    "name": "Scholar's Pack",
+    "body": "A Scholar's Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+  },
+  "equipment.scimitar": {
+    "name": "Scimitar"
+  },
+  "equipment.shawm": {
+    "name": "Shawm",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.shield": {
+    "name": "Shield"
+  },
+  "equipment.shortbow": {
+    "name": "Shortbow"
+  },
+  "equipment.shortsword": {
+    "name": "Shortsword"
+  },
+  "equipment.shovel": {
+    "name": "Shovel",
+    "body": "Working for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+  },
+  "equipment.sickle": {
+    "name": "Sickle"
+  },
+  "equipment.signal-whistle": {
+    "name": "Signal Whistle",
+    "body": "When blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+  },
+  "equipment.sling": {
+    "name": "Sling"
+  },
+  "equipment.smiths-tools": {
+    "name": "Smith's Tools",
+    "fields": {
+      "utilize.0.name": "Pry open a door or container"
+    }
+  },
+  "equipment.spear": {
+    "name": "Spear"
+  },
+  "equipment.spellbook": {
+    "name": "Spellbook",
+    "body": "Essential for wizards, a spellbook is a leather-bound tome with 100 blank vellum pages suitable for recording spells."
+  },
+  "equipment.spell-scroll-cantrip": {
+    "name": "Spell Scroll, Cantrip",
+    "body": "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+  },
+  "equipment.spell-scroll-level-1": {
+    "name": "Spell Scroll, Level 1",
+    "body": "A *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll's creator. If the spell is on your class's spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+  },
+  "equipment.spikes-iron": {
+    "name": "Spikes, Iron",
+    "body": "Iron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+  },
+  "equipment.splint-armor": {
+    "name": "Splint Armor",
+    "fields": {
+      "don_time": "10 minutes",
+      "doff_time": "5 minutes"
+    }
+  },
+  "equipment.sprig-of-mistletoe": {
+    "name": "Sprig of Mistletoe"
+  },
+  "equipment.spyglass": {
+    "name": "Spyglass",
+    "body": "Objects viewed through a Spyglass are magnified to twice their size."
+  },
+  "equipment.staff": {
+    "name": "Staff"
+  },
+  "equipment.string": {
+    "name": "String",
+    "body": "String is 10 feet long. You can tie a knot in it as a Utilize action."
+  },
+  "equipment.studded-leather-armor": {
+    "name": "Studded Leather Armor",
+    "fields": {
+      "don_time": "1 minute",
+      "doff_time": "1 minute"
+    }
+  },
+  "equipment.tent": {
+    "name": "Tent",
+    "body": "A Tent sleeps up to two Small or Medium creatures."
+  },
+  "equipment.thieves-tools": {
+    "name": "Thieves' Tools",
+    "fields": {
+      "utilize.0.name": "Pick a lock",
+      "utilize.1.name": "Disarm a trap"
+    }
+  },
+  "equipment.three-dragon-ante": {
+    "name": "Three-Dragon Ante",
+    "fields": {
+      "utilize.0.name": "Discern whether someone is cheating",
+      "utilize.1.name": "Win the game"
+    }
+  },
+  "equipment.tinderbox": {
+    "name": "Tinderbox",
+    "body": "A Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+  },
+  "equipment.tinkers-tools": {
+    "name": "Tinker's Tools",
+    "fields": {
+      "utilize.0.name": "Assemble a Tiny item composed of scrap, which falls apart in 1 minute"
+    }
+  },
+  "equipment.torch": {
+    "name": "Torch",
+    "body": "A Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+  },
+  "equipment.trident": {
+    "name": "Trident"
+  },
+  "equipment.vial": {
+    "name": "Vial",
+    "body": "A Vial holds up to 4 ounces."
+  },
+  "equipment.viol": {
+    "name": "Viol",
+    "fields": {
+      "utilize.0.name": "Play a known tune",
+      "utilize.1.name": "Improvise a song"
+    }
+  },
+  "equipment.wand": {
+    "name": "Wand"
+  },
+  "equipment.warhammer": {
+    "name": "Warhammer"
+  },
+  "equipment.war-pick": {
+    "name": "War Pick"
+  },
+  "equipment.waterskin": {
+    "name": "Waterskin",
+    "body": "A Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+  },
+  "equipment.weavers-tools": {
+    "name": "Weaver's Tools",
+    "fields": {
+      "utilize.0.name": "Mend a tear in clothing",
+      "utilize.1.name": "sew a Tiny design"
+    }
+  },
+  "equipment.whip": {
+    "name": "Whip"
+  },
+  "equipment.woodcarvers-tools": {
+    "name": "Woodcarver's Tools",
+    "fields": {
+      "utilize.0.name": "Carve a pattern in wood"
+    }
+  },
+  "equipment.yew-wand": {
+    "name": "Yew Wand"
+  },
+  "equipment-category.adventuring-gear": {
+    "name": "Adventuring Gear"
+  },
+  "equipment-category.ammunition": {
+    "name": "Ammunition"
+  },
+  "equipment-category.arcane-foci": {
+    "name": "Arcane Foci"
+  },
+  "equipment-category.armor": {
+    "name": "Armor"
+  },
+  "equipment-category.artisans-tools": {
+    "name": "Artisan's Tools"
+  },
+  "equipment-category.druidic-foci": {
+    "name": "Druidic Foci"
+  },
+  "equipment-category.equipment-packs": {
+    "name": "Equipment Packs"
+  },
+  "equipment-category.gaming-sets": {
+    "name": "Gaming Sets"
+  },
+  "equipment-category.heavy-armor": {
+    "name": "Heavy Armor"
+  },
+  "equipment-category.holy-symbols": {
+    "name": "Holy Symbols"
+  },
+  "equipment-category.light-armor": {
+    "name": "Light Armor"
+  },
+  "equipment-category.martial-weapons": {
+    "name": "Martial Weapons"
+  },
+  "equipment-category.martial-melee-weapons": {
+    "name": "Martial Melee Weapons"
+  },
+  "equipment-category.martial-ranged-weapons": {
+    "name": "Martial Ranged Weapons"
+  },
+  "equipment-category.medium-armor": {
+    "name": "Medium Armor"
+  },
+  "equipment-category.melee-weapons": {
+    "name": "Melee Weapons"
+  },
+  "equipment-category.musical-instruments": {
+    "name": "Musical Instruments"
+  },
+  "equipment-category.other-tools": {
+    "name": "Other Tools"
+  },
+  "equipment-category.ranged-weapons": {
+    "name": "Ranged Weapons"
+  },
+  "equipment-category.shields": {
+    "name": "Shields"
+  },
+  "equipment-category.simple-melee-weapons": {
+    "name": "Simple Melee Weapons"
+  },
+  "equipment-category.simple-ranged-weapons": {
+    "name": "Simple Ranged Weapons"
+  },
+  "equipment-category.simple-weapons": {
+    "name": "Simple Weapons"
+  },
+  "equipment-category.tools": {
+    "name": "Tools"
+  },
+  "equipment-category.weapons": {
+    "name": "Weapons"
+  },
+  "weapon-property.ammunition": {
+    "name": "Ammunition",
+    "body": "You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon's range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+  },
+  "weapon-property.finesse": {
+    "name": "Finesse",
+    "body": "When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+  },
+  "weapon-property.heavy": {
+    "name": "Heavy",
+    "body": "You have Disadvantage on attack rolls with a Heavy weapon if it's a Melee weapon and your Strength score isn't at least 13 or if it's a Ranged weapon and your Dexterity score isn't at least 13."
+  },
+  "weapon-property.light": {
+    "name": "Light",
+    "body": "When you take the Attack action on your turn and attack with a Light weapon, you can make one extra attack as a Bonus Action later on the same turn. That extra attack must be made with a different Light weapon, and you don't add your ability modifier to the extra attack's damage unless that modifier is negative. For example, you can attack with a Shortsword in one hand and a Dagger in the other using the Attack action and a Bonus Action, but you don't add your Strength or Dexterity modifier to the damage roll of the Bonus Action unless that modifier is negative."
+  },
+  "weapon-property.loading": {
+    "name": "Loading",
+    "body": "You can fire only one piece of ammunition from a Loading weapon when you use an action, a Bonus Action, or a Reaction to fire it, regardless of the number of attacks you can normally make."
+  },
+  "weapon-property.reach": {
+    "name": "Reach",
+    "body": "A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for Opportunity Attacks with it."
+  },
+  "weapon-property.thrown": {
+    "name": "Thrown",
+    "body": "If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+  },
+  "weapon-property.two-handed": {
+    "name": "Two-Handed",
+    "body": "A Two-Handed weapon requires two hands when you attack with it."
+  },
+  "weapon-property.versatile": {
+    "name": "Versatile",
+    "body": "A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
+  },
+  "weapon-mastery.cleave": {
+    "name": "Cleave",
+    "body": "If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon's damage, but don't add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
+  },
+  "weapon-mastery.graze": {
+    "name": "Graze",
+    "body": "If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
+  },
+  "weapon-mastery.nick": {
+    "name": "Nick",
+    "body": "When you make the extra attack of the Light property, you can make it as part of the Attack action instead of as a Bonus Action. You can make this extra attack only once per turn."
+  },
+  "weapon-mastery.push": {
+    "name": "Push",
+    "body": "If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+  },
+  "weapon-mastery.sap": {
+    "name": "Sap",
+    "body": "If you hit a creature with this weapon, that creature has Disadvantage on its next attack roll before the start of your next turn."
+  },
+  "weapon-mastery.slow": {
+    "name": "Slow",
+    "body": "If you hit a creature with this weapon and deal damage to it, you can reduce its Speed by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the Speed reduction doesn't exceed 10 feet."
+  },
+  "weapon-mastery.topple": {
+    "name": "Topple",
+    "body": "If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw (DC 8 plus the ability modifier used to make the attack roll and your Proficiency Bonus). On a failed save, the creature has the Prone condition."
+  },
+  "weapon-mastery.vex": {
+    "name": "Vex",
+    "body": "If you hit a creature with this weapon and deal damage to the creature, you have Advantage on your next attack roll against that creature before the end of your next turn."
+  }
+}

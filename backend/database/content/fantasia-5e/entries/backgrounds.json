@@ -1,0 +1,479 @@
+[
+  {
+    "key": "background.acolyte",
+    "kind": "background",
+    "data": {
+      "ability_scores": [
+        {
+          "index": "int",
+          "key": "ability.int"
+        },
+        {
+          "index": "wis",
+          "key": "ability.wis"
+        },
+        {
+          "index": "cha",
+          "key": "ability.cha"
+        }
+      ],
+      "feat": {
+        "index": "magic-initiate",
+        "note": "Cleric",
+        "key": "feat.magic-initiate"
+      },
+      "proficiencies": [
+        {
+          "index": "skill-insight",
+          "key": "skill.insight"
+        },
+        {
+          "index": "skill-religion",
+          "key": "skill.religion"
+        },
+        {
+          "index": "tool-calligraphers-supplies",
+          "key": "equipment.calligraphers-supplies"
+        }
+      ],
+      "equipment_options": [
+        {
+          "choose": 1,
+          "type": "equipment",
+          "from": {
+            "option_set_type": "options_array",
+            "options": [
+              {
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "calligraphers-supplies",
+                      "key": "equipment.calligraphers-supplies"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "book",
+                      "note": "Prayers",
+                      "key": "equipment.book"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "holy-symbols",
+                      "key": "equipment-category.holy-symbols"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 10,
+                    "of": {
+                      "index": "parchment",
+                      "key": "equipment.parchment"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "robe",
+                      "key": "equipment.robe"
+                    }
+                  },
+                  {
+                    "option_type": "money",
+                    "count": 8,
+                    "unit": "gp"
+                  }
+                ]
+              },
+              {
+                "option_type": "money",
+                "count": 50,
+                "unit": "gp"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "key": "background.criminal",
+    "kind": "background",
+    "data": {
+      "ability_scores": [
+        {
+          "index": "dex",
+          "key": "ability.dex"
+        },
+        {
+          "index": "con",
+          "key": "ability.con"
+        },
+        {
+          "index": "int",
+          "key": "ability.int"
+        }
+      ],
+      "feat": {
+        "index": "alert",
+        "key": "feat.alert"
+      },
+      "proficiencies": [
+        {
+          "index": "skill-sleight-of-hand",
+          "key": "skill.sleight-of-hand"
+        },
+        {
+          "index": "skill-stealth",
+          "key": "skill.stealth"
+        },
+        {
+          "index": "tool-thieves-tools",
+          "key": "equipment.thieves-tools"
+        }
+      ],
+      "equipment_options": [
+        {
+          "choose": 1,
+          "type": "equipment",
+          "from": {
+            "option_set_type": "options_array",
+            "options": [
+              {
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "counted_reference",
+                    "count": 2,
+                    "of": {
+                      "index": "dagger",
+                      "key": "equipment.dagger"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "thieves-tools",
+                      "key": "equipment.thieves-tools"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "crowbar",
+                      "key": "equipment.crowbar"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 2,
+                    "of": {
+                      "index": "pouch",
+                      "key": "equipment.pouch"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "clothes-travelers",
+                      "key": "equipment.clothes-travelers"
+                    }
+                  },
+                  {
+                    "option_type": "money",
+                    "count": 16,
+                    "unit": "gp"
+                  }
+                ]
+              },
+              {
+                "option_type": "money",
+                "count": 50,
+                "unit": "gp"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "key": "background.sage",
+    "kind": "background",
+    "data": {
+      "ability_scores": [
+        {
+          "index": "con",
+          "key": "ability.con"
+        },
+        {
+          "index": "int",
+          "key": "ability.int"
+        },
+        {
+          "index": "wis",
+          "key": "ability.wis"
+        }
+      ],
+      "feat": {
+        "index": "magic-initiate",
+        "note": "Wizard",
+        "key": "feat.magic-initiate"
+      },
+      "proficiencies": [
+        {
+          "index": "skill-arcana",
+          "key": "skill.arcana"
+        },
+        {
+          "index": "skill-history",
+          "key": "skill.history"
+        },
+        {
+          "index": "tool-calligraphers-supplies",
+          "key": "equipment.calligraphers-supplies"
+        }
+      ],
+      "equipment_options": [
+        {
+          "choose": 1,
+          "type": "equipment",
+          "from": {
+            "option_set_type": "options_array",
+            "options": [
+              {
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "quarterstaff",
+                      "key": "equipment.quarterstaff"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "calligraphers-supplies",
+                      "key": "equipment.calligraphers-supplies"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "book",
+                      "note": "History",
+                      "key": "equipment.book"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 8,
+                    "of": {
+                      "index": "parchment",
+                      "key": "equipment.parchment"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "robe",
+                      "key": "equipment.robe"
+                    }
+                  },
+                  {
+                    "option_type": "money",
+                    "count": 8,
+                    "unit": "gp"
+                  }
+                ]
+              },
+              {
+                "option_type": "money",
+                "count": 50,
+                "unit": "gp"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "key": "background.soldier",
+    "kind": "background",
+    "data": {
+      "ability_scores": [
+        {
+          "index": "str",
+          "key": "ability.str"
+        },
+        {
+          "index": "dex",
+          "key": "ability.dex"
+        },
+        {
+          "index": "con",
+          "key": "ability.con"
+        }
+      ],
+      "feat": {
+        "index": "savage-attacker",
+        "key": "feat.savage-attacker"
+      },
+      "proficiencies": [
+        {
+          "index": "skill-athletics",
+          "key": "skill.athletics"
+        },
+        {
+          "index": "skill-intimidation",
+          "key": "skill.intimidation"
+        }
+      ],
+      "proficiency_choices": [
+        {
+          "choose": 1,
+          "type": "proficiencies",
+          "from": {
+            "option_set_type": "options_array",
+            "options": [
+              {
+                "option_type": "reference",
+                "item": {
+                  "index": "tool-dice",
+                  "key": "equipment.dice"
+                }
+              },
+              {
+                "option_type": "reference",
+                "item": {
+                  "index": "tool-dragonchess",
+                  "key": "equipment.dragonchess"
+                }
+              },
+              {
+                "option_type": "reference",
+                "item": {
+                  "index": "tool-playing-cards",
+                  "key": "equipment.playing-cards"
+                }
+              },
+              {
+                "option_type": "reference",
+                "item": {
+                  "index": "tool-three-dragon-ante",
+                  "key": "equipment.three-dragon-ante"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "equipment_options": [
+        {
+          "choose": 1,
+          "type": "equipment",
+          "from": {
+            "option_set_type": "options_array",
+            "options": [
+              {
+                "option_type": "multiple",
+                "items": [
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "spear",
+                      "key": "equipment.spear"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "shortbow",
+                      "key": "equipment.shortbow"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 20,
+                    "of": {
+                      "index": "arrows",
+                      "key": "equipment.arrows"
+                    }
+                  },
+                  {
+                    "option_type": "choice",
+                    "choice": {
+                      "choose": 1,
+                      "type": "equipment",
+                      "from": {
+                        "option_set_type": "equipment_category",
+                        "equipment_category": {
+                          "index": "gaming-sets",
+                          "key": "equipment-category.gaming-sets"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "healers-kit",
+                      "key": "equipment.healers-kit"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "quiver",
+                      "key": "equipment.quiver"
+                    }
+                  },
+                  {
+                    "option_type": "counted_reference",
+                    "count": 1,
+                    "of": {
+                      "index": "clothes-travelers",
+                      "key": "equipment.clothes-travelers"
+                    }
+                  },
+                  {
+                    "option_type": "money",
+                    "count": 14,
+                    "unit": "gp"
+                  }
+                ]
+              },
+              {
+                "option_type": "money",
+                "count": 50,
+                "unit": "gp"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]
