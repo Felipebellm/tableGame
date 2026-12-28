@@ -260,7 +260,8 @@
       "proficiencyGroups": {
         "armor": "Armaduras",
         "weapons": "Armas",
-        "tools": "Ferramentas"
+        "tools": "Ferramentas",
+        "languages": "Idiomas"
       },
       "features": "Características e traços",
       "featureSources": {
@@ -349,6 +350,33 @@
       "speciesUses": {
         "one": "uma vez por Descanso Longo sem gastar espaço",
         "other": "{count} vezes por Descanso Longo sem gastar espaço"
+      },
+      "choices": "Escolhas",
+      "makeChoices": "Fazer escolhas",
+      "changeChoices": "Alterar escolhas",
+      "choicesSaved": "Escolhas salvas.",
+      "choicesElsewhere": "Tudo escolhido: veja os idiomas e as ferramentas em Proficiências.",
+      "mastery": "Maestria em arma",
+      "expertise": "Especialização",
+      "choicesMissing": {
+        "fighting_style": "o estilo de luta",
+        "trait": "a escolha de {trait}",
+        "mastery": {
+          "one": "{count} arma de maestria",
+          "other": "{count} armas de maestria"
+        },
+        "expertise": {
+          "one": "{count} perícia de Especialização",
+          "other": "{count} perícias de Especialização"
+        },
+        "tools": {
+          "one": "{count} ferramenta",
+          "other": "{count} ferramentas"
+        },
+        "languages": {
+          "one": "{count} idioma",
+          "other": "{count} idiomas"
+        }
       }
     },
     "party": {
@@ -487,7 +515,58 @@
       "usesProficiency": "tantas vezes quanto seu Bônus de Proficiência por Descanso Longo, sem gastar espaço",
       "speciesSwap": "Truque da sua linhagem: {default} ou qualquer outro truque da lista do {list}. As regras permitem trocar após cada Descanso Longo.",
       "speciesLater": "Mais adiante: {list}.",
-      "atLevel": "{name} no nível {level}"
+      "atLevel": "{name} no nível {level}",
+      "initiateSpecies": "da sua espécie"
+    },
+    "choices": {
+      "title": "Escolhas",
+      "heading": "{name}: escolhas",
+      "intro": "Escolha o que sua classe, espécie e antecedente deixam em aberto. Dá para salvar com algo faltando e voltar depois; altere quando sua mesa permitir.",
+      "introNew": "Seu personagem foi criado. Estas são as escolhas que a classe, a espécie e o antecedente deixam em aberto. Faça agora ou depois, pela ficha.",
+      "loading": "Carregando as escolhas…",
+      "count": "Escolhas: {count} de {limit}",
+      "orderIntro": "Escolha um dos dois papéis sagrados.",
+      "orders": {
+        "protector": {
+          "name": "Protetor",
+          "gives": "Proficiência com armas Marciais e treinamento com armaduras Pesadas."
+        },
+        "thaumaturge": {
+          "name": "Taumaturgo",
+          "gives": "Um truque extra de Clérigo e seu modificador de Sabedoria (no mínimo +1) somado aos testes de Arcanismo e Religião."
+        },
+        "magician": {
+          "name": "Mágico",
+          "gives": "Um truque extra de Druida e seu modificador de Sabedoria (no mínimo +1) somado aos testes de Arcanismo e Natureza."
+        },
+        "warden": {
+          "name": "Guardião",
+          "gives": "Proficiência com armas Marciais e treinamento com armaduras Médias."
+        }
+      },
+      "losesCantrip": "Com este papel você perde o truque extra. Se você tem o número completo, o último da sua lista sai quando você salvar.",
+      "styleIntro": "Escolha um talento de Estilo de Luta.",
+      "masteryIntro": "Escolha as armas cuja propriedade de maestria você pode usar; a propriedade está sob cada nome. As regras permitem trocar uma após cada Descanso Longo.",
+      "speciesSkillIntro": "Escolha uma perícia para ter proficiência.",
+      "speciesFeatIntro": "Escolha um talento de Origem.",
+      "initiateNext": "Depois escolha as magias dele na página de magias.",
+      "featSkills": "{feat}: perícias para aprender",
+      "expertiseIntro": "Escolha perícias em que você é proficiente: seu Bônus de Proficiência conta em dobro nelas.",
+      "tools": "Ferramentas ({from})",
+      "toolsIntro": {
+        "class": "Escolha as ferramentas que sua classe ensina a usar.",
+        "background": "Escolha as ferramentas que seu antecedente ensina a usar."
+      },
+      "languages": "Idiomas",
+      "languagesIntro": "Você já conhece: {known}. Escolha {count} idiomas padrão.",
+      "standardLanguages": "Idiomas padrão",
+      "extraLanguages": "{from}: qualquer outro idioma",
+      "saveTitle": "Salvar suas escolhas",
+      "saveHint": "O servidor confere cada escolha com as regras.",
+      "save": "Salvar escolhas",
+      "later": "Fazer isso depois",
+      "notYoursTitle": "Só o jogador dono faz as escolhas",
+      "notYoursBody": "O mestre as lê na ficha; o jogador dono do personagem as faz."
     }
   },
   "settings": {
@@ -654,7 +733,8 @@
       "equipment": "Equipamento",
       "equipment-category": "Categoria de equipamento",
       "weapon-property": "Propriedade de arma",
-      "weapon-mastery": "Propriedade de maestria"
+      "weapon-mastery": "Propriedade de maestria",
+      "language": "Idioma"
     },
     "groups": {
       "ability": "Atributos",
@@ -662,7 +742,8 @@
       "damage-type": "Tipos de dano",
       "magic-school": "Escolas de magia",
       "weapon-property": "Propriedades de arma",
-      "weapon-mastery": "Propriedades de maestria"
+      "weapon-mastery": "Propriedades de maestria",
+      "language": "Idiomas"
     },
     "units": {
       "feet": "{n} pés",

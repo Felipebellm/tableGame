@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-r
 import ProtectedRoute from './components/ProtectedRoute'
 import AcceptInvite from './pages/AcceptInvite'
 import CharacterSheet from './pages/CharacterSheet'
+import Choices from './pages/Choices'
 import Compendium from './pages/Compendium'
 import CompendiumEntry from './pages/CompendiumEntry'
 import Home from './pages/Home'
@@ -39,6 +40,7 @@ function App() {
         <Route path="/tables/:id/characters/:characterId" element={signedIn(<CharacterSheet />)} />
         <Route path="/tables/:id/characters/:characterId/level-up" element={signedIn(<LevelUp />)} />
         <Route path="/tables/:id/characters/:characterId/spells" element={signedIn(<Spells />)} />
+        <Route path="/tables/:id/characters/:characterId/choices" element={signedIn(<Choices />)} />
         <Route path="/compendium" element={signedIn(<Compendium />)} />
         <Route path="/compendium/:systemId" element={signedIn(<SystemCompendium />)} />
         <Route path="/compendium/:systemId/:key" element={signedIn(<CompendiumEntry />)} />

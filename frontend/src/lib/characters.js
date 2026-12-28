@@ -153,3 +153,5 @@ export function increaseOf({ split, first, second }) {
 }
 
 export const spellsPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/spells`
+
+export const choicesPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/choices`

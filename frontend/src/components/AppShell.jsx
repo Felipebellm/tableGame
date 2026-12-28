@@ -36,7 +36,7 @@ export default function AppShell({ busy = false, children }) {
             <Brand rolling={busy} />
           </Link>
 
-          <div className="flex items-center gap-1 sm:gap-1.5">
+          <div className="flex items-center gap-0.5 sm:gap-1.5">
             {/* Below sm only the tome shows; the name stays for screen readers and as a tooltip. */}
             <NavLink
               to="/compendium"
@@ -47,10 +47,10 @@ export default function AppShell({ busy = false, children }) {
               <span className="sr-only sm:not-sr-only">{t('compendium.nav')}</span>
             </NavLink>
             <LangToggle />
-            <ThemeSwitcher />
-            <div className="flex min-w-0 items-center gap-1">
+            <ThemeSwitcher inHeader />
+            <div className="hidden min-w-0 items-center gap-1 sm:flex">
               <Avatar name={user?.name} />
-              <span title={user?.name} className="hidden max-w-24 truncate text-body-sm text-fg sm:inline">
+              <span title={user?.name} className="max-w-24 truncate text-body-sm text-fg">
                 {user?.name}
               </span>
             </div>

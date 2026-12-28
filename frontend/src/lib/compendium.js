@@ -13,7 +13,7 @@ export const SECTIONS = [
   { id: 'feats', kinds: ['feat'] },
   { id: 'equipment', kinds: ['equipment'] },
   { id: 'conditions', kinds: ['condition'] },
-  { id: 'rules', kinds: ['ability', 'skill', 'damage-type', 'magic-school', 'weapon-property', 'weapon-mastery'] },
+  { id: 'rules', kinds: ['ability', 'skill', 'damage-type', 'magic-school', 'weapon-property', 'weapon-mastery', 'language'] },
 ]
 
 const SECTION_OF_KIND = {

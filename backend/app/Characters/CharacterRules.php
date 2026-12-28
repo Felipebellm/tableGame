@@ -80,6 +80,25 @@ interface CharacterRules
     public function chooseSpells(Character $character, array $input): array;
 
     /**
+     * What the Choices page needs: the choices inside the character's features and traits
+     * (fighting style, Expertise, languages and the like), their options, what's chosen so far
+     * and the names of everything in $locale.
+     *
+     * @return array<string, mixed>
+     */
+    public function choiceOptions(Character $character, string $locale): array;
+
+    /**
+     * Check those choices and return the build with them.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     *
+     * @throws ValidationException
+     */
+    public function makeChoices(Character $character, array $input): array;
+
+    /**
      * Add a spell found in play to the character's spellbook (the game master does), and return
      * the build. Throws when the character has no spellbook or can't hold that spell.
      *

@@ -16,8 +16,8 @@ use Illuminate\Support\Str;
  *   (level 19): Ability Score Improvement itself or any feat the character qualifies for;
  * - a fighting style feat with a Fighting Style feature (a Paladin's or Ranger's level 2).
  *
- * Not yet: other choices inside features (Expertise, Weapon Mastery, Metamagic, Invocations),
- * new spells, and the spells of a Magic Initiate taken at a level.
+ * Spells, Expertise, Weapon Mastery and the other choices inside features are made from the sheet
+ * afterwards (see Srd5eSpells and Srd5eChoices).
  */
 class Srd5eLevelUp
 {
@@ -85,7 +85,7 @@ class Srd5eLevelUp
             'changes' => [
                 'proficiency_bonus' => [$before['prof_bonus'] ?? 2, $after['prof_bonus'] ?? 2],
                 'spellcasting' => isset($after['spellcasting']) ? [
-                    'cantrips' => [$before['spellcasting']['cantrips_known'] ?? 0, $after['spellcasting']['cantrips_known'] ?? 0],
+                    'cantrips' => array_map(fn ($row) => ($row['spellcasting']['cantrips_known'] ?? 0) + Srd5eChoices::extraCantrips($state['build']), [$before, $after]),
                     'prepared' => [$before['spellcasting']['prepared_spells'] ?? 0, $after['spellcasting']['prepared_spells'] ?? 0],
                     'slots' => [(object) Srd5eRules::slots($before), (object) Srd5eRules::slots($after)],
                 ] : null,
@@ -214,7 +214,7 @@ class Srd5eLevelUp
      * The feats the character qualifies for at $level, not already taken unless repeatable: each
      * with its type, the ability increase it gives and the skills it lets the player pick.
      */
-    private function feats(array $state, int $level, array $features, array $taken)
+    public function feats(array $state, int $level, array $features, array $taken)
     {
         $system = $state['system'];
         // "You can take this feat more than once": in data when short, in the text when longer.

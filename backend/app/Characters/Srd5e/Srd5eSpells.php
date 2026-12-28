@@ -25,8 +25,7 @@ use Illuminate\Support\Collection;
  * Choices are kept whenever the player saves them; there may be fewer than the limits allow, and
  * the sheet says what's missing. Rests aren't tracked, so changing is allowed at any time.
  *
- * Not yet: Divine Order and Primal Order's extra cantrip, Mystic Arcanum, Spell Mastery and
- * Signature Spells.
+ * Not yet: Mystic Arcanum, Spell Mastery and Signature Spells.
  */
 class Srd5eSpells
 {
@@ -137,7 +136,7 @@ class Srd5eSpells
 
         return [
             'caster' => $caster,
-            'cantrips' => $caster ? (int) ($row['spellcasting']['cantrips_known'] ?? 0) : 0,
+            'cantrips' => $caster ? (int) ($row['spellcasting']['cantrips_known'] ?? 0) + Srd5eChoices::extraCantrips($state['build']) : 0,
             'prepared' => $caster ? (int) ($row['spellcasting']['prepared_spells'] ?? 0) : 0,
             'max_level' => $maxLevel,
             'lists' => array_values(array_filter($lists)),
@@ -223,8 +222,8 @@ class Srd5eSpells
     }
 
     /**
-     * The character's Magic Initiate feats, by where each came from ("background" or the level it
-     * was taken at), with the list a background fixes ("Magic Initiate (Wizard)").
+     * The character's Magic Initiate feats, by where each came from ("background", "species" for
+     * a Human's Versatile, or the level it was taken at), with the list a background fixes ("Magic Initiate (Wizard)").
      *
      * @return array<string, array{source: string, list: ?string}>
      */
@@ -235,7 +234,7 @@ class Srd5eSpells
             if ($feat['key'] !== self::INITIATE_FEAT) {
                 continue;
             }
-            $source = $feat['from'] === 'background' ? 'background' : (string) $feat['level'];
+            $source = in_array($feat['from'], ['background', 'species'], true) ? $feat['from'] : (string) $feat['level'];
             $note = $feat['from'] === 'background' ? strtolower($state['background']->data['feat']['note'] ?? '') : '';
             $found[$source] = ['source' => $source, 'list' => in_array($note, self::INITIATE_LISTS, true) ? $note : null];
         }
@@ -568,17 +567,5 @@ class Srd5eSpells
             ->keys()
             ->values()
             ->all();
-    }
-
-    /** Distinct strings from $input, all in $allowed, none in $excluded, at most $max. */
-    private function pick(mixed $input, array $allowed, int $max, array $excluded, string $field, string $message): array
-    {
-        $picked = is_array($input) ? array_values(array_unique(array_filter($input, 'is_string'))) : [];
-        if (count($picked) > $max || array_diff($picked, $allowed) !== [] || array_intersect($picked, $excluded) !== []) {
-            $this->fail($field, $message);
-        }
-        sort($picked);
-
-        return $picked;
     }
 }

@@ -316,11 +316,11 @@ function mergeCategories(items, categories) {
 async function build(sourceDir) {
   const load = (file) => loadSource(file, sourceDir)
   const [
-    abilities, skills, damageTypes, schools, conditions, species, subspecies, traits, classes, subclasses, features, levels, spells,
+    abilities, skills, damageTypes, schools, languages, conditions, species, subspecies, traits, classes, subclasses, features, levels, spells,
     backgrounds, feats, equipment, categories, weaponProperties, masteries, proficiencies,
   ] = await Promise.all(
     [
-      'Ability-Scores', 'Skills', 'Damage-Types', 'Magic-Schools', 'Conditions', 'Species', 'Subspecies', 'Traits', 'Classes', 'Subclasses', 'Features', 'Levels', 'Spells',
+      'Ability-Scores', 'Skills', 'Damage-Types', 'Magic-Schools', 'Languages', 'Conditions', 'Species', 'Subspecies', 'Traits', 'Classes', 'Subclasses', 'Features', 'Levels', 'Spells',
       'Backgrounds', 'Feats', 'Equipment', 'Equipment-Categories', 'Weapon-Properties', 'Weapon-Mastery-Properties', 'Proficiencies',
     ].map(load),
   )
@@ -332,6 +332,13 @@ async function build(sourceDir) {
 
   const simple = (source, kind, options = {}) =>
     source.en.map((record) => convert(record, source.pt.get(record.index), { kind, key: `${kind}.${record.index}`, ...options }))
+
+  // A language's note (Primordial's dialects) is its description; most have none.
+  const noteAsDescription = ({ note, ...record }) => (note ? { ...record, description: note } : record)
+  const withNotes = (source) => ({
+    en: source.en.map(noteAsDescription),
+    pt: new Map([...source.pt].map(([index, record]) => [index, noteAsDescription(record)])),
+  })
 
   // What each category, weapon property and mastery applies to, so its page can list the items.
   const itemsWhere = (match) => equipment.en.filter(match).map((item) => `equipment.${item.index}`)
@@ -355,6 +362,7 @@ async function build(sourceDir) {
       ...simple(skills, 'skill'),
       ...simple(damageTypes, 'damage-type'),
       ...simple(schools, 'magic-school'),
+      ...simple(withNotes(languages), 'language'),
     ],
     conditions: simple(conditions, 'condition'),
     species: [

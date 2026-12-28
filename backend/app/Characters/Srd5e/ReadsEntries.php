@@ -59,6 +59,18 @@ trait ReadsEntries
         ));
     }
 
+    /** Distinct strings from $input, all in $allowed, none in $excluded, at most $max. */
+    private function pick(mixed $input, array $allowed, int $max, array $excluded, string $field, string $message): array
+    {
+        $picked = is_array($input) ? array_values(array_unique(array_filter($input, 'is_string'))) : [];
+        if (count($picked) > $max || array_diff($picked, $allowed) !== [] || array_intersect($picked, $excluded) !== []) {
+            $this->fail($field, $message);
+        }
+        sort($picked);
+
+        return $picked;
+    }
+
     private function fail(string $field, string $message): never
     {
         throw ValidationException::withMessages([$field => $message]);

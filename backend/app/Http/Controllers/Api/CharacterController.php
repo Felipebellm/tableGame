@@ -220,6 +220,45 @@ class CharacterController extends Controller
         return $this->sheet($character, $rules);
     }
 
+    /** The choices inside the character's features and traits, and what's chosen so far. */
+    public function choiceOptions(GameTable $table, Character $character)
+    {
+        Gate::authorize('update', $character);
+        $character->load('table.system');
+
+        return response()->json([
+            'name' => $character->name,
+            ...$this->rulesFor($table)->choiceOptions($character, App::getLocale()),
+            'system_id' => $table->rule_system_id,
+        ]);
+    }
+
+    /** Save the player's fighting style, weapon mastery, Expertise, species choices, languages and tools. */
+    public function makeChoices(Request $request, GameTable $table, Character $character)
+    {
+        Gate::authorize('update', $character);
+        $rules = $this->rulesFor($table);
+
+        $input = $request->validate([
+            'fighting_style' => ['nullable', 'string', 'max:120'],
+            'mastery' => ['nullable', 'array'],
+            'expertise' => ['nullable', 'array'],
+            'order' => ['nullable', 'string', 'max:40'],
+            'species_skill' => ['nullable', 'string', 'max:120'],
+            'species_feat' => ['nullable', 'array'],
+            'species_feat.key' => ['nullable', 'string', 'max:120'],
+            'species_feat.skills' => ['nullable', 'array'],
+            'languages' => ['nullable', 'array'],
+            'extra_languages' => ['nullable', 'array'],
+            'tools' => ['nullable', 'array'],
+        ]);
+
+        $character->load('table.system');
+        $character->update(['build' => $rules->makeChoices($character, $input)]);
+
+        return $this->sheet($character, $rules);
+    }
+
     /** The game master adds a spell the character found in play to its spellbook. */
     public function addFoundSpell(Request $request, GameTable $table, Character $character)
     {

@@ -196,5 +196,63 @@
   "magic-school.transmutation": {
     "name": "Transmutation",
     "body": "Transforms creatures or objects"
+  },
+  "language.common": {
+    "name": "Common"
+  },
+  "language.common-sign-language": {
+    "name": "Common Sign Language"
+  },
+  "language.draconic": {
+    "name": "Draconic"
+  },
+  "language.dwarvish": {
+    "name": "Dwarvish"
+  },
+  "language.elvish": {
+    "name": "Elvish"
+  },
+  "language.giant": {
+    "name": "Giant"
+  },
+  "language.gnomish": {
+    "name": "Gnomish"
+  },
+  "language.goblin": {
+    "name": "Goblin"
+  },
+  "language.halfling": {
+    "name": "Halfling"
+  },
+  "language.orc": {
+    "name": "Orc"
+  },
+  "language.abyssal": {
+    "name": "Abyssal"
+  },
+  "language.celestial": {
+    "name": "Celestial"
+  },
+  "language.deep-speech": {
+    "name": "Deep Speech"
+  },
+  "language.druidic": {
+    "name": "Druidic"
+  },
+  "language.infernal": {
+    "name": "Infernal"
+  },
+  "language.primordial": {
+    "name": "Primordial",
+    "body": "Primordial includes the Aquan, Auran, Ignan, and Terran dialects. Creatures that know one of these dialects can communicate with those that know a different one."
+  },
+  "language.sylvan": {
+    "name": "Sylvan"
+  },
+  "language.thieves-cant": {
+    "name": "Thieves' Cant"
+  },
+  "language.undercommon": {
+    "name": "Undercommon"
   }
 }

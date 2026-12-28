@@ -19,10 +19,10 @@ use Illuminate\Support\Facades\Cache;
  * the background, the class's skill choices and one starting-gear option from the class and
  * from the background. Each level after that (see Srd5eLevelUp) adds hit points and, at some
  * levels, a subclass, a feat or a fighting style. Everything else on the sheet follows from
- * those choices, and from the spells chosen on top (see Srd5eSpells).
+ * those choices, from the ones inside features and traits (see Srd5eChoices) and from the spells
+ * chosen on top (see Srd5eSpells).
  *
- * Not yet: species choices (a Human's extra skill and feat), languages, and the gear inside "a
- * musical instrument of your choice".
+ * Not yet: the gear inside "a musical instrument of your choice".
  */
 class Srd5eRules implements CharacterRules
 {
@@ -141,17 +141,20 @@ class Srd5eRules implements CharacterRules
         $feats = array_column($state['feats'], 'key');
 
         // Skills: every skill of the system, with its ability, proficient from the class,
-        // background or a feat.
+        // background, species or a feat. Expertise adds the proficiency bonus twice.
         $skills = $system->entries()->where('kind', 'skill')->get()
             ->map(function (SystemEntry $skill) use ($modifiers, $state, $proficiency) {
                 $ability = $skill->data['ability_score']['index'] ?? 'str';
                 $proficient = in_array($skill->key, $state['skills'], true);
+                $expertise = in_array($skill->key, $state['expertise'], true);
 
                 return [
                     'key' => $skill->key,
                     'ability' => $ability,
                     'proficient' => $proficient,
-                    'modifier' => $modifiers[$ability] + ($proficient ? $proficiency : 0),
+                    'expertise' => $expertise,
+                    'modifier' => $modifiers[$ability] + ($proficient ? $proficiency : 0) + ($expertise ? $proficiency : 0)
+                        + Srd5eChoices::checkBonus($state['build'], $skill->key, $modifiers['wis']),
                 ];
             })
             ->sortBy('key')
@@ -177,7 +180,7 @@ class Srd5eRules implements CharacterRules
                 'ability' => $ability,
                 'save_dc' => 8 + $proficiency + $modifiers[$ability],
                 'attack_bonus' => $proficiency + $modifiers[$ability],
-                'cantrips' => $row['spellcasting']['cantrips_known'] ?? 0,
+                'cantrips' => ($row['spellcasting']['cantrips_known'] ?? 0) + Srd5eChoices::extraCantrips($build),
                 'prepared' => $row['spellcasting']['prepared_spells'] ?? 0,
                 'slots' => (object) self::slots($row),
             ];
@@ -197,6 +200,7 @@ class Srd5eRules implements CharacterRules
         ], $build['levels'] ?? []);
         $hitPoints = max(1, $hitDie + $modifiers['con']) + array_sum(array_column(array_column($history, 'hit_points'), 'gain'));
 
+        $choices = new Srd5eChoices($this);
         $sheet = [
             'level' => $level,
             'class' => $class->key,
@@ -225,10 +229,13 @@ class Srd5eRules implements CharacterRules
             'spellcasting' => $spellcasting,
             // The spells chosen, always prepared, from Magic Initiate and the species (see Srd5eSpells).
             'spells' => (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency),
+            // Fighting style, weapon mastery, Expertise and the like (see Srd5eChoices).
+            'choices' => $choices->sheet($state),
+            'languages' => $choices->knows($state),
             // Rages, Sneak Attack dice, Focus Points and the like, at this level.
             'resources' => $row['class_specific'] ?? [],
             'features' => $features->all(),
-            'proficiencies' => $this->proficiencies($class, $background, $system),
+            'proficiencies' => $this->proficiencies($class, $background, $system, Srd5eChoices::proficiencies($build)),
             'equipment' => $gear,
             'levels' => $history,
             'abilities_rolled' => $build['abilities']['rolls'],
@@ -261,6 +268,16 @@ class Srd5eRules implements CharacterRules
         return (new Srd5eSpells($this))->apply($character, $input);
     }
 
+    public function choiceOptions(Character $character, string $locale): array
+    {
+        return (new Srd5eChoices($this))->options($character, $locale);
+    }
+
+    public function makeChoices(Character $character, array $input): array
+    {
+        return (new Srd5eChoices($this))->apply($character, $input);
+    }
+
     public function addFoundSpell(Character $character, mixed $key): array
     {
         return (new Srd5eSpells($this))->addFound($character, $key);
@@ -273,7 +290,8 @@ class Srd5eRules implements CharacterRules
 
     /**
      * Where a character stands at its level: its entries, ability scores, class and subclass
-     * features, feats (the background's and those taken since) and skill proficiencies.
+     * features, feats (the background's, the species' and those taken since), skill
+     * proficiencies with where each comes from, and Expertise.
      *
      * @return array<string, mixed>
      */
@@ -298,7 +316,20 @@ class Srd5eRules implements CharacterRules
         if (isset($background->data['feat']['key'])) {
             $feats[] = ['key' => $background->data['feat']['key'], 'from' => 'background', 'level' => 1];
         }
-        $skills = array_merge($build['skills'], $this->keys($background->data['proficiencies'] ?? [], 'skill.'));
+        $choices = Srd5eChoices::chosen($build);
+        if ($choices['species_feat'] !== null) {
+            $feats[] = ['key' => $choices['species_feat']['key'], 'from' => 'species', 'level' => 1];
+        }
+        if ($choices['fighting_style'] !== null) {
+            $feats[] = ['key' => $choices['fighting_style'], 'from' => 'feat', 'level' => 1];
+        }
+        $skillSources = [
+            'class' => $build['skills'],
+            'background' => $this->keys($background->data['proficiencies'] ?? [], 'skill.'),
+            'species_skill' => array_filter([$choices['species_skill']]),
+            'species_feat' => $choices['species_feat']['skills'] ?? [],
+            'levels' => [],
+        ];
 
         foreach ($steps as $step) {
             foreach ($step['feat']['increase'] ?? [] as $ability => $amount) {
@@ -307,8 +338,9 @@ class Srd5eRules implements CharacterRules
             foreach (array_filter([$step['feat']['key'] ?? null, $step['fighting_style'] ?? null]) as $feat) {
                 $feats[] = ['key' => $feat, 'from' => 'feat', 'level' => $step['level']];
             }
-            $skills = array_merge($skills, $step['feat']['skills'] ?? []);
+            $skillSources['levels'] = [...$skillSources['levels'], ...($step['feat']['skills'] ?? [])];
         }
+        $skills = array_values(array_unique(array_merge(...array_values($skillSources))));
 
         return [
             'system' => $system,
@@ -321,7 +353,9 @@ class Srd5eRules implements CharacterRules
             'background' => $background,
             'scores' => $scores,
             'feats' => $feats,
-            'skills' => array_values(array_unique($skills)),
+            'skills' => $skills,
+            'skill_sources' => $skillSources,
+            'expertise' => array_values(array_intersect($choices['expertise'], $skills)),
             'features' => $this->classFeatures($class, $subclass, 1, $character->level),
         ];
     }
@@ -619,12 +653,13 @@ class Srd5eRules implements CharacterRules
             ->all();
     }
 
-    /** Armor, weapon and tool proficiencies from the class and the background, by entry key. */
-    private function proficiencies(SystemEntry $class, SystemEntry $background, RuleSystem $system): array
+    /** Armor, weapon and tool proficiencies from the class, the background and $chosen, by entry key. */
+    private function proficiencies(SystemEntry $class, SystemEntry $background, RuleSystem $system, array $chosen): array
     {
         $keys = array_merge(
             $this->keys($class->data['proficiencies'] ?? [], ''),
             $this->keys($background->data['proficiencies'] ?? [], ''),
+            $chosen,
         );
         $keys = array_values(array_unique(array_filter($keys, fn ($key) => ! str_starts_with($key, 'skill.') && ! str_starts_with($key, 'ability.'))));
         $entries = $this->entries($system, $keys);

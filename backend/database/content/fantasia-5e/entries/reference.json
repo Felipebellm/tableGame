@@ -342,5 +342,138 @@
   {
     "key": "magic-school.transmutation",
     "kind": "magic-school"
+  },
+  {
+    "key": "language.common",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.common-sign-language",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.draconic",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.dwarvish",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.elvish",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.giant",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.gnomish",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.goblin",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.halfling",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.orc",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.abyssal",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.celestial",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.deep-speech",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.druidic",
+    "kind": "language",
+    "data": {
+      "is_rare": false
+    }
+  },
+  {
+    "key": "language.infernal",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.primordial",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.sylvan",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.thieves-cant",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
+  },
+  {
+    "key": "language.undercommon",
+    "kind": "language",
+    "data": {
+      "is_rare": true
+    }
   }
 ]

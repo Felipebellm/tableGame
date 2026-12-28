@@ -387,7 +387,9 @@ function SpellRow({ spellKey, checked, disabled, tag, onToggle, name, single, co
 /** One Magic Initiate: its list (fixed by a background, else chosen), ability, two cantrips and a spell. */
 function InitiateCard({ feat, value, usedLists, onChange, lists, error, context }) {
   const { t, names } = context
-  const title = feat.source === 'background' ? t('characters.spells.initiateBackground') : t('characters.spells.initiateLevel', { level: feat.source })
+  const title =
+    { background: t('characters.spells.initiateBackground'), species: t('characters.spells.initiateSpecies') }[feat.source] ??
+    t('characters.spells.initiateLevel', { level: feat.source })
   const list = value.list
   const fieldId = `initiate-${feat.source}`
   return (

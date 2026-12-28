@@ -8,7 +8,7 @@ import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { gearText, levelUpPath, resourceValue, signed, spellsPath } from '../lib/characters'
+import { choicesPath, gearText, levelUpPath, resourceValue, signed, spellsPath } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { describedBy } from '../lib/forms'
 import { useApi, useCachedApi } from '../lib/useApi'
@@ -58,6 +58,8 @@ function Sheet({ character, tableId, onChange }) {
     .filter(Boolean)
     .join(' · ')
 
+  const choices = sheet.choices && <ChoicesCard character={character} tableId={tableId} choices={sheet.choices} context={context} />
+
   return (
     <Stagger className="grid grid-cols-1 gap-3">
       <Card glass aria-labelledby="character-title">
@@ -79,6 +81,9 @@ function Sheet({ character, tableId, onChange }) {
         <LevelStatus character={character} tableId={tableId} onChange={onChange} />
         {character.can_edit && <OwnerActions character={character} tableId={tableId} onChange={onChange} />}
       </Card>
+
+      {/* Up here while something is missing, among the details once it's all chosen. */}
+      {!sheet.choices?.complete && choices}
 
       <Card aria-labelledby="abilities-title">
         <SectionTitle id="abilities-title">{t('characters.sheet.abilities')}</SectionTitle>
@@ -114,6 +119,7 @@ function Sheet({ character, tableId, onChange }) {
       </div>
 
       {sheet.spells && <SpellsCard character={character} tableId={tableId} spells={sheet.spells} context={context} onChange={onChange} />}
+      {sheet.choices?.complete && choices}
       <FeaturesCard sheet={sheet} context={context} />
       {sheet.levels?.length > 0 && <LevelsCard sheet={sheet} context={context} />}
       <GearCard sheet={sheet} context={context} />
@@ -121,16 +127,16 @@ function Sheet({ character, tableId, onChange }) {
   )
 }
 
-/** Right after a level is taken (what it gave) or spells are saved, read out once. */
+/** Right after a level is taken (what it gave), or spells or choices are saved, read out once. */
 function JustLeveled() {
   const { t } = useLocale()
   const state = useLocation().state
   const taken = state?.levelUp
-  if (state?.spellsSaved) {
+  if (state?.spellsSaved || state?.choicesSaved) {
     return (
       <p role="status" className="mt-1.5 flex max-w-prose items-start gap-1 rounded-md border border-accent/60 bg-accent/10 px-1 py-0.5 text-body-sm text-fg">
         <span aria-hidden="true" className="mt-[0.45em] size-0.5 shrink-0 rotate-45 bg-accent" />
-        <span>{t('characters.sheet.spellsSaved')}</span>
+        <span>{t(state.spellsSaved ? 'characters.sheet.spellsSaved' : 'characters.sheet.choicesSaved')}</span>
       </p>
     )
   }
@@ -265,6 +271,88 @@ function LevelsCard({ sheet, context }) {
           )
         })}
       </ol>
+    </Card>
+  )
+}
+
+/**
+ * What was chosen inside the class features and species traits, and what's still open. Its player
+ * opens the Choices page from here. Languages and tools show with the proficiencies.
+ */
+function ChoicesCard({ character, tableId, choices, context }) {
+  const { t, names, entry, systemId } = context
+  const missing = choices.missing
+  const parts = [
+    missing.order && names[choices.from.order]?.name,
+    missing.fighting_style && t('characters.sheet.choicesMissing.fighting_style'),
+    missing.mastery > 0 && t('characters.sheet.choicesMissing.mastery', { count: missing.mastery }),
+    missing.species_skill && t('characters.sheet.choicesMissing.trait', { trait: names[choices.from.species_skill]?.name ?? '' }),
+    missing.species_feat && t('characters.sheet.choicesMissing.trait', { trait: names[choices.from.species_feat]?.name ?? '' }),
+    missing.expertise > 0 && t('characters.sheet.choicesMissing.expertise', { count: missing.expertise }),
+    missing.tools > 0 && t('characters.sheet.choicesMissing.tools', { count: missing.tools }),
+    missing.languages > 0 && t('characters.sheet.choicesMissing.languages', { count: missing.languages }),
+  ].filter(Boolean)
+  const links = (keys) => <EntryLinks systemId={systemId} entries={keys.map(entry)} />
+  const rows = [
+    choices.order && { label: names[choices.from.order]?.name, value: t(`characters.choices.orders.${choices.order}.name`) },
+    choices.fighting_style && { label: t('characters.levelUp.fightingStyle'), value: links([choices.fighting_style]) },
+    choices.mastery.length > 0 && {
+      label: t('characters.sheet.mastery'),
+      value: (
+        <ul className="grid gap-0.5">
+          {choices.mastery.map((weapon) => (
+            <li key={weapon.key}>
+              {links([weapon.key])}
+              {weapon.mastery && <> · {links([weapon.mastery])}</>}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    choices.species_skill && { label: names[choices.from.species_skill]?.name, value: links([choices.species_skill]) },
+    choices.species_feat && {
+      label: names[choices.from.species_feat]?.name,
+      value: (
+        <>
+          {links([choices.species_feat.key])}
+          {choices.species_feat.skills.length > 0 && <> ({links(choices.species_feat.skills)})</>}
+        </>
+      ),
+    },
+    choices.expertise.length > 0 && { label: t('characters.sheet.expertise'), value: links(choices.expertise) },
+  ].filter(Boolean)
+  // With nothing to show or do, there's no card: a game master reading a sheet without such choices.
+  if (!character.can_edit && parts.length === 0 && rows.length === 0) {
+    return null
+  }
+
+  return (
+    <Card aria-labelledby="choices-title">
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <SectionTitle id="choices-title">{t('characters.sheet.choices')}</SectionTitle>
+        {character.can_edit && (
+          <ButtonLink to={choicesPath(tableId, character.id)} size="sm" variant={choices.complete ? 'secondary' : 'primary'}>
+            {t(choices.complete ? 'characters.sheet.changeChoices' : 'characters.sheet.makeChoices')}
+          </ButtonLink>
+        )}
+      </div>
+      {parts.length > 0 && (
+        <p className="mt-1 max-w-prose text-body-sm text-fg">
+          {t(character.can_edit ? 'characters.sheet.spellsToChoose' : 'characters.sheet.spellsToChooseOther', { list: parts.join(', ') })}
+        </p>
+      )}
+      {rows.length > 0 ? (
+        <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]">
+          {rows.map((row) => (
+            <div key={row.label} className="contents">
+              <dt className="text-label text-fg-muted">{row.label}</dt>
+              <dd className="min-w-0 text-body text-fg">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        parts.length === 0 && <p className="mt-1 text-body-sm text-fg-muted">{t('characters.sheet.choicesElsewhere')}</p>
+      )}
     </Card>
   )
 }
@@ -605,6 +693,7 @@ function SkillsCard({ sheet, names, t }) {
             <span className={`min-w-0 flex-1 text-body ${skill.proficient ? 'font-semibold text-fg-strong' : 'text-fg'}`}>
               {names[skill.key]?.name ?? skill.key}
               {skill.proficient && <ProficientMark label={t('characters.sheet.proficient')} />}
+              {skill.expertise && <span className="ml-0.5 text-caption font-normal text-fg-muted">{t('characters.sheet.expertise')}</span>}
             </span>
             <span className="text-caption text-fg-muted">{short(skill.ability)}</span>
           </li>
@@ -643,9 +732,11 @@ function SpellcastingCard({ spellcasting, context }) {
   )
 }
 
+/** Armor, weapons and tools the character is trained with, and the languages it knows. */
 function ProficienciesCard({ sheet, context }) {
   const { t, entry, systemId } = context
-  const groups = ['armor', 'weapons', 'tools'].filter((group) => sheet.proficiencies[group]?.length > 0)
+  const lists = { ...sheet.proficiencies, languages: sheet.languages }
+  const groups = ['armor', 'weapons', 'tools', 'languages'].filter((group) => lists[group]?.length > 0)
   return (
     <Card aria-labelledby="proficiencies-title">
       <SectionTitle id="proficiencies-title">{t('characters.sheet.proficiencies')}</SectionTitle>
@@ -657,7 +748,7 @@ function ProficienciesCard({ sheet, context }) {
             <div key={group} className="contents">
               <dt className="text-label text-fg-muted">{t(`characters.sheet.proficiencyGroups.${group}`)}</dt>
               <dd className="min-w-0 text-body text-fg">
-                <EntryLinks systemId={systemId} entries={sheet.proficiencies[group].map(entry)} />
+                <EntryLinks systemId={systemId} entries={lists[group].map(entry)} />
               </dd>
             </div>
           ))}

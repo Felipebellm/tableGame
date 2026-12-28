@@ -260,7 +260,8 @@
       "proficiencyGroups": {
         "armor": "Armor",
         "weapons": "Weapons",
-        "tools": "Tools"
+        "tools": "Tools",
+        "languages": "Languages"
       },
       "features": "Features and Traits",
       "featureSources": {
@@ -349,6 +350,33 @@
       "speciesUses": {
         "one": "once per Long Rest without a slot",
         "other": "{count} times per Long Rest without a slot"
+      },
+      "choices": "Choices",
+      "makeChoices": "Make Choices",
+      "changeChoices": "Change Choices",
+      "choicesSaved": "Choices saved.",
+      "choicesElsewhere": "Everything is chosen: see the languages and tools under Proficiencies.",
+      "mastery": "Weapon Mastery",
+      "expertise": "Expertise",
+      "choicesMissing": {
+        "fighting_style": "the fighting style",
+        "trait": "the {trait} choice",
+        "mastery": {
+          "one": "1 mastery weapon",
+          "other": "{count} mastery weapons"
+        },
+        "expertise": {
+          "one": "1 Expertise skill",
+          "other": "{count} Expertise skills"
+        },
+        "tools": {
+          "one": "1 tool",
+          "other": "{count} tools"
+        },
+        "languages": {
+          "one": "1 language",
+          "other": "{count} languages"
+        }
       }
     },
     "party": {
@@ -487,7 +515,58 @@
       "usesProficiency": "as many times as your Proficiency Bonus per Long Rest, without a spell slot",
       "speciesSwap": "Your lineage’s cantrip: {default} or any other cantrip from the {list} list. The rules let you change it after each Long Rest.",
       "speciesLater": "Later: {list}.",
-      "atLevel": "{name} at level {level}"
+      "atLevel": "{name} at level {level}",
+      "initiateSpecies": "from your species"
+    },
+    "choices": {
+      "title": "Choices",
+      "heading": "{name}: Choices",
+      "intro": "Choose what your class, species and background leave open. You can save with some still open and come back; change them whenever your table allows.",
+      "introNew": "Your character is created. These are the choices its class, species and background leave open. You can make them now or later, from the sheet.",
+      "loading": "Loading the choices…",
+      "count": "{count} of {limit} chosen",
+      "orderIntro": "Choose one of two sacred roles.",
+      "orders": {
+        "protector": {
+          "name": "Protector",
+          "gives": "Proficiency with Martial weapons and training with Heavy armor."
+        },
+        "thaumaturge": {
+          "name": "Thaumaturge",
+          "gives": "One extra Cleric cantrip, and your Wisdom modifier (at least +1) added to Arcana and Religion checks."
+        },
+        "magician": {
+          "name": "Magician",
+          "gives": "One extra Druid cantrip, and your Wisdom modifier (at least +1) added to Arcana and Nature checks."
+        },
+        "warden": {
+          "name": "Warden",
+          "gives": "Proficiency with Martial weapons and training with Medium armor."
+        }
+      },
+      "losesCantrip": "With this role you lose the extra cantrip. If you have the full number, the last one on your list goes when you save.",
+      "styleIntro": "Choose a Fighting Style feat.",
+      "masteryIntro": "Choose the weapons whose mastery property you can use; the property is under each name. The rules let you change one after each Long Rest.",
+      "speciesSkillIntro": "Choose a skill to be proficient in.",
+      "speciesFeatIntro": "Choose an Origin feat.",
+      "initiateNext": "Then choose its spells on the Spells page.",
+      "featSkills": "{feat}: skills to learn",
+      "expertiseIntro": "Choose skills you’re proficient in: your Proficiency Bonus counts twice for them.",
+      "tools": "Tools ({from})",
+      "toolsIntro": {
+        "class": "Choose the tools your class trains you with.",
+        "background": "Choose the tools your background trains you with."
+      },
+      "languages": "Languages",
+      "languagesIntro": "You already know: {known}. Choose {count} standard languages.",
+      "standardLanguages": "Standard languages",
+      "extraLanguages": "{from}: any other language",
+      "saveTitle": "Save Your Choices",
+      "saveHint": "The server checks every choice against the rules.",
+      "save": "Save Choices",
+      "later": "Do This Later",
+      "notYoursTitle": "Only Its Player Makes the Choices",
+      "notYoursBody": "The game master reads them on the sheet; the character’s player makes them."
     }
   },
   "settings": {
@@ -654,7 +733,8 @@
       "equipment": "Equipment",
       "equipment-category": "Equipment Category",
       "weapon-property": "Weapon Property",
-      "weapon-mastery": "Mastery Property"
+      "weapon-mastery": "Mastery Property",
+      "language": "Language"
     },
     "groups": {
       "ability": "Abilities",
@@ -662,7 +742,8 @@
       "damage-type": "Damage Types",
       "magic-school": "Schools of Magic",
       "weapon-property": "Weapon Properties",
-      "weapon-mastery": "Mastery Properties"
+      "weapon-mastery": "Mastery Properties",
+      "language": "Languages"
     },
     "units": {
       "feet": "{n} ft",

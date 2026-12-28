@@ -18,6 +18,7 @@ import {
   backgroundSkills,
   bonusOf,
   characterPath,
+  choicesPath,
   gearOptions,
   gearText,
   modifier,
@@ -184,7 +185,9 @@ function Wizard({ table }) {
         }),
       })
       clearDraft()
-      navigate(characterPath(table.id, character.id), { replace: true })
+      // Straight on to the choices its class and species still ask for.
+      const open = character.sheet?.choices && !character.sheet.choices.complete
+      navigate((open ? choicesPath : characterPath)(table.id, character.id), { replace: true, state: { created: true } })
     } catch (error) {
       setSubmitting(false)
       if (error instanceof ApiError && error.status === 422 && error.data?.errors) {

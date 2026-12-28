@@ -24,8 +24,9 @@ function Swatch({ themeId, className = '' }) {
 /**
  * Theme picker: a disclosure button and a panel of native radios.
  * Arrow keys preview themes live; Escape, Tab-out or a click outside close it.
+ * `inHeader`: on phones the panel lines up with the header bar, since the button isn't at its edge.
  */
-export default function ThemeSwitcher() {
+export default function ThemeSwitcher({ inHeader = false }) {
   const { theme, setTheme, themes } = useTheme()
   const { t } = useLocale()
   const [open, setOpen] = useState(false)
@@ -71,7 +72,7 @@ export default function ThemeSwitcher() {
   }
 
   return (
-    <div ref={rootRef} onBlur={handleBlur} className="relative">
+    <div ref={rootRef} onBlur={handleBlur} className={inHeader ? 'sm:relative' : 'relative'}>
       <button
         ref={buttonRef}
         type="button"
@@ -94,7 +95,7 @@ export default function ThemeSwitcher() {
             exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.12 } }}
             transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
             style={{ transformOrigin: 'top right' }}
-            className="card popover absolute top-full right-0 z-20 mt-1 w-38 max-w-[calc(100vw-2rem)] overscroll-contain p-1"
+            className={`${inHeader ? 'right-2 sm:right-0' : 'right-0'} card popover absolute top-full z-20 mt-1 w-38 max-w-[calc(100vw-2rem)] overscroll-contain p-1`}
           >
             <fieldset>
               <legend className="mb-1 px-1 text-label text-fg-muted">{t('theme.legend')}</legend>

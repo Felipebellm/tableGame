@@ -241,5 +241,82 @@
     "name": "Transmutação",
     "body": "Transforma criaturas ou objetos",
     "status": "draft"
+  },
+  "language.common": {
+    "name": "Comum",
+    "status": "draft"
+  },
+  "language.common-sign-language": {
+    "name": "Língua de Sinais Comum",
+    "status": "draft"
+  },
+  "language.draconic": {
+    "name": "Dracônico",
+    "status": "draft"
+  },
+  "language.dwarvish": {
+    "name": "Anão",
+    "status": "draft"
+  },
+  "language.elvish": {
+    "name": "Élfico",
+    "status": "draft"
+  },
+  "language.giant": {
+    "name": "Gigante",
+    "status": "draft"
+  },
+  "language.gnomish": {
+    "name": "Gnômico",
+    "status": "draft"
+  },
+  "language.goblin": {
+    "name": "Goblin",
+    "status": "draft"
+  },
+  "language.halfling": {
+    "name": "Halfling",
+    "status": "draft"
+  },
+  "language.orc": {
+    "name": "Orc",
+    "status": "draft"
+  },
+  "language.abyssal": {
+    "name": "Abissal",
+    "status": "draft"
+  },
+  "language.celestial": {
+    "name": "Celestial",
+    "status": "draft"
+  },
+  "language.deep-speech": {
+    "name": "Dialeto Subterrâneo",
+    "status": "draft"
+  },
+  "language.druidic": {
+    "name": "Druídico",
+    "status": "draft"
+  },
+  "language.infernal": {
+    "name": "Infernal",
+    "status": "draft"
+  },
+  "language.primordial": {
+    "name": "Primordial",
+    "body": "O Primordial inclui os dialetos Aquan, Auran, Ignan e Terran. Criaturas que conhecem um desses dialetos podem se comunicar com aquelas que conhecem um dialeto diferente.",
+    "status": "draft"
+  },
+  "language.sylvan": {
+    "name": "Silvestre",
+    "status": "draft"
+  },
+  "language.thieves-cant": {
+    "name": "Gíria de Ladrão",
+    "status": "draft"
+  },
+  "language.undercommon": {
+    "name": "Subcomum",
+    "status": "draft"
   }
 }
