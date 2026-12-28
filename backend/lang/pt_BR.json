@@ -76,5 +76,16 @@
     "You already have an account. Sign in to join the table.": "Você já tem uma conta. Entre para participar da mesa.",
     "Your background already gives one of these skills; choose another.": "Seu antecedente já dá uma dessas perícias; escolha outra.",
     "Your spellbook can hold :count spells of level :level or higher so far.": "Por enquanto, seu grimório comporta :count magias de nível :level ou superior.",
-    "Your spellbook holds up to :count spells from the Wizard list.": "Seu grimório guarda até :count magias da lista do Mago."
+    "Your spellbook holds up to :count spells from the Wizard list.": "Seu grimório guarda até :count magias da lista do Mago.",
+    "This character isn't dead.": "Este personagem não está morto.",
+    "This character has no spell slots of that level.": "Este personagem não tem espaços de magia desse nível.",
+    "This character doesn't have that feature.": "Este personagem não tem essa característica.",
+    "Choose one of the conditions.": "Escolha uma das condições.",
+    "Choose something that can be done here.": "Escolha algo que possa ser feito aqui.",
+    "A death save succeeds or fails.": "Um Teste de Resistência contra a Morte tem sucesso ou falha.",
+    "No Hit Dice are left: a Long Rest gives them back.": "Não restam Dados de Vida: um Descanso Longo os devolve.",
+    "No Hit Points are missing.": "Não faltam Pontos de Vida.",
+    "This character is dead: bring them back first.": "Este personagem está morto: traga-o de volta primeiro.",
+    "Death saves are for a dying character, at 0 Hit Points.": "Testes de Resistência contra a Morte são para um personagem morrendo, com 0 Pontos de Vida.",
+    "Resting takes at least 1 Hit Point.": "Para descansar é preciso ter pelo menos 1 Ponto de Vida."
 }

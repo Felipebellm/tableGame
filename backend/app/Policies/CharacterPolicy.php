@@ -9,8 +9,9 @@ use Illuminate\Auth\Access\Response;
 
 /**
  * A sheet is its player's: they see and change it. The table's game master sees every sheet but
- * doesn't change them; they grant levels, and the player then levels up. Other players see only
- * the party list. People not at the table get a 404.
+ * doesn't make its choices; they grant levels, and the player then levels up. What changes in play
+ * (hit points, slots, conditions) is for both. Other players see only the party list. People not at
+ * the table get a 404.
  */
 class CharacterPolicy
 {
@@ -33,6 +34,12 @@ class CharacterPolicy
     public function delete(User $user, Character $character): Response
     {
         return $this->ownerOnly($user, $character);
+    }
+
+    /** Damage, spell slots, conditions and rests: its player and the game master, whoever sees the sheet. */
+    public function play(User $user, Character $character): Response
+    {
+        return $this->view($user, $character);
     }
 
     /** Granting a level (or taking an unused one back) is the game master's call. */

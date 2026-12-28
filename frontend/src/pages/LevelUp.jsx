@@ -164,7 +164,7 @@ function LevelUpForm({ options, tableId, characterId }) {
               checked={choices.hit_points === 'fixed'}
               onChange={() => update({ hit_points: 'fixed' })}
               title={t('characters.levelUp.hp.fixed', { value: options.hit_points.fixed })}
-              meta={t('characters.levelUp.hp.fixedGain', { gain: Math.max(1, options.hit_points.fixed + conAfter) })}
+              meta={t('characters.levelUp.hp.fixedGain', { gain: Math.max(1, options.hit_points.fixed + conAfter) + options.hit_points.bonus })}
             />
             <ChoiceCard
               name="hit-points"
@@ -173,8 +173,8 @@ function LevelUpForm({ options, tableId, characterId }) {
               onChange={() => update({ hit_points: 'roll' })}
               title={t('characters.levelUp.hp.roll', { die: options.hit_points.die })}
               meta={t('characters.levelUp.hp.rollGain', {
-                low: Math.max(1, 1 + conAfter),
-                high: Math.max(1, options.hit_points.die + conAfter),
+                low: Math.max(1, 1 + conAfter) + options.hit_points.bonus,
+                high: Math.max(1, options.hit_points.die + conAfter) + options.hit_points.bonus,
               })}
             />
           </ChoiceGrid>

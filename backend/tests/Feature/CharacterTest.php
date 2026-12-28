@@ -140,8 +140,8 @@ class CharacterTest extends TestCase
 
         // Chain mail: 16, no Dexterity.
         $this->assertSame(['value' => 16, 'armor' => 'equipment.chain-mail', 'shield' => null, 'from' => 'armor', 'defense' => false], $sheet['armor_class']);
-        // d10 + Constitution 15 (+2).
-        $this->assertSame(12, $sheet['hit_points']['max']);
+        // d10 + Constitution 15 (+2) + Dwarven Toughness.
+        $this->assertSame(13, $sheet['hit_points']['max']);
         $this->assertNull($sheet['spellcasting']);
         $this->assertContains('equipment-category.martial-weapons', $sheet['proficiencies']['weapons']);
         $this->assertContains('equipment-category.armor', $sheet['proficiencies']['armor']);

@@ -15,15 +15,17 @@ use Illuminate\Support\Facades\Gate;
 
 /**
  * The characters at a table. Anyone at the table sees who plays whom; a sheet is seen by its
- * player and the game master, and changed by its player only. The game master grants levels; the
- * player takes them, one at a time, with the choices each asks for.
+ * player and the game master, and its choices are its player's. The game master grants levels; the
+ * player takes them, one at a time, with the choices each asks for. Both change what happens in
+ * play. Open pages ask every few seconds, with the `revision` they have as `since`, and get an
+ * empty answer while nothing changed.
  */
 class CharacterController extends Controller
 {
     private const MAX_LEVEL = 20;
 
-    /** The table's party: names, classes and players, not the sheets. */
-    public function index(GameTable $table)
+    /** The table's party: names, classes, players, hit points and conditions, not the sheets. */
+    public function index(Request $request, GameTable $table)
     {
         Gate::authorize('view', $table);
 
@@ -32,9 +34,19 @@ class CharacterController extends Controller
         $characters = $table->characters()->with('user:id,name')->orderBy('id')->get()
             ->each(fn (Character $character) => $character->setRelation('table', $table));
 
-        return CharacterResource::collection($characters)->additional([
-            'names' => $this->names($table, $characters),
-        ]);
+        $revision = md5($characters->map(fn (Character $character) => $character->revision().$character->user->name)->implode(''));
+        if ($request->query('since') === $revision) {
+            return response()->noContent();
+        }
+
+        $rules = Rulebook::for($table->system);
+        $vitals = $characters->mapWithKeys(fn (Character $character) => [$character->id => $rules?->vitals($character)]);
+
+        return CharacterResource::collection($characters->map(fn (Character $character) => (new CharacterResource($character))->withVitals($vitals[$character->id])))
+            ->additional([
+                'names' => $this->names($table, $characters, $vitals->pluck('conditions')->flatten()->filter()->all()),
+                'revision' => $revision,
+            ]);
     }
 
     /** Make a level 1 character by the table's rules. Anyone at the table may make their own. */
@@ -83,9 +95,12 @@ class CharacterController extends Controller
         return response()->json($this->rulesFor($table)->rollAbilities($table, $request->user()));
     }
 
-    public function show(GameTable $table, Character $character)
+    public function show(Request $request, GameTable $table, Character $character)
     {
         Gate::authorize('view', $character);
+        if ($request->query('since') === $character->revision()) {
+            return response()->noContent();
+        }
 
         return $this->sheet($character, $this->rulesFor($table));
     }
@@ -265,6 +280,41 @@ class CharacterController extends Controller
         return $this->sheet($character, $rules);
     }
 
+    /** One thing in play, by its player or the game master: damage, a slot spent, a condition, a rest. */
+    public function play(Request $request, GameTable $table, Character $character)
+    {
+        Gate::authorize('play', $character);
+        $rules = $this->rulesFor($table);
+
+        $input = $request->validate([
+            'action' => ['required', 'string', 'max:40'],
+            'amount' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            'change' => ['nullable', 'integer', 'min:-9999', 'max:9999'],
+            'critical' => ['nullable', 'boolean'],
+            'outcome' => ['nullable', 'string', 'max:20'],
+            'level' => ['nullable', 'integer'],
+            'use' => ['nullable', 'string', 'max:160'],
+            'condition' => ['nullable', 'string', 'max:120'],
+            'on' => ['nullable', 'boolean'],
+        ]);
+
+        // One at a time: the player and the game master can act at the same moment.
+        [$character, $result] = DB::transaction(function () use ($character, $table, $rules, $input) {
+            $locked = Character::query()->lockForUpdate()->findOrFail($character->id);
+            $locked->setRelation('table', $table);
+            $done = $rules->play($locked, $input);
+            $locked->update(['play' => $done['play']]);
+
+            return [$locked, $done['result']];
+        });
+
+        return response()->json([
+            ...$this->sheet($character, $rules)->resolve($request),
+            // The dice, when the server rolled some.
+            'play_result' => $result,
+        ]);
+    }
+
     /** The game master adds a spell the character found in play to its spellbook. */
     public function addFoundSpell(Request $request, GameTable $table, Character $character)
     {
@@ -319,15 +369,15 @@ class CharacterController extends Controller
         return (new CharacterResource($character))->withSheet($rules->sheet($character, App::getLocale()));
     }
 
-    /** Names of the classes and species in the party list, in the reader's language. */
-    private function names(GameTable $table, $characters): array
+    /** Names of the classes, species and $more in the party list, in the reader's language. */
+    private function names(GameTable $table, $characters, array $more = []): array
     {
         $keys = $characters->flatMap(fn (Character $character) => array_filter([
             $character->build['class'] ?? null,
             $character->build['species'] ?? null,
             $character->build['subspecies'] ?? null,
             $character->build['background'] ?? null,
-        ]))->unique()->values()->all();
+        ]))->merge($more)->unique()->values()->all();
         $system = $table->system;
         $locale = App::getLocale();
 

@@ -228,7 +228,7 @@
       "title": "Character Sheet",
       "levelN": "Level {level}",
       "byline": "{background} · Played by {player}",
-      "readOnly": "You can read this sheet. Only its player can change it.",
+      "readOnly": "You can change hit points, conditions and uses here. The choices are its player’s.",
       "abilities": "Abilities",
       "saveBonus": "Save {bonus}",
       "proficient": "Proficient",
@@ -240,7 +240,6 @@
       "armorClass": "Armor Class",
       "unarmored": "No armor",
       "hitPoints": "Hit Points",
-      "hitDice": "{count}d{die} Hit Dice",
       "initiative": "Initiative",
       "speed": "Speed",
       "proficiencyBonus": "Proficiency Bonus",
@@ -254,7 +253,6 @@
       "cantrips": "Cantrips",
       "prepared": "Prepared Spells",
       "slots": "Spell Slots",
-      "slotLevel": "Level {level}: {count}",
       "proficiencies": "Proficiencies",
       "noProficiencies": "No armor, weapon or tool proficiencies.",
       "proficiencyGroups": {
@@ -389,7 +387,8 @@
           "one": "1 Metamagic option",
           "other": "{count} Metamagic options"
         }
-      }
+      },
+      "slotLevel": "Level {level}: {count}"
     },
     "party": {
       "title": "The Party",
@@ -593,6 +592,74 @@
       "laterTitle": "At Later Levels",
       "tomeNext": "Then choose the book’s cantrips and rituals on the Spells page.",
       "metamagicIntro": "Choose ways to change the spells you cast, paid with Sorcery Points. The rules let you replace one whenever you gain a Sorcerer level."
+    },
+    "play": {
+      "title": "Hit Points and Conditions",
+      "usesTitle": "Spell Slots and Uses",
+      "changeHitPoints": "Change hit points",
+      "amount": "Amount",
+      "damage": "Damage",
+      "heal": "Heal",
+      "setTemporary": "Set Temporary",
+      "temporary": "+{count} temporary",
+      "temporaryHint": "Temporary Hit Points are lost first and don’t add up: setting them replaces the old ones.",
+      "hpShort": "HP",
+      "critical": "The hit was a Critical Hit (two failed saves)",
+      "states": {
+        "bloodied": "Bloodied",
+        "down": "Dying",
+        "stable": "Stable, unconscious",
+        "dead": "Dead"
+      },
+      "stableHint": "Unconscious, with no more death saves to make. Healing brings the character back up; damage starts the saves again.",
+      "deadHint": "If magic brings the character back, they return with 1 Hit Point.",
+      "revive": "Bring Back",
+      "deathSaves": "Death Saving Throws",
+      "successes": "Successes",
+      "failures": "Failures",
+      "rollSave": "Roll a Death Save",
+      "success": "Success",
+      "failure": "Failure",
+      "stabilize": "Stabilize",
+      "deathHint": "Rolled at the table? A 1 counts as two failures; for a 20, heal 1.",
+      "saveResult": {
+        "twenty": "Rolled a 20: back up with 1 Hit Point!",
+        "one": "Rolled a 1: two failures.",
+        "success": "Rolled {roll}: a success.",
+        "failure": "Rolled {roll}: a failure."
+      },
+      "conditions": "Conditions",
+      "noConditions": "None right now.",
+      "addCondition": "Add a condition",
+      "add": "Add",
+      "removeCondition": "Remove {name}",
+      "exhaustionEffect": "{penalty} on d20 rolls, {distance} less Speed",
+      "exhaustionLevel": "Exhaustion {level}",
+      "inspiration": "Heroic Inspiration",
+      "rests": "Rests",
+      "hitDice": "Hit Dice",
+      "hitDiceDie": "Hit Dice (d{die})",
+      "rollHitDie": "Roll a Hit Die",
+      "shortRest": "Short Rest",
+      "longRest": "Long Rest",
+      "rest": "Rest",
+      "resting": "Resting…",
+      "shortRestBody": "Gives back the uses that return on a Short Rest. To regain Hit Points, roll Hit Dice before or after.",
+      "longRestBody": "Gives back all Hit Points, Hit Dice, spell slots and uses, and removes one level of Exhaustion. Temporary Hit Points end; conditions stay until you remove them.",
+      "hitDieResult": {
+        "one": "Rolled {roll} on the d{die}, {modifier} from Constitution: 1 Hit Point back.",
+        "other": "Rolled {roll} on the d{die}, {modifier} from Constitution: {count} Hit Points back."
+      },
+      "slotName": "level {level} slot",
+      "features": "Features",
+      "freeSpells": "Spells Without a Slot",
+      "backShort": "Short Rest",
+      "backSome": "{count} per Short Rest",
+      "backLong": "Long Rest",
+      "of": "{left} of {max}",
+      "less": "Less: {name}",
+      "more": "More: {name}",
+      "howMany": "How many: {name}"
     }
   },
   "settings": {

@@ -8,7 +8,8 @@ import { Alert, Button } from './ui'
  * Asks before something that can't be undone. A native modal <dialog>: it traps focus, Escape
  * cancels, and focus returns to the button that opened it. Cancel takes focus first, so a stray
  * Enter never confirms. Solid, not glass: it floats over the page's glass hero. Framed like the
- * hero panel, with corner ornaments and an inset gilded rule.
+ * hero panel, with corner ornaments and an inset gilded rule. `variant="primary"` is for a step
+ * that deletes nothing.
  */
 export default function ConfirmDialog({
   open,
@@ -18,6 +19,7 @@ export default function ConfirmDialog({
   busyLabel,
   busy = false,
   error = '',
+  variant = 'danger',
   onConfirm,
   onCancel,
 }) {
@@ -64,7 +66,7 @@ export default function ConfirmDialog({
             <Button variant="secondary" onClick={onCancel} disabled={busy} autoFocus>
               {t('common.cancel')}
             </Button>
-            <Button variant="danger" busy={busy} onClick={onConfirm}>
+            <Button variant={variant} busy={busy} onClick={onConfirm}>
               {busy ? busyLabel : confirmLabel}
             </Button>
           </div>

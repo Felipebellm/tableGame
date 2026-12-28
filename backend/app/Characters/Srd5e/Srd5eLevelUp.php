@@ -72,6 +72,8 @@ class Srd5eLevelUp
                 'die' => $die,
                 'fixed' => self::fixedHitPoints($die),
                 'con_modifier' => Srd5eRules::modifier($state['scores']['con']),
+                // Dwarven Toughness and the like, on top at this level.
+                'bonus' => $this->rules->hitPointBonus($state, $level),
             ],
             'features' => $this->rules->classFeatures($class, $state['subclass'], $level, $level),
             // A lineage's spell for this level (Faerie Fire for a Drow at 3).
@@ -157,11 +159,11 @@ class Srd5eLevelUp
 
         $build = $state['build'];
         $build['levels'] = [...($build['levels'] ?? []), $step];
-        $con = Srd5eRules::modifier($state['scores']['con'] + ($increase['con'] ?? 0));
+        $after = $this->rules->state((clone $character)->forceFill(['build' => $build, 'level' => $level]));
 
         return [
             'build' => $build,
-            'hit_points' => ['method' => $method, 'value' => $value, 'gain' => max(1, $value + $con)],
+            'hit_points' => ['method' => $method, 'value' => $value, 'gain' => $this->rules->hitPoints($after)['gains'][$level]],
         ];
     }
 

@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/tables/{table}/characters/{character}/spells', [CharacterController::class, 'chooseSpells']);
         Route::get('/tables/{table}/characters/{character}/choices', [CharacterController::class, 'choiceOptions']);
         Route::put('/tables/{table}/characters/{character}/choices', [CharacterController::class, 'makeChoices']);
+        Route::post('/tables/{table}/characters/{character}/play', [CharacterController::class, 'play']);
         Route::post('/tables/{table}/characters/{character}/spellbook', [CharacterController::class, 'addFoundSpell']);
         Route::delete('/tables/{table}/characters/{character}/spellbook/{spell}', [CharacterController::class, 'removeFoundSpell']);
 

@@ -8,7 +8,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * A character. In the party list: who plays it and what it is. With the sheet (`withSheet`):
- * every number worked out by the table's rules. Load `user` first.
+ * every number worked out by the table's rules. `withVitals` adds what the party list shows of its
+ * state in play. Load `user` first.
  *
  * @mixin Character
  */
@@ -19,9 +20,18 @@ class CharacterResource extends JsonResource
 
     private ?array $sheet = null;
 
+    private ?array $vitals = null;
+
     public function withSheet(array $sheet): static
     {
         $this->sheet = $sheet;
+
+        return $this;
+    }
+
+    public function withVitals(?array $vitals): static
+    {
+        $this->vitals = $vitals;
 
         return $this;
     }
@@ -52,6 +62,9 @@ class CharacterResource extends JsonResource
             // The table's game master: grants levels and adds spells found in play.
             'is_game_master' => $canGrant,
             'sheet' => $this->when($this->sheet !== null, fn () => $this->sheet),
+            'vitals' => $this->when($this->vitals !== null, fn () => $this->vitals),
+            // Sent back as `since` to ask whether anything changed.
+            'revision' => $this->resource->revision(),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

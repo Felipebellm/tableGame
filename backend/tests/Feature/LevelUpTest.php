@@ -165,7 +165,7 @@ class LevelUpTest extends TestCase
 
         $options = $this->nextLevel($id)->assertOk()
             ->assertJsonPath('level', 2)
-            ->assertJsonPath('hit_points', ['die' => 6, 'fixed' => 4, 'con_modifier' => 2])
+            ->assertJsonPath('hit_points', ['die' => 6, 'fixed' => 4, 'con_modifier' => 2, 'bonus' => 0])
             ->assertJsonPath('subclass', null)
             ->assertJsonPath('feat', null)
             ->assertJsonPath('fighting_style', null)

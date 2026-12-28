@@ -5,6 +5,7 @@ import AppShell from '../components/AppShell'
 import ConfirmDialog from '../components/ConfirmDialog'
 import InviteForm from '../components/InviteForm'
 import { Rule, Sigil } from '../components/Ornaments'
+import { HitPointBar } from '../components/PlayCards'
 import { Avatar, Button, ButtonLink, Card, Plaque, RoleBadge, SectionTitle, Stagger } from '../components/ui'
 import { cardVariants } from '../components/styles'
 import { useAuth } from '../context/AuthContext'
@@ -179,12 +180,12 @@ export default function TablePage() {
 }
 
 /**
- * The party: every character at the table and who plays it. A sheet opens for its player and
- * the game master; anyone at the table can make a character of their own.
+ * The party: every character at the table, who plays it, its hit points and its conditions. A sheet
+ * opens for its player and the game master; anyone at the table can make a character of their own.
  */
 function PartyCard({ tableId }) {
   const { t } = useLocale()
-  const party = useApi(`/tables/${tableId}/characters`)
+  const party = useApi(`/tables/${tableId}/characters`, { live: true })
   const characters = party.data?.data ?? []
   const names = party.data?.names ?? {}
 
@@ -223,6 +224,11 @@ function PartyCard({ tableId }) {
             ]
               .filter(Boolean)
               .join(' · ')
+            const vitals = character.vitals
+            const afflictions = [
+              ...(vitals?.conditions ?? []).map((key) => names[key] ?? key),
+              vitals?.exhaustion > 0 && t('characters.play.exhaustionLevel', { level: vitals.exhaustion }),
+            ].filter(Boolean)
             const content = (
               <>
                 <Avatar name={character.name} />
@@ -234,6 +240,12 @@ function PartyCard({ tableId }) {
                   <span className="block truncate text-caption text-fg-muted">
                     {character.mine ? t('characters.party.yours') : t('characters.party.playedBy', { name: character.player.name })}
                   </span>
+                  {vitals && (
+                    <span className="mt-0.5 block">
+                      <HitPointBar hitPoints={vitals.hit_points} state={vitals.state} t={t} />
+                    </span>
+                  )}
+                  {afflictions.length > 0 && <span className="mt-0.5 block text-caption font-semibold text-fg">{afflictions.join(', ')}</span>}
                   {character.granted_level > character.level && (
                     <span className="mt-0.5 block text-caption font-semibold text-accent">
                       {t(character.can_level_up ? 'characters.party.levelReady' : 'characters.party.levelWaiting', { level: character.level + 1 })}

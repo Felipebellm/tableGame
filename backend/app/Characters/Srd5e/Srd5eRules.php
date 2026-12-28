@@ -20,7 +20,8 @@ use Illuminate\Support\Facades\Cache;
  * from the background. Each level after that (see Srd5eLevelUp) adds hit points and, at some
  * levels, a subclass, a feat or a fighting style. Everything else on the sheet follows from
  * those choices, from the ones inside features and traits (see Srd5eChoices) and from the spells
- * chosen on top (see Srd5eSpells).
+ * chosen on top (see Srd5eSpells). What changes during play, such as hit points and spell slots, is
+ * in Srd5ePlay.
  *
  * Not yet: the gear inside "a musical instrument of your choice".
  */
@@ -188,19 +189,17 @@ class Srd5eRules implements CharacterRules
             ];
         }
 
-        // Level 1 gives the whole hit die; every level after, what was rolled or the fixed
-        // value. Constitution counts at every level, so raising it raises them all.
-        $hitDie = $class->data['hit_die'] ?? 8;
+        $hitPoints = $this->hitPoints($state);
         $history = array_map(fn (array $step) => [
             'level' => $step['level'],
-            'hit_points' => $step['hit_points'] + ['gain' => max(1, $step['hit_points']['value'] + $modifiers['con'])],
+            'hit_points' => $step['hit_points'] + ['gain' => $hitPoints['gains'][$step['level']]],
             'subclass' => $step['subclass'] ?? null,
             'feat' => $step['feat']['key'] ?? null,
             'increase' => (object) ($step['feat']['increase'] ?? []),
             'skills' => $step['feat']['skills'] ?? [],
             'fighting_style' => $step['fighting_style'] ?? null,
         ], $build['levels'] ?? []);
-        $hitPoints = max(1, $hitDie + $modifiers['con']) + array_sum(array_column(array_column($history, 'hit_points'), 'gain'));
+        $spells = (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency);
 
         $choices = new Srd5eChoices($this);
         $sheet = [
@@ -220,8 +219,10 @@ class Srd5eRules implements CharacterRules
                 'save' => $modifiers[$ability] + (in_array($ability, $saves, true) ? $proficiency : 0),
                 'save_proficient' => in_array($ability, $saves, true),
             ], self::ABILITIES),
-            'hit_points' => ['max' => $hitPoints],
-            'hit_dice' => ['die' => $hitDie, 'count' => $level],
+            'hit_points' => ['max' => $hitPoints['max']],
+            'hit_dice' => ['die' => $class->data['hit_die'] ?? 8, 'count' => $level],
+            // What is left of hit points, slots and uses, and the conditions (see Srd5ePlay).
+            'play' => (new Srd5ePlay($this))->sheet($character, $state, $spells),
             'armor_class' => $this->armorClass($items->values(), $modifiers, $features->pluck('key')->all()),
             'initiative' => $modifiers['dex'] + (in_array('feat.alert', $feats, true) ? $proficiency : 0),
             'speed' => $state['species']->data['speed'] ?? 30,
@@ -230,7 +231,7 @@ class Srd5eRules implements CharacterRules
             'skills' => $skills->all(),
             'spellcasting' => $spellcasting,
             // The spells chosen, always prepared, from Magic Initiate and the species (see Srd5eSpells).
-            'spells' => (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency),
+            'spells' => $spells,
             // Fighting style, weapon mastery, Expertise and the like (see Srd5eChoices).
             'choices' => $choices->sheet($state),
             'languages' => $choices->knows($state),
@@ -244,10 +245,51 @@ class Srd5eRules implements CharacterRules
             'ability_method' => $build['abilities']['method'],
         ];
 
-        $sheet['names'] = $this->names($system, $this->keysIn($sheet), $locale);
+        $sheet['names'] = $this->names($system, [...$this->keysIn($sheet), Srd5ePlay::EXHAUSTION], $locale);
         $sheet['size_name'] = $this->sizeName($state['species'], $build['size'], $locale, $system->source_locale);
 
         return $sheet;
+    }
+
+    /**
+     * The hit point maximum, and what each level added to it. Level 1 gives the whole hit die;
+     * every level after, what was rolled or the fixed value. Constitution counts at every level, so
+     * raising it raises them all.
+     *
+     * @return array{max: int, gains: array<int, int>}
+     */
+    public function hitPoints(array $state): array
+    {
+        $con = self::modifier($state['scores']['con']);
+        $gains = [1 => max(1, ($state['class']->data['hit_die'] ?? 8) + $con) + $this->hitPointBonus($state, 1)];
+        foreach ($state['build']['levels'] ?? [] as $step) {
+            $gains[$step['level']] = max(1, $step['hit_points']['value'] + $con) + $this->hitPointBonus($state, $step['level']);
+        }
+
+        return ['max' => array_sum($gains), 'gains' => $gains];
+    }
+
+    /** Hit points a trait or feature adds at $level: Dwarven Toughness and Draconic Resilience. */
+    public function hitPointBonus(array $state, int $level): int
+    {
+        $toughness = in_array('dwarven-toughness', array_column($state['species']->data['traits'] ?? [], 'index'), true) ? 1 : 0;
+        $resilience = collect($state['features'])->firstWhere('key', 'feature.draconic-sorcery-draconic-resilience')['level'] ?? null;
+
+        return $toughness + match (true) {
+            $resilience === null || $level < $resilience => 0,
+            $level === $resilience => 3,
+            default => 1,
+        };
+    }
+
+    public function vitals(Character $character): array
+    {
+        return (new Srd5ePlay($this))->vitals($character);
+    }
+
+    public function play(Character $character, array $input): array
+    {
+        return (new Srd5ePlay($this))->apply($character, $input);
     }
 
     public function levelUpOptions(Character $character, string $locale): array
@@ -650,7 +692,7 @@ class Srd5eRules implements CharacterRules
     }
 
     /** A species' or lineage's traits up to the character's level. */
-    private function traits(SystemEntry $entry, int $level, string $from): array
+    public function traits(SystemEntry $entry, int $level, string $from): array
     {
         return collect($entry->data['traits'] ?? [])
             ->filter(fn ($trait) => ($trait['level'] ?? 1) <= $level)

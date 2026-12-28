@@ -117,6 +117,25 @@ interface CharacterRules
      */
     public function removeFoundSpell(Character $character, string $key): array;
 
+    /**
+     * What everyone at the table sees of a character's state in play: hit points, whether it is
+     * up, down, stable or dead, and its conditions. The sheet's `play` has the rest.
+     *
+     * @return array<string, mixed>
+     */
+    public function vitals(Character $character): array;
+
+    /**
+     * Do one thing in play (take damage, spend a slot, rest) and return the play state to store
+     * (`play`), and any dice rolled for it (`result`).
+     *
+     * @param  array<string, mixed>  $input
+     * @return array{play: array<string, mixed>, result: ?array<string, mixed>}
+     *
+     * @throws ValidationException
+     */
+    public function play(Character $character, array $input): array;
+
     /** The system this set of rules is for. */
     public static function supports(RuleSystem $system): bool;
 }

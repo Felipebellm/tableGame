@@ -4,6 +4,7 @@ import AppShell from '../components/AppShell'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { EntryLink, EntryLinks } from '../components/CompendiumParts'
 import { Rule } from '../components/Ornaments'
+import { UsesCard, VitalsCard } from '../components/PlayCards'
 import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
@@ -12,17 +13,19 @@ import { choicesPath, gearText, levelUpPath, resourceValue, signed, spellsPath }
 import { useDistance } from '../lib/compendium'
 import { describedBy } from '../lib/forms'
 import { useApi, useCachedApi } from '../lib/useApi'
+import { usePlay } from '../lib/usePlay'
 import { useTitle } from '../lib/useTitle'
 
 /**
  * A character sheet: what the character is, its six abilities, the numbers used in play and
  * where each comes from. Its player can rename or delete it and take the levels the game master
- * grants; the game master reads it and grants levels.
+ * grants; the game master reads it and grants levels. Both change what happens in play (hit points,
+ * slots, conditions), and the page keeps up with what the other one does.
  */
 export default function CharacterSheet() {
   const { id, characterId } = useParams()
   const { t } = useLocale()
-  const result = useApi(`/tables/${id}/characters/${characterId}`)
+  const result = useApi(`/tables/${id}/characters/${characterId}`, { live: true })
   useTitle(result.data?.name ?? t('characters.sheet.title'))
 
   return (
@@ -31,7 +34,7 @@ export default function CharacterSheet() {
         {t('characters.backToTableShort')}
       </Link>
       {result.status === 'ready' ? (
-        <Sheet character={result.data} tableId={id} onChange={result.reload} />
+        <Sheet character={result.data} tableId={id} onChange={result.reload} onData={result.set} />
       ) : (
         <SheetUnavailable result={result} tableId={id} />
       )}
@@ -39,8 +42,9 @@ export default function CharacterSheet() {
   )
 }
 
-function Sheet({ character, tableId, onChange }) {
+function Sheet({ character, tableId, onChange, onData }) {
   const { t } = useLocale()
+  const control = usePlay(tableId, character.id, onData)
   const sheet = character.sheet
   const names = sheet.names
   // { key, name } for the shared compendium links.
@@ -57,6 +61,10 @@ function Sheet({ character, tableId, onChange }) {
   ]
     .filter(Boolean)
     .join(' · ')
+
+  // The ones that run out are counted with the slots, above.
+  const counted = sheet.play.uses.map((use) => use.resource)
+  const resources = Object.entries(sheet.resources ?? {}).filter(([key]) => !counted.includes(key))
 
   const choices = sheet.choices && <ChoicesCard character={character} tableId={tableId} choices={sheet.choices} context={context} />
 
@@ -85,6 +93,9 @@ function Sheet({ character, tableId, onChange }) {
       {/* Up here while something is missing, among the details once it's all chosen. */}
       {!sheet.choices?.complete && choices}
 
+      <VitalsCard play={sheet.play} control={control} context={context} />
+      <UsesCard play={sheet.play} control={control} context={context} />
+
       <Card aria-labelledby="abilities-title">
         <SectionTitle id="abilities-title">{t('characters.sheet.abilities')}</SectionTitle>
         <ul className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-6">
@@ -108,7 +119,7 @@ function Sheet({ character, tableId, onChange }) {
       </Card>
 
       <CombatCard sheet={sheet} context={context} />
-      {Object.keys(sheet.resources ?? {}).length > 0 && <ResourcesCard resources={sheet.resources} t={t} />}
+      {resources.length > 0 && <ResourcesCard resources={resources} t={t} />}
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <SkillsCard sheet={sheet} names={names} t={t} />
@@ -219,14 +230,14 @@ function LevelStatus({ character, tableId, onChange }) {
   )
 }
 
-/** Rages, Sneak Attack, Focus Points and the like, from the class table at this level. */
+/** Sneak Attack, Rage Damage, Weapon Masteries and the like, from the class table at this level. */
 function ResourcesCard({ resources, t }) {
   const distance = useDistance()
   return (
     <Card aria-labelledby="resources-title">
       <SectionTitle id="resources-title">{t('characters.sheet.resources')}</SectionTitle>
       <dl className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-4">
-        {Object.entries(resources).map(([key, value]) => (
+        {resources.map(([key, value]) => (
           <div key={key} className="flex flex-col rounded-md border border-line-soft bg-sunken p-1 text-center">
             <dt className="order-2 text-caption font-semibold text-fg-muted">{t(`characters.resources.${key}`)}</dt>
             <dd className="order-1 font-title text-h2 text-fg-strong tabular-nums">{resourceValue(key, value, distance)}</dd>
@@ -694,7 +705,7 @@ function RolledNote({ rolls, t }) {
   )
 }
 
-/** The numbers used every round: Armor Class, hit points, initiative, speed and the like. */
+/** The numbers used every round: Armor Class, initiative, speed and the like. */
 function CombatCard({ sheet, context }) {
   const { t, entry, systemId } = context
   const distance = useDistance()
@@ -712,7 +723,6 @@ function CombatCard({ sheet, context }) {
       value: ac.value,
       note: acSource ? <EntryLinks systemId={systemId} entries={acSource} /> : t('characters.sheet.unarmored'),
     },
-    { label: t('characters.sheet.hitPoints'), value: sheet.hit_points.max, note: t('characters.sheet.hitDice', { count: sheet.hit_dice.count, die: sheet.hit_dice.die }) },
     { label: t('characters.sheet.initiative'), value: signed(sheet.initiative) },
     { label: t('characters.sheet.speed'), value: distance(sheet.speed) },
     { label: t('characters.sheet.proficiencyBonus'), value: signed(sheet.proficiency_bonus) },
@@ -723,7 +733,7 @@ function CombatCard({ sheet, context }) {
   return (
     <Card aria-labelledby="combat-title">
       <SectionTitle id="combat-title">{t('characters.sheet.combat')}</SectionTitle>
-      <dl className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-4 lg:grid-cols-7">
+      <dl className="mt-1.5 grid grid-cols-2 gap-1 sm:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col rounded-md border border-line-soft bg-sunken p-1 text-center">
             <dt className="order-2 text-caption font-semibold text-fg-muted">{stat.label}</dt>
@@ -762,17 +772,12 @@ function SkillsCard({ sheet, names, t }) {
 
 function SpellcastingCard({ spellcasting, context }) {
   const { t, entry, systemId } = context
-  const slots = Object.entries(spellcasting.slots ?? {})
   const rows = [
     { label: t('characters.sheet.spellAbility'), value: <EntryLink systemId={systemId} entry={entry(`ability.${spellcasting.ability}`)} /> },
     { label: t('characters.sheet.spellSave'), value: spellcasting.save_dc },
     { label: t('characters.sheet.spellAttack'), value: signed(spellcasting.attack_bonus) },
     { label: t('characters.sheet.cantrips'), value: spellcasting.cantrips || null },
     { label: t('characters.sheet.prepared'), value: spellcasting.prepared || null },
-    {
-      label: t('characters.sheet.slots'),
-      value: slots.map(([level, count]) => t('characters.sheet.slotLevel', { level, count })).join(' · ') || null,
-    },
   ].filter((row) => row.value !== null)
   return (
     <Card aria-labelledby="spellcasting-title">

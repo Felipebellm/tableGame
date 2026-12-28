@@ -228,7 +228,7 @@
       "title": "Ficha de personagem",
       "levelN": "Nível {level}",
       "byline": "{background} · Jogado por {player}",
-      "readOnly": "Você pode ler esta ficha. Só o jogador dono pode alterá-la.",
+      "readOnly": "Aqui você pode alterar pontos de vida, condições e usos. As escolhas são do jogador dono.",
       "abilities": "Atributos",
       "saveBonus": "Resistência {bonus}",
       "proficient": "Proficiente",
@@ -240,7 +240,6 @@
       "armorClass": "Classe de Armadura",
       "unarmored": "Sem armadura",
       "hitPoints": "Pontos de vida",
-      "hitDice": "{count}d{die} dados de vida",
       "initiative": "Iniciativa",
       "speed": "Deslocamento",
       "proficiencyBonus": "Bônus de proficiência",
@@ -254,7 +253,6 @@
       "cantrips": "Truques",
       "prepared": "Magias preparadas",
       "slots": "Espaços de magia",
-      "slotLevel": "Nível {level}: {count}",
       "proficiencies": "Proficiências",
       "noProficiencies": "Nenhuma proficiência em armadura, arma ou ferramenta.",
       "proficiencyGroups": {
@@ -389,7 +387,8 @@
           "one": "{count} opção de Metamagia",
           "other": "{count} opções de Metamagia"
         }
-      }
+      },
+      "slotLevel": "Nível {level}: {count}"
     },
     "party": {
       "title": "O grupo",
@@ -593,6 +592,77 @@
       "laterTitle": "Em níveis futuros",
       "tomeNext": "Depois escolha os truques e rituais do livro na página de magias.",
       "metamagicIntro": "Escolha formas de alterar as magias que você conjura, pagas com Pontos de Feitiçaria. As regras permitem trocar uma sempre que você ganha um nível de Feiticeiro."
+    },
+    "play": {
+      "title": "Pontos de vida e condições",
+      "usesTitle": "Espaços de magia e usos",
+      "changeHitPoints": "Alterar pontos de vida",
+      "amount": "Valor",
+      "damage": "Dano",
+      "heal": "Curar",
+      "setTemporary": "Definir temporários",
+      "temporary": {
+        "one": "+{count} temporário",
+        "other": "+{count} temporários"
+      },
+      "temporaryHint": "Pontos de Vida Temporários se perdem primeiro e não se somam: definir novos substitui os antigos.",
+      "hpShort": "PV",
+      "critical": "O ataque foi um Acerto Crítico (duas falhas)",
+      "states": {
+        "bloodied": "Ensanguentado",
+        "down": "Morrendo",
+        "stable": "Estável, inconsciente",
+        "dead": "Morto"
+      },
+      "stableHint": "Inconsciente, sem mais testes contra a morte a fazer. Uma cura levanta o personagem; dano faz os testes recomeçarem.",
+      "deadHint": "Se uma magia trouxer o personagem de volta, ele retorna com 1 Ponto de Vida.",
+      "revive": "Trazer de volta",
+      "deathSaves": "Testes de Resistência contra a Morte",
+      "successes": "Sucessos",
+      "failures": "Falhas",
+      "rollSave": "Rolar o teste",
+      "success": "Sucesso",
+      "failure": "Falha",
+      "stabilize": "Estabilizar",
+      "deathHint": "Rolou na mesa? Um 1 conta como duas falhas; com um 20, cure 1.",
+      "saveResult": {
+        "twenty": "Saiu 20: de pé com 1 Ponto de Vida!",
+        "one": "Saiu 1: duas falhas.",
+        "success": "Saiu {roll}: um sucesso.",
+        "failure": "Saiu {roll}: uma falha."
+      },
+      "conditions": "Condições",
+      "noConditions": "Nenhuma no momento.",
+      "addCondition": "Adicionar condição",
+      "add": "Adicionar",
+      "removeCondition": "Remover {name}",
+      "exhaustionEffect": "{penalty} nas jogadas de d20, {distance} a menos de Deslocamento",
+      "exhaustionLevel": "Exaustão {level}",
+      "inspiration": "Inspiração Heroica",
+      "rests": "Descansos",
+      "hitDice": "Dados de Vida",
+      "hitDiceDie": "Dados de Vida (d{die})",
+      "rollHitDie": "Rolar um Dado de Vida",
+      "shortRest": "Descanso Curto",
+      "longRest": "Descanso Longo",
+      "rest": "Descansar",
+      "resting": "Descansando…",
+      "shortRestBody": "Devolve os usos que voltam em um Descanso Curto. Para recuperar Pontos de Vida, role Dados de Vida antes ou depois.",
+      "longRestBody": "Devolve todos os Pontos de Vida, Dados de Vida, espaços de magia e usos, e remove um nível de Exaustão. Pontos de Vida Temporários acabam; condições ficam até você removê-las.",
+      "hitDieResult": {
+        "one": "Saiu {roll} no d{die}, {modifier} de Constituição: {count} Ponto de Vida recuperado.",
+        "other": "Saiu {roll} no d{die}, {modifier} de Constituição: {count} Pontos de Vida recuperados."
+      },
+      "slotName": "espaço de nível {level}",
+      "features": "Características",
+      "freeSpells": "Magias sem gastar espaço",
+      "backShort": "Descanso Curto",
+      "backSome": "{count} por Descanso Curto",
+      "backLong": "Descanso Longo",
+      "of": "{left} de {max}",
+      "less": "Menos: {name}",
+      "more": "Mais: {name}",
+      "howMany": "Quantos: {name}"
     }
   },
   "settings": {
