@@ -14,9 +14,10 @@ import { useTitle } from '../lib/useTitle'
 
 /**
  * The choices inside class features and species traits: fighting style, weapon mastery, Expertise,
- * a Warlock's Eldritch Invocations, a Divine or Primal Order, a Human's or Elf's skill and feat, languages and tools. Saved as they
- * are, even with some still open; the server checks them again. Its player may change them at any
- * time. A new character comes here right after its creation.
+ * a Warlock's Eldritch Invocations, a Sorcerer's Metamagic, a Divine or Primal Order, a Human's or
+ * Elf's skill and feat, languages and tools. Saved as they are, even with some still open; the
+ * server checks them again. Its player may change them at any time. A new character comes here right
+ * after its creation.
  */
 export default function Choices() {
   const { id, characterId } = useParams()
@@ -174,6 +175,26 @@ function ChoicesForm({ options, sheetPath }) {
               skills={options.skills.map((skill) => skill.key)}
               onChange={(next) => update({ invocations: next })}
               error={errors.invocations}
+              context={context}
+            />
+          </SourceCard>
+        )}
+
+        {options.metamagic && (
+          <SourceCard id="metamagic" from={options.metamagic.from} intro={t('characters.choices.metamagicIntro')} context={context}>
+            <PickList
+              id="metamagic"
+              legend={name(options.metamagic.from)}
+              items={options.metamagic.options.map((one) => ({
+                key: one.key,
+                note: t('compendium.units.sorceryPoints', { count: one.cost }),
+                meta: one.summary,
+                read: one.key,
+              }))}
+              selected={choices.metamagic}
+              limit={options.metamagic.count}
+              onChange={(metamagic) => update({ metamagic })}
+              error={errors.metamagic}
               context={context}
             />
           </SourceCard>
@@ -493,7 +514,8 @@ function InvocationTargets({ option, targets, mine, full, onToggle, context, chi
 
 /**
  * Entries as checkboxes (radios when `single`), up to `limit`, sorted by name. An item is
- * { key, meta?, read? }: `meta` is a muted line and `read` an entry to open in a new tab.
+ * { key, note?, meta?, read? }: `note` is a short line under the name, `meta` a muted one and `read`
+ * an entry to open in a new tab.
  */
 function PickList({ id, legend, showLegend = false, items, selected, limit, single = false, onChange, error, context }) {
   const { t, names, systemId } = context
@@ -534,6 +556,7 @@ function PickList({ id, legend, showLegend = false, items, selected, limit, sing
                 />
                 <span className="min-w-0">
                   <span className="block text-body">{name(item.key)}</span>
+                  {item.note && <span className="block text-caption font-semibold">{item.note}</span>}
                   {item.meta && <span className="block text-caption text-fg-muted">{item.meta}</span>}
                 </span>
               </label>

@@ -288,6 +288,7 @@ function ChoicesCard({ character, tableId, choices, context }) {
     missing.mastery > 0 && t('characters.sheet.choicesMissing.mastery', { count: missing.mastery }),
     missing.invocations > 0 && t('characters.sheet.choicesMissing.invocations', { count: missing.invocations }),
     ...missing.invocation_targets.map((key) => t('characters.sheet.choicesMissing.target', { name: names[key]?.name ?? key })),
+    missing.metamagic > 0 && t('characters.sheet.choicesMissing.metamagic', { count: missing.metamagic }),
     missing.species_skill && t('characters.sheet.choicesMissing.trait', { trait: names[choices.from.species_skill]?.name ?? '' }),
     missing.species_feat && t('characters.sheet.choicesMissing.trait', { trait: names[choices.from.species_feat]?.name ?? '' }),
     missing.expertise > 0 && t('characters.sheet.choicesMissing.expertise', { count: missing.expertise }),
@@ -320,6 +321,18 @@ function ChoicesCard({ character, tableId, choices, context }) {
               {links([one.key])}
               {one.target && <> · {links([one.target])}</>}
               {one.skills?.length > 0 && <> ({links(one.skills)})</>}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    choices.metamagic.length > 0 && {
+      label: names[choices.from.metamagic]?.name,
+      value: (
+        <ul className="grid gap-0.5">
+          {choices.metamagic.map((one) => (
+            <li key={one.key}>
+              {links([one.key])} <span className="text-fg-muted">· {t('compendium.units.sorceryPoints', { count: one.cost })}</span>
             </li>
           ))}
         </ul>
@@ -805,7 +818,7 @@ function ProficienciesCard({ sheet, context }) {
 /** Class and subclass features, species traits and feats, linked to the compendium. */
 function FeaturesCard({ sheet, context }) {
   const { t, entry, systemId } = context
-  const sources = ['class', 'subclass', 'species', 'subspecies', 'background', 'invocation', 'feat'].filter((from) => sheet.features.some((feature) => feature.from === from))
+  const sources = ['class', 'subclass', 'species', 'subspecies', 'background', 'invocation', 'metamagic', 'feat'].filter((from) => sheet.features.some((feature) => feature.from === from))
   const sourceName = { class: sheet.class, subclass: sheet.subclass, species: sheet.species, subspecies: sheet.subspecies, background: sheet.background }
   return (
     <Card aria-labelledby="features-title">

@@ -20,6 +20,7 @@ const SECTION_OF_KIND = {
   subclass: 'classes',
   feature: 'classes',
   invocation: 'classes',
+  metamagic: 'classes',
   subspecies: 'species',
   trait: 'species',
   'equipment-category': 'equipment',

@@ -271,7 +271,8 @@
         "background": "Origin feat ({name})",
         "subclass": "{name}",
         "feat": "Feats",
-        "invocation": "Eldritch Invocations"
+        "invocation": "Eldritch Invocations",
+        "metamagic": "Metamagic"
       },
       "gear": "Starting Equipment",
       "noGear": "No starting gear.",
@@ -383,7 +384,11 @@
           "one": "1 invocation",
           "other": "{count} invocations"
         },
-        "target": "what {name} is about"
+        "target": "what {name} is about",
+        "metamagic": {
+          "one": "1 Metamagic option",
+          "other": "{count} Metamagic options"
+        }
       }
     },
     "party": {
@@ -586,7 +591,8 @@
       "whichFeat": "Which Origin feat?",
       "eachCounts": "Each one you tick counts as one invocation.",
       "laterTitle": "At Later Levels",
-      "tomeNext": "Then choose the book’s cantrips and rituals on the Spells page."
+      "tomeNext": "Then choose the book’s cantrips and rituals on the Spells page.",
+      "metamagicIntro": "Choose ways to change the spells you cast, paid with Sorcery Points. The rules let you replace one whenever you gain a Sorcerer level."
     }
   },
   "settings": {
@@ -755,7 +761,8 @@
       "weapon-property": "Weapon Property",
       "weapon-mastery": "Mastery Property",
       "language": "Language",
-      "invocation": "Eldritch Invocation"
+      "invocation": "Eldritch Invocation",
+      "metamagic": "Metamagic Option"
     },
     "groups": {
       "ability": "Abilities",
@@ -765,7 +772,8 @@
       "weapon-property": "Weapon Properties",
       "weapon-mastery": "Mastery Properties",
       "language": "Languages",
-      "invocation": "Eldritch Invocations"
+      "invocation": "Eldritch Invocations",
+      "metamagic": "Metamagic Options"
     },
     "units": {
       "feet": "{n} ft",
@@ -778,6 +786,10 @@
         "ep": "{n} EP",
         "gp": "{n} GP",
         "pp": "{n} PP"
+      },
+      "sorceryPoints": {
+        "one": "1 Sorcery Point",
+        "other": "{count} Sorcery Points"
       }
     },
     "spell": {
@@ -861,7 +873,8 @@
       "level": "Level",
       "class": "Class",
       "subclass": "Subclass",
-      "prerequisite": "Prerequisite"
+      "prerequisite": "Prerequisite",
+      "cost": "Cost"
     },
     "ability": {
       "skills": "Skills"

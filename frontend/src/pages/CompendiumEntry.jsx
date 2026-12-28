@@ -207,6 +207,8 @@ function statsFor(entry, { t, names, systemId, distance, weight }) {
       ]
     case 'invocation':
       return [{ label: t('compendium.feature.prerequisite'), value: fields.prerequisite }]
+    case 'metamagic':
+      return [{ label: t('compendium.feature.cost'), value: data.cost && t('compendium.units.sorceryPoints', { count: data.cost }) }]
     case 'species':
       return [
         { label: t('compendium.species.type'), value: fields.type },
@@ -358,8 +360,10 @@ function KindSections({ entry, context }) {
         />
       )
     case 'feature':
-      // Eldritch Invocations lists its options.
-      return <EntryList id="invocations" title={t('compendium.groups.invocation')} entries={ofKind('invocation')} systemId={systemId} />
+      // Eldritch Invocations and Metamagic list their options.
+      return ['invocation', 'metamagic'].map((kind) => (
+        <EntryList key={kind} id={kind} title={t(`compendium.groups.${kind}`)} entries={ofKind(kind)} systemId={systemId} />
+      ))
     default:
       // Anything else that has children (a homebrew system's own kinds) lists them plainly.
       return <EntryList id="children" title={t('compendium.class.features')} entries={children} systemId={systemId} />

@@ -234,7 +234,7 @@ class CharacterController extends Controller
         ]);
     }
 
-    /** Save the player's fighting style, weapon mastery, invocations, Expertise, species choices, languages and tools. */
+    /** Save the player's fighting style, weapon mastery, invocations, Metamagic, Expertise, species choices, languages and tools. */
     public function makeChoices(Request $request, GameTable $table, Character $character)
     {
         Gate::authorize('update', $character);
@@ -253,6 +253,7 @@ class CharacterController extends Controller
             'invocations.*.key' => ['required', 'string', 'max:120'],
             'invocations.*.target' => ['nullable', 'string', 'max:120'],
             'invocations.*.skills' => ['nullable', 'array'],
+            'metamagic' => ['nullable', 'array'],
             'languages' => ['nullable', 'array'],
             'extra_languages' => ['nullable', 'array'],
             'tools' => ['nullable', 'array'],

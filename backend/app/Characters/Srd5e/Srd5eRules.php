@@ -171,6 +171,7 @@ class Srd5eRules implements CharacterRules
             ->merge($this->traits($state['species'], $level, 'species'))
             ->merge($state['subspecies'] ? $this->traits($state['subspecies'], $level, 'subspecies') : [])
             ->merge(array_map(fn ($key) => ['key' => $key, 'from' => 'invocation', 'level' => 1], Srd5eChoices::invocationKeys($build)))
+            ->merge(array_map(fn ($key) => ['key' => $key, 'from' => 'metamagic', 'level' => 1], Srd5eChoices::chosen($build)['metamagic']))
             ->merge($state['feats'])
             ->values();
 

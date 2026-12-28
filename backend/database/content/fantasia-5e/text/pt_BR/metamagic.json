@@ -1,0 +1,62 @@
+{
+  "metamagic.careful-spell": {
+    "name": "Magia Cuidadosa",
+    "summary": "Algumas criaturas à sua escolha são automaticamente bem-sucedidas nos testes de resistência contra sua magia.",
+    "body": "Quando conjura uma magia que força outras criaturas a realizar um teste de resistência, você pode proteger algumas dessas criaturas da força total da magia. Para isso, gaste 1 Ponto de Feitiçaria e escolha um número dessas criaturas até seu modificador de Carisma (mínimo de uma criatura). Uma criatura escolhida é automaticamente bem-sucedida no teste de resistência contra a magia e não sofre dano se normalmente sofreria metade do dano em um sucesso.",
+    "status": "draft"
+  },
+  "metamagic.distant-spell": {
+    "name": "Magia Distante",
+    "summary": "Dobre o alcance de uma magia, ou conjure uma magia de Toque a até 9 metros.",
+    "body": "Quando conjura uma magia com alcance de pelo menos 1,5 metro, você pode gastar 1 Ponto de Feitiçaria para dobrar o alcance dela. Ou, quando conjura uma magia com alcance de Toque, você pode gastar 1 Ponto de Feitiçaria para que o alcance dela seja de 9 metros.",
+    "status": "draft"
+  },
+  "metamagic.empowered-spell": {
+    "name": "Magia Potencializada",
+    "summary": "Role novamente alguns dados de dano de uma magia. Pode se somar a outra opção na mesma magia.",
+    "body": "Quando rola o dano de uma magia, você pode gastar 1 Ponto de Feitiçaria para rolar novamente um número de dados de dano até seu modificador de Carisma (mínimo de um), e deve usar os novos resultados.\n\nVocê pode usar Magia Potencializada mesmo que já tenha usado outra opção de Metamagia durante a conjuração da magia.",
+    "status": "draft"
+  },
+  "metamagic.extended-spell": {
+    "name": "Magia Estendida",
+    "summary": "Dobre a duração de uma magia, com Vantagem nos testes de resistência para manter Concentração nela.",
+    "body": "Quando conjura uma magia com duração de 1 minuto ou mais, você pode gastar 1 Ponto de Feitiçaria para dobrar a duração dela, até uma duração máxima de 24 horas.\n\nSe a magia afetada exigir Concentração, você tem Vantagem em qualquer teste de resistência que realizar para manter essa Concentração.",
+    "status": "draft"
+  },
+  "metamagic.heightened-spell": {
+    "name": "Magia Intensificada",
+    "summary": "Um alvo tem Desvantagem nos testes de resistência contra sua magia.",
+    "body": "Quando conjura uma magia que força uma criatura a realizar um teste de resistência, você pode gastar 2 Pontos de Feitiçaria para impor a um alvo da magia Desvantagem nos testes de resistência contra ela.",
+    "status": "draft"
+  },
+  "metamagic.quickened-spell": {
+    "name": "Magia Acelerada",
+    "summary": "Conjure uma magia com uma Ação Bônus em vez de uma ação.",
+    "body": "Quando conjura uma magia com tempo de conjuração de uma ação, você pode gastar 2 Pontos de Feitiçaria para mudar o tempo de conjuração para uma Ação Bônus nesta conjuração. Você não pode modificar uma magia dessa forma se já conjurou uma magia de nível 1+ no turno atual, nem pode conjurar uma magia de nível 1+ neste turno depois de modificar uma magia dessa forma.",
+    "status": "draft"
+  },
+  "metamagic.seeking-spell": {
+    "name": "Magia Certeira",
+    "summary": "Role novamente um ataque de magia que errou. Pode se somar a outra opção na mesma magia.",
+    "body": "Se realizar uma jogada de ataque para uma magia e errar, você pode gastar 1 Ponto de Feitiçaria para rolar o d20 novamente, e deve usar o novo resultado.\n\nVocê pode usar Magia Certeira mesmo que já tenha usado outra opção de Metamagia durante a conjuração da magia.",
+    "status": "draft"
+  },
+  "metamagic.subtle-spell": {
+    "name": "Magia Sutil",
+    "summary": "Conjure uma magia sem componentes Verbais, Somáticos ou Materiais, exceto os que têm custo ou são consumidos.",
+    "body": "Quando conjura uma magia, você pode gastar 1 Ponto de Feitiçaria para conjurá-la sem quaisquer componentes Verbais, Somáticos ou Materiais, exceto componentes Materiais que sejam consumidos pela magia ou que tenham um custo especificado nela.",
+    "status": "draft"
+  },
+  "metamagic.transmuted-spell": {
+    "name": "Magia Transmutada",
+    "summary": "Troque o tipo de dano de uma magia: Ácido, Frio, Fogo, Elétrico, Veneno ou Trovejante.",
+    "body": "Quando conjura uma magia que causa um tipo de dano da lista a seguir, você pode gastar 1 Ponto de Feitiçaria para mudar esse tipo de dano para outro dos tipos listados: Ácido, Frio, Fogo, Elétrico, Veneno, Trovejante.",
+    "status": "draft"
+  },
+  "metamagic.twinned-spell": {
+    "name": "Magia Geminada",
+    "summary": "Aumente em 1 o nível de uma magia que afeta mais criaturas com um espaço maior.",
+    "body": "Quando conjura uma magia, como Enfeitiçar Pessoa, que possa ser conjurada com um espaço de magia de nível mais alto para ter uma criatura adicional como alvo, você pode gastar 1 Ponto de Feitiçaria para aumentar em 1 o nível efetivo da magia.",
+    "status": "draft"
+  }
+}

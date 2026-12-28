@@ -9,9 +9,10 @@ checked, and the converter will keep them.
 - Data and the Portuguese translation: 5e-bits, https://github.com/5e-bits/5e-srd-api, folder
   `packages/5e-database/src/2024`, commit `4a936a9047ac73354d57c36c0e0d2dbfc47c8d25` (2026-12-19). MIT License, see
   LICENSE-5e-bits.md.
-- Eldritch Invocations (`invocations.json`) aren't in the 5e-bits data. Their English is taken from
-  the official SRD 5.2.1 PDF; their Portuguese was translated for this project with the same terms,
-  also a draft. The converter leaves those files alone: edit them by hand.
+- Eldritch Invocations (`invocations.json`) and Metamagic options (`metamagic.json`) aren't in the
+  5e-bits data. Their English is taken from the official SRD 5.2.1 PDF; their Portuguese was
+  translated for this project with the same terms, also a draft. The converter leaves those files
+  alone: edit them by hand.
 - The Portuguese was machine-translated upstream and has not been reviewed by a native speaker
   (5e-bits pull requests #1567 to #1571). Every Portuguese text starts as `draft`.
 - Distances: the English uses feet; the Portuguese text uses metres. `data` keeps the English

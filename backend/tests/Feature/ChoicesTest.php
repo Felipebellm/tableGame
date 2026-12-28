@@ -93,7 +93,7 @@ class ChoicesTest extends TestCase
         $before = $this->getJson($this->url($id))->json('sheet');
         $this->assertSame([
             'fighting_style' => true, 'mastery' => 3, 'expertise' => 0, 'order' => false,
-            'species_skill' => true, 'species_feat' => true, 'invocations' => 0, 'invocation_targets' => [], 'languages' => 2, 'tools' => 1,
+            'species_skill' => true, 'species_feat' => true, 'invocations' => 0, 'invocation_targets' => [], 'metamagic' => 0, 'languages' => 2, 'tools' => 1,
         ], $before['choices']['missing']);
         $this->assertFalse($before['choices']['complete']);
         $this->assertSame(['language.common'], $before['languages']);

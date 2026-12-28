@@ -1,0 +1,82 @@
+[
+  {
+    "key": "metamagic.careful-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.distant-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.empowered-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.extended-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.heightened-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 2
+    }
+  },
+  {
+    "key": "metamagic.quickened-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 2
+    }
+  },
+  {
+    "key": "metamagic.seeking-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.subtle-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.transmuted-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  },
+  {
+    "key": "metamagic.twinned-spell",
+    "kind": "metamagic",
+    "parent": "feature.sorcerer-metamagic",
+    "data": {
+      "cost": 1
+    }
+  }
+]

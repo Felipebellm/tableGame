@@ -271,7 +271,8 @@
         "background": "Talento de origem ({name})",
         "subclass": "{name}",
         "feat": "Talentos",
-        "invocation": "Invocações Místicas"
+        "invocation": "Invocações Místicas",
+        "metamagic": "Metamagia"
       },
       "gear": "Equipamento inicial",
       "noGear": "Nenhum equipamento inicial.",
@@ -383,7 +384,11 @@
           "one": "{count} invocação",
           "other": "{count} invocações"
         },
-        "target": "o alvo de {name}"
+        "target": "o alvo de {name}",
+        "metamagic": {
+          "one": "{count} opção de Metamagia",
+          "other": "{count} opções de Metamagia"
+        }
       }
     },
     "party": {
@@ -586,7 +591,8 @@
       "whichFeat": "Qual talento de Origem?",
       "eachCounts": "Cada um que você marcar conta como uma invocação.",
       "laterTitle": "Em níveis futuros",
-      "tomeNext": "Depois escolha os truques e rituais do livro na página de magias."
+      "tomeNext": "Depois escolha os truques e rituais do livro na página de magias.",
+      "metamagicIntro": "Escolha formas de alterar as magias que você conjura, pagas com Pontos de Feitiçaria. As regras permitem trocar uma sempre que você ganha um nível de Feiticeiro."
     }
   },
   "settings": {
@@ -755,7 +761,8 @@
       "weapon-property": "Propriedade de arma",
       "weapon-mastery": "Propriedade de maestria",
       "language": "Idioma",
-      "invocation": "Invocação Mística"
+      "invocation": "Invocação Mística",
+      "metamagic": "Opção de Metamagia"
     },
     "groups": {
       "ability": "Atributos",
@@ -765,7 +772,8 @@
       "weapon-property": "Propriedades de arma",
       "weapon-mastery": "Propriedades de maestria",
       "language": "Idiomas",
-      "invocation": "Invocações Místicas"
+      "invocation": "Invocações Místicas",
+      "metamagic": "Opções de Metamagia"
     },
     "units": {
       "feet": "{n} pés",
@@ -778,6 +786,10 @@
         "ep": "{n} pe",
         "gp": "{n} po",
         "pp": "{n} pl"
+      },
+      "sorceryPoints": {
+        "one": "{count} Ponto de Feitiçaria",
+        "other": "{count} Pontos de Feitiçaria"
       }
     },
     "spell": {
@@ -861,7 +873,8 @@
       "level": "Nível",
       "class": "Classe",
       "subclass": "Subclasse",
-      "prerequisite": "Pré-requisito"
+      "prerequisite": "Pré-requisito",
+      "cost": "Custo"
     },
     "ability": {
       "skills": "Perícias"

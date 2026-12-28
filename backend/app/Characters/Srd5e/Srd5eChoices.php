@@ -15,6 +15,7 @@ use Illuminate\Support\Collection;
  * - a Cleric's Divine Order and a Druid's Primal Order;
  * - a Human's skill and Origin feat, and an Elf's Keen Senses skill;
  * - a Warlock's Eldritch Invocations, some with a cantrip or an Origin feat of their own;
+ * - a Sorcerer's Metamagic options;
  * - languages: Common and two standard ones for everyone, and one or two more from some classes;
  * - tools: a Bard's instruments, a Monk's tool or instrument, a Soldier's gaming set.
  *
@@ -22,8 +23,7 @@ use Illuminate\Support\Collection;
  * for characters made before these choices existed and after each level. As with spells, there may
  * be fewer than allowed, and the player may change them at any time.
  *
- * Not yet: Metamagic (its options aren't in the content), and the two cantrips a Paladin or Ranger
- * can take instead of a fighting style.
+ * Not yet: the two cantrips a Paladin or Ranger can take instead of a fighting style.
  */
 class Srd5eChoices
 {
@@ -81,6 +81,11 @@ class Srd5eChoices
     /** Eldritch Spear asks for a range of at least this many feet. */
     private const SPEAR_RANGE = 10;
 
+    private const METAMAGIC = 'feature.sorcerer-metamagic';
+
+    /** How many Metamagic options each level adds; the class table only names the feature again. */
+    private const METAMAGIC_LEVELS = [2 => 2, 10 => 2, 17 => 2];
+
     /** Everyone knows Common and two standard languages. */
     private const LANGUAGES = 2;
 
@@ -116,6 +121,7 @@ class Srd5eChoices
             'species_skill' => null,
             'species_feat' => null,
             'invocations' => [],
+            'metamagic' => [],
             'languages' => [],
             'extra_languages' => [],
             'tools' => ['class' => [], 'background' => []],
@@ -182,7 +188,8 @@ class Srd5eChoices
 
         $masteryFrom = collect($features)->first(fn ($key) => str_ends_with($key, '-weapon-mastery'));
         $expertise = self::EXPERTISE[$class->key] ?? null;
-        $expertiseCount = collect($expertise['levels'] ?? [])->filter(fn ($count, $level) => $level <= $state['level'])->sum();
+        $byNow = fn (array $levels) => collect($levels)->filter(fn ($count, $level) => $level <= $state['level'])->sum();
+        $expertiseCount = $byNow($expertise['levels'] ?? []);
         $extraFrom = $having(array_keys(self::EXTRA_LANGUAGES));
 
         return [
@@ -199,6 +206,7 @@ class Srd5eChoices
                 'from' => self::INVOCATIONS,
                 'count' => (int) ($this->rules->row($class, $state['level'])['class_specific']['eldritch_invocations'] ?? 0),
             ],
+            'metamagic' => $having([self::METAMAGIC]) === null ? null : ['from' => self::METAMAGIC, 'count' => $byNow(self::METAMAGIC_LEVELS)],
             'extra_languages' => $extraFrom === null ? null : ['from' => $extraFrom, 'count' => self::EXTRA_LANGUAGES[$extraFrom]],
             'tools' => array_filter([
                 'class' => self::TOOLS[$class->key] ?? null,
@@ -321,6 +329,12 @@ class Srd5eChoices
         return collect($cantrips)->contains(fn ($cantrip) => $cantrip['key'] === $key && in_array($kind, $cantrip['targets'], true) && ($tome || ! $cantrip['tome']));
     }
 
+    /** @return Collection<string, SystemEntry> every Metamagic option of the system, by key */
+    private function metamagic(array $state): Collection
+    {
+        return $state['system']->entries()->where('kind', 'metamagic')->orderBy('key')->get()->keyBy('key');
+    }
+
     /** Every language by key, and whether everyone can choose it. */
     private function languages(array $state): Collection
     {
@@ -356,6 +370,13 @@ class Srd5eChoices
                 'options' => $this->feats($state, 'origin')->map(fn ($feat) => ['key' => $feat['key'], 'skills' => $feat['skills']])->all(),
             ],
             'invocations' => $open['invocations'] === null ? null : $open['invocations'] + $this->invocationOptions($state, $locale),
+            'metamagic' => $open['metamagic'] === null ? null : $open['metamagic'] + [
+                'options' => $this->metamagic($state)->load('translations')->map(fn (SystemEntry $one) => [
+                    'key' => $one->key,
+                    'cost' => $one->data['cost'],
+                    'summary' => $one->textFor($locale, $state['system']->source_locale)?->summary,
+                ])->values()->all(),
+            ],
             'languages' => ['known' => $known, 'count' => self::LANGUAGES, 'options' => $languages->filter()->keys()->all()],
             'extra_languages' => $open['extra_languages'] === null ? null : $open['extra_languages'] + ['options' => $languages->keys()->all()],
             'tools' => array_map(fn ($tools) => [
@@ -429,6 +450,9 @@ class Srd5eChoices
         $choices['species_feat'] = $this->checkSpeciesFeat($state, $open, $input['species_feat'] ?? null, $skill);
 
         $choices['invocations'] = $this->checkInvocations($state, $open['invocations'], $input['invocations'] ?? [], $choices);
+
+        $choices['metamagic'] = $this->pick($input['metamagic'] ?? [], $open['metamagic'] === null ? [] : $this->metamagic($state)->keys()->all(),
+            $open['metamagic']['count'] ?? 0, [], 'metamagic', __('Choose up to :count Metamagic options.', ['count' => $open['metamagic']['count'] ?? 0]));
 
         $choices['mastery'] = $this->pick($input['mastery'] ?? [], $open['mastery'] === null ? [] : $this->weapons($state)->keys()->all(),
             $open['mastery']['count'] ?? 0, [], 'mastery', __('Choose up to :count weapons you are proficient with.', ['count' => $open['mastery']['count'] ?? 0]));
@@ -543,6 +567,7 @@ class Srd5eChoices
         $open = $this->open($state);
         $chosen = self::chosen($state['build']);
         $weapons = $this->entries($state['system'], $chosen['mastery']);
+        $metamagic = $this->entries($state['system'], $chosen['metamagic']);
         $featSkills = Srd5eLevelUp::FEAT_SKILLS[$chosen['species_feat']['key'] ?? ''] ?? 0;
         // An invocation whose cantrip was swapped away on the Spells page asks for one again.
         $invocations = $this->entries($state['system'], self::invocationKeys($state['build']));
@@ -560,6 +585,7 @@ class Srd5eChoices
             'species_feat' => $open['species_feat'] !== null && ($chosen['species_feat'] === null || count($chosen['species_feat']['skills']) < $featSkills),
             'invocations' => $left($open['invocations']['count'] ?? 0, $chosen['invocations']),
             'invocation_targets' => array_values(array_unique(array_column($unsettled, 'key'))),
+            'metamagic' => $left($open['metamagic']['count'] ?? 0, $chosen['metamagic']),
             'languages' => $left(self::LANGUAGES, $chosen['languages']) + $left($open['extra_languages']['count'] ?? 0, $chosen['extra_languages']),
             'tools' => $left($open['tools']['class']['count'] ?? 0, $chosen['tools']['class']) + $left($open['tools']['background']['count'] ?? 0, $chosen['tools']['background']),
         ];
@@ -572,8 +598,15 @@ class Srd5eChoices
             'species_skill' => $chosen['species_skill'],
             'species_feat' => $chosen['species_feat'],
             'invocations' => $chosen['invocations'],
+            'metamagic' => array_map(fn ($key) => ['key' => $key, 'cost' => $metamagic->get($key)?->data['cost'] ?? null], $chosen['metamagic']),
             // The features and traits behind the choices, to name them by.
-            'from' => ['order' => $open['order'], 'species_skill' => $open['species_skill'], 'species_feat' => $open['species_feat'], 'invocations' => $open['invocations']['from'] ?? null],
+            'from' => [
+                'order' => $open['order'],
+                'species_skill' => $open['species_skill'],
+                'species_feat' => $open['species_feat'],
+                'invocations' => $open['invocations']['from'] ?? null,
+                'metamagic' => $open['metamagic']['from'] ?? null,
+            ],
             'missing' => $missing,
             'complete' => array_filter($missing) === [],
         ];
