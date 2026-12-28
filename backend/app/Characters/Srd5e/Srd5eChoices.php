@@ -14,6 +14,7 @@ use Illuminate\Support\Collection;
  * - Expertise: skills that add the proficiency bonus twice (Bard, Ranger, Rogue, a Wizard's Scholar);
  * - a Cleric's Divine Order and a Druid's Primal Order;
  * - a Human's skill and Origin feat, and an Elf's Keen Senses skill;
+ * - a Warlock's Eldritch Invocations, some with a cantrip or an Origin feat of their own;
  * - languages: Common and two standard ones for everyone, and one or two more from some classes;
  * - tools: a Bard's instruments, a Monk's tool or instrument, a Soldier's gaming set.
  *
@@ -21,8 +22,8 @@ use Illuminate\Support\Collection;
  * for characters made before these choices existed and after each level. As with spells, there may
  * be fewer than allowed, and the player may change them at any time.
  *
- * Not yet: Eldritch Invocations and Metamagic (their options aren't in the content), and the two
- * cantrips a Paladin or Ranger can take instead of a fighting style.
+ * Not yet: Metamagic (its options aren't in the content), and the two cantrips a Paladin or Ranger
+ * can take instead of a fighting style.
  */
 class Srd5eChoices
 {
@@ -67,6 +68,19 @@ class Srd5eChoices
     /** A Human's Versatile: an Origin feat. */
     private const SPECIES_FEAT = 'trait.versatile';
 
+    private const INVOCATIONS = 'feature.warlock-eldritch-invocations';
+
+    /**
+     * Cantrips that deal damage or use an attack roll though their data doesn't say so: True
+     * Strike makes a weapon attack that deals extra damage, Sorcerous Burst deals several types.
+     */
+    private const DAMAGE_CANTRIPS = ['spell.true-strike', 'spell.sorcerous-burst'];
+
+    private const ATTACK_CANTRIPS = ['spell.true-strike'];
+
+    /** Eldritch Spear asks for a range of at least this many feet. */
+    private const SPEAR_RANGE = 10;
+
     /** Everyone knows Common and two standard languages. */
     private const LANGUAGES = 2;
 
@@ -101,10 +115,28 @@ class Srd5eChoices
             'order' => null,
             'species_skill' => null,
             'species_feat' => null,
+            'invocations' => [],
             'languages' => [],
             'extra_languages' => [],
             'tools' => ['class' => [], 'background' => []],
         ];
+    }
+
+    /** The chosen invocations' keys, each once. */
+    public static function invocationKeys(array $build): array
+    {
+        return array_values(array_unique(array_column(self::chosen($build)['invocations'], 'key')));
+    }
+
+    /**
+     * The Origin feats learned from invocations (Lessons of the First Ones), with their skills.
+     *
+     * @return list<array{key: string, skills: list<string>}>
+     */
+    public static function invocationFeats(array $build): array
+    {
+        return array_values(array_map(fn ($one) => ['key' => $one['target'], 'skills' => $one['skills'] ?? []],
+            array_filter(self::chosen($build)['invocations'], fn ($one) => str_starts_with($one['target'] ?? '', 'feat.'))));
     }
 
     /** What the chosen Divine or Primal Order gives: proficiencies, cantrips, checks. */
@@ -163,6 +195,10 @@ class Srd5eChoices
             'order' => $having(array_keys(self::ORDERS)),
             'species_skill' => $having(array_keys(self::SPECIES_SKILLS)),
             'species_feat' => $having([self::SPECIES_FEAT]),
+            'invocations' => $having([self::INVOCATIONS]) === null ? null : [
+                'from' => self::INVOCATIONS,
+                'count' => (int) ($this->rules->row($class, $state['level'])['class_specific']['eldritch_invocations'] ?? 0),
+            ],
             'extra_languages' => $extraFrom === null ? null : ['from' => $extraFrom, 'count' => self::EXTRA_LANGUAGES[$extraFrom]],
             'tools' => array_filter([
                 'class' => self::TOOLS[$class->key] ?? null,
@@ -177,11 +213,11 @@ class Srd5eChoices
         return ['language.common', ...array_values(array_intersect_key(self::FEATURE_LANGUAGES, array_flip(array_column($state['features'], 'key'))))];
     }
 
-    /** Skills known without the species' own choices. */
+    /** Skills known without the choices made here: the species' own and an invocation's feat. */
     private function skillsBefore(array $state): array
     {
         $sources = $state['skill_sources'];
-        unset($sources['species_skill'], $sources['species_feat']);
+        unset($sources['species_skill'], $sources['species_feat'], $sources['invocations']);
 
         return array_values(array_unique(array_merge(...array_values($sources))));
     }
@@ -200,7 +236,7 @@ class Srd5eChoices
     /** Feats open to the level 1 choices: qualified for, and not taken from anywhere else. */
     private function feats(array $state, string $type): Collection
     {
-        // The background's and those taken at a level; not the two being chosen here.
+        // The background's and those taken at a level; not the ones being chosen here.
         $taken = array_column(array_filter($state['feats'], fn ($feat) => $feat['from'] === 'background' || $feat['level'] > 1), 'key');
 
         return (new Srd5eLevelUp($this->rules))->feats($state, 1, array_column($state['features'], 'key'), $taken)
@@ -232,6 +268,57 @@ class Srd5eChoices
         return $state['system']->entries()->where('kind', 'equipment')->orderBy('key')->get()
             ->filter(fn (SystemEntry $item) => array_intersect(array_column($item->data['equipment_categories'] ?? [], 'index'), $categories) !== [])
             ->pluck('key')->diff($given)->values()->all();
+    }
+
+    /** @return Collection<string, SystemEntry> every invocation of the system, by key */
+    private function invocations(array $state): Collection
+    {
+        return $state['system']->entries()->where('kind', 'invocation')->orderBy('key')->get()->keyBy('key');
+    }
+
+    /**
+     * The Warlock cantrips the character knows that an invocation can improve, with the kinds of
+     * improvement each allows. A Book of Shadows' cantrips count as Warlock cantrips too, while
+     * the character has Pact of the Tome.
+     *
+     * @return list<array{key: string, targets: list<string>, tome: bool}>
+     */
+    private function invocationCantrips(array $state): array
+    {
+        $spells = Srd5eSpells::chosen($state['build']);
+        $tome = array_diff($spells['tome']['cantrips'], $spells['cantrips']);
+
+        return $this->entries($state['system'], [...$spells['cantrips'], ...$tome])->sortKeys()
+            ->map(function (SystemEntry $spell) use ($tome) {
+                $damage = isset($spell->data['damage']) || in_array($spell->key, self::DAMAGE_CANTRIPS, true);
+                $attack = isset($spell->data['attack_type']) || in_array($spell->key, self::ATTACK_CANTRIPS, true);
+                // "120 feet" is 120; "Touch" and "Self" are 0.
+                $range = (int) ($spell->data['range'] ?? 0);
+
+                return ['key' => $spell->key, 'tome' => in_array($spell->key, $tome, true), 'targets' => ! $damage ? [] : array_values(array_filter([
+                    'cantrip-damage',
+                    $attack ? 'cantrip-attack' : null,
+                    $range >= self::SPEAR_RANGE ? 'cantrip-range' : null,
+                ]))];
+            })
+            ->filter(fn ($cantrip) => $cantrip['targets'] !== [])->values()->all();
+    }
+
+    /** Whether an invocation's own choice still stands: a cantrip the character knows, a feat with its skills. */
+    private function targetSettled(array $chosen, SystemEntry $invocation, array $cantrips, bool $tome): bool
+    {
+        $target = $chosen['target'] ?? null;
+
+        return match ($invocation->data['target'] ?? null) {
+            null => true,
+            'origin-feat' => $target !== null && count($chosen['skills'] ?? []) >= (Srd5eLevelUp::FEAT_SKILLS[$target] ?? 0),
+            default => $target !== null && $this->allowsTarget($cantrips, $target, $invocation->data['target'], $tome),
+        };
+    }
+
+    private function allowsTarget(array $cantrips, string $key, string $kind, bool $tome): bool
+    {
+        return collect($cantrips)->contains(fn ($cantrip) => $cantrip['key'] === $key && in_array($kind, $cantrip['targets'], true) && ($tome || ! $cantrip['tome']));
     }
 
     /** Every language by key, and whether everyone can choose it. */
@@ -268,6 +355,7 @@ class Srd5eChoices
                 'from' => $open['species_feat'],
                 'options' => $this->feats($state, 'origin')->map(fn ($feat) => ['key' => $feat['key'], 'skills' => $feat['skills']])->all(),
             ],
+            'invocations' => $open['invocations'] === null ? null : $open['invocations'] + $this->invocationOptions($state, $locale),
             'languages' => ['known' => $known, 'count' => self::LANGUAGES, 'options' => $languages->filter()->keys()->all()],
             'extra_languages' => $open['extra_languages'] === null ? null : $open['extra_languages'] + ['options' => $languages->keys()->all()],
             'tools' => array_map(fn ($tools) => [
@@ -286,6 +374,29 @@ class Srd5eChoices
         $options['tools'] = (object) $options['tools'];
 
         return $options;
+    }
+
+    /**
+     * The invocations open at this level (what each needs, asks for and does), those later levels
+     * open, and what the ones that ask for a cantrip or feat can take.
+     */
+    private function invocationOptions(array $state, string $locale): array
+    {
+        $all = $this->invocations($state)->load('translations');
+        $open = fn (SystemEntry $one) => ($one->data['level'] ?? 0) <= $state['level'];
+
+        return [
+            'options' => $all->filter($open)->map(fn (SystemEntry $one) => [
+                'key' => $one->key,
+                'requires' => $one->data['requires'] ?? null,
+                'target' => $one->data['target'] ?? null,
+                'summary' => $one->textFor($locale, $state['system']->source_locale)?->summary,
+            ])->values()->all(),
+            'later' => $all->reject($open)->map(fn (SystemEntry $one) => ['key' => $one->key, 'level' => $one->data['level']])
+                ->sortBy([['level', 'asc'], ['key', 'asc']])->values()->all(),
+            'cantrips' => $this->invocationCantrips($state),
+            'feats' => $this->feats($state, 'origin')->map(fn ($feat) => ['key' => $feat['key'], 'skills' => $feat['skills'], 'repeatable' => $feat['repeatable']])->all(),
+        ];
     }
 
     /**
@@ -316,6 +427,8 @@ class Srd5eChoices
         }
         $choices['species_skill'] = $skill;
         $choices['species_feat'] = $this->checkSpeciesFeat($state, $open, $input['species_feat'] ?? null, $skill);
+
+        $choices['invocations'] = $this->checkInvocations($state, $open['invocations'], $input['invocations'] ?? [], $choices);
 
         $choices['mastery'] = $this->pick($input['mastery'] ?? [], $open['mastery'] === null ? [] : $this->weapons($state)->keys()->all(),
             $open['mastery']['count'] ?? 0, [], 'mastery', __('Choose up to :count weapons you are proficient with.', ['count' => $open['mastery']['count'] ?? 0]));
@@ -365,6 +478,65 @@ class Srd5eChoices
             __('Choose :count skills you aren\'t proficient in yet.', ['count' => $feat['skills']]))];
     }
 
+    /**
+     * The invocations picked, each { key, target?, skills? }: ones this level opens, along with the
+     * invocation they need, each once unless it's repeatable with another cantrip or feat.
+     * $choices holds the species' choices already checked, which a feat learned here can't repeat.
+     */
+    private function checkInvocations(array $state, ?array $open, mixed $input, array $choices): array
+    {
+        $picked = array_values(array_filter(is_array($input) ? $input : [], fn ($one) => is_array($one) && is_string($one['key'] ?? null)));
+        $count = $open['count'] ?? 0;
+        if (count($picked) > $count) {
+            $this->fail('invocations', __('Choose up to :count invocations.', ['count' => $count]));
+        }
+        if ($picked === []) {
+            return [];
+        }
+
+        $all = $this->invocations($state);
+        $keys = array_column($picked, 'key');
+        $cantrips = $this->invocationCantrips($state);
+        $feats = $this->feats($state, 'origin')->keyBy('key');
+        $allSkills = $state['system']->entries()->where('kind', 'skill')->pluck('key');
+        $knownSkills = [...$this->skillsBefore($state), $choices['species_skill'], ...($choices['species_feat']['skills'] ?? [])];
+
+        $checked = [];
+        foreach ($picked as $one) {
+            $entry = $all[$one['key']] ?? null;
+            $data = $entry->data ?? [];
+            if ($entry === null || ($data['level'] ?? 0) > $state['level'] || (isset($data['requires']) && ! in_array($data['requires'], $keys, true))) {
+                $this->fail('invocations', __('Choose invocations whose prerequisites you meet.'));
+            }
+            $kind = $data['target'] ?? null;
+            $target = $kind !== null && is_string($one['target'] ?? null) ? $one['target'] : null;
+            $result = ['key' => $one['key'], 'target' => $target];
+
+            if ($kind === 'origin-feat' && $target !== null) {
+                $feat = $feats[$target] ?? null;
+                if ($feat === null || (! $feat['repeatable'] && $target === ($choices['species_feat']['key'] ?? null))) {
+                    $this->fail('invocations', __('Choose an Origin feat you don\'t have yet.'));
+                }
+                $result['skills'] = $feat['skills'] === 0 ? [] : $this->pick($one['skills'] ?? [], $allSkills->diff($knownSkills)->all(), $feat['skills'], [], 'invocations',
+                    __('Choose :count skills you aren\'t proficient in yet.', ['count' => $feat['skills']]));
+            } elseif ($kind !== null && $kind !== 'origin-feat') {
+                $tome = in_array(Srd5eSpells::TOME, $keys, true);
+                $eligible = array_filter($cantrips, fn ($cantrip) => $this->allowsTarget($cantrips, $cantrip['key'], $kind, $tome));
+                if ($eligible === [] || ($target !== null && ! $this->allowsTarget($cantrips, $target, $kind, $tome))) {
+                    $this->fail('invocations', __('Choose a cantrip you know that this invocation can improve.'));
+                }
+            }
+            // The same one again needs another cantrip or feat, so only repeatable ones can come back.
+            if (in_array([$one['key'], $target], array_map(fn ($done) => [$done['key'], $done['target']], $checked), true)) {
+                $this->fail('invocations', __('Choose each invocation once, or with a different cantrip or feat.'));
+            }
+            $checked[] = $result;
+        }
+        usort($checked, fn ($a, $b) => [$a['key'], $a['target']] <=> [$b['key'], $b['target']]);
+
+        return $checked;
+    }
+
     /** The choices part of the sheet: what's chosen (languages apart) and what's still missing. */
     public function sheet(array $state): array
     {
@@ -372,6 +544,11 @@ class Srd5eChoices
         $chosen = self::chosen($state['build']);
         $weapons = $this->entries($state['system'], $chosen['mastery']);
         $featSkills = Srd5eLevelUp::FEAT_SKILLS[$chosen['species_feat']['key'] ?? ''] ?? 0;
+        // An invocation whose cantrip was swapped away on the Spells page asks for one again.
+        $invocations = $this->entries($state['system'], self::invocationKeys($state['build']));
+        $cantrips = $invocations->isEmpty() ? [] : $this->invocationCantrips($state);
+        $tome = $invocations->has(Srd5eSpells::TOME);
+        $unsettled = array_filter($chosen['invocations'], fn ($one) => isset($invocations[$one['key']]) && ! $this->targetSettled($one, $invocations[$one['key']], $cantrips, $tome));
         $left = fn (?int $count, array $picked) => max(0, ($count ?? 0) - count($picked));
 
         $missing = [
@@ -381,6 +558,8 @@ class Srd5eChoices
             'order' => $open['order'] !== null && $chosen['order'] === null,
             'species_skill' => $chosen['species_skill'] === null && $this->speciesSkills($state, $open['species_skill']) !== [],
             'species_feat' => $open['species_feat'] !== null && ($chosen['species_feat'] === null || count($chosen['species_feat']['skills']) < $featSkills),
+            'invocations' => $left($open['invocations']['count'] ?? 0, $chosen['invocations']),
+            'invocation_targets' => array_values(array_unique(array_column($unsettled, 'key'))),
             'languages' => $left(self::LANGUAGES, $chosen['languages']) + $left($open['extra_languages']['count'] ?? 0, $chosen['extra_languages']),
             'tools' => $left($open['tools']['class']['count'] ?? 0, $chosen['tools']['class']) + $left($open['tools']['background']['count'] ?? 0, $chosen['tools']['background']),
         ];
@@ -392,8 +571,9 @@ class Srd5eChoices
             'order' => $chosen['order'],
             'species_skill' => $chosen['species_skill'],
             'species_feat' => $chosen['species_feat'],
+            'invocations' => $chosen['invocations'],
             // The features and traits behind the choices, to name them by.
-            'from' => ['order' => $open['order'], 'species_skill' => $open['species_skill'], 'species_feat' => $open['species_feat']],
+            'from' => ['order' => $open['order'], 'species_skill' => $open['species_skill'], 'species_feat' => $open['species_feat'], 'invocations' => $open['invocations']['from'] ?? null],
             'missing' => $missing,
             'complete' => array_filter($missing) === [],
         ];

@@ -1,0 +1,307 @@
+[
+  {
+    "key": "invocation.agonizing-blast",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "target": "cantrip-damage",
+      "repeatable": true
+    }
+  },
+  {
+    "key": "invocation.armor-of-shadows",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "spells": [
+        {
+          "key": "spell.mage-armor",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.ascendant-step",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "spells": [
+        {
+          "key": "spell.levitate",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.devils-sight",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2
+    }
+  },
+  {
+    "key": "invocation.devouring-blade",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 12,
+      "requires": "invocation.thirsting-blade"
+    }
+  },
+  {
+    "key": "invocation.eldritch-mind",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations"
+  },
+  {
+    "key": "invocation.eldritch-smite",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "requires": "invocation.pact-of-the-blade"
+    }
+  },
+  {
+    "key": "invocation.eldritch-spear",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "target": "cantrip-range",
+      "repeatable": true
+    }
+  },
+  {
+    "key": "invocation.fiendish-vigor",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "spells": [
+        {
+          "key": "spell.false-life",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.gaze-of-two-minds",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5
+    }
+  },
+  {
+    "key": "invocation.gift-of-the-depths",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "spells": [
+        {
+          "key": "spell.water-breathing",
+          "uses": "once"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.gift-of-the-protectors",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 9,
+      "requires": "invocation.pact-of-the-tome"
+    }
+  },
+  {
+    "key": "invocation.investment-of-the-chain-master",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "requires": "invocation.pact-of-the-chain"
+    }
+  },
+  {
+    "key": "invocation.lessons-of-the-first-ones",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "target": "origin-feat",
+      "repeatable": true
+    }
+  },
+  {
+    "key": "invocation.lifedrinker",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 9,
+      "requires": "invocation.pact-of-the-blade"
+    }
+  },
+  {
+    "key": "invocation.mask-of-many-faces",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "spells": [
+        {
+          "key": "spell.disguise-self",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.master-of-myriad-forms",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "spells": [
+        {
+          "key": "spell.alter-self",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.misty-visions",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "spells": [
+        {
+          "key": "spell.silent-image",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.one-with-shadows",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "spells": [
+        {
+          "key": "spell.invisibility",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.otherworldly-leap",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "spells": [
+        {
+          "key": "spell.jump",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.pact-of-the-blade",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations"
+  },
+  {
+    "key": "invocation.pact-of-the-chain",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "spells": [
+        {
+          "key": "spell.find-familiar",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.pact-of-the-tome",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "tome": {
+        "cantrips": 3,
+        "rituals": 2
+      }
+    }
+  },
+  {
+    "key": "invocation.repelling-blast",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 2,
+      "target": "cantrip-attack",
+      "repeatable": true
+    }
+  },
+  {
+    "key": "invocation.thirsting-blade",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 5,
+      "requires": "invocation.pact-of-the-blade"
+    }
+  },
+  {
+    "key": "invocation.visions-of-distant-realms",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 9,
+      "spells": [
+        {
+          "key": "spell.arcane-eye",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.whispers-of-the-grave",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 7,
+      "spells": [
+        {
+          "key": "spell.speak-with-dead",
+          "uses": "at-will"
+        }
+      ]
+    }
+  },
+  {
+    "key": "invocation.witch-sight",
+    "kind": "invocation",
+    "parent": "feature.warlock-eldritch-invocations",
+    "data": {
+      "level": 15
+    }
+  }
+]

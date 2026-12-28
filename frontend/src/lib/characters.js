@@ -154,4 +154,44 @@ export function increaseOf({ split, first, second }) {
 
 export const spellsPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/spells`
 
+const TOME = 'invocation.pact-of-the-tome'
+
+/**
+ * The invocations picked, brought in line with each other and the rest of the page: gone when the
+ * invocation they need is, asking for a cantrip or feat again when theirs no longer fits. `rules`
+ * is the options' invocations; `taken` says what the page's other choices use up
+ * ({ feat, skills }). Each pick is { key, target, skills }.
+ */
+export function settleInvocations(picked, rules, taken) {
+  const rule = (key) => rules.options.find((option) => option.key === key)
+  let list = picked.filter((one) => rule(one.key))
+  // Taking out one can take out another that needs it, so go again until nothing changes.
+  for (let before = -1; before !== list.length; ) {
+    before = list.length
+    list = list.filter((one) => !rule(one.key).requires || list.some((other) => other.key === rule(one.key).requires))
+  }
+  const seen = new Set()
+  return list
+    .map((one) => {
+      const targets = invocationTargets(rule(one.key), rules, list, taken).map((option) => option.key)
+      const target = targets.includes(one.target) ? one.target : null
+      return { key: one.key, target, skills: target ? (one.skills ?? []).filter((skill) => !taken.skills.includes(skill)) : [] }
+    })
+    .filter((one) => {
+      const same = `${one.key} ${one.target}`
+      const first = !seen.has(same)
+      seen.add(same)
+      return first
+    })
+}
+
+/** What an invocation can be about: the known cantrips it can improve, or Origin feats. */
+export function invocationTargets(rule, rules, picked, taken) {
+  if (rule.target === 'origin-feat') {
+    return rules.feats.filter((feat) => feat.repeatable || feat.key !== taken.feat)
+  }
+  const tome = picked.some((one) => one.key === TOME)
+  return rule.target ? rules.cantrips.filter((cantrip) => cantrip.targets.includes(rule.target) && (tome || !cantrip.tome)) : []
+}
+
 export const choicesPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/choices`

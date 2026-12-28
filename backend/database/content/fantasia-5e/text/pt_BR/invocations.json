@@ -1,0 +1,239 @@
+{
+  "invocation.agonizing-blast": {
+    "name": "Rajada Agonizante",
+    "summary": "Some seu modificador de Carisma ao dano de um truque.",
+    "body": "Escolha um dos seus truques de Bruxo conhecidos que cause dano. Você pode somar seu modificador de Carisma às jogadas de dano dessa magia.\n\nRepetível. Você pode ganhar esta invocação mais de uma vez. Cada vez que o fizer, escolha um truque elegível diferente.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+, um truque de Bruxo que cause dano"
+    },
+    "status": "draft"
+  },
+  "invocation.armor-of-shadows": {
+    "name": "Armadura das Sombras",
+    "summary": "Conjure Armadura Arcana em si mesmo sem gastar espaço.",
+    "body": "Você pode conjurar Armadura Arcana em si mesmo sem gastar um espaço de magia.",
+    "status": "draft"
+  },
+  "invocation.ascendant-step": {
+    "name": "Passo Ascendente",
+    "summary": "Conjure Levitação em si mesmo sem gastar espaço.",
+    "body": "Você pode conjurar Levitação em si mesmo sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+"
+    },
+    "status": "draft"
+  },
+  "invocation.devils-sight": {
+    "name": "Visão do Diabo",
+    "summary": "Enxergue normalmente em Penumbra e Escuridão, mesmo mágica, a até 36 metros.",
+    "body": "Você pode enxergar normalmente em Penumbra e Escuridão, tanto mágica quanto não mágica, a até 36 metros de você.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+"
+    },
+    "status": "draft"
+  },
+  "invocation.devouring-blade": {
+    "name": "Lâmina Devoradora",
+    "summary": "Dois ataques extras com sua arma do pacto em vez de um.",
+    "body": "O Ataque Extra da sua invocação Lâmina Sedenta concede dois ataques extras em vez de um.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 12+, invocação Lâmina Sedenta"
+    },
+    "status": "draft"
+  },
+  "invocation.eldritch-mind": {
+    "name": "Mente Mística",
+    "summary": "Vantagem nos testes de resistência de Constituição para manter Concentração.",
+    "body": "Você tem Vantagem em testes de resistência de Constituição que realizar para manter Concentração.",
+    "status": "draft"
+  },
+  "invocation.eldritch-smite": {
+    "name": "Destruição Mística",
+    "summary": "Gaste um espaço de Magia de Pacto ao acertar com a arma do pacto para dano extra de Energia e derrubar o alvo.",
+    "body": "Uma vez por turno, quando acertar uma criatura com sua arma do pacto, você pode gastar um espaço de magia de Magia de Pacto para causar 1d8 de dano de Energia extra ao alvo, mais 1d8 por nível do espaço de magia, e pode impor ao alvo a condição Caído se ele for Enorme ou menor.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+, invocação Pacto da Lâmina"
+    },
+    "status": "draft"
+  },
+  "invocation.eldritch-spear": {
+    "name": "Lança Mística",
+    "summary": "Um truque de dano alcança muito mais longe: 9 metros a mais por nível de Bruxo.",
+    "body": "Escolha um dos seus truques de Bruxo conhecidos que cause dano e tenha alcance de 3 metros ou mais. Quando você conjura essa magia, o alcance dela aumenta em um número de metros igual a 9 vezes seu nível de Bruxo.\n\nRepetível. Você pode ganhar esta invocação mais de uma vez. Cada vez que o fizer, escolha um truque elegível diferente.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+, um truque de Bruxo que cause dano"
+    },
+    "status": "draft"
+  },
+  "invocation.fiendish-vigor": {
+    "name": "Vigor Ínfero",
+    "summary": "Conjure Vitalidade Falsa em si mesmo sem gastar espaço, com o máximo de Pontos de Vida Temporários.",
+    "body": "Você pode conjurar Vitalidade Falsa em si mesmo sem gastar um espaço de magia. Quando conjura a magia com esta característica, você não rola o dado dos Pontos de Vida Temporários; você obtém automaticamente o maior número do dado.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+"
+    },
+    "status": "draft"
+  },
+  "invocation.gaze-of-two-minds": {
+    "name": "Olhar de Duas Mentes",
+    "summary": "Perceba, e conjure magias, por meio de uma criatura voluntária que você tocar.",
+    "body": "Você pode usar uma Ação Bônus para tocar uma criatura voluntária e perceber por meio dos sentidos dela até o final do seu próximo turno. Enquanto a criatura estiver no mesmo plano de existência que você, você pode realizar uma Ação Bônus nos turnos seguintes para manter essa conexão, estendendo a duração até o final do seu próximo turno. A conexão termina se você não a mantiver dessa forma.\n\nEnquanto percebe por meio dos sentidos da outra criatura, você se beneficia de quaisquer sentidos especiais que ela possua e pode conjurar magias como se estivesse no seu espaço ou no espaço da outra criatura, se vocês dois estiverem a até 18 metros um do outro.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+"
+    },
+    "status": "draft"
+  },
+  "invocation.gift-of-the-depths": {
+    "name": "Dádiva das Profundezas",
+    "summary": "Respire debaixo d’água, nade com seu Deslocamento e conjure Respirar na Água uma vez por Descanso Longo.",
+    "body": "Você pode respirar debaixo d’água e ganha um Deslocamento de Natação igual ao seu Deslocamento.\n\nVocê também pode conjurar Respirar na Água uma vez sem gastar um espaço de magia. Você recupera a capacidade de conjurá-la dessa forma quando termina um Descanso Longo.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+"
+    },
+    "status": "draft"
+  },
+  "invocation.gift-of-the-protectors": {
+    "name": "Dádiva dos Protetores",
+    "summary": "Criaturas com o nome no seu Livro das Sombras podem cair para 1 Ponto de Vida em vez de 0.",
+    "body": "Uma nova página aparece no seu Livro das Sombras quando você o conjura. Com sua permissão, uma criatura pode realizar uma ação para escrever o nome dela nessa página, que pode conter um número de nomes igual ao seu modificador de Carisma (mínimo de um nome).\n\nQuando qualquer criatura cujo nome esteja na página é reduzida a 0 Pontos de Vida, mas não é morta imediatamente, ela magicamente cai para 1 Ponto de Vida em vez disso. Uma vez acionada essa magia, nenhuma criatura pode se beneficiar dela até você terminar um Descanso Longo.\n\nCom uma ação Magia, você pode apagar um nome da página ao tocá-la.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 9+, invocação Pacto do Tomo"
+    },
+    "status": "draft"
+  },
+  "invocation.investment-of-the-chain-master": {
+    "name": "Investidura do Mestre da Corrente",
+    "summary": "Seu familiar voa ou nada, ataca com sua Ação Bônus e usa sua CD de resistência.",
+    "body": "Quando você conjura Convocar Familiar, você infunde o familiar invocado com uma parcela do seu poder místico, concedendo à criatura os benefícios a seguir.\n\nAéreo ou Aquático. O familiar ganha um Deslocamento de Voo ou um Deslocamento de Natação (à sua escolha) de 12 metros.\n\nAtaque Rápido. Com uma Ação Bônus, você pode comandar o familiar a realizar a ação Ataque.\n\nDano Necrótico ou Radiante. Sempre que o familiar causa dano de Concussão, Perfurante ou Cortante, você pode fazê-lo causar dano Necrótico ou Radiante em vez disso.\n\nSua CD de Resistência. Se o familiar forçar uma criatura a realizar um teste de resistência, ele usa a sua CD de resistência de magia.\n\nResistência. Quando o familiar sofre dano, você pode realizar uma Reação para conceder a ele Resistência contra esse dano.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+, invocação Pacto da Corrente"
+    },
+    "status": "draft"
+  },
+  "invocation.lessons-of-the-first-ones": {
+    "name": "Lições dos Primeiros",
+    "summary": "Ganhe um talento de Origem.",
+    "body": "Você recebeu conhecimento de uma entidade anciã do multiverso, o que permite que você ganhe um talento de Origem à sua escolha (veja \"Talentos\").\n\nRepetível. Você pode ganhar esta invocação mais de uma vez. Cada vez que o fizer, escolha um talento de Origem diferente.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+"
+    },
+    "status": "draft"
+  },
+  "invocation.lifedrinker": {
+    "name": "Bebedor de Vida",
+    "summary": "Uma vez por turno, um acerto com a arma do pacto causa 1d6 a mais de dano e pode curar você.",
+    "body": "Uma vez por turno, quando acertar uma criatura com sua arma do pacto, você pode causar 1d6 de dano Necrótico, Psíquico ou Radiante extra (à sua escolha) à criatura, e pode gastar um dos seus Dados de Vida para rolá-lo e recuperar uma quantidade de Pontos de Vida igual ao resultado mais seu modificador de Constituição (mínimo de 1 Ponto de Vida).",
+    "fields": {
+      "prerequisite": "Bruxo de nível 9+, invocação Pacto da Lâmina"
+    },
+    "status": "draft"
+  },
+  "invocation.mask-of-many-faces": {
+    "name": "Máscara das Muitas Faces",
+    "summary": "Conjure Disfarçar-se sem gastar espaço.",
+    "body": "Você pode conjurar Disfarçar-se sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+"
+    },
+    "status": "draft"
+  },
+  "invocation.master-of-myriad-forms": {
+    "name": "Mestre das Inúmeras Formas",
+    "summary": "Conjure Alterar-se sem gastar espaço.",
+    "body": "Você pode conjurar Alterar-se sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+"
+    },
+    "status": "draft"
+  },
+  "invocation.misty-visions": {
+    "name": "Visões Nebulosas",
+    "summary": "Conjure Imagem Silenciosa sem gastar espaço.",
+    "body": "Você pode conjurar Imagem Silenciosa sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+"
+    },
+    "status": "draft"
+  },
+  "invocation.one-with-shadows": {
+    "name": "Um com as Sombras",
+    "summary": "Em Penumbra ou Escuridão, conjure Invisibilidade em si mesmo sem gastar espaço.",
+    "body": "Enquanto estiver em uma área de Penumbra ou Escuridão, você pode conjurar Invisibilidade em si mesmo sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+"
+    },
+    "status": "draft"
+  },
+  "invocation.otherworldly-leap": {
+    "name": "Salto Transcendental",
+    "summary": "Conjure Salto em si mesmo sem gastar espaço.",
+    "body": "Você pode conjurar Salto em si mesmo sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+"
+    },
+    "status": "draft"
+  },
+  "invocation.pact-of-the-blade": {
+    "name": "Pacto da Lâmina",
+    "summary": "Conjure uma arma do pacto e ataque com seu Carisma.",
+    "body": "Com uma Ação Bônus, você pode conjurar uma arma do pacto na sua mão (uma arma Corpo a Corpo Simples ou Marcial à sua escolha, com a qual você se vincula) ou criar um vínculo com uma arma mágica que tocar; você não pode se vincular a uma arma mágica se outra pessoa estiver sintonizada com ela ou se outro Bruxo estiver vinculado a ela. Até o vínculo terminar, você tem proficiência com a arma e pode usá-la como Foco de Conjuração.\n\nSempre que atacar com a arma vinculada, você pode usar seu modificador de Carisma nas jogadas de ataque e de dano em vez de usar Força ou Destreza; e pode fazer a arma causar dano Necrótico, Psíquico ou Radiante ou seu tipo de dano normal.\n\nSeu vínculo com a arma termina se você usar a Ação Bônus desta característica novamente, se a arma ficar a mais de 1,5 metro de você por 1 minuto ou mais, ou se você morrer. Uma arma conjurada desaparece quando o vínculo termina.",
+    "status": "draft"
+  },
+  "invocation.pact-of-the-chain": {
+    "name": "Pacto da Corrente",
+    "summary": "Conjure Convocar Familiar sem gastar espaço, com formas especiais para escolher.",
+    "body": "Você aprende a magia Convocar Familiar e pode conjurá-la com uma ação Magia sem gastar um espaço de magia.\n\nQuando conjura a magia, você escolhe uma das formas normais para seu familiar ou uma das seguintes formas especiais: Diabrete, Pseudodragão, Quasit, Esqueleto, Esfinge das Maravilhas, Sprite ou Serpente Venenosa (veja \"Monstros\" para o bloco de estatísticas do familiar).\n\nAlém disso, quando realiza a ação Ataque, você pode abrir mão de um dos seus próprios ataques para permitir que seu familiar realize um ataque próprio com a Reação dele.",
+    "status": "draft"
+  },
+  "invocation.pact-of-the-tome": {
+    "name": "Pacto do Tomo",
+    "summary": "Um Livro das Sombras com três truques e dois rituais de nível 1 de qualquer classe.",
+    "body": "Costurando fios de sombra, você conjura um livro na sua mão ao final de um Descanso Curto ou Longo. Este Livro das Sombras (você determina a aparência dele) contém magia mística que só você pode acessar, concedendo a você os benefícios abaixo. O livro desaparece se você conjurar outro livro com esta característica ou se você morrer.\n\nTruques e Rituais. Quando o livro aparecer, escolha três truques e escolha duas magias de nível 1 que tenham o descritor Ritual. As magias podem ser da lista de magias de qualquer classe e devem ser magias que você ainda não tenha preparadas. Enquanto o livro estiver com você, você tem as magias escolhidas preparadas, e elas funcionam como magias de Bruxo para você.\n\nFoco de Conjuração. Você pode usar o livro como Foco de Conjuração.",
+    "status": "draft"
+  },
+  "invocation.repelling-blast": {
+    "name": "Rajada Repulsora",
+    "summary": "Empurre uma criatura até 3 metros quando um truque a acertar.",
+    "body": "Escolha um dos seus truques de Bruxo conhecidos que exija uma jogada de ataque. Quando acertar uma criatura Grande ou menor com esse truque, você pode empurrar a criatura até 3 metros em linha reta para longe de você.\n\nRepetível. Você pode ganhar esta invocação mais de uma vez. Cada vez que o fizer, escolha um truque elegível diferente.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 2+, um truque de Bruxo que cause dano por meio de uma jogada de ataque"
+    },
+    "status": "draft"
+  },
+  "invocation.thirsting-blade": {
+    "name": "Lâmina Sedenta",
+    "summary": "Ataque duas vezes com sua arma do pacto.",
+    "body": "Você ganha a característica Ataque Extra apenas para sua arma do pacto. Com essa característica, você pode atacar duas vezes com a arma, em vez de uma, quando realizar a ação Ataque no seu turno.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 5+, invocação Pacto da Lâmina"
+    },
+    "status": "draft"
+  },
+  "invocation.visions-of-distant-realms": {
+    "name": "Visões de Reinos Distantes",
+    "summary": "Conjure Olho Arcano sem gastar espaço.",
+    "body": "Você pode conjurar Olho Arcano sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 9+"
+    },
+    "status": "draft"
+  },
+  "invocation.whispers-of-the-grave": {
+    "name": "Sussurros da Sepultura",
+    "summary": "Conjure Falar com os Mortos sem gastar espaço.",
+    "body": "Você pode conjurar Falar com os Mortos sem gastar um espaço de magia.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 7+"
+    },
+    "status": "draft"
+  },
+  "invocation.witch-sight": {
+    "name": "Visão de Bruxa",
+    "summary": "Visão Verdadeira a até 9 metros.",
+    "body": "Você tem Visão Verdadeira com alcance de 9 metros.",
+    "fields": {
+      "prerequisite": "Bruxo de nível 15+"
+    },
+    "status": "draft"
+  }
+}

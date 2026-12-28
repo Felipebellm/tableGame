@@ -20,7 +20,9 @@ use Illuminate\Support\Collection;
  *   spellcasting ability;
  * - a species' lineage (Elf, Gnome, Tiefling) gives cantrips and, at levels 3 and 5, spells always
  *   prepared, cast with one ability the player picks; a High Elf may trade its cantrip for another
- *   Wizard cantrip. These don't count against the class's limits either.
+ *   Wizard cantrip. These don't count against the class's limits either;
+ * - a Warlock's invocations: some cast one spell without a slot, and Pact of the Tome adds three
+ *   cantrips and two level 1 rituals from any class's list.
  *
  * Choices are kept whenever the player saves them; there may be fewer than the limits allow, and
  * the sheet says what's missing. Rests aren't tracked, so changing is allowed at any time.
@@ -102,6 +104,9 @@ class Srd5eSpells
     /** A High Elf may trade the lineage's cantrip for another from this class's list. */
     private const SWAP_CANTRIP = ['trait.high-elf-cantrip-versatility' => 'wizard'];
 
+    /** The invocation whose Book of Shadows holds cantrips and rituals of any class. */
+    public const TOME = 'invocation.pact-of-the-tome';
+
     public function __construct(private Srd5eRules $rules) {}
 
     /**
@@ -155,7 +160,31 @@ class Srd5eSpells
             'land' => null,
             'initiate' => [],
             'species' => ['ability' => null, 'cantrip' => null],
+            'tome' => ['cantrips' => [], 'rituals' => []],
         ];
+    }
+
+    /**
+     * What the chosen invocations bring: spells cast without a slot (at will, or once per Long
+     * Rest) and how many cantrips and rituals a Book of Shadows holds, null without one.
+     *
+     * @return array{spells: list<array{key: string, uses: string, from: string}>, tome: ?array{cantrips: int, rituals: int}}
+     */
+    private function invocations(array $state): array
+    {
+        $entries = $this->entries($state['system'], Srd5eChoices::invocationKeys($state['build']))->sortKeys();
+
+        return [
+            'spells' => $entries->flatMap(fn (SystemEntry $one) => array_map(fn ($spell) => $spell + ['from' => $one->key], $one->data['spells'] ?? []))->values()->all(),
+            'tome' => ($entries[self::TOME] ?? null)?->data['tome'],
+        ];
+    }
+
+    /** Every spell of $level any class has, rituals only when asked: what a Book of Shadows can hold. */
+    private function tomeSpells(Collection $spells, int $level, bool $rituals): array
+    {
+        return $spells->filter(fn (SystemEntry $spell) => ($spell->data['level'] ?? 0) === $level && ! empty($spell->data['classes']) && (! $rituals || ! empty($spell->data['ritual'])))
+            ->keys()->sort()->values()->all();
     }
 
     /**
@@ -223,7 +252,8 @@ class Srd5eSpells
 
     /**
      * The character's Magic Initiate feats, by where each came from ("background", "species" for
-     * a Human's Versatile, or the level it was taken at), with the list a background fixes ("Magic Initiate (Wizard)").
+     * a Human's Versatile, "invocation" for a Warlock's Lessons of the First Ones, or the level it
+     * was taken at), with the list a background fixes ("Magic Initiate (Wizard)").
      *
      * @return array<string, array{source: string, list: ?string}>
      */
@@ -234,7 +264,7 @@ class Srd5eSpells
             if ($feat['key'] !== self::INITIATE_FEAT) {
                 continue;
             }
-            $source = in_array($feat['from'], ['background', 'species'], true) ? $feat['from'] : (string) $feat['level'];
+            $source = in_array($feat['from'], ['background', 'species', 'invocation'], true) ? $feat['from'] : (string) $feat['level'];
             $note = $feat['from'] === 'background' ? strtolower($state['background']->data['feat']['note'] ?? '') : '';
             $found[$source] = ['source' => $source, 'list' => in_array($note, self::INITIATE_LISTS, true) ? $note : null];
         }
@@ -279,6 +309,8 @@ class Srd5eSpells
             $species['swap']['options'] = $this->ofLists($spells, [$species['swap']['list']], 0, 0);
         }
 
+        $invocations = $this->invocations($state);
+
         $options = [
             'class' => $state['class']->key,
             'limits' => $limits,
@@ -297,6 +329,13 @@ class Srd5eSpells
                 'spells' => $this->ofLists($spells, [$list], 1, 1),
             ]])->all(),
             'species' => $species,
+            'invocations' => $invocations['spells'],
+            'tome' => $invocations['tome'] === null ? null : [
+                'from' => self::TOME,
+                'limits' => $invocations['tome'],
+                'cantrips' => $this->tomeSpells($spells, 0, false),
+                'rituals' => $this->tomeSpells($spells, 1, true),
+            ],
             'scores' => $state['scores'],
         ];
 
@@ -308,7 +347,7 @@ class Srd5eSpells
         );
         $options['names'] = $this->names($state['system'], $keys, $locale);
         // By key: only() would read the dots in "spell.fire-bolt" as a path.
-        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $species ?? [], $chosen])))
+        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $options['invocations'], $options['tome'] ?? [], $species ?? [], $chosen])))
             ->map(fn (SystemEntry $spell) => [
                 'level' => (int) ($spell->data['level'] ?? 0),
                 'school' => $spell->data['school']['index'] ?? null,
@@ -405,6 +444,21 @@ class Srd5eSpells
             $initiate[$source] = ['list' => $list, 'ability' => $ability, 'cantrips' => $initiateCantrips, 'spell' => $spell];
         }
 
+        // A Book of Shadows holds spells the character doesn't have already.
+        $tome = ['cantrips' => [], 'rituals' => []];
+        $tomeLimits = $this->invocations($state)['tome'];
+        if ($tomeLimits !== null) {
+            $given = is_array($input['tome'] ?? null) ? $input['tome'] : [];
+            $has = [...$always, ...$speciesCantrips, ...$speciesSpells, ...$cantrips, ...$prepared,
+                ...array_merge([], ...array_column($initiate, 'cantrips')), ...array_filter(array_column($initiate, 'spell'))];
+            $tome = [
+                'cantrips' => $this->pick($given['cantrips'] ?? [], $this->tomeSpells($spells, 0, false), $tomeLimits['cantrips'], $has, 'tome.cantrips',
+                    __('Choose up to :count cantrips you don\'t know yet.', ['count' => $tomeLimits['cantrips']])),
+                'rituals' => $this->pick($given['rituals'] ?? [], $this->tomeSpells($spells, 1, true), $tomeLimits['rituals'], $has, 'tome.rituals',
+                    __('Choose up to :count level 1 rituals you don\'t have prepared.', ['count' => $tomeLimits['rituals']])),
+            ];
+        }
+
         $build = $state['build'];
         $build['spells'] = [
             'cantrips' => $cantrips,
@@ -414,6 +468,7 @@ class Srd5eSpells
             'land' => $hasLand ? $land : null,
             'initiate' => $initiate,
             'species' => $speciesChoice,
+            'tome' => $tome,
         ];
 
         return $build;
@@ -457,8 +512,8 @@ class Srd5eSpells
     }
 
     /**
-     * The spells part of the sheet: what's chosen, always prepared, from Magic Initiate and from
-     * the species (each with its save DC and attack bonus), the limits and what's still missing.
+     * The spells part of the sheet: what's chosen, always prepared, from invocations, from Magic
+     * Initiate and from the species (each with its save DC and attack bonus), the limits and what's still missing.
      * Null without any spell.
      *
      * @param  array<string, int>  $modifiers
@@ -516,6 +571,19 @@ class Srd5eSpells
             ];
         }
 
+        $invocations = $this->invocations($state);
+        $tome = null;
+        if ($invocations['tome'] !== null) {
+            // A spell that came to be known otherwise since leaves its place in the book open.
+            $has = [...$alwaysKeys, ...$speciesCantrips, ...$speciesSpells, ...$cantrips, ...$prepared];
+            $tome = [
+                'from' => self::TOME,
+                'cantrips' => array_values(array_diff($chosen['tome']['cantrips'], $has)),
+                'rituals' => array_values(array_diff($chosen['tome']['rituals'], $has)),
+            ];
+            $tome['complete'] = count($tome['cantrips']) >= $invocations['tome']['cantrips'] && count($tome['rituals']) >= $invocations['tome']['rituals'];
+        }
+
         $missing = [
             'cantrips' => max(0, $limits['cantrips'] - count($cantrips)),
             'prepared' => max(0, $limits['prepared'] - count($prepared)),
@@ -523,9 +591,11 @@ class Srd5eSpells
             'land' => in_array(self::LAND_FEATURE, array_column($state['features'], 'key'), true) && $chosen['land'] === null,
             'initiate' => collect($initiate)->contains('complete', false),
             'species' => $speciesSheet !== null && ! $speciesSheet['complete'],
+            'tome' => $tome !== null && ! $tome['complete'],
         ];
 
         $all = array_merge($cantrips, $prepared, $spellbook ?? [], $alwaysKeys, $speciesCantrips, $speciesSpells, array_column($species['upcoming'] ?? [], 'key'),
+            array_column($invocations['spells'], 'key'), $tome['cantrips'] ?? [], $tome['rituals'] ?? [],
             ...array_map(fn ($one) => [...$one['cantrips'], $one['spell']], $initiate));
         $levels = $this->entries($state['system'], array_values(array_unique(array_filter($all))))
             ->map(fn (SystemEntry $spell) => (int) ($spell->data['level'] ?? 0))->all();
@@ -539,6 +609,9 @@ class Srd5eSpells
             'land' => $chosen['land'],
             'initiate' => $initiate,
             'species' => $speciesSheet,
+            // Cast without a slot thanks to an invocation, and a Book of Shadows' spells.
+            'invocations' => $invocations['spells'],
+            'tome' => $tome,
             'limits' => [
                 'cantrips' => $limits['cantrips'],
                 'prepared' => $limits['prepared'],
@@ -546,7 +619,7 @@ class Srd5eSpells
                 'max_level' => $limits['max_level'],
             ],
             'missing' => $missing,
-            'complete' => $missing['cantrips'] === 0 && $missing['prepared'] === 0 && $missing['spellbook'] === 0 && ! $missing['land'] && ! $missing['initiate'] && ! $missing['species'],
+            'complete' => $missing['cantrips'] === 0 && $missing['prepared'] === 0 && $missing['spellbook'] === 0 && ! $missing['land'] && ! $missing['initiate'] && ! $missing['species'] && ! $missing['tome'],
             'levels' => (object) $levels,
         ];
     }

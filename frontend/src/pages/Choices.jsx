@@ -7,14 +7,14 @@ import { Alert, Button, ButtonLink, Card, Plaque, SectionTitle, Stagger } from '
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { characterPath } from '../lib/characters'
+import { characterPath, invocationTargets, settleInvocations } from '../lib/characters'
 import { entryPath } from '../lib/compendium'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
 
 /**
  * The choices inside class features and species traits: fighting style, weapon mastery, Expertise,
- * a Divine or Primal Order, a Human's or Elf's skill and feat, languages and tools. Saved as they
+ * a Warlock's Eldritch Invocations, a Divine or Primal Order, a Human's or Elf's skill and feat, languages and tools. Saved as they
  * are, even with some still open; the server checks them again. Its player may change them at any
  * time. A new character comes here right after its creation.
  */
@@ -62,6 +62,10 @@ function ChoicesForm({ options, sheetPath }) {
   const expertiseFrom = options.expertise ? proficient.filter((key) => !options.expertise.only || options.expertise.only.includes(key)) : []
   const expertise = choices.expertise.filter((key) => expertiseFrom.includes(key))
 
+  // What the species' choices use up, which an invocation's feat can't repeat.
+  const taken = { feat: choices.species_feat?.key, skills: [...known, choices.species_skill, ...featSkills].filter(Boolean) }
+  const invocations = options.invocations ? settleInvocations(choices.invocations, options.invocations, taken) : []
+
   // The role that knows one more cantrip loses it when the player changes to the other.
   const losesCantrip = ['thaumaturge', 'magician'].includes(options.chosen.order) && choices.order !== options.chosen.order
 
@@ -79,7 +83,7 @@ function ChoicesForm({ options, sheetPath }) {
     setProblem('')
     setErrors({})
     try {
-      await authFetch(`${sheetPath}/choices`, { method: 'PUT', body: JSON.stringify({ ...choices, expertise }) })
+      await authFetch(`${sheetPath}/choices`, { method: 'PUT', body: JSON.stringify({ ...choices, expertise, invocations }) })
       navigate(sheetPath, { replace: isNew, state: { choicesSaved: true } })
     } catch (error) {
       setBusy(false)
@@ -156,6 +160,20 @@ function ChoicesForm({ options, sheetPath }) {
               limit={options.mastery.count}
               onChange={(mastery) => update({ mastery })}
               error={errors.mastery}
+              context={context}
+            />
+          </SourceCard>
+        )}
+
+        {options.invocations && (
+          <SourceCard id="invocations" from={options.invocations.from} intro={t('characters.choices.invocationsIntro')} context={context}>
+            <Invocations
+              rules={options.invocations}
+              picked={invocations}
+              taken={taken}
+              skills={options.skills.map((skill) => skill.key)}
+              onChange={(next) => update({ invocations: next })}
+              error={errors.invocations}
               context={context}
             />
           </SourceCard>
@@ -307,6 +325,169 @@ function SourceCard({ id, from, intro, context, children }) {
       </p>
       {children}
     </Card>
+  )
+}
+
+/**
+ * Eldritch Invocations as rows with what each does. One that needs another waits for it; one about
+ * a cantrip or an Origin feat opens those below it when picked, and each of them counts as one
+ * invocation.
+ */
+function Invocations({ rules, picked, taken, skills, onChange, error, context }) {
+  const { t, names, systemId } = context
+  const { locale } = useLocale()
+  const name = (key) => names[key]?.name ?? key
+  const byName = (a, b) => name(a.key).localeCompare(name(b.key), locale)
+  const full = picked.length >= rules.count
+  const change = (next) => onChange(settleInvocations(next, rules, taken))
+  const laterLevels = [...new Set(rules.later.map((one) => one.level))]
+
+  function toggle(option, targets) {
+    if (picked.some((one) => one.key === option.key)) {
+      change(picked.filter((one) => one.key !== option.key))
+    } else {
+      // With only one cantrip that fits, there's nothing to ask.
+      change([...picked, { key: option.key, target: targets.length === 1 ? targets[0].key : null, skills: [] }])
+    }
+  }
+
+  function toggleTarget(key, target) {
+    const mine = picked.filter((one) => one.key === key)
+    const others = picked.filter((one) => one.key !== key)
+    if (mine.some((one) => one.target === target)) {
+      const left = mine.filter((one) => one.target !== target)
+      change([...others, ...(left.length > 0 ? left : [{ key, target: null, skills: [] }])])
+    } else {
+      change([...others, ...mine.filter((one) => one.target), { key, target, skills: [] }])
+    }
+  }
+
+  return (
+    <fieldset className="mt-1.5" aria-describedby={error ? 'invocations-count invocations-error' : 'invocations-count'}>
+      <legend className="sr-only">{name(rules.from)}</legend>
+      <p id="invocations-count" className="text-label text-fg" aria-live="polite">
+        {t('characters.choices.count', { count: picked.length, limit: rules.count })}
+      </p>
+      <ul className="mt-0.5 grid grid-cols-1 gap-y-0.5">
+        {[...rules.options].sort(byName).map((option) => {
+          const mine = picked.filter((one) => one.key === option.key)
+          const checked = mine.length > 0
+          const targets = invocationTargets(option, rules, picked, taken)
+          const waits =
+            (option.requires && !picked.some((one) => one.key === option.requires) && t('characters.choices.needs', { name: name(option.requires) })) ||
+            (option.target && targets.length === 0 && t('characters.choices.needsCantrip'))
+          const disabled = !checked && (full || Boolean(waits))
+          return (
+            <li key={option.key} className="py-0.5">
+              <div className="flex items-start gap-1">
+                <label className={`flex min-w-0 flex-1 items-start gap-1 rounded-md px-0.5 ${disabled ? 'text-fg-muted' : 'cursor-pointer text-fg hover:bg-sunken'}`}>
+                  <input
+                    type="checkbox"
+                    name="invocations-pick"
+                    value={option.key}
+                    checked={checked}
+                    disabled={disabled}
+                    onChange={() => toggle(option, targets)}
+                    className="mt-0.5 size-2 shrink-0 accent-(--tg-accent)"
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-body">{name(option.key)}</span>
+                    <span className="block text-caption text-fg-muted">{[option.summary, waits].filter(Boolean).join(' ')}</span>
+                  </span>
+                </label>
+                <ReadLink entryKey={option.key} name={name(option.key)} systemId={systemId} label={t('characters.spells.read')} />
+              </div>
+              {checked && option.key === 'invocation.pact-of-the-tome' && <p className="mt-0.5 ml-3.5 text-caption text-fg">{t('characters.choices.tomeNext')}</p>}
+              {checked && option.target && (
+                <InvocationTargets
+                  option={option}
+                  targets={[...targets].sort(byName)}
+                  mine={mine}
+                  full={full}
+                  onToggle={(target) => toggleTarget(option.key, target)}
+                  context={context}
+                >
+                  {mine
+                    .map((one) => ({ one, feat: rules.feats.find((feat) => feat.key === one.target) }))
+                    .filter(({ feat }) => feat?.skills > 0)
+                    .map(({ one, feat }) => (
+                      <PickList
+                        key={feat.key}
+                        id="invocation-skills"
+                        legend={t('characters.choices.featSkills', { feat: name(feat.key) })}
+                        showLegend
+                        items={skills.filter((key) => !taken.skills.includes(key)).map((key) => ({ key }))}
+                        selected={one.skills}
+                        limit={feat.skills}
+                        onChange={(next) => change(picked.map((other) => (other === one ? { ...one, skills: next } : other)))}
+                        context={context}
+                      />
+                    ))}
+                </InvocationTargets>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {rules.later.length > 0 && (
+        <div className="mt-1.5 border-t border-line-soft pt-1.5">
+          <h3 className="rubric">{t('characters.choices.laterTitle')}</h3>
+          <dl className="mt-0.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-0.5 text-caption text-fg-muted">
+            {laterLevels.map((level) => (
+              <div key={level} className="contents">
+                <dt className="font-semibold whitespace-nowrap">{t('characters.sheet.levelN', { level })}</dt>
+                <dd>
+                  {rules.later
+                    .filter((one) => one.level === level)
+                    .map((one) => name(one.key))
+                    .join(', ')}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      <FieldError id="invocations-error" error={error} />
+    </fieldset>
+  )
+}
+
+/** The cantrips or Origin feats an invocation is about, as tiles under its row. */
+function InvocationTargets({ option, targets, mine, full, onToggle, context, children }) {
+  const { t, names } = context
+  const feats = option.target === 'origin-feat'
+  // A pick still without its cantrip or feat takes the first one ticked; another is one more pick.
+  const open = mine.some((one) => !one.target)
+  return (
+    <fieldset className="mt-0.5 ml-3.5 border-l border-line-soft pl-1.5">
+      <legend className="float-left w-full text-label text-fg">{t(feats ? 'characters.choices.whichFeat' : 'characters.choices.whichCantrip')}</legend>
+      <p className="clear-both text-caption text-fg-muted">{t('characters.choices.eachCounts')}</p>
+      <div className="mt-0.5 flex flex-wrap gap-1">
+        {targets.map((target) => {
+          const checked = mine.some((one) => one.target === target.key)
+          const disabled = !checked && full && !open
+          return (
+            <label
+              key={target.key}
+              className={`flex items-center gap-1 rounded-md border border-line bg-sunken px-1.5 py-1 has-checked:border-accent ${disabled ? 'opacity-60' : 'cursor-pointer'}`}
+            >
+              <input
+                type="checkbox"
+                name={`${option.key}-target`}
+                value={target.key}
+                checked={checked}
+                disabled={disabled}
+                onChange={() => onToggle(target.key)}
+                className="size-2 accent-(--tg-accent)"
+              />
+              <span className="text-body text-fg-strong">{names[target.key]?.name ?? target.key}</span>
+            </label>
+          )
+        })}
+      </div>
+      {mine.some((one) => one.target === 'feat.magic-initiate') && <p className="mt-0.5 text-caption text-fg">{t('characters.choices.initiateNext')}</p>}
+      {children}
+    </fieldset>
   )
 }
 

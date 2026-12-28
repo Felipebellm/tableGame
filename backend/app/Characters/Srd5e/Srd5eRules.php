@@ -170,6 +170,7 @@ class Srd5eRules implements CharacterRules
         $features = collect($state['features'])
             ->merge($this->traits($state['species'], $level, 'species'))
             ->merge($state['subspecies'] ? $this->traits($state['subspecies'], $level, 'subspecies') : [])
+            ->merge(array_map(fn ($key) => ['key' => $key, 'from' => 'invocation', 'level' => 1], Srd5eChoices::invocationKeys($build)))
             ->merge($state['feats'])
             ->values();
 
@@ -290,7 +291,7 @@ class Srd5eRules implements CharacterRules
 
     /**
      * Where a character stands at its level: its entries, ability scores, class and subclass
-     * features, feats (the background's, the species' and those taken since), skill
+     * features, feats (the background's, the species', an invocation's and those taken since), skill
      * proficiencies with where each comes from, and Expertise.
      *
      * @return array<string, mixed>
@@ -323,11 +324,15 @@ class Srd5eRules implements CharacterRules
         if ($choices['fighting_style'] !== null) {
             $feats[] = ['key' => $choices['fighting_style'], 'from' => 'feat', 'level' => 1];
         }
+        foreach (Srd5eChoices::invocationFeats($build) as $feat) {
+            $feats[] = ['key' => $feat['key'], 'from' => 'invocation', 'level' => 1];
+        }
         $skillSources = [
             'class' => $build['skills'],
             'background' => $this->keys($background->data['proficiencies'] ?? [], 'skill.'),
             'species_skill' => array_filter([$choices['species_skill']]),
             'species_feat' => $choices['species_feat']['skills'] ?? [],
+            'invocations' => array_merge([], ...array_column(Srd5eChoices::invocationFeats($build), 'skills')),
             'levels' => [],
         ];
 

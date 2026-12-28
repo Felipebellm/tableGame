@@ -270,7 +270,8 @@
         "subspecies": "{name}",
         "background": "Talento de origem ({name})",
         "subclass": "{name}",
-        "feat": "Talentos"
+        "feat": "Talentos",
+        "invocation": "Invocações Místicas"
       },
       "gear": "Equipamento inicial",
       "noGear": "Nenhum equipamento inicial.",
@@ -328,7 +329,8 @@
         },
         "land": "o tipo de terreno",
         "initiate": "as escolhas de {feat}",
-        "species": "o atributo de conjuração ({trait})"
+        "species": "o atributo de conjuração ({trait})",
+        "tome": "as magias de {name}"
       },
       "spellsToChoose": "Ainda falta escolher: {list}.",
       "spellsToChooseOther": "O jogador ainda precisa escolher: {list}.",
@@ -376,7 +378,12 @@
         "languages": {
           "one": "{count} idioma",
           "other": "{count} idiomas"
-        }
+        },
+        "invocations": {
+          "one": "{count} invocação",
+          "other": "{count} invocações"
+        },
+        "target": "o alvo de {name}"
       }
     },
     "party": {
@@ -516,7 +523,12 @@
       "speciesSwap": "Truque da sua linhagem: {default} ou qualquer outro truque da lista do {list}. As regras permitem trocar após cada Descanso Longo.",
       "speciesLater": "Mais adiante: {list}.",
       "atLevel": "{name} no nível {level}",
-      "initiateSpecies": "da sua espécie"
+      "initiateSpecies": "da sua espécie",
+      "tomeIntro": "Seu Livro das Sombras guarda três truques e dois rituais de nível 1 da lista de qualquer classe. Eles ficam preparados enquanto o livro está com você e não contam nos limites da sua classe.",
+      "already": "você já tem",
+      "invocationsIntro": "Suas invocações permitem conjurar estas magias sem gastar espaço; elas não precisam estar preparadas.",
+      "usesAtWill": "sem gastar espaço",
+      "initiateInvocation": "de uma invocação"
     },
     "choices": {
       "title": "Escolhas",
@@ -566,7 +578,15 @@
       "save": "Salvar escolhas",
       "later": "Fazer isso depois",
       "notYoursTitle": "Só o jogador dono faz as escolhas",
-      "notYoursBody": "O mestre as lê na ficha; o jogador dono do personagem as faz."
+      "notYoursBody": "O mestre as lê na ficha; o jogador dono do personagem as faz.",
+      "invocationsIntro": "Escolha fragmentos de conhecimento proibido. As regras permitem trocar um sempre que você ganha um nível de Bruxo.",
+      "needs": "Precisa de {name}.",
+      "needsCantrip": "Precisa de um truque de Bruxo que ela possa melhorar: escolha um na página de magias primeiro.",
+      "whichCantrip": "Qual truque?",
+      "whichFeat": "Qual talento de Origem?",
+      "eachCounts": "Cada um que você marcar conta como uma invocação.",
+      "laterTitle": "Em níveis futuros",
+      "tomeNext": "Depois escolha os truques e rituais do livro na página de magias."
     }
   },
   "settings": {
@@ -734,7 +754,8 @@
       "equipment-category": "Categoria de equipamento",
       "weapon-property": "Propriedade de arma",
       "weapon-mastery": "Propriedade de maestria",
-      "language": "Idioma"
+      "language": "Idioma",
+      "invocation": "Invocação Mística"
     },
     "groups": {
       "ability": "Atributos",
@@ -743,7 +764,8 @@
       "magic-school": "Escolas de magia",
       "weapon-property": "Propriedades de arma",
       "weapon-mastery": "Propriedades de maestria",
-      "language": "Idiomas"
+      "language": "Idiomas",
+      "invocation": "Invocações Místicas"
     },
     "units": {
       "feet": "{n} pés",
@@ -838,7 +860,8 @@
     "feature": {
       "level": "Nível",
       "class": "Classe",
-      "subclass": "Subclasse"
+      "subclass": "Subclasse",
+      "prerequisite": "Pré-requisito"
     },
     "ability": {
       "skills": "Perícias"

@@ -14,7 +14,7 @@ import { useTitle } from '../lib/useTitle'
 
 /**
  * Choosing spells: cantrips, a Wizard's spellbook, prepared spells, a Circle of the Land's land,
- * each Magic Initiate and the species' spellcasting ability (and a High Elf's cantrip). Saved as
+ * each Magic Initiate, a Warlock's Book of Shadows and the species' spellcasting ability (and a High Elf's cantrip). Saved as
  * they are, even with fewer than the limits; the server checks the lists and counts again. Its
  * player may change them at any time.
  */
@@ -64,6 +64,7 @@ function SpellsForm({ options, tableId, characterId }) {
     ),
   )
   const [species, setSpecies] = useState({ ability: chosen.species?.ability ?? null, cantrip: chosen.species?.cantrip ?? null })
+  const [tome, setTome] = useState(chosen.tome)
   const [errors, setErrors] = useState({})
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
@@ -96,6 +97,20 @@ function SpellsForm({ options, tableId, characterId }) {
   const locked = { ...lockedBy(alwaysNow, names, t), ...Object.fromEntries(speciesNow) }
   const classPick = (key) => !alwaysNow.has(key) && !speciesNow.has(key)
 
+  // A Book of Shadows holds spells the character doesn't have already, so those show as taken.
+  const elsewhere = options.tome
+    ? Object.fromEntries(
+        [
+          ...cantrips.filter(classPick),
+          ...prepared.filter(classPick),
+          ...alwaysNow.keys(),
+          ...speciesNow.keys(),
+          ...Object.values(initiate).flatMap((feat) => [...feat.cantrips, feat.spell].filter(Boolean)),
+        ].map((key) => [key, t('characters.spells.already')]),
+      )
+    : {}
+  const tomeNow = { cantrips: tome.cantrips.filter((key) => !elsewhere[key]), rituals: tome.rituals.filter((key) => !elsewhere[key]) }
+
   function changeBook(next) {
     setSpellbook(next)
     // A spell taken out of the book can't stay prepared.
@@ -116,6 +131,7 @@ function SpellsForm({ options, tableId, characterId }) {
           land,
           initiate,
           species,
+          tome: tomeNow,
         }),
       })
       navigate(characterPath(tableId, characterId), { state: { spellsSaved: true } })
@@ -233,6 +249,45 @@ function SpellsForm({ options, tableId, characterId }) {
                 />
               ))}
             </ChoiceGrid>
+          </Card>
+        )}
+
+        {options.tome && (
+          <Card aria-labelledby="tome-title">
+            <SectionTitle id="tome-title">{names[options.tome.from]?.name}</SectionTitle>
+            <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{t('characters.spells.tomeIntro')}</p>
+            <SpellList
+              id="tome-cantrips"
+              keys={options.tome.cantrips}
+              selected={tomeNow.cantrips}
+              limit={options.tome.limits.cantrips}
+              locked={elsewhere}
+              onChange={(next) => setTome({ ...tomeNow, cantrips: next })}
+              error={errors['tome.cantrips']}
+              context={context}
+            />
+            <SpellList
+              id="tome-rituals"
+              keys={options.tome.rituals}
+              selected={tomeNow.rituals}
+              limit={options.tome.limits.rituals}
+              locked={elsewhere}
+              onChange={(next) => setTome({ ...tomeNow, rituals: next })}
+              error={errors['tome.rituals']}
+              context={context}
+            />
+          </Card>
+        )}
+
+        {options.invocations.length > 0 && (
+          <Card aria-labelledby="invocations-title">
+            <SectionTitle id="invocations-title">{t('compendium.groups.invocation')}</SectionTitle>
+            <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{t('characters.spells.invocationsIntro')}</p>
+            <ul className="mt-1 grid grid-cols-1 gap-x-2 sm:grid-cols-2">
+              {options.invocations.map((spell) => (
+                <KnownSpell key={spell.from} spellKey={spell.key} note={t(spell.uses === 'once' ? 'characters.spells.usesOnce' : 'characters.spells.usesAtWill')} context={context} />
+              ))}
+            </ul>
           </Card>
         )}
 
@@ -388,7 +443,7 @@ function SpellRow({ spellKey, checked, disabled, tag, onToggle, name, single, co
 function InitiateCard({ feat, value, usedLists, onChange, lists, error, context }) {
   const { t, names } = context
   const title =
-    { background: t('characters.spells.initiateBackground'), species: t('characters.spells.initiateSpecies') }[feat.source] ??
+    { background: t('characters.spells.initiateBackground'), species: t('characters.spells.initiateSpecies'), invocation: t('characters.spells.initiateInvocation') }[feat.source] ??
     t('characters.spells.initiateLevel', { level: feat.source })
   const list = value.list
   const fieldId = `initiate-${feat.source}`

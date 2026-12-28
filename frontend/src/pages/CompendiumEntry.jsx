@@ -205,6 +205,8 @@ function statsFor(entry, { t, names, systemId, distance, weight }) {
         { label: t('compendium.feature.class'), value: link(ref(names, 'class', data.class)) },
         { label: t('compendium.feature.subclass'), value: entry.parent?.kind === 'subclass' && link(entry.parent) },
       ]
+    case 'invocation':
+      return [{ label: t('compendium.feature.prerequisite'), value: fields.prerequisite }]
     case 'species':
       return [
         { label: t('compendium.species.type'), value: fields.type },
@@ -355,6 +357,9 @@ function KindSections({ entry, context }) {
           systemId={systemId}
         />
       )
+    case 'feature':
+      // Eldritch Invocations lists its options.
+      return <EntryList id="invocations" title={t('compendium.groups.invocation')} entries={ofKind('invocation')} systemId={systemId} />
     default:
       // Anything else that has children (a homebrew system's own kinds) lists them plainly.
       return <EntryList id="children" title={t('compendium.class.features')} entries={children} systemId={systemId} />

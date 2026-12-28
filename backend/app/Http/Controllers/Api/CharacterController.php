@@ -212,6 +212,7 @@ class CharacterController extends Controller
             'land' => ['nullable', 'string', 'max:40'],
             'initiate' => ['nullable', 'array'],
             'species' => ['nullable', 'array'],
+            'tome' => ['nullable', 'array'],
         ]);
 
         $character->load('table.system');
@@ -233,7 +234,7 @@ class CharacterController extends Controller
         ]);
     }
 
-    /** Save the player's fighting style, weapon mastery, Expertise, species choices, languages and tools. */
+    /** Save the player's fighting style, weapon mastery, invocations, Expertise, species choices, languages and tools. */
     public function makeChoices(Request $request, GameTable $table, Character $character)
     {
         Gate::authorize('update', $character);
@@ -248,6 +249,10 @@ class CharacterController extends Controller
             'species_feat' => ['nullable', 'array'],
             'species_feat.key' => ['nullable', 'string', 'max:120'],
             'species_feat.skills' => ['nullable', 'array'],
+            'invocations' => ['nullable', 'array'],
+            'invocations.*.key' => ['required', 'string', 'max:120'],
+            'invocations.*.target' => ['nullable', 'string', 'max:120'],
+            'invocations.*.skills' => ['nullable', 'array'],
             'languages' => ['nullable', 'array'],
             'extra_languages' => ['nullable', 'array'],
             'tools' => ['nullable', 'array'],

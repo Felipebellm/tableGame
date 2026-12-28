@@ -19,6 +19,7 @@ export const SECTIONS = [
 const SECTION_OF_KIND = {
   subclass: 'classes',
   feature: 'classes',
+  invocation: 'classes',
   subspecies: 'species',
   trait: 'species',
   'equipment-category': 'equipment',

@@ -270,7 +270,8 @@
         "subspecies": "{name}",
         "background": "Origin feat ({name})",
         "subclass": "{name}",
-        "feat": "Feats"
+        "feat": "Feats",
+        "invocation": "Eldritch Invocations"
       },
       "gear": "Starting Equipment",
       "noGear": "No starting gear.",
@@ -328,7 +329,8 @@
         },
         "land": "the land",
         "initiate": "the {feat} choices",
-        "species": "the {trait} spellcasting ability"
+        "species": "the {trait} spellcasting ability",
+        "tome": "the {name} spells"
       },
       "spellsToChoose": "Still to choose: {list}.",
       "spellsToChooseOther": "Its player still has to choose: {list}.",
@@ -376,7 +378,12 @@
         "languages": {
           "one": "1 language",
           "other": "{count} languages"
-        }
+        },
+        "invocations": {
+          "one": "1 invocation",
+          "other": "{count} invocations"
+        },
+        "target": "what {name} is about"
       }
     },
     "party": {
@@ -516,7 +523,12 @@
       "speciesSwap": "Your lineage’s cantrip: {default} or any other cantrip from the {list} list. The rules let you change it after each Long Rest.",
       "speciesLater": "Later: {list}.",
       "atLevel": "{name} at level {level}",
-      "initiateSpecies": "from your species"
+      "initiateSpecies": "from your species",
+      "tomeIntro": "Your Book of Shadows holds three cantrips and two level 1 rituals from any class’s list. They’re prepared while the book is on you and don’t count against your class’s limits.",
+      "already": "already yours",
+      "invocationsIntro": "Your invocations let you cast these without a spell slot; they don’t need to be prepared.",
+      "usesAtWill": "without a spell slot",
+      "initiateInvocation": "from an invocation"
     },
     "choices": {
       "title": "Choices",
@@ -566,7 +578,15 @@
       "save": "Save Choices",
       "later": "Do This Later",
       "notYoursTitle": "Only Its Player Makes the Choices",
-      "notYoursBody": "The game master reads them on the sheet; the character’s player makes them."
+      "notYoursBody": "The game master reads them on the sheet; the character’s player makes them.",
+      "invocationsIntro": "Choose pieces of forbidden knowledge. The rules let you replace one whenever you gain a Warlock level.",
+      "needs": "Needs {name}.",
+      "needsCantrip": "Needs a Warlock cantrip it can improve: choose one on the Spells page first.",
+      "whichCantrip": "Which cantrip?",
+      "whichFeat": "Which Origin feat?",
+      "eachCounts": "Each one you tick counts as one invocation.",
+      "laterTitle": "At Later Levels",
+      "tomeNext": "Then choose the book’s cantrips and rituals on the Spells page."
     }
   },
   "settings": {
@@ -734,7 +754,8 @@
       "equipment-category": "Equipment Category",
       "weapon-property": "Weapon Property",
       "weapon-mastery": "Mastery Property",
-      "language": "Language"
+      "language": "Language",
+      "invocation": "Eldritch Invocation"
     },
     "groups": {
       "ability": "Abilities",
@@ -743,7 +764,8 @@
       "magic-school": "Schools of Magic",
       "weapon-property": "Weapon Properties",
       "weapon-mastery": "Mastery Properties",
-      "language": "Languages"
+      "language": "Languages",
+      "invocation": "Eldritch Invocations"
     },
     "units": {
       "feet": "{n} ft",
@@ -838,7 +860,8 @@
     "feature": {
       "level": "Level",
       "class": "Class",
-      "subclass": "Subclass"
+      "subclass": "Subclass",
+      "prerequisite": "Prerequisite"
     },
     "ability": {
       "skills": "Skills"
