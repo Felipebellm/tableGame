@@ -56,7 +56,7 @@ class Srd5eInventory
      *
      * @param  array<string, int>  $modifiers
      * @param  list<string>  $features  the keys of the character's features, traits and feats
-     * @return array{inventory: array<string, mixed>, attacks: list<array<string, mixed>>, armor_class: array<string, mixed>, armor_notes: list<string>, speed_penalty: int}
+     * @return array{inventory: array<string, mixed>, attacks: list<array<string, mixed>>, armor_class: array<string, mixed>, armor_notes: list<string>, worn: list<string>, speed_penalty: int}
      */
     public function sheet(Character $character, array $state, array $modifiers, int $proficiency, array $features): array
     {
@@ -99,6 +99,8 @@ class Srd5eInventory
             'attacks' => $this->attacks($items, $state, $modifiers, $proficiency, $features, $trained, $armor !== null || $shield !== null),
             'armor_class' => $this->armorClass($armor, $shield, in_array('shield', $notes, true), $modifiers, $features),
             'armor_notes' => $notes,
+            // For what only counts without them (see Srd5eSpeed).
+            'worn' => array_values(array_filter([$armor ? self::armorCategory($armor['entry']) : null, $shield ? 'shield' : null])),
             'speed_penalty' => in_array('strength', $notes, true) ? self::HEAVY_ARMOR_PENALTY : 0,
         ];
     }
@@ -137,6 +139,14 @@ class Srd5eInventory
         $dexterity = empty($ac['dex_bonus']) ? 0 : (empty($ac['max_bonus']) ? $modifiers['dex'] : min($modifiers['dex'], $ac['max_bonus']));
 
         return $ac['base'] + $dexterity;
+    }
+
+    /** `light`, `medium` or `heavy`. */
+    private static function armorCategory(SystemEntry $armor): ?string
+    {
+        $categories = array_column($armor->data['equipment_categories'] ?? [], 'index');
+
+        return collect(['light', 'medium', 'heavy'])->first(fn (string $category) => in_array("{$category}-armor", $categories, true));
     }
 
     /**

@@ -147,6 +147,12 @@ class Srd5ePlay
         ];
     }
 
+    /** What Exhaustion takes from every d20 roll: 2 for each level. */
+    public static function exhaustionPenalty(array $play): int
+    {
+        return -2 * $play['exhaustion'];
+    }
+
     /** What the whole table sees in the party list: hit points, state and conditions. */
     public function vitals(Character $character): array
     {
@@ -225,7 +231,7 @@ class Srd5ePlay
                 $play['temporary'] = $amount;
                 break;
             case 'death-save':
-                [$play, $result] = $this->deathSave($play, $max, $input['outcome'] ?? null);
+                [$play, $result] = $this->deathSave($state, $play, $max, $input['outcome'] ?? null);
                 break;
             case 'stabilize':
                 $this->ensureDown($play, $max);
@@ -349,20 +355,23 @@ class Srd5ePlay
     }
 
     /** @return array{0: array, 1: ?array} the play after a death save, and the d20 when rolled here */
-    private function deathSave(array $play, int $max, mixed $outcome): array
+    private function deathSave(array $state, array $play, int $max, mixed $outcome): array
     {
         $this->ensureDown($play, $max);
         $result = null;
         if ($outcome === 'roll') {
-            $roll = random_int(1, 20);
-            $result = ['kind' => 'death-save', 'roll' => $roll];
+            ['rolls' => [$roll], 'rerolled' => $rerolled] = $this->rules->d20($state);
+            $modifier = self::exhaustionPenalty($play);
+            $total = $roll + $modifier;
+            $result = ['kind' => 'death-save', 'roll' => $roll, 'rerolled' => $rerolled, 'modifier' => $modifier, 'total' => $total];
+            // What the die itself shows, whatever is taken from it.
             if ($roll === 20) {
                 return [$this->heal($play, 1), $result];
             }
             if ($roll === 1) {
                 return [$this->failSaves($play, $max, 2), $result];
             }
-            $outcome = $roll >= 10 ? 'success' : 'failure';
+            $outcome = $total >= 10 ? 'success' : 'failure';
         }
         if ($outcome === 'failure') {
             return [$this->failSaves($play, $max, 1), $result];

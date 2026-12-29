@@ -160,11 +160,11 @@ class Srd5eConcentration
         $dc = array_shift($held['saves']);
         $result = null;
         if ($outcome === 'roll') {
-            $rolls = array_map(fn () => random_int(1, 20), range(1, $advantage ? 2 : 1));
+            ['rolls' => $rolls, 'rerolled' => $rerolled] = $this->rules->d20($state, $advantage);
             $modifier = $this->saveModifier($state, $play);
             $total = max($rolls) + $modifier;
             $kept = $total >= $dc;
-            $result = ['kind' => 'concentration-save', ...$this->named($state, $held['spell']), 'dc' => $dc, 'rolls' => $rolls, 'modifier' => $modifier, 'total' => $total, 'kept' => $kept];
+            $result = ['kind' => 'concentration-save', ...$this->named($state, $held['spell']), 'dc' => $dc, 'rolls' => $rolls, 'rerolled' => $rerolled, 'modifier' => $modifier, 'total' => $total, 'kept' => $kept];
         } elseif (in_array($outcome, ['success', 'failure'], true)) {
             $kept = $outcome === 'success';
         } else {
@@ -213,10 +213,10 @@ class Srd5eConcentration
         };
     }
 
-    /** The Constitution save, less 2 for each level of Exhaustion as on every d20 roll. */
+    /** The Constitution save, less what Exhaustion takes from every d20 roll. */
     private function saveModifier(array $state, array $play): int
     {
-        return $this->rules->saves($state)['con']['modifier'] - 2 * $play['exhaustion'];
+        return $this->rules->saves($state)['con']['modifier'] + Srd5ePlay::exhaustionPenalty($play);
     }
 
     /** What gives Advantage on the saves: an entry's key, or null. */

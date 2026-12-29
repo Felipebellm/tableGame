@@ -77,7 +77,8 @@ function LevelUpForm({ options, tableId, characterId }) {
 
   const feat = options.feat?.options.find((option) => option.key === choices.feat) ?? null
   const increase = feat?.increase ? increaseOf(choices.increase) : {}
-  const conAfter = modifier(options.abilities.con + (increase.con ?? 0))
+  // A feature can raise Constitution too (Primal Champion).
+  const conAfter = modifier((options.changes.abilities.con?.[1] ?? options.abilities.con) + (increase.con ?? 0))
 
   /** What's still missing, by field, so the player hears it before anything is sent. */
   function missing() {
@@ -241,7 +242,7 @@ function LevelUpForm({ options, tableId, characterId }) {
 
 /** What the level brings without a choice: new features, and the numbers that go up. */
 function GainsCard({ options, context }) {
-  const { t, entry, systemId } = context
+  const { t, names, entry, systemId } = context
   const distance = useDistance()
   const changes = options.changes
   const [before, after] = changes.resources
@@ -258,6 +259,11 @@ function GainsCard({ options, context }) {
       label: t('characters.sheet.proficiencyBonus'),
       value: `${signed(changes.proficiency_bonus[0])} → ${signed(changes.proficiency_bonus[1])}`,
     },
+    // Scores a feature raises on its own (Primal Champion, Body and Mind).
+    ...Object.entries(changes.abilities).map(([ability, scores]) => ({
+      label: names[`ability.${ability}`]?.name ?? ability.toUpperCase(),
+      value: `${scores[0]} → ${scores[1]}`,
+    })),
     ...['cantrips', 'prepared'].map(
       (field) =>
         changes.spellcasting && changes.spellcasting[field][0] !== changes.spellcasting[field][1] && {

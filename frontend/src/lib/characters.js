@@ -137,6 +137,9 @@ export function resourceValue(key, value, distance) {
   return String(value)
 }
 
+/** For a d20 rolled by the server: that a Halfling's Luck rolled a 1 again, or nothing. */
+export const rerolledNote = (result, names, t) => (result.rerolled ? t('characters.play.rerolled', { name: names[result.rerolled]?.name ?? result.rerolled }) : '')
+
 /** Ways a feat's increase can split: [[2], [1, 1]] → '2' and '1-1'. */
 export const splitName = (split) => split.join('-')
 

@@ -387,6 +387,11 @@
       },
       "slotLevel": "Nível {level}: {count}",
       "slowed": "{distance} a menos: armadura pesada demais",
+      "specialSpeed": {
+        "climb": "Escalada {distance}",
+        "swim": "Natação {distance}"
+      },
+      "speedLost": "{name} não aumenta o Deslocamento com esta armadura ou escudo.",
       "armorNotes": {
         "untrained": "Sem treinamento com esta armadura: Desvantagem em toda jogada de d20 com Força ou Destreza, e não pode conjurar magias.",
         "shield": "Sem treinamento com escudos: este não aumenta a Classe de Armadura.",
@@ -634,6 +639,11 @@
         "success": "Saiu {roll}: um sucesso.",
         "failure": "Saiu {roll}: uma falha."
       },
+      "tiredSave": {
+        "success": "Saiu {roll}, {modifier} por {name}: {total}, um sucesso.",
+        "failure": "Saiu {roll}, {modifier} por {name}: {total}, uma falha."
+      },
+      "rerolled": "{name}: saiu 1 e o dado foi rolado de novo.",
       "conditions": "Condições",
       "noConditions": "Nenhuma no momento.",
       "addCondition": "Adicionar condição",

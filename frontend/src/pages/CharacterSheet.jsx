@@ -264,7 +264,8 @@ function LevelsCard({ sheet, context }) {
         {sheet.levels.map((step) => {
           const hp = step.hit_points
           const picked = [step.subclass, step.feat, ...(step.skills ?? []), step.fighting_style].filter(Boolean).map(entry)
-          const increase = Object.entries(step.increase ?? {}).map(([ability, plus]) => `${abilityName(ability)} +${plus}`)
+          const plus = (increase) => Object.entries(increase ?? {}).map(([ability, amount]) => `${abilityName(ability)} +${amount}`)
+          const increase = plus(step.increase)
           return (
             <li key={step.level} className="grid gap-x-2 gap-y-0.5 py-1 sm:grid-cols-[minmax(0,6rem)_minmax(0,1fr)]">
               <span className="text-label text-fg-strong">{t('characters.sheet.levelN', { level: step.level })}</span>
@@ -280,6 +281,12 @@ function LevelsCard({ sheet, context }) {
                   <span className="block">
                     <EntryLinks systemId={systemId} entries={picked} />
                     {increase.length > 0 && <span className="text-fg-muted"> ({increase.join(', ')})</span>}
+                  </span>
+                )}
+                {step.raised && (
+                  <span className="block">
+                    <EntryLinks systemId={systemId} entries={[entry(step.raised.key)]} />
+                    <span className="text-fg-muted"> ({plus(step.raised.increase).join(', ')})</span>
                   </span>
                 )}
               </span>
@@ -722,7 +729,11 @@ function CombatCard({ sheet, context }) {
   const distance = useDistance()
   const ac = sheet.armor_class
   // Armor too heavy for the character's Strength shows on the Speed tile.
-  const armorNotes = sheet.armor_notes.filter((note) => note !== 'strength')
+  const armorNotes = [
+    ...sheet.armor_notes.filter((note) => note !== 'strength').map((note) => ({ key: note, text: t(`characters.sheet.armorNotes.${note}`) })),
+    // Features that only add to the Speed without this armor or shield.
+    ...sheet.speed_lost.map((key) => ({ key, text: t('characters.sheet.speedLost', { name: entry(key).name }) })),
+  ]
   // By the name the player gave it, if any.
   const worn = (key) => {
     const item = key && sheet.inventory.items.find((one) => one.equipped && one.key === key)
@@ -745,7 +756,7 @@ function CombatCard({ sheet, context }) {
     {
       label: t('characters.sheet.speed'),
       value: distance(sheet.speed),
-      note: sheet.speed_penalty > 0 && t('characters.sheet.slowed', { distance: distance(sheet.speed_penalty) }),
+      note: <SpeedNote sheet={sheet} distance={distance} context={context} />,
     },
     { label: t('characters.sheet.proficiencyBonus'), value: signed(sheet.proficiency_bonus) },
     { label: t('characters.sheet.passivePerception'), value: sheet.passive_perception },
@@ -767,14 +778,35 @@ function CombatCard({ sheet, context }) {
       {armorNotes.length > 0 && (
         <ul className="mt-1 grid gap-0.5 text-body-sm text-fg">
           {armorNotes.map((note) => (
-            <li key={note} className="flex items-start gap-1">
+            <li key={note.key} className="flex items-start gap-1">
               <span aria-hidden="true" className="mt-[0.5em] size-0.5 shrink-0 rotate-45 bg-ornament" />
-              {t(`characters.sheet.armorNotes.${note}`)}
+              {note.text}
             </li>
           ))}
         </ul>
       )}
     </Card>
+  )
+}
+
+/** Under the Speed: Climb and Swim Speeds, what raised it, and armor that is too heavy. */
+function SpeedNote({ sheet, distance, context }) {
+  const { t, entry, systemId } = context
+  const special = Object.entries(sheet.special_speeds).filter(([, feet]) => feet !== null)
+  return (
+    <>
+      {special.map(([kind, feet]) => (
+        <span key={kind} className="block text-fg">
+          {t(`characters.sheet.specialSpeed.${kind}`, { distance: distance(feet) })}
+        </span>
+      ))}
+      {sheet.speed_bonuses.map(({ key, feet }) => (
+        <span key={key} className="block">
+          <EntryLinks systemId={systemId} entries={[entry(key)]} /> +{distance(feet)}
+        </span>
+      ))}
+      {sheet.speed_penalty > 0 && <span className="block">{t('characters.sheet.slowed', { distance: distance(sheet.speed_penalty) })}</span>}
+    </>
   )
 }
 

@@ -387,6 +387,11 @@
       },
       "slotLevel": "Level {level}: {count}",
       "slowed": "{distance} slower: armor too heavy",
+      "specialSpeed": {
+        "climb": "Climb {distance}",
+        "swim": "Swim {distance}"
+      },
+      "speedLost": "{name} adds nothing to the Speed with this armor or shield.",
       "armorNotes": {
         "untrained": "Not trained with this armor: Disadvantage on every d20 roll with Strength or Dexterity, and no spellcasting.",
         "shield": "Not trained with shields: this one adds nothing to the Armor Class.",
@@ -631,6 +636,11 @@
         "success": "Rolled {roll}: a success.",
         "failure": "Rolled {roll}: a failure."
       },
+      "tiredSave": {
+        "success": "Rolled {roll}, {modifier} for {name}: {total}, a success.",
+        "failure": "Rolled {roll}, {modifier} for {name}: {total}, a failure."
+      },
+      "rerolled": "{name}: a 1 was rolled again.",
       "conditions": "Conditions",
       "noConditions": "None right now.",
       "addCondition": "Add a condition",

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocale } from '../i18n/LocaleContext'
-import { signed } from '../lib/characters'
+import { rerolledNote, signed } from '../lib/characters'
 import { useCachedApi } from '../lib/useApi'
 import { EntryLink } from './CompendiumParts'
 import { Button, Field } from './ui'
@@ -18,7 +18,7 @@ const EXTENDED_SPELL = 'metamagic.extended-spell'
  */
 export default function Concentration({ concentration, casting, control, context }) {
   const { t, names } = context
-  const message = resultMessage(control.result, t)
+  const message = resultMessage(control.result, names, t)
   const { spell = null, blocked = null } = concentration ?? {}
   // Down or dead, the hit points say it all; only what just ended is worth a word.
   const quiet = concentration === null || blocked === 'down' || blocked === 'dead'
@@ -195,7 +195,7 @@ function OtherSpell({ value, onChange, skip, context }) {
 }
 
 /** How the save went, or why the spell ended on its own. */
-function resultMessage(result, t) {
+function resultMessage(result, names, t) {
   if (result?.kind === 'concentration-ended') {
     return t(`characters.concentration.ended.${result.reason}`, { name: result.name })
   }
@@ -203,11 +203,12 @@ function resultMessage(result, t) {
     return ''
   }
   const [a, b] = result.rolls
-  return t(result.kept ? 'characters.concentration.saveKept' : 'characters.concentration.saveLost', {
+  const outcome = t(result.kept ? 'characters.concentration.saveKept' : 'characters.concentration.saveLost', {
     roll: b === undefined ? a : t('characters.concentration.twoDice', { a, b, best: Math.max(a, b) }),
     modifier: signed(result.modifier),
     total: result.total,
     dc: result.dc,
     name: result.name,
   })
+  return [rerolledNote(result, names, t), outcome].filter(Boolean).join(' ')
 }

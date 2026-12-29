@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Cache;
  * those choices, from the ones inside features and traits (see Srd5eChoices) and from the spells
  * chosen on top (see Srd5eSpells). What changes during play, such as hit points and spell slots, is
  * in Srd5ePlay; what the character carries, and the Armor Class and attacks from it, in
- * Srd5eInventory.
+ * Srd5eInventory; how fast it moves, in Srd5eSpeed.
  */
 class Srd5eRules implements CharacterRules
 {
@@ -47,6 +47,15 @@ class Srd5eRules implements CharacterRules
     ];
 
     public const AURA_OF_PROTECTION = 'feature.paladin-aura-of-protection';
+
+    /** Features that raise ability scores on their own: which, by how much, and how high at most. */
+    public const FEATURE_INCREASES = [
+        'feature.barbarian-primal-champion' => ['abilities' => ['str', 'con'], 'amount' => 4, 'max' => 25],
+        'feature.monk-body-and-mind' => ['abilities' => ['dex', 'wis'], 'amount' => 4, 'max' => 25],
+    ];
+
+    /** A Halfling's: a 1 on the d20 is rolled again. */
+    public const LUCK = 'trait.luck';
 
     /** Rolled scores wait this long (seconds) for the character to be created. */
     private const ROLL_TTL = 86400;
@@ -198,6 +207,8 @@ class Srd5eRules implements CharacterRules
             'increase' => (object) ($step['feat']['increase'] ?? []),
             'skills' => $step['feat']['skills'] ?? [],
             'fighting_style' => $step['fighting_style'] ?? null,
+            // A feature that raises ability scores on its own, like Primal Champion.
+            'raised' => $state['raised'][$step['level']] ?? null,
         ], $build['levels'] ?? []);
         $spells = (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency);
         $gear = (new Srd5eInventory($this))->sheet($character, $state, $modifiers, $proficiency, $features->pluck('key')->all());
@@ -229,8 +240,8 @@ class Srd5eRules implements CharacterRules
             'armor_notes' => $gear['armor_notes'],
             'attacks' => $gear['attacks'],
             'initiative' => $modifiers['dex'] + (in_array('feat.alert', $feats, true) ? $proficiency : 0),
-            'speed' => ($state['species']->data['speed'] ?? 30) - $gear['speed_penalty'],
-            'speed_penalty' => $gear['speed_penalty'],
+            // The species' Speed and what features add, for the armor worn (see Srd5eSpeed).
+            ...Srd5eSpeed::sheet($state['species']->data['speed'] ?? null, $row, $features->pluck('key')->all(), $gear['worn'], $gear['speed_penalty']),
             'passive_perception' => 10 + $perception,
             // Plain arrays, not collections: keysIn() below walks arrays only.
             'skills' => $skills->all(),
@@ -281,6 +292,46 @@ class Srd5eRules implements CharacterRules
         }
 
         return $saves;
+    }
+
+    /**
+     * What $features raise the ability scores by, no higher than each allows.
+     *
+     * @param  list<array{key: string}>  $features
+     * @param  array<string, int>  $scores
+     * @return array<string, int> by ability, only the ones that go up
+     */
+    public static function featureIncrease(array $features, array $scores): array
+    {
+        $increase = [];
+        foreach (array_column($features, 'key') as $key) {
+            $rule = self::FEATURE_INCREASES[$key] ?? ['abilities' => []];
+            foreach ($rule['abilities'] as $ability) {
+                $increase[$ability] = min($rule['amount'], max(0, $rule['max'] - $scores[$ability]));
+            }
+        }
+
+        return array_filter($increase);
+    }
+
+    /**
+     * Roll the d20 of a D20 Test, two with Advantage. A Halfling's Luck rolls a 1 again, and the
+     * new roll counts; with two dice, only one of them is rolled again.
+     *
+     * @param  (callable(): int)|null  $die  a die to use instead, for the tests
+     * @return array{rolls: list<int>, rerolled: ?string} the dice that count, and what rolled one of them again
+     */
+    public function d20(array $state, bool $advantage = false, ?callable $die = null): array
+    {
+        $die ??= fn () => random_int(1, 20);
+        $rolls = $advantage ? [$die(), $die()] : [$die()];
+        $one = array_search(1, $rolls, true);
+        if ($one === false || ! in_array(self::LUCK, array_column($this->traits($state['species'], $state['level'], 'species'), 'key'), true)) {
+            return ['rolls' => $rolls, 'rerolled' => null];
+        }
+        $rolls[$one] = $die();
+
+        return ['rolls' => $rolls, 'rerolled' => self::LUCK];
     }
 
     /**
@@ -427,6 +478,19 @@ class Srd5eRules implements CharacterRules
         }
         $skills = array_values(array_unique(array_merge(...array_values($skillSources))));
 
+        // Last, on top of every feat: these come at level 20.
+        $features = $this->classFeatures($class, $subclass, 1, $character->level);
+        $raised = [];
+        foreach ($features as $feature) {
+            $increase = self::featureIncrease([$feature], $scores);
+            if ($increase !== []) {
+                $raised[$feature['level']] = ['key' => $feature['key'], 'increase' => $increase];
+            }
+            foreach ($increase as $ability => $amount) {
+                $scores[$ability] += $amount;
+            }
+        }
+
         return [
             'system' => $system,
             'build' => $build,
@@ -437,11 +501,13 @@ class Srd5eRules implements CharacterRules
             'subspecies' => $build['subspecies'] ? $picked[$build['subspecies']] ?? null : null,
             'background' => $background,
             'scores' => $scores,
+            // What features added to them, by level: the feature's key and the increase.
+            'raised' => $raised,
             'feats' => $feats,
             'skills' => $skills,
             'skill_sources' => $skillSources,
             'expertise' => array_values(array_intersect($choices['expertise'], $skills)),
-            'features' => $this->classFeatures($class, $subclass, 1, $character->level),
+            'features' => $features,
         ];
     }
 

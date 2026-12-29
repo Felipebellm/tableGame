@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocale } from '../i18n/LocaleContext'
-import { signed } from '../lib/characters'
+import { rerolledNote, signed } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { EntryLink } from './CompendiumParts'
 import Concentration from './Concentration'
@@ -12,6 +12,8 @@ import { Button, Card, Field, SectionTitle, Spinner } from './ui'
 
 const MAX_EXHAUSTION = 6
 
+const EXHAUSTION = 'condition.exhaustion'
+
 /** Up to this many uses show as marks to count; more, as a number with an amount to type. */
 const MAX_MARKS = 6
 
@@ -20,7 +22,7 @@ const MAX_MARKS = 6
  * on, conditions, Exhaustion, and the rests that mend them.
  */
 export function VitalsCard({ play, control, context }) {
-  const { t } = context
+  const { t, names } = context
   return (
     <Card aria-labelledby="vitals-title" aria-busy={control.busy !== null}>
       <div className="flex items-center justify-between gap-1">
@@ -35,7 +37,7 @@ export function VitalsCard({ play, control, context }) {
         <Conditions play={play} control={control} context={context} />
       </div>
       <Rests play={play} control={control} context={context} />
-      <Feedback control={control} t={t} />
+      <Feedback control={control} names={names} t={t} />
     </Card>
   )
 }
@@ -308,8 +310,8 @@ function Conditions({ play, control, context }) {
       </div>
       <ul className="mt-1 divide-y divide-line-soft border-t border-line-soft">
         <CounterRow
-          name={name('condition.exhaustion')}
-          title={<EntryLink systemId={systemId} entry={entry('condition.exhaustion')} />}
+          name={name(EXHAUSTION)}
+          title={<EntryLink systemId={systemId} entry={entry(EXHAUSTION)} />}
           note={
             play.exhaustion > 0 &&
             t('characters.play.exhaustionEffect', { penalty: signed(-2 * play.exhaustion), distance: distance(5 * play.exhaustion) })
@@ -399,14 +401,22 @@ function Rests({ play, control, context }) {
 }
 
 /** What the server rolled, or why something couldn't be done. */
-function Feedback({ control, t }) {
+function Feedback({ control, names, t }) {
   const { result, error } = control
   let message = ''
   if (result?.kind === 'hit-die') {
     message = t('characters.play.hitDieResult', { die: result.die, roll: result.roll, modifier: signed(result.modifier), count: result.gain })
   } else if (result?.kind === 'death-save') {
-    const how = result.roll === 20 ? 'twenty' : result.roll === 1 ? 'one' : result.roll >= 10 ? 'success' : 'failure'
-    message = t(`characters.play.saveResult.${how}`, { roll: result.roll })
+    const how = result.roll === 20 ? 'twenty' : result.roll === 1 ? 'one' : result.total >= 10 ? 'success' : 'failure'
+    // A 20 or a 1 on the die counts as it is; anything else is less what Exhaustion takes.
+    const tired = result.modifier < 0 && (how === 'success' || how === 'failure')
+    const outcome = t(`characters.play.${tired ? 'tiredSave' : 'saveResult'}.${how}`, {
+      roll: result.roll,
+      modifier: signed(result.modifier),
+      total: result.total,
+      name: names[EXHAUSTION]?.name ?? '',
+    })
+    message = [rerolledNote(result, names, t), outcome].filter(Boolean).join(' ')
   }
   return (
     <>
