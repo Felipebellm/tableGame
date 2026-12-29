@@ -99,6 +99,11 @@ for i in $(seq 1 15); do
   sleep 2
 done
 
+# git and this script run as root, but PHP answers requests as www-data, which couldn't write its error
+# log. The log file is made here, before any artisan command: those run as root too, and a log file
+# they create would shut www-data out again.
+docker exec tablegame_app sh -c 'touch storage/logs/laravel.log && chown -R www-data:www-data storage'
+
 # The prod compose bind-mounts ./backend over /var/www/html, which HIDES
 # the vendor/ the Dockerfile installed into the image - the host directory
 # shadows the image's. Without this, Laravel never boots: `artisan
