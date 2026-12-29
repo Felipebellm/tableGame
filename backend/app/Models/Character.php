@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * A player's character at one table. `build` is what the player chose; the sheet's numbers are
  * worked out from it by the table's rule system (see App\Characters). `granted_level` is the
  * level the game master has allowed; the player levels up to it one level at a time. `play` is what
- * changes during a session: hit points lost, slots spent, conditions. `inventory` is what the
- * character carries, null while that is still the starting gear.
+ * changes during a session: hit points lost, slots spent, conditions, the spell held. `inventory` is
+ * what the character carries, null while that is still the starting gear.
  */
 class Character extends Model
 {

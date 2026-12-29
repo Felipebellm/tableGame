@@ -3,6 +3,7 @@ import { useLocale } from '../i18n/LocaleContext'
 import { signed } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { EntryLink } from './CompendiumParts'
+import Concentration from './Concentration'
 import ConfirmDialog from './ConfirmDialog'
 import { Button, Card, Field, SectionTitle, Spinner } from './ui'
 
@@ -15,8 +16,8 @@ const MAX_EXHAUSTION = 6
 const MAX_MARKS = 6
 
 /**
- * Hit points and what threatens them: damage, healing, death saves, conditions, Exhaustion, and
- * the rests that mend them.
+ * Hit points and what threatens them: damage, healing, death saves, the spell being concentrated
+ * on, conditions, Exhaustion, and the rests that mend them.
  */
 export function VitalsCard({ play, control, context }) {
   const { t } = context
@@ -27,10 +28,13 @@ export function VitalsCard({ play, control, context }) {
         {control.busy && <Spinner className="text-fg-muted" />}
       </div>
       <div className="mt-1.5 grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <HitPoints play={play} control={control} t={t} />
+        <div>
+          <HitPoints play={play} control={control} t={t} />
+          <Concentration concentration={play.concentration} control={control} context={context} />
+        </div>
         <Conditions play={play} control={control} context={context} />
       </div>
-      <Rests play={play} control={control} t={t} />
+      <Rests play={play} control={control} context={context} />
       <Feedback control={control} t={t} />
     </Card>
   )
@@ -334,11 +338,14 @@ function Conditions({ play, control, context }) {
 
 /* ---------- rests ---------- */
 
-function Rests({ play, control, t }) {
+function Rests({ play, control, context }) {
+  const { t, names } = context
   const [asking, setAsking] = useState(null)
   const awake = play.state === 'up'
   const { die, left, max } = play.hit_dice
   const hurt = play.hit_points.current < play.hit_points.max
+  const held = play.concentration?.spell
+  const heldAfter = asking === 'long-rest' ? 'longRest' : held?.ends_on_short_rest ? 'shortRest' : 'staysOnRest'
 
   async function rest() {
     await control.act(asking)
@@ -385,6 +392,7 @@ function Rests({ play, control, t }) {
         onCancel={() => setAsking(null)}
       >
         <p>{t(asking === 'long-rest' ? 'characters.play.longRestBody' : 'characters.play.shortRestBody')}</p>
+        {held && <p className="mt-1">{t(`characters.concentration.${heldAfter}`, { name: names[held.key]?.name ?? held.key })}</p>}
       </ConfirmDialog>
     </section>
   )

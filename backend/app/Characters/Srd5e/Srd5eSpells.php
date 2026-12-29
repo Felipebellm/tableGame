@@ -14,7 +14,8 @@ use Illuminate\Support\Collection;
  * - a Wizard prepares from a spellbook: six level 1 spells at level 1 and two more each level,
  *   each of a level it had slots for when gained, plus spells the game master adds as found;
  * - a subclass's spell table (Life Domain, Oath of Devotion, Draconic, Fiend, Circle of the Land)
- *   gives spells always prepared, which don't count against the limit;
+ *   gives spells always prepared, which don't count against the limit, and so does a Ranger's
+ *   Favored Enemy (Hunter's Mark);
  * - a Bard from level 10 (Magical Secrets) also prepares from the Cleric, Druid and Wizard lists;
  * - each Magic Initiate gives two cantrips and one level 1 spell from one list, with its own
  *   spellcasting ability;
@@ -60,6 +61,11 @@ class Srd5eSpells
             7 => ['spell.fire-shield', 'spell.wall-of-fire'],
             9 => ['spell.geas', 'spell.insect-plague'],
         ],
+    ];
+
+    /** The same, from a class feature. */
+    public const CLASS_SPELLS = [
+        'feature.ranger-favored-enemy' => [1 => ['spell.hunters-mark']],
     ];
 
     /** Circle of the Land: the land chosen (at each Long Rest) picks the table. */
@@ -272,11 +278,11 @@ class Srd5eSpells
         return $found;
     }
 
-    /** Spells always prepared from the subclass's table (and the land, for Circle of the Land). */
+    /** Spells always prepared from the class's and subclass's tables (and the land, for Circle of the Land). */
     public function always(array $state, ?string $land): array
     {
         $features = array_column($state['features'], 'key');
-        $tables = array_intersect_key(self::SUBCLASS_SPELLS, array_flip($features));
+        $tables = array_intersect_key(self::CLASS_SPELLS + self::SUBCLASS_SPELLS, array_flip($features));
         if ($land !== null && in_array(self::LAND_FEATURE, $features, true)) {
             $tables[self::LAND_FEATURE] = self::LAND_SPELLS[$land] ?? [];
         }

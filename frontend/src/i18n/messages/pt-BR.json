@@ -667,6 +667,62 @@
       "more": "Mais: {name}",
       "howMany": "Quantos: {name}"
     },
+    "concentration": {
+      "title": "Concentração",
+      "none": "Nenhuma magia em concentração.",
+      "blocked": "Não dá para se concentrar enquanto estiver Incapacitado.",
+      "start": "Concentrar-se em uma magia",
+      "startAnother": "Concentrar-se em outra magia",
+      "begin": "Começar",
+      "replaces": "Começar outra magia encerra {name}.",
+      "other": "Outra magia (pergaminho ou item)…",
+      "otherSpell": "Qual magia",
+      "end": "Encerrar",
+      "endSpell": "Encerrar {name}",
+      "duration": {
+        "round": {
+          "one": "até {count} rodada",
+          "other": "até {count} rodadas"
+        },
+        "minute": {
+          "one": "até {count} minuto",
+          "other": "até {count} minutos"
+        },
+        "hour": {
+          "one": "até {count} hora",
+          "other": "até {count} horas"
+        },
+        "day": {
+          "one": "até {count} dia",
+          "other": "até {count} dias"
+        }
+      },
+      "extend": "Conjurar com {name}: dura o dobro, com Vantagem nos testes",
+      "saveTitle": "Teste de resistência de Constituição: CD {dc}",
+      "saveBody": "{name} acaba se o teste falhar. Role um d20 {modifier}.",
+      "advantage": "Rolar com Vantagem",
+      "advantageFrom": "Rolar com Vantagem ({name})",
+      "roll": "Rolar o teste",
+      "kept": "Manteve",
+      "lost": "Perdeu",
+      "moreSaves": {
+        "one": "Falta mais {count} teste depois deste: cada dano pede o seu.",
+        "other": "Faltam mais {count} testes depois deste: cada dano pede o seu."
+      },
+      "twoDice": "{a} e {b} (vale {best})",
+      "saveKept": "Saiu {roll}, {modifier}: {total} contra CD {dc}. {name} continua.",
+      "saveLost": "Saiu {roll}, {modifier}: {total} contra CD {dc}. {name} acaba.",
+      "ended": {
+        "down": "{name} acabou: o personagem caiu a 0 Pontos de Vida.",
+        "dead": "{name} acabou: o personagem morreu.",
+        "incapacitated": "{name} acabou: o personagem está Incapacitado.",
+        "rest": "{name} acabou com o descanso.",
+        "rage": "{name} acabou: ninguém se concentra em Fúria."
+      },
+      "shortRest": "{name} acaba: não dura uma hora.",
+      "staysOnRest": "{name} continua. Se o tempo dela acabar durante o descanso, encerre você mesmo.",
+      "longRest": "{name} acaba: o sono interrompe a Concentração."
+    },
     "attacks": {
       "title": "Ataques",
       "unarmed": "Ataque Desarmado",

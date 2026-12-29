@@ -7,7 +7,8 @@ use App\Models\Character;
 /**
  * What changes during play, by the SRD 5.2.1 rules: hit points and temporary ones, death saves,
  * Hit Dice, spell slots, features with limited uses, conditions, Exhaustion, Heroic Inspiration,
- * and what a Short and a Long Rest give back.
+ * and what a Short and a Long Rest give back. The spell being concentrated on is part of it, with
+ * its rules in Srd5eConcentration.
  *
  * The player and the game master both change it, one small action at a time, so two people acting
  * at once don't undo each other. `Character::play` holds what is spent (see `stored`); what is
@@ -17,7 +18,7 @@ use App\Models\Character;
  * in their own way (Arcane Recovery, Magical Cunning, Font of Magic) are marked as used here and
  * the slots or points given back by hand.
  *
- * Not yet: Concentration, and slots above the table's number (a Sorcerer's from Sorcery Points).
+ * Not yet: slots above the table's number (a Sorcerer's from Sorcery Points).
  */
 class Srd5ePlay
 {
@@ -26,6 +27,7 @@ class Srd5ePlay
     public const ACTIONS = [
         'damage', 'heal', 'temporary', 'death-save', 'stabilize', 'revive', 'roll-hit-die', 'hit-dice',
         'slot', 'use', 'condition', 'exhaustion', 'inspiration', 'short-rest', 'long-rest',
+        'concentrate', 'end-concentration', 'concentration-save',
     ];
 
     /** This many death saves of a kind settle it; this much Exhaustion kills. */
@@ -115,7 +117,12 @@ class Srd5ePlay
 
     private const RESOURCEFUL = 'trait.resourceful';
 
-    public function __construct(private Srd5eRules $rules) {}
+    private Srd5eConcentration $concentration;
+
+    public function __construct(private Srd5eRules $rules)
+    {
+        $this->concentration = new Srd5eConcentration($rules);
+    }
 
     /** What is stored, with every field present: hit points and dice lost, slots and uses spent. */
     public static function stored(Character $character): array
@@ -132,6 +139,8 @@ class Srd5ePlay
             'conditions' => [],
             'exhaustion' => 0,
             'inspiration' => false,
+            // The spell held, or null (see Srd5eConcentration).
+            'concentration' => null,
         ];
     }
 
@@ -164,14 +173,16 @@ class Srd5ePlay
     public function sheet(Character $character, array $state, ?array $spells): array
     {
         $play = self::stored($character);
+        $vitals = $this->vitals($character);
 
         return [
-            ...$this->vitals($character),
+            ...$vitals,
             'death_saves' => $play['saves'],
             'hit_dice' => ['die' => $this->hitDie($state), 'max' => $state['level'], 'left' => max(0, $state['level'] - $play['hit_dice'])],
             'slots' => $this->slots($state, $play),
             'uses' => $this->uses($state, $play, $spells),
             'inspiration' => $play['inspiration'],
+            'concentration' => $this->concentration->sheet($state, $play, $vitals['hit_points']['max'], $spells),
             'condition_options' => $this->conditions($state),
         ];
     }
@@ -194,7 +205,7 @@ class Srd5ePlay
 
         switch ($input['action']) {
             case 'damage':
-                $play = $this->damage($play, $max, $amount, (bool) ($input['critical'] ?? false));
+                $play = $this->concentration->damaged($state, $this->damage($play, $max, $amount, (bool) ($input['critical'] ?? false)), $amount);
                 break;
             case 'heal':
                 $this->ensureAlive($play);
@@ -262,9 +273,20 @@ class Srd5ePlay
                 $this->ensureCanRest($play, $max);
                 $play = $input['action'] === 'long-rest' ? $this->longRest($state, $play) : $this->shortRest($state, $play);
                 break;
+            case 'concentrate':
+                $play = $this->concentration->start($state, $play, $max, $input['spell'] ?? null, (bool) ($input['extended'] ?? false));
+                break;
+            case 'end-concentration':
+                $play = $this->concentration->end($play);
+                break;
+            case 'concentration-save':
+                [$play, $result] = $this->concentration->save($state, $play, $input['outcome'] ?? null, (bool) ($input['advantage'] ?? false));
+                break;
             default:
                 $this->fail('action', __('Choose something that can be done here.'));
         }
+        [$play, $ended] = $this->concentration->settle($state, $play, $input, $max);
+        $result ??= $ended;
 
         // Only what is spent is worth keeping.
         $play['slots'] = array_filter($play['slots']);

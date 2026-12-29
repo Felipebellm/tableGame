@@ -664,6 +664,62 @@
       "more": "More: {name}",
       "howMany": "How many: {name}"
     },
+    "concentration": {
+      "title": "Concentration",
+      "none": "Not concentrating on a spell.",
+      "blocked": "Can’t concentrate while Incapacitated.",
+      "start": "Concentrate on a spell",
+      "startAnother": "Concentrate on another spell",
+      "begin": "Start",
+      "replaces": "Starting another spell ends {name}.",
+      "other": "Another spell (scroll or item)…",
+      "otherSpell": "Which spell",
+      "end": "End",
+      "endSpell": "End {name}",
+      "duration": {
+        "round": {
+          "one": "up to 1 round",
+          "other": "up to {count} rounds"
+        },
+        "minute": {
+          "one": "up to 1 minute",
+          "other": "up to {count} minutes"
+        },
+        "hour": {
+          "one": "up to 1 hour",
+          "other": "up to {count} hours"
+        },
+        "day": {
+          "one": "up to 1 day",
+          "other": "up to {count} days"
+        }
+      },
+      "extend": "Cast with {name}: lasts twice as long, with Advantage on the saves",
+      "saveTitle": "Constitution Save: DC {dc}",
+      "saveBody": "{name} ends if this fails. Roll a d20 {modifier}.",
+      "advantage": "Roll with Advantage",
+      "advantageFrom": "Roll with Advantage ({name})",
+      "roll": "Roll the Save",
+      "kept": "Kept It",
+      "lost": "Lost It",
+      "moreSaves": {
+        "one": "1 more save after this one: every hit asks for its own.",
+        "other": "{count} more saves after this one: every hit asks for its own."
+      },
+      "twoDice": "{a} and {b} ({best} counts)",
+      "saveKept": "Rolled {roll}, {modifier}: {total} against DC {dc}. {name} goes on.",
+      "saveLost": "Rolled {roll}, {modifier}: {total} against DC {dc}. {name} ends.",
+      "ended": {
+        "down": "{name} ended: this character dropped to 0 Hit Points.",
+        "dead": "{name} ended: this character died.",
+        "incapacitated": "{name} ended: this character is Incapacitated.",
+        "rest": "{name} ended with the rest.",
+        "rage": "{name} ended: nobody concentrates while raging."
+      },
+      "shortRest": "{name} ends: it doesn’t last an hour.",
+      "staysOnRest": "{name} goes on. If its time runs out during the rest, end it yourself.",
+      "longRest": "{name} ends: sleep breaks Concentration."
+    },
     "attacks": {
       "title": "Attacks",
       "unarmed": "Unarmed Strike",

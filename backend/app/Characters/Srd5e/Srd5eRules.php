@@ -40,6 +40,14 @@ class Srd5eRules implements CharacterRules
 
     public const MAX_SCORE = 20;
 
+    /** Features that add saving throw proficiencies, and the one that adds Charisma to every save. */
+    public const SAVE_FEATURES = [
+        'feature.monk-disciplined-survivor' => self::ABILITIES,
+        'feature.rogue-slippery-mind' => ['wis', 'cha'],
+    ];
+
+    public const AURA_OF_PROTECTION = 'feature.paladin-aura-of-protection';
+
     /** Rolled scores wait this long (seconds) for the character to be created. */
     private const ROLL_TTL = 86400;
 
@@ -136,7 +144,7 @@ class Srd5eRules implements CharacterRules
 
         $row = $this->row($class, $level);
         $proficiency = $row['prof_bonus'] ?? 2;
-        $saves = array_column($class->data['saving_throws'] ?? [], 'index');
+        $saves = $this->saves($state);
         $feats = array_column($state['feats'], 'key');
 
         // Skills: every skill of the system, with its ability, proficient from the class,
@@ -209,8 +217,8 @@ class Srd5eRules implements CharacterRules
                 'index' => $ability,
                 'score' => $scores[$ability],
                 'modifier' => $modifiers[$ability],
-                'save' => $modifiers[$ability] + (in_array($ability, $saves, true) ? $proficiency : 0),
-                'save_proficient' => in_array($ability, $saves, true),
+                'save' => $saves[$ability]['modifier'],
+                'save_proficient' => $saves[$ability]['proficient'],
             ], self::ABILITIES),
             'hit_points' => ['max' => $hitPoints['max']],
             'hit_dice' => ['die' => $class->data['hit_die'] ?? 8, 'count' => $level],
@@ -246,6 +254,33 @@ class Srd5eRules implements CharacterRules
         $sheet['size_name'] = $this->sizeName($state['species'], $build['size'], $locale, $system->source_locale);
 
         return $sheet;
+    }
+
+    /**
+     * Saving throws: the class's proficiencies, the ones features add, and a Paladin's Aura of
+     * Protection, which covers the Paladin too.
+     *
+     * @return array<string, array{modifier: int, proficient: bool}> by ability
+     */
+    public function saves(array $state): array
+    {
+        $features = array_column($state['features'], 'key');
+        $proficient = array_column($state['class']->data['saving_throws'] ?? [], 'index');
+        foreach (self::SAVE_FEATURES as $feature => $abilities) {
+            if (in_array($feature, $features, true)) {
+                $proficient = [...$proficient, ...$abilities];
+            }
+        }
+        $proficiency = $this->row($state['class'], $state['level'])['prof_bonus'] ?? 2;
+        $aura = in_array(self::AURA_OF_PROTECTION, $features, true) ? max(1, self::modifier($state['scores']['cha'])) : 0;
+
+        $saves = [];
+        foreach (self::ABILITIES as $ability) {
+            $has = in_array($ability, $proficient, true);
+            $saves[$ability] = ['modifier' => self::modifier($state['scores'][$ability]) + ($has ? $proficiency : 0) + $aura, 'proficient' => $has];
+        }
+
+        return $saves;
     }
 
     /**
