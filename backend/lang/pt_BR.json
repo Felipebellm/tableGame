@@ -28,6 +28,8 @@
     "Choose one of this species' lineages.": "Escolha uma das linhagens desta espécie.",
     "Choose up to :count Metamagic options.": "Escolha até :count opções de Metamagia.",
     "Choose up to :count cantrips from your class's list.": "Escolha até :count truques da lista da sua classe.",
+    "Choose up to :count spells from your spellbook that this feature allows.": "Escolha até :count magias do seu grimório que esta característica permite.",
+    "Choose up to :count spells this feature allows that you don't have yet.": "Escolha até :count magias que esta característica permite e que você ainda não tem.",
     "Choose up to :count cantrips you don't know yet.": "Escolha até :count truques que você ainda não conhece.",
     "Choose up to :count invocations.": "Escolha até :count invocações.",
     "Choose up to :count level 1 rituals you don't have prepared.": "Escolha até :count rituais de nível 1 que você não tem preparados.",
@@ -109,5 +111,9 @@
     "Only weapons, armor and shields can be equipped.": "Só armas, armaduras e escudos podem ser equipados.",
     "There aren't enough coins for that.": "Não há moedas suficientes para isso.",
     "Choose an item from this table's rules.": "Escolha um item das regras desta mesa.",
-    "That item isn't in the inventory anymore.": "Esse item não está mais no inventário."
+    "That item isn't in the inventory anymore.": "Esse item não está mais no inventário.",
+    "That item doesn't need attunement.": "Esse item não precisa de sintonia.",
+    "Nobody can be attuned to two copies of the same item.": "Ninguém pode se sintonizar com duas cópias do mesmo item.",
+    "Already attuned to :count items, the most there can be: end one first.": "Já há sintonia com :count itens, o máximo possível: encerre uma antes.",
+    "Choose what the item is made from.": "Escolha do que o item é feito."
 }

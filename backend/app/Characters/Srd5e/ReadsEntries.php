@@ -18,9 +18,10 @@ trait ReadsEntries
 
     /**
      * Names of the entries a result points at, in $locale (falling back to the original). An
-     * ability also gets its short form ("STR") next to its full name.
+     * ability also gets its short form ("STR") next to its full name, and a magic item who can
+     * attune to it, when not everyone can ("Wizard").
      *
-     * @return array<string, array{name: string, kind: string, short?: string}>
+     * @return array<string, array{name: string, kind: string, short?: string, attunement?: string}>
      */
     private function names(RuleSystem $system, array $keys, string $locale): array
     {
@@ -30,6 +31,9 @@ trait ReadsEntries
             $name = ['name' => $text?->fields['full_name'] ?? $text?->name ?? $entry->key, 'kind' => $entry->kind];
             if ($entry->kind === 'ability') {
                 $name['short'] = $text?->name;
+            }
+            if (isset($text?->fields['attunement'])) {
+                $name['attunement'] = $text->fields['attunement'];
             }
             $names[$entry->key] = $name;
         }

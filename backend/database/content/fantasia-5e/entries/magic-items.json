@@ -1,0 +1,3521 @@
+[
+  {
+    "key": "magic-item.adamantine-armor",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.ammunition-1",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.arrows",
+        "equipment.bolts",
+        "equipment.bullets-firearm",
+        "equipment.bullets-sling",
+        "equipment.needles"
+      ],
+      "bonus": 1,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.ammunition-2",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.arrows",
+        "equipment.bolts",
+        "equipment.bullets-firearm",
+        "equipment.bullets-sling",
+        "equipment.needles"
+      ],
+      "bonus": 2,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.ammunition-3",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "bases": [
+        "equipment.arrows",
+        "equipment.bolts",
+        "equipment.bullets-firearm",
+        "equipment.bullets-sling",
+        "equipment.needles"
+      ],
+      "bonus": 3,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.ammunition-of-slaying",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "bases": [
+        "equipment.arrows",
+        "equipment.bolts",
+        "equipment.bullets-firearm",
+        "equipment.bullets-sling",
+        "equipment.needles"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.amulet-of-health",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "con": 19
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.amulet-of-proof-against-detection-and-location",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.amulet-of-the-planes",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.animated-shield",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.shield"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.apparatus-of-the-crab",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.armor-1",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "bases": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor",
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ],
+      "bonus": 1,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.armor-2",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "bases": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor",
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ],
+      "bonus": 2,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.armor-3",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "legendary",
+      "bases": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor",
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ],
+      "bonus": 3,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.armor-of-invulnerability",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.plate-armor"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.armor-of-resistance",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor",
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.armor-of-vulnerability",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor",
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.arrow-catching-shield",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.shield"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.bag-of-beans",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.bag-of-devouring",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.bag-of-holding",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.bag-of-tricks",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.bead-of-force",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.bead-of-nourishment",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "common"
+    }
+  },
+  {
+    "key": "magic-item.belt-of-dwarvenkind",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "con": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.belt-of-giant-strength-hill",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "str": 21
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.belt-of-giant-strength-frost-or-stone",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "str": 23
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.belt-of-giant-strength-fire",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "str": 25
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.belt-of-giant-strength-cloud",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "str": 27
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.belt-of-giant-strength-storm",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "str": 29
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.berserker-axe",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.greataxe",
+        "equipment.halberd"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.boots-of-elvenkind",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.boots-of-levitation",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.boots-of-speed",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.boots-of-striding-and-springing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.boots-of-the-winterlands",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.bowl-of-commanding-water-elementals",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.bracers-of-archery",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.bracers-of-defense",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "ac_unarmored": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.brazier-of-commanding-fire-elementals",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.brooch-of-shielding",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.broom-of-flying",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.candle-of-invocation",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cape-of-the-mountebank",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.carpet-of-flying",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.censer-of-controlling-air-elementals",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.chime-of-opening",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.circlet-of-blasting",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-arachnida",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-displacement",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-elvenkind",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-invisibility",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-protection",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true,
+      "effects": {
+        "ac": 1,
+        "saves": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-the-bat",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cloak-of-the-manta-ray",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.crystal-ball",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.crystal-ball-of-mind-reading",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.crystal-ball-of-telepathy",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.crystal-ball-of-true-seeing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cube-of-force",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.cubic-gate",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.dagger-of-venom",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.dagger"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.dancing-sword",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.decanter-of-endless-water",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.deck-of-illusions",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.defender",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.handaxe",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-hammer",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.pike",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 3
+    }
+  },
+  {
+    "key": "magic-item.demon-armor",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.leather-armor",
+        "equipment.padded-armor",
+        "equipment.studded-leather-armor",
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.hide-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.dimensional-shackles",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.dragon-orb",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "artifact",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.dragon-scale-mail",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.scale-mail"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.dragon-slayer",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.dust-of-disappearance",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.dust-of-dryness",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.dust-of-sneezing-and-choking",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.dwarven-plate",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "bases": [
+        "equipment.half-plate-armor",
+        "equipment.plate-armor"
+      ],
+      "bonus": 2
+    }
+  },
+  {
+    "key": "magic-item.dwarven-thrower",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.warhammer"
+      ],
+      "bonus": 3,
+      "effects": {
+        "attack": {
+          "throw_range": {
+            "normal": 20,
+            "long": 60
+          }
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.efficient-quiver",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.efreeti-bottle",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.elemental-gem",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.elixir-of-health",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.elven-chain",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "bases": [
+        "equipment.chain-mail",
+        "equipment.chain-shirt"
+      ],
+      "bonus": 1,
+      "effects": {
+        "trained": true
+      }
+    }
+  },
+  {
+    "key": "magic-item.energy-bow",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.longbow",
+        "equipment.shortbow"
+      ],
+      "bonus": 1,
+      "effects": {
+        "attack": {
+          "damage_type": "damage-type.force",
+          "ammunition": false
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.eversmoking-bottle",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.eyes-of-charming",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.eyes-of-minute-seeing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.eyes-of-the-eagle",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.feather-token-anchor",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.feather-token-bird",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.feather-token-fan",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.feather-token-swan-boat",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.feather-token-tree",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.feather-token-whip",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.figurine-of-wondrous-power",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "varies"
+    }
+  },
+  {
+    "key": "magic-item.flame-tongue",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.handaxe",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-hammer",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.pike",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.folding-boat",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.frost-brand",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.glaive",
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.gauntlets-of-ogre-power",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "str": 19
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.gem-of-brightness",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.gem-of-seeing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.giant-slayer",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.glamoured-studded-leather",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "bases": [
+        "equipment.studded-leather-armor"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.gloves-of-missile-snaring",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.gloves-of-swimming-and-climbing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.gloves-of-thievery",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.goggles-of-night",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.hammer-of-thunderbolts",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.maul",
+        "equipment.warhammer"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.handy-haversack",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.hat-of-disguise",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.hat-of-many-spells",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.headband-of-intellect",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true,
+      "effects": {
+        "set": {
+          "int": 19
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.helm-of-brilliance",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.helm-of-comprehending-languages",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.helm-of-telepathy",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.helm-of-teleportation",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.holy-avenger",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 3
+    }
+  },
+  {
+    "key": "magic-item.horn-of-blasting",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.horn-of-valhalla-1",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.horn-of-valhalla-2",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.horn-of-valhalla-3",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.horn-of-valhalla-4",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.horseshoes-of-a-zephyr",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.horseshoes-of-speed",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.immovable-rod",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.instant-fortress",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-absorption",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-agility",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "dex": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-awareness",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-fortitude",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "con": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-greater-absorption",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-insight",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "wis": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-intellect",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "int": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-leadership",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "cha": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-mastery",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-protection",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "ac": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-regeneration",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-reserve",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-strength",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "raise": {
+          "str": 2
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.ioun-stone-sustenance",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.iron-bands",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.iron-flask",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.javelin-of-lightning",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.javelin"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.lantern-of-revealing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.luck-blade",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.glaive",
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.sickle",
+        "equipment.shortsword"
+      ],
+      "bonus": 1,
+      "effects": {
+        "saves": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.mace-of-disruption",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.mace"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.mace-of-smiting",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.mace"
+      ],
+      "bonus": 1
+    }
+  },
+  {
+    "key": "magic-item.mace-of-terror",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.mace"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.mantle-of-spell-resistance",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.manual-of-bodily-health",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.manual-of-gainful-exercise",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.manual-of-golems",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.manual-of-quickness-of-action",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.marvelous-pigments",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.medallion-of-thoughts",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.mirror-of-life-trapping",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.mithral-armor",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.breastplate",
+        "equipment.chain-shirt",
+        "equipment.half-plate-armor",
+        "equipment.scale-mail",
+        "equipment.chain-mail",
+        "equipment.plate-armor",
+        "equipment.ring-mail",
+        "equipment.splint-armor"
+      ],
+      "effects": {
+        "unburdened": true
+      }
+    }
+  },
+  {
+    "key": "magic-item.mysterious-deck",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.necklace-of-adaptation",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.necklace-of-fireballs",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.necklace-of-prayer-beads",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.nine-lives-stealer",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 2
+    }
+  },
+  {
+    "key": "magic-item.oathbow",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.longbow",
+        "equipment.shortbow"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.oil-of-etherealness",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.oil-of-sharpness",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.oil-of-slipperiness",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.pearl-of-power",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.periapt-of-health",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.periapt-of-proof-against-poison",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.periapt-of-wound-closure",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.philter-of-love",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.pipes-of-haunting",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.pipes-of-the-sewers",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.plate-armor-of-etherealness",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.half-plate-armor",
+        "equipment.plate-armor"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.portable-hole",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-animal-friendship",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-clairvoyance",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-climbing",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "common"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-diminution",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-flying",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-growth",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-healing",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "common"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-healing-greater",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-healing-superior",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-healing-supreme",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-gaseous-form",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-heroism",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-giant-strength-hill",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-giant-strength-frost-or-stone",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-giant-strength-fire",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-giant-strength-cloud",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-giant-strength-storm",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-invisibility",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-invulnerability",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-longevity",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-mind-reading",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-poison",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-resistance",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-speed",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-vitality",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.potion-of-water-breathing",
+    "kind": "magic-item",
+    "data": {
+      "type": "potion",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.quarterstaff-of-the-acrobat",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ],
+      "bonus": 2
+    }
+  },
+  {
+    "key": "magic-item.ring-of-animal-influence",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.ring-of-djinni-summoning",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-elemental-command",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-evasion",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-feather-falling",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-free-action",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-invisibility",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-jumping",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-mind-shielding",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-protection",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "ac": 1,
+        "saves": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.ring-of-regeneration",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-resistance",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.ring-of-shooting-stars",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-spell-storing",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-spell-turning",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-swimming",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.ring-of-telekinesis",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-the-ram",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-three-wishes",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.ring-of-warmth",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.ring-of-water-walking",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.ring-of-x-ray-vision",
+    "kind": "magic-item",
+    "data": {
+      "type": "ring",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.robe-of-eyes",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.robe-of-scintillating-colors",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.robe-of-stars",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "saves": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.robe-of-the-archmagi",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true,
+      "effects": {
+        "ac_base": 15,
+        "spell_attack": 2,
+        "spell_dc": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.robe-of-useful-items",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.rod-of-absorption",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.rod-of-alertness",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.rod-of-lordly-might",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.mace"
+      ],
+      "bonus": 3
+    }
+  },
+  {
+    "key": "magic-item.rod-of-resurrection",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.rod-of-rulership",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.rod-of-security",
+    "kind": "magic-item",
+    "data": {
+      "type": "rod",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.rope-of-climbing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.rope-of-entanglement",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.scarab-of-protection",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true,
+      "effects": {
+        "ac": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.scimitar-of-speed",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.scimitar"
+      ],
+      "bonus": 2
+    }
+  },
+  {
+    "key": "magic-item.shield-1",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.shield"
+      ],
+      "bonus": 1,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.shield-2",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "bases": [
+        "equipment.shield"
+      ],
+      "bonus": 2,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.shield-3",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "bases": [
+        "equipment.shield"
+      ],
+      "bonus": 3,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.sending-stones",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.sentinel-shield",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.shield"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.shield-of-missile-attraction",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.shield"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.shield-of-the-cavalier",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.shield"
+      ],
+      "bonus": 2
+    }
+  },
+  {
+    "key": "magic-item.slippers-of-spider-climbing",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.sovereign-glue",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.spellguard-shield",
+    "kind": "magic-item",
+    "data": {
+      "type": "armor",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.shield"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.spell-scroll",
+    "kind": "magic-item",
+    "data": {
+      "type": "scroll",
+      "rarity": "varies"
+    }
+  },
+  {
+    "key": "magic-item.sphere-of-annihilation",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.staff-of-charming",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.staff-of-fire",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.staff-of-frost",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.staff-of-healing",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.staff-of-power",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ],
+      "bonus": 2,
+      "effects": {
+        "ac": 2,
+        "saves": 2,
+        "spell_attack": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.staff-of-striking",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ],
+      "bonus": 3
+    }
+  },
+  {
+    "key": "magic-item.staff-of-swarming-insects",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.staff-of-the-magi",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ],
+      "bonus": 2,
+      "effects": {
+        "spell_attack": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.staff-of-the-python",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "uncommon",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.staff-of-the-woodlands",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ],
+      "bonus": 2,
+      "effects": {
+        "spell_attack": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.staff-of-thunder-and-lightning",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ],
+      "bonus": 2
+    }
+  },
+  {
+    "key": "magic-item.staff-of-withering",
+    "kind": "magic-item",
+    "data": {
+      "type": "staff",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.quarterstaff"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.stone-of-controlling-earth-elementals",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare"
+    }
+  },
+  {
+    "key": "magic-item.stone-of-good-luck-luckstone",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true,
+      "effects": {
+        "saves": 1,
+        "checks": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.sun-blade",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.longsword"
+      ],
+      "bonus": 2,
+      "effects": {
+        "attack": {
+          "damage_type": "damage-type.radiant",
+          "finesse": true,
+          "trained": [
+            "equipment.shortsword"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.sword-of-life-stealing",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.glaive",
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.sword-of-sharpness",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.glaive",
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.scimitar"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.sword-of-wounding",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "attunement": true,
+      "bases": [
+        "equipment.glaive",
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortsword"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.talisman-of-pure-good",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true,
+      "effects": {
+        "spell_attack": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.talisman-of-the-sphere",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.talisman-of-ultimate-evil",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary",
+      "attunement": true,
+      "effects": {
+        "spell_attack": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.thunderous-greatclub",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "attunement": true,
+      "bases": [
+        "equipment.greatclub"
+      ],
+      "effects": {
+        "set": {
+          "str": 20
+        }
+      }
+    }
+  },
+  {
+    "key": "magic-item.tome-of-clear-thought",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.tome-of-leadership-and-influence",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.tome-of-understanding",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "very-rare"
+    }
+  },
+  {
+    "key": "magic-item.trident-of-fish-command",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "uncommon",
+      "attunement": true,
+      "bases": [
+        "equipment.trident"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.universal-solvent",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.vicious-weapon",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.vorpal-sword",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "legendary",
+      "attunement": true,
+      "bases": [
+        "equipment.glaive",
+        "equipment.greatsword",
+        "equipment.longsword",
+        "equipment.scimitar"
+      ],
+      "bonus": 3
+    }
+  },
+  {
+    "key": "magic-item.wand-of-binding",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-enemy-detection",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-fear",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-fireballs",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-lightning-bolts",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-magic-detection",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.wand-of-magic-missiles",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.wand-of-paralysis",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-polymorph",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "very-rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-secrets",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.wand-of-the-war-mage-1",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "uncommon",
+      "attunement": true,
+      "effects": {
+        "spell_attack": 1
+      }
+    }
+  },
+  {
+    "key": "magic-item.wand-of-the-war-mage-2",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true,
+      "effects": {
+        "spell_attack": 2
+      }
+    }
+  },
+  {
+    "key": "magic-item.wand-of-the-war-mage-3",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "very-rare",
+      "attunement": true,
+      "effects": {
+        "spell_attack": 3
+      }
+    }
+  },
+  {
+    "key": "magic-item.wand-of-web",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wand-of-wonder",
+    "kind": "magic-item",
+    "data": {
+      "type": "wand",
+      "rarity": "rare",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.weapon-1",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "uncommon",
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 1,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.weapon-2",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "rare",
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 2,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.weapon-3",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "very-rare",
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ],
+      "bonus": 3,
+      "plain": true
+    }
+  },
+  {
+    "key": "magic-item.weapon-of-warning",
+    "kind": "magic-item",
+    "data": {
+      "type": "weapon",
+      "rarity": "uncommon",
+      "attunement": true,
+      "bases": [
+        "equipment.battleaxe",
+        "equipment.blowgun",
+        "equipment.club",
+        "equipment.dagger",
+        "equipment.dart",
+        "equipment.flail",
+        "equipment.glaive",
+        "equipment.greataxe",
+        "equipment.greatclub",
+        "equipment.greatsword",
+        "equipment.halberd",
+        "equipment.hand-crossbow",
+        "equipment.handaxe",
+        "equipment.heavy-crossbow",
+        "equipment.javelin",
+        "equipment.lance",
+        "equipment.light-crossbow",
+        "equipment.light-hammer",
+        "equipment.longbow",
+        "equipment.longsword",
+        "equipment.mace",
+        "equipment.maul",
+        "equipment.morningstar",
+        "equipment.musket",
+        "equipment.pike",
+        "equipment.pistol",
+        "equipment.quarterstaff",
+        "equipment.rapier",
+        "equipment.scimitar",
+        "equipment.shortbow",
+        "equipment.shortsword",
+        "equipment.sickle",
+        "equipment.sling",
+        "equipment.spear",
+        "equipment.trident",
+        "equipment.warhammer",
+        "equipment.war-pick",
+        "equipment.whip"
+      ]
+    }
+  },
+  {
+    "key": "magic-item.well-of-many-worlds",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "legendary"
+    }
+  },
+  {
+    "key": "magic-item.wind-fan",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon"
+    }
+  },
+  {
+    "key": "magic-item.winged-boots",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "uncommon",
+      "attunement": true
+    }
+  },
+  {
+    "key": "magic-item.wings-of-flying",
+    "kind": "magic-item",
+    "data": {
+      "type": "wondrous",
+      "rarity": "rare",
+      "attunement": true
+    }
+  }
+]

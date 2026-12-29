@@ -1,7 +1,21 @@
 import { useMemo, useState } from 'react'
 import { useLocale } from '../i18n/LocaleContext'
-import { COINS, signed } from '../lib/characters'
-import { EQUIPMENT_GROUPS, byKey, equipmentGroup, equipmentMeta, fold, searchText, useDistance, useNames, useWeight } from '../lib/compendium'
+import { COINS, itemName, signed } from '../lib/characters'
+import {
+  EQUIPMENT_GROUPS,
+  MAGIC_ITEM_TYPES,
+  byKey,
+  byKeys,
+  equipmentGroup,
+  equipmentMeta,
+  fold,
+  magicItemMeta,
+  rarityName,
+  searchText,
+  useDistance,
+  useNames,
+  useWeight,
+} from '../lib/compendium'
 import { useCachedApi } from '../lib/useApi'
 import { EntryLink } from './CompendiumParts'
 import ConfirmDialog from './ConfirmDialog'
@@ -15,6 +29,13 @@ const PAGE = 8
 
 const MAGIC = [1, 2, 3]
 
+/** The Kind filter's values for magic items: all of them, or one type ("magic-weapon"). */
+const ALL_MAGIC = 'magic'
+const magicGroup = (type) => `${ALL_MAGIC}-${type}`
+
+/** Magic items made to be used up: the last one goes without asking. */
+const CONSUMABLE = ['potion', 'scroll']
+
 const TEXT_BUTTON = 'min-h-3 rounded-sm font-semibold text-link underline hover:text-fg-strong'
 
 const STEP_BUTTON =
@@ -23,12 +44,6 @@ const STEP_BUTTON =
 const toInt = (text, fallback) => {
   const value = Number.parseInt(text, 10)
   return Number.isInteger(value) ? value : fallback
-}
-
-/** An item's own name, or its entry's, with its magic bonus: "Longsword +1". */
-function itemName(item, entry) {
-  const name = item.name ?? entry(item.key)?.name ?? ''
-  return item.bonus > 0 ? `${name} +${item.bonus}` : name
 }
 
 function ItemLink({ item, context }) {
@@ -61,7 +76,7 @@ export function AttacksCard({ attacks, items, context }) {
           <li key={attack.item ?? 'unarmed'} className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 py-1">
             <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
               <p className="text-body text-fg">
-                {attack.key ? <ItemLink item={{ ...items.find((item) => item.id === attack.item), key: attack.key }} context={context} /> : t('characters.attacks.unarmed')}
+                {attack.key ? <ItemLink item={items.find((item) => item.id === attack.item)} context={context} /> : t('characters.attacks.unarmed')}
               </p>
               <p className="text-caption text-fg-muted">
                 {details(attack).join(' · ')}
@@ -121,11 +136,11 @@ export function InventoryCard({ inventory, control, context }) {
     setRemoving(null)
   }
 
-  // The last one of something with a name, note or bonus of its own isn't thrown away by a slip.
+  // The last one of a magic item, or with a name, note or bonus of its own, isn't thrown away by a slip.
   function change(item, amount) {
     if (item.count + amount > 0) {
       act('count', { item: item.id, change: amount })
-    } else if (item.name || item.note || item.bonus > 0) {
+    } else if (item.name || item.note || item.bonus > 0 || (item.magic && !CONSUMABLE.includes(item.magic.type))) {
       setRemoving(item)
     } else {
       act('count', { item: item.id, change: amount }, t('characters.inventory.removed', { name: nameOf(item) }))
@@ -150,6 +165,7 @@ export function InventoryCard({ inventory, control, context }) {
         <Coins coins={inventory.coins} act={act} t={t} />
         <div className="grid grid-cols-1 content-start gap-1.5">
           <Weight weight={inventory.weight} t={t} />
+          {items.some((item) => item.magic?.attunement) && <Attunement attunement={inventory.attunement} t={t} />}
           {inventory.choices.map((choice) => (
             <StartingChoice key={`${choice.index}-${choice.options[0]}`} choice={choice} act={act} context={context} />
           ))}
@@ -321,6 +337,21 @@ function Weight({ weight: { total, limit }, t }) {
   )
 }
 
+/** How many magic items the character is attuned to, of the few it can be. */
+function Attunement({ attunement: { used, max }, t }) {
+  return (
+    <section aria-labelledby="attunement-title">
+      <h3 id="attunement-title" className="rubric">
+        {t('compendium.magicItem.attunement')}
+      </h3>
+      <p aria-live="polite" className="mt-0.5 text-body text-fg tabular-nums">
+        {t('characters.inventory.attunedOf', { used, max })}
+      </p>
+      <p className="text-caption text-fg-muted">{t('characters.inventory.attunedHint')}</p>
+    </section>
+  )
+}
+
 /** Starting gear that names a kind of item ("a Gaming Set"): which one it is. */
 function StartingChoice({ choice, act, context }) {
   const { t, entry } = context
@@ -357,8 +388,14 @@ function StartingChoice({ choice, act, context }) {
 function ItemRow({ item, name, editing, onEdit, onChange, onRemove, busy, act, context }) {
   const { t, entry } = context
   const weight = useWeight()
-  // With a name of its own, the row also says what it is.
-  const kind = item.key && item.name ? entry(item.key).name : null
+  const { magic } = item
+  const about = [
+    // With a name of its own, the row also says what it is.
+    item.key && item.name && itemName({ ...item, name: null }, entry),
+    magic && rarityName(t, magic.rarity),
+    magic?.attunement && entry(item.key).attunement && t('characters.inventory.attunementBy', { who: entry(item.key).attunement }),
+    item.note,
+  ].filter(Boolean)
   return (
     <li className="py-0.5">
       <div className="flex items-center gap-1">
@@ -366,7 +403,7 @@ function ItemRow({ item, name, editing, onEdit, onChange, onRemove, busy, act, c
           <p className="text-body text-fg wrap-break-word">
             <ItemLink item={item} context={context} />
           </p>
-          {(kind || item.note) && <p className="text-caption text-fg wrap-break-word">{[kind, item.note].filter(Boolean).join(' · ')}</p>}
+          {about.length > 0 && <p className="text-caption text-fg wrap-break-word">{about.join(' · ')}</p>}
           <div className="flex flex-wrap items-center gap-x-1.5 text-caption text-fg-muted">
             {item.slot && (
               <label className="inline-flex min-h-3 cursor-pointer items-center gap-0.5 text-fg">
@@ -377,6 +414,18 @@ function ItemRow({ item, name, editing, onEdit, onChange, onRemove, busy, act, c
                   className="size-2 accent-(--tg-accent)"
                 />
                 {t('characters.inventory.equipped')}
+                <span className="sr-only">: {name}</span>
+              </label>
+            )}
+            {magic?.attunement && (
+              <label className="inline-flex min-h-3 cursor-pointer items-center gap-0.5 text-fg">
+                <input
+                  type="checkbox"
+                  checked={magic.attuned}
+                  onChange={(event) => act('attune', { item: item.id, on: event.target.checked })}
+                  className="size-2 accent-(--tg-accent)"
+                />
+                {t('characters.inventory.attuned')}
                 <span className="sr-only">: {name}</span>
               </label>
             )}
@@ -410,7 +459,7 @@ function ItemRow({ item, name, editing, onEdit, onChange, onRemove, busy, act, c
           <ItemForm
             id={`item-${item.id}`}
             item={item}
-            baseName={item.key ? entry(item.key).name : null}
+            baseName={item.key ? itemName({ ...item, name: null, bonus: 0 }, entry) : null}
             busy={busy}
             submitLabel={t('characters.sheet.save')}
             onSubmit={async (values) => (await act('edit', { item: item.id, ...values }, t('characters.inventory.saved'))) && onEdit()}
@@ -426,11 +475,13 @@ function ItemRow({ item, name, editing, onEdit, onChange, onRemove, busy, act, c
 
 /**
  * An item's own details. A rulebook item can have a name, a note and, for weapons and armor, a
- * magic bonus; one written in by hand needs its name and can have a weight.
+ * magic bonus (unless its rules already give it one); one written in by hand needs its name and
+ * can have a weight.
  */
 function ItemForm({ id, item, baseName = null, busy, submitLabel, onSubmit, onCancel, onRemove, t }) {
   const { locale } = useLocale()
   const written = baseName === null
+  const canHaveBonus = item?.slot && !item.magic?.own_bonus
   // The interface shows kilograms in Portuguese; the rules count in pounds.
   const perPound = locale === 'pt-BR' ? 0.5 : 1
   const [draft, setDraft] = useState({
@@ -456,7 +507,7 @@ function ItemForm({ id, item, baseName = null, busy, submitLabel, onSubmit, onCa
       name: draft.name.trim() || null,
       note: draft.note.trim() || null,
       ...(written && { weight: (Number.parseFloat(draft.weight.replace(',', '.')) || 0) / perPound }),
-      ...(item?.slot && { bonus: Number(draft.bonus) }),
+      ...(canHaveBonus && { bonus: Number(draft.bonus) }),
       // Someone else may have used one meanwhile: only sent when changed here.
       ...(count !== item?.count && { count }),
     })
@@ -488,7 +539,7 @@ function ItemForm({ id, item, baseName = null, busy, submitLabel, onSubmit, onCa
           <input id={`${id}-weight`} type="text" inputMode="decimal" autoComplete="off" value={draft.weight} onChange={set('weight')} className="field tabular-nums" />
         </Field>
       )}
-      {item?.slot && (
+      {canHaveBonus && (
         <Field id={`${id}-bonus`} label={t('characters.inventory.magic')}>
           <select id={`${id}-bonus`} value={draft.bonus} onChange={set('bonus')} className="field">
             <option value="0">{t('characters.inventory.noMagic')}</option>
@@ -524,20 +575,31 @@ function ItemForm({ id, item, baseName = null, busy, submitLabel, onSubmit, onCa
 
 /* ---------- adding from the rules ---------- */
 
-/** Search the rules' equipment, and buy an item with the character's coins or add it for free. */
+/**
+ * Search the rules' equipment and magic items. Equipment is bought with the character's coins or
+ * added for free; a magic item is found or given, and one that can be several weapons or armors
+ * asks which.
+ */
 function AddItems({ coins, act, context }) {
   const { t, systemId } = context
   const names = useNames(systemId)
   const weight = useWeight()
-  const list = useCachedApi(`/systems/${systemId}/entries?kind=equipment`)
+  const list = useCachedApi(`/systems/${systemId}/entries?kind=equipment,magic-item`)
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('')
   const [amount, setAmount] = useState('1')
   const [limit, setLimit] = useState(PAGE)
 
-  const indexed = useMemo(() => (list.data ?? []).map((entry) => ({ entry, words: searchText(entry), group: equipmentGroup(entry) })), [list.data])
+  // Equipment first, then magic items.
+  const indexed = useMemo(
+    () =>
+      (list.data ?? [])
+        .map((entry) => ({ entry, words: searchText(entry), groups: isMagic(entry) ? [ALL_MAGIC, magicGroup(entry.data.type)] : [equipmentGroup(entry)] }))
+        .sort((a, b) => isMagic(a.entry) - isMagic(b.entry)),
+    [list.data],
+  )
   const terms = fold(query).split(/\s+/).filter(Boolean)
-  const found = indexed.filter((one) => (!group || one.group === group) && terms.every((term) => one.words.includes(term))).map((one) => one.entry)
+  const found = indexed.filter((one) => (!group || one.groups.includes(group)) && terms.every((term) => one.words.includes(term))).map((one) => one.entry)
   const count = Math.min(9999, Math.max(1, toInt(amount, 1)))
   const purse = Object.entries(COINS).reduce((sum, [coin, value]) => sum + coins[coin] * value, 0)
   const price = ({ data }) => (data.cost?.quantity ?? 0) * (COINS[data.cost?.unit] ?? 0) * count
@@ -568,11 +630,21 @@ function AddItems({ coins, act, context }) {
         <Field id="item-group" label={t('characters.inventory.kind')}>
           <select id="item-group" value={group} onChange={search(setGroup)} className="field">
             <option value="">{t('characters.inventory.allKinds')}</option>
-            {EQUIPMENT_GROUPS.map((key) => (
-              <option key={key} value={key}>
-                {byKey(names, `equipment-category.${key}`)?.name}
-              </option>
-            ))}
+            <optgroup label={t('compendium.sections.equipment')}>
+              {EQUIPMENT_GROUPS.map((key) => (
+                <option key={key} value={key}>
+                  {byKey(names, `equipment-category.${key}`)?.name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={t('compendium.sections.magic-items')}>
+              <option value={ALL_MAGIC}>{t('characters.inventory.allMagic')}</option>
+              {MAGIC_ITEM_TYPES.map((type) => (
+                <option key={type} value={magicGroup(type)}>
+                  {t(`compendium.magicItem.groups.${type}`)}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </Field>
         <Field id="item-amount" label={t('characters.inventory.count')}>
@@ -610,6 +682,9 @@ function AddItems({ coins, act, context }) {
           </p>
           <ul className="divide-y divide-line-soft">
             {found.slice(0, limit).map((entry) => {
+              if (isMagic(entry)) {
+                return <MagicItemRow key={entry.key} entry={entry} names={names} count={count} act={act} t={t} systemId={systemId} />
+              }
               const affordable = price(entry) <= purse
               return (
                 <li key={entry.key} className="flex flex-wrap items-center justify-end gap-x-1 gap-y-0.5 py-0.5">
@@ -645,5 +720,56 @@ function AddItems({ coins, act, context }) {
         </>
       )}
     </div>
+  )
+}
+
+const isMagic = (entry) => entry.kind === 'magic-item'
+
+/** A magic item to add: "Flame Tongue", made from the weapon picked in the row. */
+function MagicItemRow({ entry, names, count, act, systemId, t }) {
+  const { locale } = useLocale()
+  const bases = byKeys(names, entry.data.bases ?? []).sort((a, b) => a.name.localeCompare(b.name, locale))
+  const [picked, setPicked] = useState('')
+  const base = bases.length > 1 ? picked : null
+  // The name it will have in the inventory: "Longsword +2".
+  const name = itemName(
+    { key: entry.key, base, name: null, bonus: entry.data.bonus ?? 0, magic: { plain: entry.data.plain, own_bonus: Boolean(entry.data.bonus), choices: bases.length } },
+    (key) => (key === entry.key ? entry : byKey(names, key)),
+  )
+  return (
+    <li className="flex flex-wrap items-center justify-end gap-x-1 gap-y-0.5 py-0.5">
+      <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
+        <p className="text-body text-fg">
+          <EntryLink systemId={systemId} entry={entry} />
+        </p>
+        <p className="text-caption text-fg-muted">
+          {t(`compendium.magicItem.types.${entry.data.type}`)} · {magicItemMeta(entry, t)}
+        </p>
+      </div>
+      {bases.length > 1 && (
+        <select
+          aria-label={`${t('characters.inventory.madeFrom')}: ${entry.name}`}
+          value={picked}
+          onChange={(event) => setPicked(event.target.value)}
+          className="field min-w-0 flex-1 sm:max-w-24"
+        >
+          <option value="">{t('characters.inventory.madeFrom')}</option>
+          {bases.map((option) => (
+            <option key={option.key} value={option.key}>
+              {option.name}
+            </option>
+          ))}
+        </select>
+      )}
+      <Button
+        size="sm"
+        variant="secondary"
+        disabled={base === ''}
+        aria-label={`${t('characters.inventory.add')}: ${entry.name}`}
+        onClick={() => act('add', { key: entry.key, base, count }, t('characters.inventory.added', { name, count }))}
+      >
+        {t('characters.inventory.add')}
+      </Button>
+    </li>
   )
 }

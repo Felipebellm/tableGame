@@ -158,6 +158,21 @@ export function increaseOf({ split, first, second }) {
   return increase
 }
 
+/** Blessed Warrior and Druidic Warrior: cantrips taken instead of a fighting style feat, so not entries of their own. */
+export const isStyleOption = (key) => typeof key === 'string' && !key.startsWith('feat.')
+
+/** What a feature's spell pick is called: its feature, or Blessed Warrior and the like. */
+export const pickName = (pick, names, t) => (pick.style ? t(`characters.spells.styles.${pick.style}.name`) : (names[pick.from]?.name ?? pick.from))
+
+/** Picks of one feature together, in order: [[Mystic Arcanum level 6, level 7], [...]]. */
+export function groupPicks(picks) {
+  const groups = new Map()
+  for (const pick of picks) {
+    groups.set(pick.from, [...(groups.get(pick.from) ?? []), pick])
+  }
+  return [...groups.values()]
+}
+
 export const spellsPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/spells`
 
 const TOME = 'invocation.pact-of-the-tome'
@@ -201,3 +216,17 @@ export function invocationTargets(rule, rules, picked, taken) {
 }
 
 export const choicesPath = (tableId, characterId) => `${characterPath(tableId, characterId)}/choices`
+
+/**
+ * An item's own name, or its entry's, with its magic bonus: "Longsword +1". A magic item made from
+ * one of several weapons or armors says which: "Flame Tongue (Greatsword)"; one that is only a
+ * bonus goes by that: "Greatsword +2".
+ */
+export function itemName(item, entry) {
+  const { magic } = item
+  const own = entry(item.key)?.name ?? ''
+  const base = item.base ? entry(item.base)?.name : null
+  const name = item.name ?? (base && magic.plain ? base : base && magic.choices > 1 ? `${own} (${base})` : own)
+  // A bonus that comes with the item (a Holy Avenger's +3) is in its rules, not its name.
+  return item.bonus > 0 && (!magic?.own_bonus || (magic.plain && base)) ? `${name} +${item.bonus}` : name
+}

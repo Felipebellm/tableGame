@@ -11,7 +11,7 @@ import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Spinner, Stagger
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { choicesPath, levelUpPath, resourceValue, signed, spellsPath } from '../lib/characters'
+import { choicesPath, groupPicks, isStyleOption, itemName, levelUpPath, pickName, resourceValue, signed, spellsPath } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { describedBy } from '../lib/forms'
 import { useApi, useCachedApi } from '../lib/useApi'
@@ -52,7 +52,7 @@ function Sheet({ character, tableId, onChange, onData }) {
   const sheet = character.sheet
   const names = sheet.names
   // { key, name } for the shared compendium links.
-  const entry = (key) => key && { key, name: names[key]?.name ?? key, missing: !names[key] }
+  const entry = (key) => key && { key, name: names[key]?.name ?? key, attunement: names[key]?.attunement, missing: !names[key] }
   const systemId = character.system_id
   const context = { t, names, entry, systemId }
 
@@ -120,6 +120,7 @@ function Sheet({ character, tableId, onChange, onData }) {
             </li>
           ))}
         </ul>
+        <AbilityItems sheet={sheet} context={context} />
         {sheet.abilities_rolled && <RolledNote rolls={sheet.abilities_rolled} t={t} />}
       </Card>
 
@@ -263,7 +264,8 @@ function LevelsCard({ sheet, context }) {
       <ol className="mt-1.5 divide-y divide-line-soft">
         {sheet.levels.map((step) => {
           const hp = step.hit_points
-          const picked = [step.subclass, step.feat, ...(step.skills ?? []), step.fighting_style].filter(Boolean).map(entry)
+          const style = isStyleOption(step.fighting_style) ? step.fighting_style : null
+          const picked = [step.subclass, step.feat, ...(step.skills ?? []), !style && step.fighting_style].filter(Boolean).map(entry)
           const plus = (increase) => Object.entries(increase ?? {}).map(([ability, amount]) => `${abilityName(ability)} +${amount}`)
           const increase = plus(step.increase)
           return (
@@ -283,6 +285,7 @@ function LevelsCard({ sheet, context }) {
                     {increase.length > 0 && <span className="text-fg-muted"> ({increase.join(', ')})</span>}
                   </span>
                 )}
+                {style && <span className="block">{t(`characters.spells.styles.${style}.name`)}</span>}
                 {step.raised && (
                   <span className="block">
                     <EntryLinks systemId={systemId} entries={[entry(step.raised.key)]} />
@@ -427,6 +430,7 @@ function SpellsCard({ character, tableId, control, context, onChange }) {
     missing.land && t('characters.sheet.spellsMissing.land'),
     missing.initiate && t('characters.sheet.spellsMissing.initiate', { feat: names['feat.magic-initiate']?.name ?? '' }),
     missing.tome && t('characters.sheet.spellsMissing.tome', { name: names[spells.tome.from]?.name ?? '' }),
+    ...groupPicks(spells.picks.filter((pick) => missing.picks.includes(pick.id))).map(([pick]) => t('characters.sheet.spellsMissing.tome', { name: pickName(pick, names, t) })),
     missing.species && t('characters.sheet.spellsMissing.species', { trait: names[spells.species.trait]?.name ?? '' }),
   ].filter(Boolean)
   const byLevel = (keys) => {
@@ -493,6 +497,10 @@ function SpellsCard({ character, tableId, control, context, onChange }) {
         </p>
       )}
 
+      {groupPicks(spells.picks.filter((pick) => pick.spells.length > 0)).map((group) => (
+        <PickedSpells key={group[0].from} group={group} spells={spells} chips={chips} context={context} />
+      ))}
+
       {spells.spellbook !== null && (
         <Spellbook character={character} tableId={tableId} spells={spells} chips={chips} casting={play.casting} context={context} onChange={onChange} />
       )}
@@ -541,6 +549,32 @@ function SpellsCard({ character, tableId, control, context, onChange }) {
       {spells.species && <SpeciesSpells species={spells.species} chips={chips} context={context} />}
       <CastDialog cast={cast} context={context} />
     </Card>
+  )
+}
+
+/** The spells picked for one feature, like a Warlock's Mystic Arcanum, and how each is cast without a slot. */
+function PickedSpells({ group, spells, chips, context }) {
+  const { t, names } = context
+  const [first] = group
+  const id = `pick-${first.id}`
+  const note = {
+    once: () => t('characters.spells.usesOnce'),
+    rest: () => t('characters.spells.usesRest'),
+    'at-will': (key) => t('characters.spells.usesAtLevel', { level: spells.levels[key] }),
+  }[first.cast]
+  return (
+    <section aria-labelledby={id} className="mt-2 border-t border-line-soft pt-1.5">
+      <h3 id={id} className="rubric">
+        {pickName(first, names, t)}
+      </h3>
+      <div className="mt-0.5">
+        {chips(
+          id,
+          group.flatMap((pick) => pick.spells),
+          note,
+        )}
+      </div>
+    </section>
   )
 }
 
@@ -713,6 +747,36 @@ function ProficientMark({ label }) {
   )
 }
 
+/** The magic items behind the scores, saves and checks above, so a 19 doesn't come out of nowhere. */
+function AbilityItems({ sheet, context }) {
+  const { t, names, entry, systemId } = context
+  const notes = [
+    ...sheet.abilities
+      .filter((ability) => ability.item)
+      .map((ability) => ({
+        key: ability.item,
+        text: t('characters.sheet.itemScore', { ability: names[ability.key]?.name ?? '', from: ability.natural, to: ability.score }),
+      })),
+    ...sheet.save_items.map((key) => ({ key, text: t('characters.sheet.itemSaves') })),
+    ...sheet.check_items.map((key) => ({ key, text: t('characters.sheet.itemChecks') })),
+  ]
+  if (notes.length === 0) {
+    return null
+  }
+  return (
+    <ul className="mt-1 grid gap-0.5 text-body-sm text-fg">
+      {notes.map((note) => (
+        <li key={note.key + note.text} className="flex items-start gap-1">
+          <span aria-hidden="true" className="mt-[0.5em] size-0.5 shrink-0 rotate-45 bg-ornament" />
+          <span>
+            <EntryLink systemId={systemId} entry={entry(note.key)} />: {note.text}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** The dice behind rolled scores, so the game master can see them and how often they were rolled. */
 function RolledNote({ rolls, t }) {
   return (
@@ -737,20 +801,20 @@ function CombatCard({ sheet, context }) {
   // By the name the player gave it, if any.
   const worn = (key) => {
     const item = key && sheet.inventory.items.find((one) => one.equipped && one.key === key)
-    return item && { ...entry(key), name: `${item.name ?? entry(key).name}${item.bonus > 0 ? ` +${item.bonus}` : ''}` }
+    return item && { ...entry(key), name: itemName(item, entry) }
   }
-  const acSource =
-    ac.from === 'armor'
-      ? [worn(ac.armor), worn(ac.shield)].filter(Boolean)
-      : ac.from === 'unarmored'
-        ? null
-        : [entry(ac.from), worn(ac.shield)].filter(Boolean)
+  const acSource = [
+    ...(ac.from === 'armor' ? [worn(ac.armor)] : ac.from === 'unarmored' ? [] : [entry(ac.from)]),
+    worn(ac.shield),
+    // A Ring of Protection and the like.
+    ...ac.items.map(entry),
+  ].filter(Boolean)
 
   const stats = [
     {
       label: t('characters.sheet.armorClass'),
       value: ac.value,
-      note: acSource ? <EntryLinks systemId={systemId} entries={acSource} /> : ac.shield ? <EntryLinks systemId={systemId} entries={[worn(ac.shield)]} /> : t('characters.sheet.unarmored'),
+      note: acSource.length > 0 ? <EntryLinks systemId={systemId} entries={acSource} /> : t('characters.sheet.unarmored'),
     },
     { label: t('characters.sheet.initiative'), value: signed(sheet.initiative) },
     {
@@ -840,6 +904,7 @@ function SpellcastingCard({ spellcasting, context }) {
     { label: t('characters.sheet.spellAbility'), value: <EntryLink systemId={systemId} entry={entry(`ability.${spellcasting.ability}`)} /> },
     { label: t('characters.sheet.spellSave'), value: spellcasting.save_dc },
     { label: t('characters.sheet.spellAttack'), value: signed(spellcasting.attack_bonus) },
+    { label: t('characters.sheet.spellItems'), value: spellcasting.items.length > 0 ? <EntryLinks systemId={systemId} entries={spellcasting.items.map(entry)} /> : null },
     { label: t('characters.sheet.cantrips'), value: spellcasting.cantrips || null },
     { label: t('characters.sheet.prepared'), value: spellcasting.prepared || null },
   ].filter((row) => row.value !== null)

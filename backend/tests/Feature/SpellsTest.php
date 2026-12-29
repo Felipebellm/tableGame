@@ -128,7 +128,7 @@ class SpellsTest extends TestCase
         $spells = $this->getJson($this->url($id))->json('sheet.spells');
         $this->assertFalse($spells['complete']);
         // A High Elf also casts its lineage's spells with an ability to choose.
-        $this->assertSame(['cantrips' => 3, 'prepared' => 4, 'spellbook' => 6, 'land' => false, 'initiate' => true, 'species' => true, 'tome' => false], $spells['missing']);
+        $this->assertSame(['cantrips' => 3, 'prepared' => 4, 'spellbook' => 6, 'land' => false, 'initiate' => true, 'species' => true, 'tome' => false, 'picks' => []], $spells['missing']);
     }
 
     public function test_the_wizard_fills_the_spellbook_prepares_from_it_and_takes_magic_initiate(): void

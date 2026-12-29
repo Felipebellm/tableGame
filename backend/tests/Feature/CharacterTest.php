@@ -88,7 +88,7 @@ class CharacterTest extends TestCase
         $this->assertSame(2, $sheet['proficiency_bonus']);
         // d6 + Constitution modifier.
         $this->assertSame(8, $sheet['hit_points']['max']);
-        $this->assertSame(['value' => 12, 'armor' => null, 'shield' => null, 'from' => 'unarmored'], $sheet['armor_class']);
+        $this->assertSame(['value' => 12, 'armor' => null, 'shield' => null, 'from' => 'unarmored', 'items' => []], $sheet['armor_class']);
         $this->assertSame(2, $sheet['initiative']);
         $this->assertSame(30, $sheet['speed']);
         $this->assertSame(11, $sheet['passive_perception']);
@@ -96,7 +96,7 @@ class CharacterTest extends TestCase
         $this->assertSame(['proficient' => true, 'modifier' => 5], array_intersect_key($this->skill($sheet, 'skill.arcana'), array_flip(['proficient', 'modifier'])));
         $this->assertTrue($this->skill($sheet, 'skill.investigation')['proficient']);
         $this->assertSame(-1, $this->skill($sheet, 'skill.athletics')['modifier']);
-        $this->assertSame(['ability' => 'int', 'save_dc' => 13, 'attack_bonus' => 5, 'cantrips' => 3, 'prepared' => 4, 'slots' => ['1' => 2]], $sheet['spellcasting']);
+        $this->assertSame(['ability' => 'int', 'save_dc' => 13, 'attack_bonus' => 5, 'items' => [], 'cantrips' => 3, 'prepared' => 4, 'slots' => ['1' => 2]], $sheet['spellcasting']);
         $features = collect($sheet['features'])->pluck('key');
         $this->assertTrue($features->contains('feature.wizard-spellcasting'));
         $this->assertTrue($features->contains('trait.darkvision-60'));
@@ -139,7 +139,7 @@ class CharacterTest extends TestCase
         $sheet = $this->create($fighter)->assertCreated()->json('sheet');
 
         // Chain mail: 16, no Dexterity.
-        $this->assertSame(['value' => 16, 'armor' => 'equipment.chain-mail', 'shield' => null, 'from' => 'armor', 'defense' => false], $sheet['armor_class']);
+        $this->assertSame(['value' => 16, 'armor' => 'equipment.chain-mail', 'shield' => null, 'from' => 'armor', 'defense' => false, 'items' => []], $sheet['armor_class']);
         // d10 + Constitution 15 (+2) + Dwarven Toughness.
         $this->assertSame(13, $sheet['hit_points']['max']);
         $this->assertNull($sheet['spellcasting']);

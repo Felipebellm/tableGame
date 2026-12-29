@@ -18,6 +18,7 @@ import {
   kindLabel,
   langTag,
   price,
+  rarityName,
   ref,
   refs,
   sectionOf,
@@ -30,6 +31,9 @@ import {
 } from '../lib/compendium'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
+
+/** Up to this many kinds of weapon or armor a magic item can be are listed one by one. */
+const MAX_BASES = 8
 
 /**
  * One compendium entry: its stats, its rules text and what hangs off it (a class's level table
@@ -116,6 +120,8 @@ function rubricFor(entry, { t, names }) {
       return data.level ? t('compendium.class.levelN', { level: data.level }) : null
     case 'feat':
       return data.type ? t(`compendium.feat.types.${data.type}`) : null
+    case 'magic-item':
+      return [t(`compendium.magicItem.types.${data.type}`), rarityName(t, data.rarity)].join(' · ')
     case 'equipment': {
       // The item's list group ("Martial Melee Weapons"), named as its category.
       const category = byKey(names, `equipment-category.${equipmentGroup(entry)}`)
@@ -261,6 +267,27 @@ function statsFor(entry, { t, names, systemId, distance, weight }) {
         { label: t('compendium.feat.prerequisite'), value: featPrerequisites(entry, t).join('; ') },
         { label: t('compendium.feat.repeatable'), value: fields.repeatable },
       ]
+    case 'magic-item': {
+      const type = t(`compendium.magicItem.types.${data.type}`)
+      const bases = data.bases ?? []
+      return [
+        // As the rules write it: "Weapon (Any Melee Weapon)".
+        { label: t('compendium.magicItem.type'), value: fields.base ? `${type} (${fields.base})` : type },
+        { label: t('compendium.magicItem.rarity'), value: rarityName(t, data.rarity) },
+        {
+          label: t('compendium.magicItem.attunement'),
+          value:
+            data.attunement &&
+            (fields.attunement ? t('compendium.magicItem.attunementBy', { who: fields.attunement }) : t('compendium.magicItem.attunementNeeded')),
+        },
+        {
+          label: t('compendium.magicItem.bonus'),
+          value: data.bonus && t(data.type === 'armor' ? 'compendium.magicItem.armorBonus' : 'compendium.magicItem.weaponBonus', { n: data.bonus }),
+        },
+        // "Any Simple or Martial" says it better than 38 links.
+        { label: t('compendium.magicItem.countsAs'), value: bases.length <= MAX_BASES && links(byKeys(names, bases)) },
+      ]
+    }
     case 'equipment':
       return equipmentStats(entry, { t, names, link, links, distance, weight })
     default:

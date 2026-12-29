@@ -228,6 +228,7 @@ class CharacterController extends Controller
             'initiate' => ['nullable', 'array'],
             'species' => ['nullable', 'array'],
             'tome' => ['nullable', 'array'],
+            'picks' => ['nullable', 'array'],
         ]);
 
         $character->load('table.system');
@@ -326,6 +327,7 @@ class CharacterController extends Controller
             'action' => ['required', 'string', 'max:40'],
             'item' => ['nullable', 'integer'],
             'key' => ['nullable', 'string', 'max:120'],
+            'base' => ['nullable', 'string', 'max:120'],
             'count' => ['nullable', 'integer', 'min:1', 'max:9999'],
             'change' => ['nullable', 'integer', 'min:-9999999', 'max:9999999'],
             'pay' => ['nullable', 'boolean'],

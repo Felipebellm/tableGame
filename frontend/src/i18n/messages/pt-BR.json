@@ -231,6 +231,9 @@
       "readOnly": "Aqui você pode alterar pontos de vida, condições, usos e o inventário. As escolhas são do jogador dono.",
       "abilities": "Atributos",
       "saveBonus": "Resistência {bonus}",
+      "itemScore": "{ability} {to} em vez de {from}.",
+      "itemSaves": "já conta em todas as resistências.",
+      "itemChecks": "já conta em todas as perícias e na iniciativa.",
       "proficient": "Proficiente",
       "rolled": {
         "one": "Rolado uma vez (4d6, descartando o menor):",
@@ -250,6 +253,7 @@
       "spellAbility": "Atributo de conjuração",
       "spellSave": "CD de resistência de magia",
       "spellAttack": "Bônus de ataque de magia",
+      "spellItems": "Itens mágicos",
       "cantrips": "Truques",
       "prepared": "Magias preparadas",
       "slots": "Espaços de magia",
@@ -540,7 +544,29 @@
       "already": "você já tem",
       "invocationsIntro": "Suas invocações permitem conjurar estas magias sem gastar espaço; elas não precisam estar preparadas.",
       "usesAtWill": "sem gastar espaço",
-      "initiateInvocation": "de uma invocação"
+      "initiateInvocation": "de uma invocação",
+      "usesRest": "uma vez por Descanso Curto ou Longo sem gastar espaço",
+      "usesAtLevel": "sem gastar espaço no nível {level}",
+      "pickBook": "Ainda não há magia de nível {level} no seu grimório: adicione uma lá primeiro.",
+      "pickBookAction": "Ainda não há magia de nível {level} conjurada com uma ação no seu grimório: adicione uma lá primeiro.",
+      "picks": {
+        "arcanum": "Uma magia de Bruxo de cada nível abaixo, cada uma conjurada uma vez por Descanso Longo sem gastar espaço. As regras permitem trocar uma ao ganhar um nível.",
+        "mastery": "Uma magia de nível 1 e uma de nível 2 do seu grimório, conjuradas com uma ação. Elas ficam sempre preparadas, e você as conjura no nível mais baixo sem gastar espaço. As regras permitem trocar uma após um Descanso Longo.",
+        "signature": "Duas magias de nível 3 do seu grimório. Elas ficam sempre preparadas, e você conjura cada uma, uma vez por Descanso Curto ou Longo, sem gastar espaço.",
+        "discoveries": "Dois truques ou magias das listas de Clérigo, Druida ou Mago. Eles ficam sempre preparados e não contam nos seus limites. As regras permitem trocar um ao ganhar um nível."
+      },
+      "styles": {
+        "blessed-warrior": {
+          "name": "Combatente Abençoado",
+          "meta": "Dois truques de Clérigo em vez de um talento. Escolha-os com suas magias depois deste nível.",
+          "intro": "Dois truques de Clérigo, conjurados com sua conjuração de Paladino. As regras permitem trocar um ao ganhar um nível."
+        },
+        "druidic-warrior": {
+          "name": "Combatente Druídico",
+          "meta": "Dois truques de Druida em vez de um talento. Escolha-os com suas magias depois deste nível.",
+          "intro": "Dois truques de Druida, conjurados com sua conjuração de Patrulheiro. As regras permitem trocar um ao ganhar um nível."
+        }
+      }
     },
     "choices": {
       "title": "Escolhas",
@@ -637,9 +663,10 @@
         "twenty": "Saiu 20: de pé com 1 Ponto de Vida!",
         "one": "Saiu 1: duas falhas.",
         "success": "Saiu {roll}: um sucesso.",
-        "failure": "Saiu {roll}: uma falha."
+        "failure": "Saiu {roll}: uma falha.",
+        "defied": "Saiu {a} e {b}: o {best} conta como 20. De pé com 1 Ponto de Vida!"
       },
-      "tiredSave": {
+      "changedSave": {
         "success": "Saiu {roll}, {modifier} por {name}: {total}, um sucesso.",
         "failure": "Saiu {roll}, {modifier} por {name}: {total}, uma falha."
       },
@@ -675,7 +702,8 @@
       "of": "{left} de {max}",
       "less": "Menos: {name}",
       "more": "Mais: {name}",
-      "howMany": "Quantos: {name}"
+      "howMany": "Quantos: {name}",
+      "defyDeath": "{name}: este teste tem Vantagem, e 18 ou 19 contam como 20."
     },
     "concentration": {
       "title": "Concentração",
@@ -774,6 +802,7 @@
       "thrown": "Arremesso {normal} / {long}",
       "ammunition": "{name}: {left}",
       "notes": {
+        "attunement": "Sem sintonia: a magia dela não conta.",
         "untrained": "Sem treinamento com esta arma: sem bônus de proficiência.",
         "heavy-str": "Pesada: Desvantagem com Força abaixo de 13.",
         "heavy-dex": "Pesada: Desvantagem com Destreza abaixo de 13.",
@@ -811,11 +840,17 @@
       "take": "Pegar",
       "addItems": "Adicionar itens",
       "writeIn": "Escrever um item",
-      "writeInHint": "Para o que está fora das regras: uma chave, uma carta, um tesouro. Para uma arma ou armadura mágica, adicione a comum primeiro e edite-a.",
+      "writeInHint": "Para o que está fora das regras: uma chave, uma carta, um tesouro. Os itens mágicos das regras estão em Adicionar itens.",
       "weaponsAndArmor": "Armas e armaduras",
       "gear": "Equipamento",
       "empty": "Nada aqui ainda.",
       "equipped": "Equipado",
+      "attuned": "Em sintonia",
+      "attunedOf": "Em sintonia com {used} de {max} itens",
+      "attunedHint": "Entrar em sintonia, ou encerrá-la, leva um Descanso Curto. Até lá, a magia do item não conta.",
+      "attunementBy": "Sintonia só para: {who}",
+      "allMagic": "Todos os itens mágicos",
+      "madeFrom": "Feito de…",
       "edit": "Editar",
       "unpack": "Desempacotar",
       "unpacked": "Desempacotado: {name}.",
@@ -972,6 +1007,7 @@
       "backgrounds": "Antecedentes",
       "feats": "Talentos",
       "equipment": "Equipamento",
+      "magic-items": "Itens mágicos",
       "conditions": "Condições",
       "rules": "Regras"
     },
@@ -1018,6 +1054,7 @@
       "background": "Antecedente",
       "feat": "Talento",
       "equipment": "Equipamento",
+      "magic-item": "Item mágico",
       "equipment-category": "Categoria de equipamento",
       "weapon-property": "Propriedade de arma",
       "weapon-mastery": "Propriedade de maestria",
@@ -1204,6 +1241,50 @@
       "times": "{name} ×{n}",
       "items": "Itens",
       "weapons": "Armas"
+    },
+    "magicItem": {
+      "type": "Tipo",
+      "rarity": "Raridade",
+      "anyType": "Todos os tipos",
+      "anyRarity": "Todas as raridades",
+      "attunement": "Sintonia",
+      "attunementNeeded": "Obrigatória",
+      "attunementBy": "Obrigatória, só para: {who}",
+      "bonus": "Bônus",
+      "weaponBonus": "+{n} nas jogadas de ataque e no dano",
+      "armorBonus": "+{n} na Classe de Armadura",
+      "countsAs": "Conta como",
+      "types": {
+        "armor": "Armadura",
+        "potion": "Poção",
+        "ring": "Anel",
+        "rod": "Bastão",
+        "scroll": "Pergaminho",
+        "staff": "Cajado",
+        "wand": "Varinha",
+        "weapon": "Arma",
+        "wondrous": "Item maravilhoso"
+      },
+      "groups": {
+        "armor": "Armaduras",
+        "potion": "Poções",
+        "ring": "Anéis",
+        "rod": "Bastões",
+        "scroll": "Pergaminhos",
+        "staff": "Cajados",
+        "wand": "Varinhas",
+        "weapon": "Armas",
+        "wondrous": "Itens maravilhosos"
+      },
+      "rarities": {
+        "common": "Comum",
+        "uncommon": "Incomum",
+        "rare": "Raro",
+        "very-rare": "Muito raro",
+        "legendary": "Lendário",
+        "artifact": "Artefato",
+        "varies": "Raridade variável"
+      }
     }
   }
 }

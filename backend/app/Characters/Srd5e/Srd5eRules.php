@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Cache;
  * those choices, from the ones inside features and traits (see Srd5eChoices) and from the spells
  * chosen on top (see Srd5eSpells). What changes during play, such as hit points and spell slots, is
  * in Srd5ePlay; what the character carries, and the Armor Class and attacks from it, in
- * Srd5eInventory; how fast it moves, in Srd5eSpeed.
+ * Srd5eInventory; what its magic items change, in Srd5eMagicItems; how fast it moves, in Srd5eSpeed.
  */
 class Srd5eRules implements CharacterRules
 {
@@ -155,11 +155,13 @@ class Srd5eRules implements CharacterRules
         $proficiency = $row['prof_bonus'] ?? 2;
         $saves = $this->saves($state);
         $feats = array_column($state['feats'], 'key');
+        // A Stone of Good Luck: added to every ability check, so to skills and initiative too.
+        $checks = Srd5eMagicItems::total($state['magic'], 'checks');
 
         // Skills: every skill of the system, with its ability, proficient from the class,
         // background, species or a feat. Expertise adds the proficiency bonus twice.
         $skills = $system->entries()->where('kind', 'skill')->get()
-            ->map(function (SystemEntry $skill) use ($modifiers, $state, $proficiency) {
+            ->map(function (SystemEntry $skill) use ($modifiers, $state, $proficiency, $checks) {
                 $ability = $skill->data['ability_score']['index'] ?? 'str';
                 $proficient = in_array($skill->key, $state['skills'], true);
                 $expertise = in_array($skill->key, $state['expertise'], true);
@@ -170,7 +172,7 @@ class Srd5eRules implements CharacterRules
                     'proficient' => $proficient,
                     'expertise' => $expertise,
                     'modifier' => $modifiers[$ability] + ($proficient ? $proficiency : 0) + ($expertise ? $proficiency : 0)
-                        + Srd5eChoices::checkBonus($state['build'], $skill->key, $modifiers['wis']),
+                        + Srd5eChoices::checkBonus($state['build'], $skill->key, $modifiers['wis']) + $checks,
                 ];
             })
             ->sortBy('key')
@@ -190,8 +192,10 @@ class Srd5eRules implements CharacterRules
             $ability = $class->data['spellcasting']['spellcasting_ability']['index'];
             $spellcasting = [
                 'ability' => $ability,
-                'save_dc' => 8 + $proficiency + $modifiers[$ability],
-                'attack_bonus' => $proficiency + $modifiers[$ability],
+                'save_dc' => 8 + $proficiency + $modifiers[$ability] + Srd5eMagicItems::total($state['magic'], 'spell_dc'),
+                'attack_bonus' => $proficiency + $modifiers[$ability] + Srd5eMagicItems::total($state['magic'], 'spell_attack'),
+                // The magic items behind part of those numbers.
+                'items' => Srd5eMagicItems::with($state['magic'], 'spell_dc', 'spell_attack'),
                 'cantrips' => ($row['spellcasting']['cantrips_known'] ?? 0) + Srd5eChoices::extraCantrips($build),
                 'prepared' => $row['spellcasting']['prepared_spells'] ?? 0,
                 'slots' => (object) self::slots($row),
@@ -227,10 +231,15 @@ class Srd5eRules implements CharacterRules
                 'key' => "ability.{$ability}",
                 'index' => $ability,
                 'score' => $scores[$ability],
+                // The magic item that changes the score, if any, and the score without it.
+                'item' => $state['score_items'][$ability] ?? null,
+                'natural' => $state['natural'][$ability],
                 'modifier' => $modifiers[$ability],
                 'save' => $saves[$ability]['modifier'],
                 'save_proficient' => $saves[$ability]['proficient'],
             ], self::ABILITIES),
+            // Magic items added to every save above.
+            'save_items' => Srd5eMagicItems::with($state['magic'], 'saves'),
             'hit_points' => ['max' => $hitPoints['max']],
             'hit_dice' => ['die' => $class->data['hit_die'] ?? 8, 'count' => $level],
             // What is left of hit points, slots and uses, and the conditions (see Srd5ePlay).
@@ -239,10 +248,12 @@ class Srd5eRules implements CharacterRules
             'armor_class' => $gear['armor_class'],
             'armor_notes' => $gear['armor_notes'],
             'attacks' => $gear['attacks'],
-            'initiative' => $modifiers['dex'] + (in_array('feat.alert', $feats, true) ? $proficiency : 0),
+            'initiative' => $modifiers['dex'] + (in_array('feat.alert', $feats, true) ? $proficiency : 0) + $checks,
             // The species' Speed and what features add, for the armor worn (see Srd5eSpeed).
             ...Srd5eSpeed::sheet($state['species']->data['speed'] ?? null, $row, $features->pluck('key')->all(), $gear['worn'], $gear['speed_penalty']),
             'passive_perception' => 10 + $perception,
+            // Magic items added to initiative, skills and every other check.
+            'check_items' => Srd5eMagicItems::with($state['magic'], 'checks'),
             // Plain arrays, not collections: keysIn() below walks arrays only.
             'skills' => $skills->all(),
             'spellcasting' => $spellcasting,
@@ -268,8 +279,8 @@ class Srd5eRules implements CharacterRules
     }
 
     /**
-     * Saving throws: the class's proficiencies, the ones features add, and a Paladin's Aura of
-     * Protection, which covers the Paladin too.
+     * Saving throws: the class's proficiencies, the ones features add, a Paladin's Aura of
+     * Protection, which covers the Paladin too, and what magic items add to every save.
      *
      * @return array<string, array{modifier: int, proficient: bool}> by ability
      */
@@ -284,11 +295,12 @@ class Srd5eRules implements CharacterRules
         }
         $proficiency = $this->row($state['class'], $state['level'])['prof_bonus'] ?? 2;
         $aura = in_array(self::AURA_OF_PROTECTION, $features, true) ? max(1, self::modifier($state['scores']['cha'])) : 0;
+        $items = Srd5eMagicItems::total($state['magic'], 'saves');
 
         $saves = [];
         foreach (self::ABILITIES as $ability) {
             $has = in_array($ability, $proficient, true);
-            $saves[$ability] = ['modifier' => self::modifier($state['scores'][$ability]) + ($has ? $proficiency : 0) + $aura, 'proficient' => $has];
+            $saves[$ability] = ['modifier' => self::modifier($state['scores'][$ability]) + ($has ? $proficiency : 0) + $aura + $items, 'proficient' => $has];
         }
 
         return $saves;
@@ -423,7 +435,9 @@ class Srd5eRules implements CharacterRules
     /**
      * Where a character stands at its level: its entries, ability scores, class and subclass
      * features, feats (the background's, the species', an invocation's and those taken since), skill
-     * proficiencies with where each comes from, and Expertise.
+     * proficiencies with where each comes from, Expertise, and the magic items in use.
+     *
+     * `scores` count what magic items change and `natural` don't: levels and feats go by those.
      *
      * @return array<string, mixed>
      */
@@ -472,6 +486,10 @@ class Srd5eRules implements CharacterRules
                 $scores[$ability] += $amount;
             }
             foreach (array_filter([$step['feat']['key'] ?? null, $step['fighting_style'] ?? null]) as $feat) {
+                if (! str_starts_with($feat, 'feat.')) {
+                    // Blessed or Druidic Warrior: cantrips instead of a fighting style feat (see Srd5eSpells).
+                    continue;
+                }
                 $feats[] = ['key' => $feat, 'from' => 'feat', 'level' => $step['level']];
             }
             $skillSources['levels'] = [...$skillSources['levels'], ...($step['feat']['skills'] ?? [])];
@@ -491,6 +509,9 @@ class Srd5eRules implements CharacterRules
             }
         }
 
+        $magic = (new Srd5eMagicItems)->inUse($character, $system);
+        ['scores' => $withItems, 'from' => $scoreItems] = Srd5eMagicItems::scores($scores, $magic);
+
         return [
             'system' => $system,
             'build' => $build,
@@ -500,7 +521,11 @@ class Srd5eRules implements CharacterRules
             'species' => $picked[$build['species']],
             'subspecies' => $build['subspecies'] ? $picked[$build['subspecies']] ?? null : null,
             'background' => $background,
-            'scores' => $scores,
+            'scores' => $withItems,
+            'natural' => $scores,
+            // The magic item behind each score it changes, by ability, and all of those in use.
+            'score_items' => $scoreItems,
+            'magic' => $magic,
             // What features added to them, by level: the feature's key and the increase.
             'raised' => $raised,
             'feats' => $feats,

@@ -313,15 +313,232 @@ function mergeCategories(items, categories) {
   }
 }
 
+/* ---------- magic items ---------- */
+
+const MAGIC_ITEM_TYPES = {
+  Armor: 'armor', Potion: 'potion', Ring: 'ring', Rod: 'rod', Scroll: 'scroll', Staff: 'staff', Wand: 'wand', Weapon: 'weapon',
+  'Wondrous Item': 'wondrous',
+}
+
+const RARITIES = {
+  Common: 'common', Uncommon: 'uncommon', Rare: 'rare', 'Very Rare': 'very-rare', Legendary: 'legendary', Artifact: 'artifact',
+  'Rarity Varies': 'varies',
+}
+
+// "Weapon (Any Melee Weapon)": the equipment categories a type line's words stand for.
+const BASE_CATEGORIES = {
+  'Any Ammunition': ['ammunition'],
+  'Any Simple or Martial': ['weapons'],
+  'Any Melee Weapon': ['melee-weapons'],
+  'Any Light, Medium, or Heavy': ['light-armor', 'medium-armor', 'heavy-armor'],
+  'Any Medium or Heavy, Except Hide Armor': ['medium-armor', 'heavy-armor'],
+}
+const BASE_EXCEPT = { 'Any Medium or Heavy, Except Hide Armor': ['equipment.hide-armor'] }
+
+// Items that work as a weapon without their type line saying so. Every staff is a Quarterstaff.
+const BASE_FIXES = { 'rod-of-lordly-might': ['equipment.mace'] }
+
+/*
+ * Items that are really several, each with a rarity of its own. In `table` ones the versions are
+ * the rows of the item's table (name first, rarity last); in `paragraphs` ones each has a
+ * paragraph that starts with "Agility (Very Rare).", and `tail` is the line where text about all
+ * of them starts again. Items with +1, +2 and +3 versions come already split from the source.
+ */
+const MAGIC_ITEM_VERSIONS = {
+  'belt-of-giant-strength': { from: 'table' },
+  'potion-of-giant-strength': { from: 'table' },
+  'potions-of-healing': { from: 'table' },
+  'ioun-stone': { from: 'paragraphs' },
+  'feather-token': { from: 'paragraphs', tail: 'Feather Tokens' },
+}
+
+/*
+ * The numbers a magic item changes for as long as it is worn, held or attuned to, read from its
+ * text (SRD 5.2.1), so the character sheet can count them:
+ *   ac, saves, checks, spell_attack, spell_dc   added
+ *   ac_unarmored                                added with no armor and no shield
+ *   ac_base                                     Armor Class without armor, plus Dexterity
+ *   set                                         an ability score, unless it is already higher
+ *   raise                                       added to an ability score, up to 20
+ *   trained, unburdened                         armor anyone can wear; armor with no Strength
+ *                                               requirement and no Disadvantage on Stealth
+ *   attack                                      how a weapon differs from the one it's made from
+ * A weapon's or armor's own bonus is `bonus`. What lasts a while (a potion) or depends on the
+ * situation (a flaming blade) is left to the table.
+ */
+const MAGIC_ITEM_EFFECTS = {
+  'amulet-of-health': { set: { con: 19 } },
+  'belt-of-dwarvenkind': { raise: { con: 2 } },
+  'belt-of-giant-strength-hill': { set: { str: 21 } },
+  'belt-of-giant-strength-frost-or-stone': { set: { str: 23 } },
+  'belt-of-giant-strength-fire': { set: { str: 25 } },
+  'belt-of-giant-strength-cloud': { set: { str: 27 } },
+  'belt-of-giant-strength-storm': { set: { str: 29 } },
+  'bracers-of-defense': { ac_unarmored: 2 },
+  'cloak-of-protection': { ac: 1, saves: 1 },
+  'dwarven-thrower': { attack: { throw_range: { normal: 20, long: 60 } } },
+  'elven-chain': { trained: true },
+  'energy-bow': { attack: { damage_type: 'damage-type.force', ammunition: false } },
+  'gauntlets-of-ogre-power': { set: { str: 19 } },
+  'headband-of-intellect': { set: { int: 19 } },
+  'ioun-stone-agility': { raise: { dex: 2 } },
+  'ioun-stone-fortitude': { raise: { con: 2 } },
+  'ioun-stone-insight': { raise: { wis: 2 } },
+  'ioun-stone-intellect': { raise: { int: 2 } },
+  'ioun-stone-leadership': { raise: { cha: 2 } },
+  'ioun-stone-protection': { ac: 1 },
+  'ioun-stone-strength': { raise: { str: 2 } },
+  'luck-blade': { saves: 1 },
+  'mithral-armor': { unburdened: true },
+  'ring-of-protection': { ac: 1, saves: 1 },
+  'robe-of-stars': { saves: 1 },
+  'robe-of-the-archmagi': { ac_base: 15, spell_attack: 2, spell_dc: 2 },
+  'scarab-of-protection': { ac: 1 },
+  'staff-of-power': { ac: 2, saves: 2, spell_attack: 2 },
+  'staff-of-the-magi': { spell_attack: 2 },
+  'staff-of-the-woodlands': { spell_attack: 2 },
+  'stone-of-good-luck-luckstone': { saves: 1, checks: 1 },
+  'sun-blade': { attack: { damage_type: 'damage-type.radiant', finesse: true, trained: ['equipment.shortsword'] } },
+  'talisman-of-pure-good': { spell_attack: 2 },
+  'talisman-of-ultimate-evil': { spell_attack: 2 },
+  'thunderous-greatclub': { set: { str: 20 } },
+  'wand-of-the-war-mage-1': { spell_attack: 1 },
+  'wand-of-the-war-mage-2': { spell_attack: 2 },
+  'wand-of-the-war-mage-3': { spell_attack: 3 },
+}
+
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const RARITY_WORDS = Object.keys(RARITIES).join('|')
+const VERSION_START = new RegExp(`^(.+?) \\((${RARITY_WORDS})\\)\\. `)
+
+/** The versions of an item that is really several (see MAGIC_ITEM_VERSIONS), in both languages. */
+function magicItemVersions(record, ptRecord) {
+  const rule = MAGIC_ITEM_VERSIONS[record.index]
+  if (!rule) return [{ record, ptRecord }]
+  const version = (name, ptName, rarity, lines, ptLines) => ({
+    record: { ...record, index: slug(name), name, rarity: { name: rarity }, desc: lines },
+    ptRecord: { ...ptRecord, name: ptName, desc: ptLines },
+  })
+
+  if (rule.from === 'table') {
+    const cells = (line) => line.replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim())
+    return record.desc.flatMap((line, at) => {
+      const row = cells(line)
+      return line.startsWith('|') && RARITIES[row.at(-1)]
+        ? [version(row[0], cells(ptRecord.desc[at])[0], row.at(-1), record.desc, ptRecord.desc)]
+        : []
+    })
+  }
+
+  const starts = record.desc.flatMap((line, at) => (VERSION_START.test(line) ? [at] : []))
+  const tail = rule.tail ? record.desc.indexOf(rule.tail) : record.desc.length
+  return starts.map((start, order) => {
+    const [, name, rarity] = record.desc[start].match(VERSION_START)
+    const ptName = ptRecord.desc[start].slice(0, ptRecord.desc[start].indexOf(' ('))
+    const pick = (lines) => [...lines.slice(0, starts[0]), ...lines.slice(start, starts[order + 1] ?? tail), ...lines.slice(tail)]
+    return version(`${record.name} (${name})`, `${ptRecord.name} (${ptName})`, rarity, pick(record.desc), pick(ptRecord.desc))
+  })
+}
+
+/**
+ * Markdown from a magic item's lines: "• a • b" run together becomes a list, bold loses its
+ * italics, and the tables' own "|---|---|" lines go (toMarkdown writes them).
+ */
+const magicItemText = (lines) =>
+  toMarkdown(
+    lines
+      .join('\n')
+      .replace(/^\|(-{3,}\|)+$/gm, '')
+      .replace(/\s*•\s*/g, '\n- ')
+      .replace(/\*\*_(.+?)_\*\*/g, '**$1**'),
+  )
+
+/**
+ * Magic items: type, rarity, Attunement, the equipment each is made from ("any melee weapon"), its
+ * own bonus and what it changes on the sheet. One entry per item a character can own: an item
+ * with +1, +2 and +3 versions is three, and the record that only presents them is left out.
+ */
+function magicItems(source, equipment) {
+  const inCategory = (category) =>
+    equipment.en.filter((item) => item.equipment_categories.some((ref) => ref.index === category)).map((item) => `equipment.${item.index}`)
+  const named = new Map(equipment.en.map((item) => [item.name, `equipment.${item.index}`]))
+  const presenter = new Map(source.en.flatMap((record) => record.variants.map((variant) => [variant.index, record])))
+  const inBrackets = (line) => line.match(/\((.+)\)$/)?.[1] ?? null
+
+  const items = source.en
+    .filter((record) => record.variants.length === 0)
+    .flatMap((record) => magicItemVersions(record, source.pt.get(record.index)))
+    .map(({ record, ptRecord }) => {
+      const key = `magic-item.${record.index}`
+      const parent = presenter.get(record.index)
+      // "Weapon (Any Ammunition)". A version's line may name its rarity instead; the presenter's doesn't.
+      const typeLine = (parent ?? record).desc[0]
+      const ptTypeLine = (parent ? source.pt.get(parent.index) : ptRecord).desc[0]
+      const type = MAGIC_ITEM_TYPES[typeLine.replace(/ \(.*$/, '')]
+      const rarity = RARITIES[record.rarity.name.replace(/ \(.*$/, '')]
+      if (!type || !rarity) warn(`${key}: unknown type or rarity ("${typeLine}", "${record.rarity.name}")`)
+
+      const base = inBrackets(typeLine)
+      const except = BASE_EXCEPT[base] ?? []
+      const bases = (
+        BASE_FIXES[record.index] ??
+        (type === 'staff' ? ['equipment.quarterstaff'] : null) ??
+        BASE_CATEGORIES[base]?.flatMap(inCategory) ??
+        base?.split(/, or |, | or /).map((name) => named.get(name) ?? warn(`${key}: no equipment called "${name}"`)) ??
+        []
+      ).filter((item) => item && !except.includes(item))
+
+      // The version's own rarity ("Rare (+2)") may follow the type line.
+      const from = new RegExp(`^(${RARITY_WORDS}) \\(.+\\)$`).test(record.desc[1]) ? 2 : 1
+      const text = record.desc.slice(from).join(' ')
+      const bonus =
+        (parent && base ? record.name.match(/\+(\d)$/) : null) ??
+        text.match(/\+(\d) bonus to attack rolls and damage rolls made with (?:this|it)/) ??
+        (type === 'armor' ? text.match(/\+(\d) bonus to Armor Class(?! against)/) : null)
+      const effects = MAGIC_ITEM_EFFECTS[record.index]
+      for (const value of Object.values(effects ?? {}).flatMap((effect) => (isObject(effect) ? Object.values(effect) : [effect]))) {
+        if (typeof value === 'number' && !new RegExp(`\\b${value}\\b`).test(text)) warn(`${key}: its text doesn't say ${value}`)
+      }
+
+      const data = { type, rarity }
+      if (record.attunement) data.attunement = true
+      if (bases.length) data.bases = bases
+      if (bonus) data.bonus = Number(bonus[1])
+      // Nothing but its bonus: "Longsword +1" says it all.
+      if (parent && base) data.plain = true
+      if (effects) data.effects = effects
+
+      const words = (name, lines, line, limit) => {
+        const fields = {}
+        if (inBrackets(line)) fields.base = inBrackets(line)
+        if (limit) fields.attunement = limit
+        return { name, body: magicItemText(lines.slice(from)), ...(Object.keys(fields).length ? { fields } : {}) }
+      }
+      return {
+        entry: { key, kind: 'magic-item', data },
+        en: words(record.name.replace(/, \+/, ' +'), record.desc, typeLine, record['limited-to']),
+        pt: { ...words(ptRecord.name, ptRecord.desc, ptTypeLine, ptRecord['limited-to']), status: 'draft' },
+      }
+    })
+
+  const known = new Set(items.map(({ entry }) => entry.key.slice('magic-item.'.length)))
+  for (const index of Object.keys(MAGIC_ITEM_EFFECTS)) {
+    if (!known.has(index)) warn(`magic item effects for "${index}", which doesn't exist`)
+  }
+  return items
+}
+
+/* ---------- building ---------- */
+
 async function build(sourceDir) {
   const load = (file) => loadSource(file, sourceDir)
   const [
     abilities, skills, damageTypes, schools, languages, conditions, species, subspecies, traits, classes, subclasses, features, levels, spells,
-    backgrounds, feats, equipment, categories, weaponProperties, masteries, proficiencies,
+    backgrounds, feats, equipment, categories, weaponProperties, masteries, proficiencies, magic,
   ] = await Promise.all(
     [
       'Ability-Scores', 'Skills', 'Damage-Types', 'Magic-Schools', 'Languages', 'Conditions', 'Species', 'Subspecies', 'Traits', 'Classes', 'Subclasses', 'Features', 'Levels', 'Spells',
-      'Backgrounds', 'Feats', 'Equipment', 'Equipment-Categories', 'Weapon-Properties', 'Weapon-Mastery-Properties', 'Proficiencies',
+      'Backgrounds', 'Feats', 'Equipment', 'Equipment-Categories', 'Weapon-Properties', 'Weapon-Mastery-Properties', 'Proficiencies', 'Magic-Items',
     ].map(load),
   )
 
@@ -346,7 +563,7 @@ async function build(sourceDir) {
   const listing = (source, kind, match) =>
     source.en
       .map((record) => ({ record, items: itemsWhere((item) => match(item, record.index)) }))
-      // A category only magic items use (rings, wands) has nothing to list yet.
+      // A category only magic items use (rings, wands) has no equipment to list; they have their own section.
       .filter(({ items }) => items.length)
       .map(({ record, items }) =>
         convert(record, source.pt.get(record.index), { kind, key: `${kind}.${record.index}`, omit: ['equipment'], extra: { items } }),
@@ -419,6 +636,7 @@ async function build(sourceDir) {
       ...listing(weaponProperties, 'weapon-property', (item, index) => hasRef(item.properties, index)),
       ...listing(masteries, 'weapon-mastery', (item, index) => item.mastery?.index === index),
     ],
+    'magic-items': magicItems(magic, equipment),
   }
 }
 

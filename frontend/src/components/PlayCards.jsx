@@ -31,7 +31,7 @@ export function VitalsCard({ play, control, context }) {
       </div>
       <div className="mt-1.5 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div>
-          <HitPoints play={play} control={control} t={t} />
+          <HitPoints play={play} control={control} names={names} t={t} />
           <Concentration concentration={play.concentration} casting={play.casting} control={control} context={context} />
         </div>
         <Conditions play={play} control={control} context={context} />
@@ -112,7 +112,7 @@ export function UsesCard({ play, control, context }) {
 
 /* ---------- hit points ---------- */
 
-function HitPoints({ play, control, t }) {
+function HitPoints({ play, control, names, t }) {
   const { current, temporary } = play.hit_points
   const [amount, setAmount] = useState('')
   const [critical, setCritical] = useState(false)
@@ -167,7 +167,7 @@ function HitPoints({ play, control, t }) {
           )}
         </div>
       )}
-      {play.state === 'down' && <DeathSaves saves={play.death_saves} control={control} t={t} />}
+      {play.state === 'down' && <DeathSaves saves={play.death_saves} defying={names[play.defy_death]?.name} control={control} t={t} />}
       {play.state === 'stable' && <p className="mt-1.5 max-w-prose text-body-sm text-fg">{t('characters.play.stableHint')}</p>}
       {dead && (
         <div className="mt-1.5">
@@ -211,8 +211,8 @@ export function HitPointBar({ hitPoints, state, t, large = false }) {
   )
 }
 
-/** Three successes and the character is stable, three failures and it dies. */
-function DeathSaves({ saves, control, t }) {
+/** Three successes and the character is stable, three failures and it dies. `defying`: the name of the feature that helps, if any. */
+function DeathSaves({ saves, defying, control, t }) {
   const save = (outcome) => control.act('death-save', { outcome })
   return (
     <section aria-labelledby="death-saves" className="mt-1.5 rounded-md border border-danger/60 bg-danger/10 p-1.5">
@@ -244,6 +244,7 @@ function DeathSaves({ saves, control, t }) {
           {t('characters.play.stabilize')}
         </Button>
       </div>
+      {defying && <p className="mt-1 text-body-sm text-fg">{t('characters.play.defyDeath', { name: defying })}</p>}
       <p className="mt-1 text-caption text-fg-muted">{t('characters.play.deathHint')}</p>
     </section>
   )
@@ -407,14 +408,18 @@ function Feedback({ control, names, t }) {
   if (result?.kind === 'hit-die') {
     message = t('characters.play.hitDieResult', { die: result.die, roll: result.roll, modifier: signed(result.modifier), count: result.gain })
   } else if (result?.kind === 'death-save') {
-    const how = result.roll === 20 ? 'twenty' : result.roll === 1 ? 'one' : result.total >= 10 ? 'success' : 'failure'
-    // A 20 or a 1 on the die counts as it is; anything else is less what Exhaustion takes.
-    const tired = result.modifier < 0 && (how === 'success' || how === 'failure')
-    const outcome = t(`characters.play.${tired ? 'tiredSave' : 'saveResult'}.${how}`, {
-      roll: result.roll,
+    const [a, b] = result.rolls
+    const how = { up: result.roll === 20 ? 'twenty' : 'defied', 'two-failures': 'one' }[result.outcome] ?? result.outcome
+    // A 20 or a 1 on the die counts as it is; to anything else, magic items add and Exhaustion takes.
+    const changed = result.modifier !== 0 && (how === 'success' || how === 'failure')
+    const outcome = t(`characters.play.${changed ? 'changedSave' : 'saveResult'}.${how}`, {
+      roll: b === undefined ? a : t('characters.concentration.twoDice', { a, b, best: result.roll }),
+      a,
+      b,
+      best: result.roll,
       modifier: signed(result.modifier),
       total: result.total,
-      name: names[EXHAUSTION]?.name ?? '',
+      name: result.modifier_from.map((key) => names[key]?.name ?? '').join(', '),
     })
     message = [rerolledNote(result, names, t), outcome].filter(Boolean).join(' ')
   }

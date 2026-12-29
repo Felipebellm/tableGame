@@ -231,6 +231,9 @@
       "readOnly": "You can change hit points, conditions, uses and the inventory here. The choices are its player’s.",
       "abilities": "Abilities",
       "saveBonus": "Save {bonus}",
+      "itemScore": "{ability} {to} instead of {from}.",
+      "itemSaves": "counted in every saving throw.",
+      "itemChecks": "counted in every skill and in initiative.",
       "proficient": "Proficient",
       "rolled": {
         "one": "Rolled once (4d6, drop the lowest):",
@@ -250,6 +253,7 @@
       "spellAbility": "Spellcasting Ability",
       "spellSave": "Spell Save DC",
       "spellAttack": "Spell Attack Bonus",
+      "spellItems": "Magic Items",
       "cantrips": "Cantrips",
       "prepared": "Prepared Spells",
       "slots": "Spell Slots",
@@ -540,7 +544,29 @@
       "already": "already yours",
       "invocationsIntro": "Your invocations let you cast these without a spell slot; they don’t need to be prepared.",
       "usesAtWill": "without a spell slot",
-      "initiateInvocation": "from an invocation"
+      "initiateInvocation": "from an invocation",
+      "usesRest": "once per Short or Long Rest without a spell slot",
+      "usesAtLevel": "without a spell slot at level {level}",
+      "pickBook": "No level {level} spell in your spellbook yet: add one there first.",
+      "pickBookAction": "No level {level} spell cast with an action in your spellbook yet: add one there first.",
+      "picks": {
+        "arcanum": "One Warlock spell of each level below, each cast once per Long Rest without a spell slot. The rules let you replace one when you gain a level.",
+        "mastery": "A level 1 and a level 2 spell from your spellbook, cast with an action. They’re always prepared, and you cast them at their lowest level without a spell slot. The rules let you replace one after a Long Rest.",
+        "signature": "Two level 3 spells from your spellbook. They’re always prepared, and you cast each once per Short or Long Rest without a spell slot.",
+        "discoveries": "Two cantrips or spells from the Cleric, Druid or Wizard lists. They’re always prepared and don’t count against your limits. The rules let you replace one when you gain a level."
+      },
+      "styles": {
+        "blessed-warrior": {
+          "name": "Blessed Warrior",
+          "meta": "Two Cleric cantrips instead of a feat. Choose them with your spells after this level.",
+          "intro": "Two Cleric cantrips, cast with your Paladin spellcasting. The rules let you replace one when you gain a level."
+        },
+        "druidic-warrior": {
+          "name": "Druidic Warrior",
+          "meta": "Two Druid cantrips instead of a feat. Choose them with your spells after this level.",
+          "intro": "Two Druid cantrips, cast with your Ranger spellcasting. The rules let you replace one when you gain a level."
+        }
+      }
     },
     "choices": {
       "title": "Choices",
@@ -634,9 +660,10 @@
         "twenty": "Rolled a 20: back up with 1 Hit Point!",
         "one": "Rolled a 1: two failures.",
         "success": "Rolled {roll}: a success.",
-        "failure": "Rolled {roll}: a failure."
+        "failure": "Rolled {roll}: a failure.",
+        "defied": "Rolled {a} and {b}: the {best} counts as a 20. Back up with 1 Hit Point!"
       },
-      "tiredSave": {
+      "changedSave": {
         "success": "Rolled {roll}, {modifier} for {name}: {total}, a success.",
         "failure": "Rolled {roll}, {modifier} for {name}: {total}, a failure."
       },
@@ -672,7 +699,8 @@
       "of": "{left} of {max}",
       "less": "Less: {name}",
       "more": "More: {name}",
-      "howMany": "How many: {name}"
+      "howMany": "How many: {name}",
+      "defyDeath": "{name}: this roll has Advantage, and an 18 or 19 counts as a 20."
     },
     "concentration": {
       "title": "Concentration",
@@ -771,6 +799,7 @@
       "thrown": "Thrown {normal} / {long}",
       "ammunition": "{name}: {left} left",
       "notes": {
+        "attunement": "Not attuned: its magic doesn’t count.",
         "untrained": "Not trained with this weapon: no proficiency bonus.",
         "heavy-str": "Heavy: Disadvantage with Strength under 13.",
         "heavy-dex": "Heavy: Disadvantage with Dexterity under 13.",
@@ -808,11 +837,17 @@
       "take": "Take",
       "addItems": "Add Items",
       "writeIn": "Write In an Item",
-      "writeInHint": "For anything outside the rules: a quest key, a letter, a treasure. For a magic weapon or armor, add the plain one first and edit it.",
+      "writeInHint": "For anything outside the rules: a quest key, a letter, a treasure. The rules’ magic items are under Add Items.",
       "weaponsAndArmor": "Weapons and Armor",
       "gear": "Gear",
       "empty": "Nothing here yet.",
       "equipped": "Equipped",
+      "attuned": "Attuned",
+      "attunedOf": "Attuned to {used} of {max} items",
+      "attunedHint": "Attuning, or ending it, takes a Short Rest. Until then the item’s magic doesn’t count.",
+      "attunementBy": "Attunement only for: {who}",
+      "allMagic": "All magic items",
+      "madeFrom": "Made from…",
       "edit": "Edit",
       "unpack": "Unpack",
       "unpacked": "Unpacked: {name}.",
@@ -969,6 +1004,7 @@
       "backgrounds": "Backgrounds",
       "feats": "Feats",
       "equipment": "Equipment",
+      "magic-items": "Magic Items",
       "conditions": "Conditions",
       "rules": "Rules"
     },
@@ -1015,6 +1051,7 @@
       "background": "Background",
       "feat": "Feat",
       "equipment": "Equipment",
+      "magic-item": "Magic Item",
       "equipment-category": "Equipment Category",
       "weapon-property": "Weapon Property",
       "weapon-mastery": "Mastery Property",
@@ -1201,6 +1238,50 @@
       "times": "{name} ×{n}",
       "items": "Items",
       "weapons": "Weapons"
+    },
+    "magicItem": {
+      "type": "Type",
+      "rarity": "Rarity",
+      "anyType": "All types",
+      "anyRarity": "All rarities",
+      "attunement": "Attunement",
+      "attunementNeeded": "Required",
+      "attunementBy": "Required, only for: {who}",
+      "bonus": "Bonus",
+      "weaponBonus": "+{n} to attack rolls and damage",
+      "armorBonus": "+{n} to Armor Class",
+      "countsAs": "Counts As",
+      "types": {
+        "armor": "Armor",
+        "potion": "Potion",
+        "ring": "Ring",
+        "rod": "Rod",
+        "scroll": "Scroll",
+        "staff": "Staff",
+        "wand": "Wand",
+        "weapon": "Weapon",
+        "wondrous": "Wondrous Item"
+      },
+      "groups": {
+        "armor": "Armor",
+        "potion": "Potions",
+        "ring": "Rings",
+        "rod": "Rods",
+        "scroll": "Scrolls",
+        "staff": "Staffs",
+        "wand": "Wands",
+        "weapon": "Weapons",
+        "wondrous": "Wondrous Items"
+      },
+      "rarities": {
+        "common": "Common",
+        "uncommon": "Uncommon",
+        "rare": "Rare",
+        "very-rare": "Very Rare",
+        "legendary": "Legendary",
+        "artifact": "Artifact",
+        "varies": "Rarity Varies"
+      }
     }
   }
 }

@@ -12,6 +12,7 @@ export const SECTIONS = [
   { id: 'backgrounds', kinds: ['background'] },
   { id: 'feats', kinds: ['feat'] },
   { id: 'equipment', kinds: ['equipment'] },
+  { id: 'magic-items', kinds: ['magic-item'] },
   { id: 'conditions', kinds: ['condition'] },
   { id: 'rules', kinds: ['ability', 'skill', 'damage-type', 'magic-school', 'weapon-property', 'weapon-mastery', 'language'] },
 ]
@@ -232,6 +233,17 @@ export function equipmentMeta(entry, { t, names, weight }) {
       : weight(data.weight)
   return [first, price(t, data.cost)].filter(Boolean).join(' · ')
 }
+
+/** Magic item types and rarities, in the order the rules list them. */
+export const MAGIC_ITEM_TYPES = ['armor', 'potion', 'ring', 'rod', 'scroll', 'staff', 'wand', 'weapon', 'wondrous']
+export const RARITIES = ['common', 'uncommon', 'rare', 'very-rare', 'legendary', 'artifact', 'varies']
+
+/** "Rare", "Very Rare". */
+export const rarityName = (t, rarity) => t(`compendium.magicItem.rarities.${rarity}`)
+
+/** One line about a magic item for lists: "Rare · Attunement". */
+export const magicItemMeta = (entry, t) =>
+  [rarityName(t, entry.data?.rarity), entry.data?.attunement && t('compendium.magicItem.attunement')].filter(Boolean).join(' · ')
 
 /** Feat types in the order the rules present them. */
 export const FEAT_TYPES = ['origin', 'general', 'fighting-style', 'epic-boon']

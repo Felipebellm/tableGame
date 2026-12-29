@@ -23,12 +23,13 @@ use Illuminate\Support\Collection;
  *   prepared, cast with one ability the player picks; a High Elf may trade its cantrip for another
  *   Wizard cantrip. These don't count against the class's limits either;
  * - a Warlock's invocations: some cast one spell without a slot, and Pact of the Tome adds three
- *   cantrips and two level 1 rituals from any class's list.
+ *   cantrips and two level 1 rituals from any class's list;
+ * - some features let the player pick a few spells more (PICKS): a Warlock's Mystic Arcanum, a
+ *   Wizard's Spell Mastery and Signature Spells, a Lore Bard's Magical Discoveries, and the two
+ *   cantrips a Paladin or Ranger can take instead of a fighting style feat.
  *
  * Choices are kept whenever the player saves them; there may be fewer than the limits allow, and
  * the sheet says what's missing. Rests aren't tracked, so changing is allowed at any time.
- *
- * Not yet: Mystic Arcanum, Spell Mastery and Signature Spells.
  */
 class Srd5eSpells
 {
@@ -81,6 +82,30 @@ class Srd5eSpells
         'polar' => [3 => ['spell.fog-cloud', 'spell.hold-person', 'spell.ray-of-frost'], 5 => ['spell.sleet-storm'], 7 => ['spell.ice-storm'], 9 => ['spell.cone-of-cold']],
         'temperate' => [3 => ['spell.misty-step', 'spell.shocking-grasp', 'spell.sleep'], 5 => ['spell.lightning-bolt'], 7 => ['spell.freedom-of-movement'], 9 => ['spell.tree-stride']],
         'tropical' => [3 => ['spell.acid-splash', 'spell.ray-of-sickness', 'spell.web'], 5 => ['spell.stinking-cloud'], 7 => ['spell.polymorph'], 9 => ['spell.insect-plague']],
+    ];
+
+    /**
+     * Spells the player picks for a feature, on top of the class's limits.
+     * - from, at: the feature, and the class level that opens the pick when it isn't the feature's;
+     * - style: only for a character who chose this instead of a fighting style feat;
+     * - count, levels: how many, and from which spell level to which (null: the highest slot);
+     * - lists: the class lists to pick from, or null for the Wizard's own spellbook;
+     * - action: only spells cast with an action;
+     * - cast: how it's cast without a slot, if it is: 'once' per Long Rest, once per 'rest', short
+     *   ones too, or 'at-will', always at the spell's lowest level;
+     * - prepared: whether the spells also count as prepared, so slots cast them.
+     */
+    private const PICKS = [
+        'arcanum-6' => ['from' => 'feature.warlock-mystic-arcanum', 'at' => 11, 'count' => 1, 'levels' => [6, 6], 'lists' => ['warlock'], 'cast' => 'once', 'prepared' => false],
+        'arcanum-7' => ['from' => 'feature.warlock-mystic-arcanum', 'at' => 13, 'count' => 1, 'levels' => [7, 7], 'lists' => ['warlock'], 'cast' => 'once', 'prepared' => false],
+        'arcanum-8' => ['from' => 'feature.warlock-mystic-arcanum', 'at' => 15, 'count' => 1, 'levels' => [8, 8], 'lists' => ['warlock'], 'cast' => 'once', 'prepared' => false],
+        'arcanum-9' => ['from' => 'feature.warlock-mystic-arcanum', 'at' => 17, 'count' => 1, 'levels' => [9, 9], 'lists' => ['warlock'], 'cast' => 'once', 'prepared' => false],
+        'mastery-1' => ['from' => 'feature.wizard-spell-mastery', 'count' => 1, 'levels' => [1, 1], 'action' => true, 'cast' => 'at-will'],
+        'mastery-2' => ['from' => 'feature.wizard-spell-mastery', 'count' => 1, 'levels' => [2, 2], 'action' => true, 'cast' => 'at-will'],
+        'signature' => ['from' => 'feature.wizard-signature-spells', 'count' => 2, 'levels' => [3, 3], 'cast' => 'rest'],
+        'discoveries' => ['from' => 'feature.lore-magical-discoveries', 'count' => 2, 'levels' => [0, null], 'lists' => ['cleric', 'druid', 'wizard']],
+        'blessed-warrior' => ['from' => 'feature.paladin-fighting-style', 'style' => 'blessed-warrior', 'count' => 2, 'levels' => [0, 0], 'lists' => ['cleric']],
+        'druidic-warrior' => ['from' => 'feature.ranger-fighting-style', 'style' => 'druidic-warrior', 'count' => 2, 'levels' => [0, 0], 'lists' => ['druid']],
     ];
 
     /** Classes that prepare from a spellbook, and how it grows. */
@@ -172,7 +197,45 @@ class Srd5eSpells
             'initiate' => [],
             'species' => ['ability' => null, 'cantrip' => null],
             'tome' => ['cantrips' => [], 'rituals' => []],
+            'picks' => [],
         ];
+    }
+
+    /**
+     * The spells the character's features let the player pick now, by id (see PICKS).
+     *
+     * @return array<string, array{id: string, from: string, style: ?string, count: int, levels: array{0: int, 1: int}, lists: ?list<string>, action: bool, cast: ?string, prepared: bool}>
+     */
+    private function picks(array $state, int $maxLevel): array
+    {
+        $features = array_column($state['features'], 'key');
+        $styles = array_column($state['build']['levels'] ?? [], 'fighting_style');
+
+        $open = [];
+        foreach (self::PICKS as $id => $rule) {
+            if (in_array($rule['from'], $features, true) && ($rule['at'] ?? 1) <= $state['level'] && (! isset($rule['style']) || in_array($rule['style'], $styles, true))) {
+                $open[$id] = ['id' => $id, 'from' => $rule['from'], 'style' => $rule['style'] ?? null, 'count' => $rule['count'],
+                    'levels' => [$rule['levels'][0], $rule['levels'][1] ?? $maxLevel], 'lists' => $rule['lists'] ?? null,
+                    'action' => $rule['action'] ?? false, 'cast' => $rule['cast'] ?? null, 'prepared' => $rule['prepared'] ?? true];
+            }
+        }
+
+        return $open;
+    }
+
+    /** The spells a pick can be: of its lists, or of the spellbook's class, for which $book narrows them down. */
+    private function pickable(Collection $spells, array $pick, array $classLists, ?array $book = null): array
+    {
+        $keys = $this->ofLists($spells, $pick['lists'] ?? $classLists, ...$pick['levels']);
+
+        return array_values(array_filter($keys, fn ($key) => (! $pick['action'] || ($spells[$key]->data['casting_time'] ?? null) === 'Action')
+            && ($pick['lists'] !== null || $book === null || in_array($key, $book, true))));
+    }
+
+    /** The option a Fighting Style feature gives next to the feats, by the feature's key. */
+    public static function styleOption(string $feature): ?string
+    {
+        return collect(self::PICKS)->first(fn ($rule) => isset($rule['style']) && $rule['from'] === $feature)['style'] ?? null;
     }
 
     /**
@@ -321,6 +384,7 @@ class Srd5eSpells
         }
 
         $invocations = $this->invocations($state);
+        $picks = array_map(fn ($pick) => $pick + ['options' => $this->pickable($spells, $pick, $limits['lists'])], $this->picks($state, $limits['max_level']));
 
         $options = [
             'class' => $state['class']->key,
@@ -347,6 +411,8 @@ class Srd5eSpells
                 'cantrips' => $this->tomeSpells($spells, 0, false),
                 'rituals' => $this->tomeSpells($spells, 1, true),
             ],
+            // Without lists, only the ones in the spellbook, which the page has at hand.
+            'picks' => array_values($picks),
             'scores' => $state['scores'],
         ];
 
@@ -358,7 +424,7 @@ class Srd5eSpells
         );
         $options['names'] = $this->names($state['system'], $keys, $locale);
         // By key: only() would read the dots in "spell.fire-bolt" as a path.
-        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $options['invocations'], $options['tome'] ?? [], $species ?? [], $chosen])))
+        $options['spell_info'] = $spells->intersectByKeys(array_flip($this->keysIn([$options['cantrips'], $options['spells'], $options['always'], $options['initiate_lists'], $options['invocations'], $options['tome'] ?? [], $options['picks'], $species ?? [], $chosen])))
             ->map(fn (SystemEntry $spell) => [
                 'level' => (int) ($spell->data['level'] ?? 0),
                 'school' => $spell->data['school']['index'] ?? null,
@@ -408,9 +474,6 @@ class Srd5eSpells
         $speciesCantrips = array_column($species['cantrips'] ?? [], 'key');
         $speciesSpells = array_column($species['spells'] ?? [], 'key');
 
-        $cantrips = $this->pick($input['cantrips'] ?? [], $this->ofLists($spells, $limits['lists'], 0, 0), $limits['cantrips'], [...$always, ...$speciesCantrips], 'cantrips',
-            __('Choose up to :count cantrips from your class\'s list.', ['count' => $limits['cantrips']]));
-
         $spellbook = [];
         $prepareFrom = $this->ofLists($spells, $limits['lists'], 1, $limits['max_level']);
         if ($limits['spellbook'] !== null) {
@@ -425,7 +488,21 @@ class Srd5eSpells
             $prepareFrom = array_values(array_unique([...$spellbook, ...$chosen['found']]));
         }
 
-        $prepared = $this->pick($input['prepared'] ?? [], $prepareFrom, $limits['prepared'], [...$always, ...$speciesSpells], 'prepared', $limits['spellbook'] !== null
+        // Then the ones picked for a feature, for the same reason.
+        $picks = [];
+        $picked = [];
+        foreach ($this->picks($state, $limits['max_level']) as $id => $pick) {
+            $picks[$id] = $this->pick($input['picks'][$id] ?? [], $this->pickable($spells, $pick, $limits['lists'], $prepareFrom), $pick['count'],
+                [...$always, ...$speciesCantrips, ...$speciesSpells, ...$picked], "picks.{$id}", $pick['lists'] === null
+                    ? __('Choose up to :count spells from your spellbook that this feature allows.', ['count' => $pick['count']])
+                    : __('Choose up to :count spells this feature allows that you don\'t have yet.', ['count' => $pick['count']]));
+            $picked = [...$picked, ...$picks[$id]];
+        }
+
+        $cantrips = $this->pick($input['cantrips'] ?? [], $this->ofLists($spells, $limits['lists'], 0, 0), $limits['cantrips'], [...$always, ...$speciesCantrips, ...$picked], 'cantrips',
+            __('Choose up to :count cantrips from your class\'s list.', ['count' => $limits['cantrips']]));
+
+        $prepared = $this->pick($input['prepared'] ?? [], $prepareFrom, $limits['prepared'], [...$always, ...$speciesSpells, ...$picked], 'prepared', $limits['spellbook'] !== null
             ? __('Prepare up to :count spells from your spellbook.', ['count' => $limits['prepared']])
             : __('Prepare up to :count spells from your class\'s list, of levels you have slots for.', ['count' => $limits['prepared']]));
 
@@ -460,7 +537,7 @@ class Srd5eSpells
         $tomeLimits = $this->invocations($state)['tome'];
         if ($tomeLimits !== null) {
             $given = is_array($input['tome'] ?? null) ? $input['tome'] : [];
-            $has = [...$always, ...$speciesCantrips, ...$speciesSpells, ...$cantrips, ...$prepared,
+            $has = [...$always, ...$speciesCantrips, ...$speciesSpells, ...$picked, ...$cantrips, ...$prepared,
                 ...array_merge([], ...array_column($initiate, 'cantrips')), ...array_filter(array_column($initiate, 'spell'))];
             $tome = [
                 'cantrips' => $this->pick($given['cantrips'] ?? [], $this->tomeSpells($spells, 0, false), $tomeLimits['cantrips'], $has, 'tome.cantrips',
@@ -480,6 +557,7 @@ class Srd5eSpells
             'initiate' => $initiate,
             'species' => $speciesChoice,
             'tome' => $tome,
+            'picks' => $picks,
         ];
 
         return $build;
@@ -505,7 +583,7 @@ class Srd5eSpells
         return $build;
     }
 
-    /** The game master takes a found spell out of the spellbook (and so out of the prepared list). */
+    /** The game master takes a found spell out of the spellbook (and so out of the prepared list; the sheet leaves it out of the picks). */
     public function removeFound(Character $character, string $key): array
     {
         $chosen = self::chosen($character->build);
@@ -543,11 +621,22 @@ class Srd5eSpells
         $alwaysKeys = array_column($always, 'key');
         $speciesCantrips = array_column($species['cantrips'] ?? [], 'key');
         $speciesSpells = array_column($species['spells'] ?? [], 'key');
-        // Spells that came to be always prepared or known otherwise (a new subclass table row, a
-        // lineage spell at level 3) stop counting.
-        $prepared = array_values(array_diff($chosen['prepared'], $alwaysKeys, $speciesSpells));
-        $cantrips = array_values(array_diff($chosen['cantrips'], $alwaysKeys, $speciesCantrips));
         $spellbook = $limits['spellbook'] !== null ? array_values(array_unique([...$chosen['spellbook'], ...$chosen['found']])) : null;
+
+        // Spells that came to be always prepared or known otherwise (a new subclass table row, a
+        // lineage spell at level 3) stop counting, and so do mastered ones no longer in the book.
+        $picks = [];
+        foreach ($this->picks($state, $limits['max_level']) as $id => $pick) {
+            $kept = array_diff($chosen['picks'][$id] ?? [], $alwaysKeys, $speciesCantrips, $speciesSpells);
+            $picks[] = ['spells' => array_values($pick['lists'] === null ? array_intersect($kept, $spellbook ?? []) : $kept)] + $pick;
+        }
+        $picked = array_merge([], ...array_column($picks, 'spells'));
+        $prepared = array_values(array_diff($chosen['prepared'], $alwaysKeys, $speciesSpells, $picked));
+        $cantrips = array_values(array_diff($chosen['cantrips'], $alwaysKeys, $speciesCantrips, $picked));
+
+        // Without the ability's modifier; magic items can add to both.
+        $saveDc = 8 + $proficiency + Srd5eMagicItems::total($state['magic'], 'spell_dc');
+        $attackBonus = $proficiency + Srd5eMagicItems::total($state['magic'], 'spell_attack');
 
         $initiate = [];
         foreach ($initiates as $source => $feat) {
@@ -557,8 +646,8 @@ class Srd5eSpells
                 'source' => $source,
                 'list' => $choice['list'] ?? $feat['list'],
                 'ability' => $ability,
-                'save_dc' => $ability ? 8 + $proficiency + $modifiers[$ability] : null,
-                'attack_bonus' => $ability ? $proficiency + $modifiers[$ability] : null,
+                'save_dc' => $ability ? $saveDc + $modifiers[$ability] : null,
+                'attack_bonus' => $ability ? $attackBonus + $modifiers[$ability] : null,
                 'cantrips' => $choice['cantrips'] ?? [],
                 'spell' => $choice['spell'] ?? null,
                 'complete' => $ability !== null && count($choice['cantrips'] ?? []) === self::INITIATE_CANTRIPS && ($choice['spell'] ?? null) !== null,
@@ -572,8 +661,8 @@ class Srd5eSpells
                 'lineage' => $species['lineage'],
                 'trait' => $species['trait'],
                 'ability' => $ability,
-                'save_dc' => $ability ? 8 + $proficiency + $modifiers[$ability] : null,
-                'attack_bonus' => $ability ? $proficiency + $modifiers[$ability] : null,
+                'save_dc' => $ability ? $saveDc + $modifiers[$ability] : null,
+                'attack_bonus' => $ability ? $attackBonus + $modifiers[$ability] : null,
                 'cantrips' => $speciesCantrips,
                 // How many times each can be cast per Long Rest without a slot.
                 'spells' => array_map(fn ($spell) => ['key' => $spell['key'], 'uses' => $spell['uses'] === 'proficiency' ? $proficiency : 1], $species['spells']),
@@ -586,7 +675,7 @@ class Srd5eSpells
         $tome = null;
         if ($invocations['tome'] !== null) {
             // A spell that came to be known otherwise since leaves its place in the book open.
-            $has = [...$alwaysKeys, ...$speciesCantrips, ...$speciesSpells, ...$cantrips, ...$prepared];
+            $has = [...$alwaysKeys, ...$speciesCantrips, ...$speciesSpells, ...$picked, ...$cantrips, ...$prepared];
             $tome = [
                 'from' => self::TOME,
                 'cantrips' => array_values(array_diff($chosen['tome']['cantrips'], $has)),
@@ -603,9 +692,11 @@ class Srd5eSpells
             'initiate' => collect($initiate)->contains('complete', false),
             'species' => $speciesSheet !== null && ! $speciesSheet['complete'],
             'tome' => $tome !== null && ! $tome['complete'],
+            // The ids of the picks still open.
+            'picks' => array_values(array_column(array_filter($picks, fn ($pick) => count($pick['spells']) < $pick['count']), 'id')),
         ];
 
-        $all = array_merge($cantrips, $prepared, $spellbook ?? [], $alwaysKeys, $speciesCantrips, $speciesSpells, array_column($species['upcoming'] ?? [], 'key'),
+        $all = array_merge($cantrips, $prepared, $spellbook ?? [], $alwaysKeys, $picked, $speciesCantrips, $speciesSpells, array_column($species['upcoming'] ?? [], 'key'),
             array_column($invocations['spells'], 'key'), $tome['cantrips'] ?? [], $tome['rituals'] ?? [],
             ...array_map(fn ($one) => [...$one['cantrips'], $one['spell']], $initiate));
         $levels = $this->entries($state['system'], array_values(array_unique(array_filter($all))))
@@ -623,6 +714,8 @@ class Srd5eSpells
             // Cast without a slot thanks to an invocation, and a Book of Shadows' spells.
             'invocations' => $invocations['spells'],
             'tome' => $tome,
+            // Picked for a feature: Mystic Arcanum, Spell Mastery and the like.
+            'picks' => array_map(fn ($pick) => array_intersect_key($pick, array_flip(['id', 'from', 'style', 'count', 'levels', 'cast', 'prepared', 'spells'])), $picks),
             'limits' => [
                 'cantrips' => $limits['cantrips'],
                 'prepared' => $limits['prepared'],
@@ -630,7 +723,7 @@ class Srd5eSpells
                 'max_level' => $limits['max_level'],
             ],
             'missing' => $missing,
-            'complete' => $missing['cantrips'] === 0 && $missing['prepared'] === 0 && $missing['spellbook'] === 0 && ! $missing['land'] && ! $missing['initiate'] && ! $missing['species'] && ! $missing['tome'],
+            'complete' => array_filter($missing) === [],
             'levels' => (object) $levels,
         ];
     }

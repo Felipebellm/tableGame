@@ -9,7 +9,7 @@ import { Alert, Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger }
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { characterPath, increaseOf, modifier, resourceValue, signed, splitName } from '../lib/characters'
+import { characterPath, increaseOf, isStyleOption, modifier, resourceValue, signed, splitName } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
@@ -78,7 +78,10 @@ function LevelUpForm({ options, tableId, characterId }) {
   const feat = options.feat?.options.find((option) => option.key === choices.feat) ?? null
   const increase = feat?.increase ? increaseOf(choices.increase) : {}
   // A feature can raise Constitution too (Primal Champion).
-  const conAfter = modifier((options.changes.abilities.con?.[1] ?? options.abilities.con) + (increase.con ?? 0))
+  const ownCon = (options.changes.abilities.con?.[1] ?? options.abilities.con) + (increase.con ?? 0)
+  // A magic item can add to the score, up to 20, or keep it at least so high.
+  const conItems = options.hit_points.con_items
+  const conAfter = modifier(Math.max(ownCon, Math.min(20, ownCon + conItems.raise), conItems.least))
 
   /** What's still missing, by field, so the player hears it before anything is sent. */
   function missing() {
@@ -201,9 +204,11 @@ function LevelUpForm({ options, tableId, characterId }) {
                   value={key}
                   checked={choices.fighting_style === key}
                   onChange={() => update({ fighting_style: key })}
-                  title={names[key]?.name ?? key}
+                  title={isStyleOption(key) ? t(`characters.spells.styles.${key}.name`) : (names[key]?.name ?? key)}
+                  meta={isStyleOption(key) && t(`characters.spells.styles.${key}.meta`)}
                   systemId={options.system_id}
-                  entryKey={key}
+                  // It has no page of its own: the feature's says what it gives.
+                  entryKey={isStyleOption(key) ? options.fighting_style.from : key}
                 />
               ))}
             </ChoiceGrid>

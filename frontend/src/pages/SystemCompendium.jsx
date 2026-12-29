@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import { motion } from 'motion/react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
@@ -9,6 +9,8 @@ import { useLocale } from '../i18n/LocaleContext'
 import {
   EQUIPMENT_GROUPS,
   FEAT_TYPES,
+  MAGIC_ITEM_TYPES,
+  RARITIES,
   SECTIONS,
   byKey,
   byKeys,
@@ -18,6 +20,8 @@ import {
   equipmentMeta,
   featPrerequisites,
   fold,
+  magicItemMeta,
+  rarityName,
   ref,
   searchText,
   sectionById,
@@ -32,13 +36,14 @@ import { useCachedApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
 
 const SLIDE = { type: 'spring', stiffness: 500, damping: 38 }
-const SPELL_FILTERS = ['level', 'school', 'class']
+// The filters a section has, by the name each has in the URL.
+const FILTERS = { spells: ['level', 'school', 'class'], 'magic-items': ['type', 'rarity'] }
 
 /**
  * One system's compendium: a tab per section (spells, classes, species, backgrounds, feats,
- * equipment, conditions, rules), a
- * search by name and, for spells, filters by level, school and class. The tab, the search and
- * the filters live in the URL, so Back returns to the same list and a list can be shared.
+ * equipment, magic items, conditions, rules), a search by name and filters: level, school and
+ * class for spells, type and rarity for magic items. The tab, the search and the filters live in
+ * the URL, so Back returns to the same list and a list can be shared.
  */
 export default function SystemCompendium() {
   const { systemId } = useParams()
@@ -46,7 +51,8 @@ export default function SystemCompendium() {
   const [params, setParams] = useSearchParams()
   const section = sectionById(params.get('section'))
   const query = params.get('q') ?? ''
-  const filters = Object.fromEntries(SPELL_FILTERS.map((name) => [name, params.get(name) ?? '']))
+  const filterNames = FILTERS[section.id] ?? []
+  const filters = Object.fromEntries(filterNames.map((name) => [name, params.get(name) ?? '']))
 
   const systems = useSystems()
   const system = systems.data?.find((item) => String(item.id) === systemId)
@@ -63,12 +69,11 @@ export default function SystemCompendium() {
   )
 
   const terms = fold(query).split(/\s+/).filter(Boolean)
-  const spells = section.id === 'spells'
-  const filtering = terms.length > 0 || (spells && SPELL_FILTERS.some((name) => filters[name]))
+  const filtering = terms.length > 0 || filterNames.some((name) => filters[name])
   const shown = indexed
     .filter(({ words }) => terms.every((term) => words.includes(term)))
     .map(({ entry }) => entry)
-    .filter((entry) => !spells || matchesSpellFilters(entry, filters))
+    .filter((entry) => matchesFilters(entry, filters))
 
   function update(changes) {
     // From the address bar, not the last render: a search typed and a filter picked in quick
@@ -89,7 +94,7 @@ export default function SystemCompendium() {
     )
   }
 
-  const clearFilters = () => update({ q: '', level: '', school: '', class: '' })
+  const clearFilters = () => update(Object.fromEntries(['q', ...filterNames].map((name) => [name, ''])))
   const missing = list.status === 'error' && list.error?.status === 404
 
   return (
@@ -111,8 +116,8 @@ export default function SystemCompendium() {
 
           <SectionTabs systemId={systemId} current={section.id} />
 
-          <div className={`mt-2 grid gap-1.5 ${spells ? 'sm:grid-cols-2' : ''}`}>
-            <div className={spells ? 'sm:col-span-2' : ''}>
+          <div className={`mt-2 grid gap-1.5 ${filterNames.length > 0 ? 'sm:grid-cols-2' : ''}`}>
+            <div className={filterNames.length > 0 ? 'sm:col-span-2' : ''}>
               <Field id="compendium-search" label={t('compendium.searchLabel')} hint={t('compendium.searchHint')}>
                 <input
                   id="compendium-search"
@@ -128,7 +133,7 @@ export default function SystemCompendium() {
                 />
               </Field>
             </div>
-            {spells && <SpellFilters names={names} filters={filters} onChange={update} />}
+            {filterNames.length > 0 && <Filters section={section.id} names={names} filters={filters} onChange={update} />}
           </div>
         </Card>
 
@@ -190,28 +195,40 @@ export default function SystemCompendium() {
   )
 }
 
-function matchesSpellFilters(entry, filters) {
+function matchesFilters(entry, filters) {
   const data = entry.data ?? {}
   return (
     (!filters.level || String(data.level) === filters.level) &&
     (!filters.school || data.school?.index === filters.school) &&
-    (!filters.class || (data.classes ?? []).some((item) => item.index === filters.class))
+    (!filters.class || (data.classes ?? []).some((item) => item.index === filters.class)) &&
+    (!filters.type || data.type === filters.type) &&
+    (!filters.rarity || data.rarity === filters.rarity)
   )
 }
 
 /**
  * The sections as links with one sliding highlight, like the language switch. Links, not ARIA
- * tabs: each section is its own URL. Scrolls sideways when the names don't fit.
+ * tabs: each section is its own URL. On a phone they scroll sideways, with the current one in
+ * view; wider screens wrap them, so none is out of sight.
  */
 function SectionTabs({ systemId, current }) {
   const { t } = useLocale()
+  const nav = useRef(null)
+  useLayoutEffect(() => {
+    const tab = nav.current?.querySelector('[aria-current]')
+    if (tab) {
+      const { left, width } = tab.getBoundingClientRect()
+      const box = nav.current.getBoundingClientRect()
+      nav.current.scrollLeft += left + width / 2 - (box.left + box.width / 2)
+    }
+  }, [current])
   return (
-    <nav aria-label={t('compendium.sectionsLabel')} className="-mx-0.5 overflow-x-auto px-0.5 pb-0.5">
-      <ul className="inline-flex min-h-5.5 gap-0.5 rounded-md border border-line p-0.5">
+    <nav ref={nav} aria-label={t('compendium.sectionsLabel')} className="-mx-0.5 overflow-x-auto px-0.5 pb-0.5">
+      <ul className="inline-flex min-h-5.5 gap-0.5 rounded-md border border-line p-0.5 sm:flex-wrap">
         {SECTIONS.map((section) => {
           const active = section.id === current
           return (
-            <li key={section.id} className="flex">
+            <li key={section.id} className="flex min-h-4">
               <Link
                 to={compendiumPath(systemId, section.id)}
                 aria-current={active ? 'page' : undefined}
@@ -232,8 +249,8 @@ function SectionTabs({ systemId, current }) {
   )
 }
 
-/** Level, school and class: the three ways players look for a spell. */
-function SpellFilters({ names, filters, onChange }) {
+/** The ways players look for a spell (level, school, class) or a magic item (type, rarity). */
+function Filters({ section, names, filters, onChange }) {
   const { t, locale } = useLocale()
   const options = (kind) =>
     Object.values(names)
@@ -241,23 +258,32 @@ function SpellFilters({ names, filters, onChange }) {
       .map((entry) => ({ value: entry.key.slice(kind.length + 1), label: entry.name }))
       .sort((a, b) => a.label.localeCompare(b.label, locale))
 
-  const selects = [
-    {
-      name: 'level',
+  const selects = {
+    level: {
       label: t('compendium.spell.levelFilter'),
       any: t('compendium.anyLevel'),
       options: Array.from({ length: 10 }, (_, level) => ({ value: String(level), label: spellLevel(t, level) })),
     },
-    { name: 'school', label: t('compendium.spell.school'), any: t('compendium.anySchool'), options: options('magic-school') },
-    { name: 'class', label: t('compendium.spell.class'), any: t('compendium.anyClass'), options: options('class') },
-  ]
+    school: { label: t('compendium.spell.school'), any: t('compendium.anySchool'), options: options('magic-school') },
+    class: { label: t('compendium.spell.class'), any: t('compendium.anyClass'), options: options('class') },
+    type: {
+      label: t('compendium.magicItem.type'),
+      any: t('compendium.magicItem.anyType'),
+      options: MAGIC_ITEM_TYPES.map((type) => ({ value: type, label: t(`compendium.magicItem.groups.${type}`) })),
+    },
+    rarity: {
+      label: t('compendium.magicItem.rarity'),
+      any: t('compendium.magicItem.anyRarity'),
+      options: RARITIES.map((rarity) => ({ value: rarity, label: rarityName(t, rarity) })),
+    },
+  }
 
   return (
     <>
-      {selects.map((select) => (
-        <Field key={select.name} id={`spell-${select.name}`} label={select.label}>
+      {FILTERS[section].map((name) => ({ name, ...selects[name] })).map((select) => (
+        <Field key={select.name} id={`filter-${select.name}`} label={select.label}>
           <select
-            id={`spell-${select.name}`}
+            id={`filter-${select.name}`}
             value={filters[select.name]}
             onChange={(event) => onChange({ [select.name]: event.target.value })}
             className="field"
@@ -328,6 +354,19 @@ function SectionList({ section, systemId, entries, names }) {
         entries={entries}
         systemId={systemId}
         meta={(entry) => equipmentMeta(entry, { t, names, weight })}
+      />
+    )
+  }
+
+  if (section.id === 'magic-items') {
+    return (
+      <GroupedList
+        groups={MAGIC_ITEM_TYPES}
+        groupOf={(entry) => entry.data?.type}
+        title={(type) => t(`compendium.magicItem.groups.${type}`)}
+        entries={entries}
+        systemId={systemId}
+        meta={(entry) => magicItemMeta(entry, t)}
       />
     )
   }

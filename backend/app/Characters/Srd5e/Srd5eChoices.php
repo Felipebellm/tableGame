@@ -22,8 +22,6 @@ use Illuminate\Support\Collection;
  * How many there are follows from the class, level and species, so the sheet knows what's missing
  * for characters made before these choices existed and after each level. As with spells, there may
  * be fewer than allowed, and the player may change them at any time.
- *
- * Not yet: the two cantrips a Paladin or Ranger can take instead of a fighting style.
  */
 class Srd5eChoices
 {

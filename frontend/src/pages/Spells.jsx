@@ -7,15 +7,16 @@ import { Alert, Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger }
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { characterPath } from '../lib/characters'
+import { characterPath, groupPicks, pickName } from '../lib/characters'
 import { entryPath, fold, useNames } from '../lib/compendium'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
 
 /**
  * Choosing spells: cantrips, a Wizard's spellbook, prepared spells, a Circle of the Land's land,
- * each Magic Initiate, a Warlock's Book of Shadows and the species' spellcasting ability (and a High Elf's cantrip). Saved as
- * they are, even with fewer than the limits; the server checks the lists and counts again. Its
+ * the spells a feature lets the player pick (Mystic Arcanum, Spell Mastery), each Magic Initiate, a
+ * Warlock's Book of Shadows and the species' spellcasting ability (and a High Elf's cantrip). Saved
+ * as they are, even with fewer than the limits; the server checks the lists and counts again. Its
  * player may change them at any time.
  */
 export default function Spells() {
@@ -65,13 +66,15 @@ function SpellsForm({ options, tableId, characterId }) {
   )
   const [species, setSpecies] = useState({ ability: chosen.species?.ability ?? null, cantrip: chosen.species?.cantrip ?? null })
   const [tome, setTome] = useState(chosen.tome)
+  const [picks, setPicks] = useState(() => Object.fromEntries(options.picks.map((pick) => [pick.id, chosen.picks?.[pick.id] ?? []])))
   const [errors, setErrors] = useState({})
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
 
   const hasBook = limits.spellbook !== null
   // A Wizard prepares from its book: the spells in it now, and the ones found in play.
-  const preparePool = hasBook ? options.spells.filter((key) => spellbook.includes(key) || chosen.found.includes(key)) : options.spells
+  const inBook = (key) => spellbook.includes(key) || chosen.found.includes(key)
+  const preparePool = hasBook ? options.spells.filter(inBook) : options.spells
   // Always-prepared spells by the land chosen right now, for a Circle of the Land.
   const alwaysNow = useMemo(() => {
     const keys = new Map([...always].filter(([, spell]) => spell.from !== options.land?.feature))
@@ -94,8 +97,20 @@ function SpellsForm({ options, tableId, characterId }) {
     }
     return known
   }, [options.species, species.cantrip, names, t])
-  const locked = { ...lockedBy(alwaysNow, names, t), ...Object.fromEntries(speciesNow) }
-  const classPick = (key) => !alwaysNow.has(key) && !speciesNow.has(key)
+  const given = { ...lockedBy(alwaysNow, names, t), ...Object.fromEntries(speciesNow) }
+
+  // Picked for a feature (only what's in the book, for a Wizard's): they don't count as class picks either.
+  const picksNow = Object.fromEntries(options.picks.map((pick) => [pick.id, picks[pick.id].filter((key) => !given[key] && (pick.lists || inBook(key)))]))
+  const picked = Object.fromEntries(
+    options.picks.flatMap((pick) =>
+      picksNow[pick.id].map((key) => [
+        key,
+        t(!pick.prepared || options.spell_info[key]?.level === 0 ? 'characters.spells.knownFrom' : 'characters.spells.alwaysFrom', { from: pickName(pick, names, t) }),
+      ]),
+    ),
+  )
+  const locked = { ...given, ...picked }
+  const classPick = (key) => !locked[key]
 
   // A Book of Shadows holds spells the character doesn't have already, so those show as taken.
   const elsewhere = options.tome
@@ -105,6 +120,7 @@ function SpellsForm({ options, tableId, characterId }) {
           ...prepared.filter(classPick),
           ...alwaysNow.keys(),
           ...speciesNow.keys(),
+          ...Object.keys(picked),
           ...Object.values(initiate).flatMap((feat) => [...feat.cantrips, feat.spell].filter(Boolean)),
         ].map((key) => [key, t('characters.spells.already')]),
       )
@@ -132,6 +148,7 @@ function SpellsForm({ options, tableId, characterId }) {
           initiate,
           species,
           tome: tomeNow,
+          picks: picksNow,
         }),
       })
       navigate(characterPath(tableId, characterId), { state: { spellsSaved: true } })
@@ -231,6 +248,19 @@ function SpellsForm({ options, tableId, characterId }) {
             )}
           </Card>
         )}
+
+        {groupPicks(options.picks).map((group) => (
+          <PicksCard
+            key={group[0].from}
+            group={group}
+            picked={picksNow}
+            given={given}
+            inBook={inBook}
+            onChange={(id, next) => setPicks({ ...picks, [id]: next })}
+            errors={errors}
+            context={context}
+          />
+        ))}
 
         {options.land && (
           <Card aria-labelledby="land-title">
@@ -436,6 +466,43 @@ function SpellRow({ spellKey, checked, disabled, tag, onToggle, name, single, co
       </label>
       <ReadLink spellKey={spellKey} spellName={spellName} context={context} />
     </li>
+  )
+}
+
+/**
+ * The spells one feature lets the player pick: a list for each of its picks (a Warlock's arcanum of
+ * each level). A Wizard's come from the spellbook as it is on this page.
+ */
+function PicksCard({ group, picked, given, inBook, onChange, errors, context }) {
+  const { t, names } = context
+  const [first] = group
+  const id = `pick-${first.id}`
+  return (
+    <Card aria-labelledby={`${id}-title`}>
+      <SectionTitle id={`${id}-title`}>{pickName(first, names, t)}</SectionTitle>
+      <p className="mt-0.5 max-w-prose text-body-sm text-fg-muted">{first.style ? t(`characters.spells.styles.${first.style}.intro`) : t(`characters.spells.picks.${first.id.split('-')[0]}`)}</p>
+      {group.map((pick) => {
+        const keys = pick.lists ? pick.options : pick.options.filter(inBook)
+        return keys.length > 0 ? (
+          <SpellList
+            key={pick.id}
+            id={`pick-${pick.id}`}
+            keys={keys}
+            selected={picked[pick.id]}
+            limit={pick.count}
+            single={pick.count === 1}
+            locked={given}
+            onChange={(next) => onChange(pick.id, next)}
+            error={errors[`picks.${pick.id}`]}
+            context={context}
+          />
+        ) : (
+          <p key={pick.id} className="mt-1.5 text-body text-fg-muted">
+            {t(pick.action ? 'characters.spells.pickBookAction' : 'characters.spells.pickBook', { level: pick.levels[0] })}
+          </p>
+        )
+      })}
+    </Card>
   )
 }
 

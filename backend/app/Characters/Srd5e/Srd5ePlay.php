@@ -38,7 +38,8 @@ class Srd5ePlay
     public const EXHAUSTION = 'condition.exhaustion';
 
     /**
-     * Features, traits and feats with limited uses. `max` is a number, or:
+     * Features, traits and feats with limited uses; the ones that cast a spell the player picked
+     * (Mystic Arcanum, Signature Spells) are counted by spell, in `uses`. `max` is a number, or:
      * - row: that column of the class table (the sheet then calls it by the column's name);
      * - ability: that ability's modifier, at least 1;
      * - levels: the number reached at each level;
@@ -80,13 +81,9 @@ class Srd5ePlay
         'feature.draconic-sorcery-dragon-companion' => ['max' => 1],
         'feature.warlock-magical-cunning' => ['max' => 1],
         'feature.warlock-contact-patron' => ['max' => 1],
-        // One arcanum of each level, once each.
-        'feature.warlock-mystic-arcanum' => ['max' => ['levels' => [11 => 1, 13 => 2, 15 => 3, 17 => 4]]],
         'feature.fiend-patron-dark-ones-own-luck' => ['max' => ['ability' => 'cha']],
         'feature.fiend-patron-hurl-through-hell' => ['max' => 1],
         'feature.wizard-arcane-recovery' => ['max' => 1],
-        // Two spells, once each.
-        'feature.wizard-signature-spells' => ['max' => 2, 'short' => 'all'],
 
         'trait.adrenaline-rush' => ['max' => 'proficiency', 'short' => 'all'],
         'trait.relentless-endurance' => ['max' => 1],
@@ -112,6 +109,11 @@ class Srd5ePlay
     private const FONT_OF_INSPIRATION = 'feature.bard-font-of-inspiration';
 
     private const PACT_MAGIC = 'feature.warlock-pact-magic';
+
+    /** Defy Death: Advantage on death saves, and a roll this high counts as a 20. */
+    private const SURVIVOR = 'feature.champion-survivor';
+
+    private const DEFY_DEATH_FROM = 18;
 
     private const TIRELESS = 'feature.ranger-tireless';
 
@@ -190,6 +192,7 @@ class Srd5ePlay
         return [
             ...$vitals,
             'death_saves' => $play['saves'],
+            'defy_death' => $this->defiesDeath($state) ? self::SURVIVOR : null,
             'hit_dice' => ['die' => $this->hitDie($state), 'max' => $state['level'], 'left' => max(0, $state['level'] - $play['hit_dice'])],
             'slots' => $slots,
             'uses' => $uses,
@@ -360,18 +363,23 @@ class Srd5ePlay
         $this->ensureDown($play, $max);
         $result = null;
         if ($outcome === 'roll') {
-            ['rolls' => [$roll], 'rerolled' => $rerolled] = $this->rules->d20($state);
-            $modifier = self::exhaustionPenalty($play);
-            $total = $roll + $modifier;
-            $result = ['kind' => 'death-save', 'roll' => $roll, 'rerolled' => $rerolled, 'modifier' => $modifier, 'total' => $total];
-            // What the die itself shows, whatever is taken from it.
-            if ($roll === 20) {
+            $defies = $this->defiesDeath($state);
+            ['rolls' => $rolls, 'rerolled' => $rerolled] = $this->rules->d20($state, $defies);
+            // A death save is a saving throw: a Ring of Protection counts.
+            $modifier = self::exhaustionPenalty($play) + Srd5eMagicItems::total($state['magic'], 'saves');
+            $outcome = self::deathSaveOutcome($rolls, $modifier, $defies);
+            $result = [
+                'kind' => 'death-save', 'outcome' => $outcome, 'roll' => max($rolls), 'rolls' => $rolls, 'rerolled' => $rerolled,
+                'modifier' => $modifier, 'total' => max($rolls) + $modifier,
+                // What the modifier comes from.
+                'modifier_from' => [...($play['exhaustion'] > 0 ? [self::EXHAUSTION] : []), ...Srd5eMagicItems::with($state['magic'], 'saves')],
+            ];
+            if ($outcome === 'up') {
                 return [$this->heal($play, 1), $result];
             }
-            if ($roll === 1) {
+            if ($outcome === 'two-failures') {
                 return [$this->failSaves($play, $max, 2), $result];
             }
-            $outcome = $total >= 10 ? 'success' : 'failure';
         }
         if ($outcome === 'failure') {
             return [$this->failSaves($play, $max, 1), $result];
@@ -382,6 +390,30 @@ class Srd5ePlay
         $play['saves']['successes']++;
 
         return [$play['saves']['successes'] >= self::DEATH_SAVES ? self::settled($play, stable: true) : $play, $result];
+    }
+
+    private function defiesDeath(array $state): bool
+    {
+        return in_array(self::SURVIVOR, array_column($state['features'], 'key'), true);
+    }
+
+    /**
+     * How a death save goes. A 20 and a 1 are what the die itself shows, whatever is taken from it;
+     * for a Champion's Defy Death an 18 or 19 counts as a 20.
+     *
+     * @param  list<int>  $rolls  two with Advantage
+     * @return string up, success, failure or two-failures
+     */
+    public static function deathSaveOutcome(array $rolls, int $modifier, bool $defiesDeath): string
+    {
+        $roll = max($rolls);
+
+        return match (true) {
+            $roll >= ($defiesDeath ? self::DEFY_DEATH_FROM : 20) => 'up',
+            $roll === 1 => 'two-failures',
+            $roll + $modifier >= 10 => 'success',
+            default => 'failure',
+        };
     }
 
     private function failSaves(array $play, int $max, int $count): array
@@ -523,8 +555,13 @@ class Srd5ePlay
                 $free["invocation:{$spell['key']}"] = [$spell['key'], 1];
             }
         }
-        foreach ($free as $id => [$key, $max]) {
-            $uses[] = ['id' => $id, 'key' => $key, 'resource' => null, 'kind' => 'spell', 'short' => null, 'max' => $max];
+        foreach ($spells['picks'] ?? [] as $pick) {
+            foreach (in_array($pick['cast'], ['once', 'rest'], true) ? $pick['spells'] : [] as $spell) {
+                $free["{$pick['id']}:{$spell}"] = [$spell, 1, $pick['cast'] === 'rest' ? 'all' : null];
+            }
+        }
+        foreach ($free as $id => $spell) {
+            $uses[] = ['id' => $id, 'key' => $spell[0], 'resource' => null, 'kind' => 'spell', 'short' => $spell[2] ?? null, 'max' => $spell[1]];
         }
 
         return array_values(array_map(fn ($use) => $use + ['left' => max(0, $use['max'] - ($play['uses'][$use['id']] ?? 0))],

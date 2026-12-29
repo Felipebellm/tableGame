@@ -14,7 +14,8 @@ use Illuminate\Support\Str;
  * - the subclass, when the class's "Subclass" feature comes (level 3);
  * - a feat at Ability Score Improvement (levels 4, 8, 12, 16 and some more) and at Epic Boon
  *   (level 19): Ability Score Improvement itself or any feat the character qualifies for;
- * - a fighting style feat with a Fighting Style feature (a Paladin's or Ranger's level 2).
+ * - a fighting style feat with a Fighting Style feature (a Paladin's or Ranger's level 2), or
+ *   instead of one two cantrips, picked with the spells afterwards: Blessed or Druidic Warrior.
  *
  * Spells, Expertise, Weapon Mastery and the other choices inside features are made from the sheet
  * afterwards (see Srd5eSpells and Srd5eChoices).
@@ -65,7 +66,8 @@ class Srd5eLevelUp
         $die = $class->data['hit_die'] ?? 8;
         $features = $this->rules->classFeatures($class, $state['subclass'], $level, $level);
         // Primal Champion and the like: they count for this level's hit points too.
-        $raised = Srd5eRules::featureIncrease($features, $state['scores']);
+        $raised = Srd5eRules::featureIncrease($features, $state['natural']);
+        $con = Srd5eMagicItems::scores(['con' => $state['natural']['con'] + ($raised['con'] ?? 0)] + $state['natural'], $state['magic'])['scores']['con'];
 
         $options = [
             'level' => $level,
@@ -74,7 +76,13 @@ class Srd5eLevelUp
             'hit_points' => [
                 'die' => $die,
                 'fixed' => self::fixedHitPoints($die),
-                'con_modifier' => Srd5eRules::modifier($state['scores']['con'] + ($raised['con'] ?? 0)),
+                'con_modifier' => Srd5eRules::modifier($con),
+                // What magic items do to the score, for choices that raise it: add this much, up to
+                // 20, or keep it at least this high (an Amulet of Health).
+                'con_items' => [
+                    'raise' => array_sum(array_map(fn (array $item) => $item['effects']['raise']['con'] ?? 0, $state['magic'])),
+                    'least' => max([0, ...array_map(fn (array $item) => $item['effects']['set']['con'] ?? 0, $state['magic'])]),
+                ],
                 // Dwarven Toughness and the like, on top at this level.
                 'bonus' => $this->rules->hitPointBonus($state, $level),
             ],
@@ -90,7 +98,7 @@ class Srd5eLevelUp
             'changes' => [
                 'proficiency_bonus' => [$before['prof_bonus'] ?? 2, $after['prof_bonus'] ?? 2],
                 // The scores a feature raises, by ability.
-                'abilities' => (object) collect($raised)->map(fn (int $amount, string $ability) => [$state['scores'][$ability], $state['scores'][$ability] + $amount])->all(),
+                'abilities' => (object) collect($raised)->map(fn (int $amount, string $ability) => [$state['natural'][$ability], $state['natural'][$ability] + $amount])->all(),
                 'spellcasting' => isset($after['spellcasting']) ? [
                     'cantrips' => array_map(fn ($row) => ($row['spellcasting']['cantrips_known'] ?? 0) + Srd5eChoices::extraCantrips($state['build']), [$before, $after]),
                     'prepared' => [$before['spellcasting']['prepared_spells'] ?? 0, $after['spellcasting']['prepared_spells'] ?? 0],
@@ -98,7 +106,8 @@ class Srd5eLevelUp
                 ] : null,
                 'resources' => [(object) ($before['class_specific'] ?? []), (object) ($after['class_specific'] ?? [])],
             ],
-            'abilities' => $state['scores'],
+            // Without magic items: a feat raises the character's own scores.
+            'abilities' => $state['natural'],
             'skills' => $choices['feat'] === null ? [] : $this->skills($state),
         ];
 
@@ -142,7 +151,7 @@ class Srd5eLevelUp
             if ($option === null) {
                 $this->fail('feat', __('Choose a feat you qualify for.'));
             }
-            $increase = $this->checkIncrease($option, $input['increase'] ?? [], $state['scores']);
+            $increase = $this->checkIncrease($option, $input['increase'] ?? [], $state['natural']);
             $step['feat'] = [
                 'key' => $option['key'],
                 'increase' => $increase,
@@ -212,7 +221,10 @@ class Srd5eLevelUp
             'feat' => $featFrom ? ['from' => $featFrom, 'options' => $feats->values()->all()] : null,
             'fighting_style' => $styleFrom ? [
                 'from' => $styleFrom,
-                'options' => $feats->where('type', 'fighting-style')->pluck('key')->values()->all(),
+                'options' => array_values(array_filter([
+                    ...$feats->where('type', 'fighting-style')->pluck('key')->all(),
+                    Srd5eSpells::styleOption($styleFrom),
+                ])),
             ] : null,
         ];
     }
@@ -246,7 +258,7 @@ class Srd5eLevelUp
                 }
                 if (($data['prerequisite_options']['type'] ?? null) === 'ability-scores') {
                     return collect($data['prerequisite_options']['from']['options'] ?? [])
-                        ->contains(fn ($option) => ($state['scores'][$option['ability_score']['index'] ?? ''] ?? 0) >= ($option['minimum_score'] ?? 0));
+                        ->contains(fn ($option) => ($state['natural'][$option['ability_score']['index'] ?? ''] ?? 0) >= ($option['minimum_score'] ?? 0));
                 }
 
                 return true;

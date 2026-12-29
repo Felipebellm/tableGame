@@ -11,11 +11,12 @@ use Illuminate\Support\Facades\App;
  *
  * A spell can be cast in one or more ways:
  * - slot: with a spell slot of its level or higher, when it is prepared;
- * - use: without a slot, spending a use a species, feat, invocation or class feature gives;
+ * - use: without a slot, spending a use a species, feat, invocation or class feature gives (each
+ *   of a Warlock's arcana and a Wizard's signature spells has its own);
  * - ritual: without a slot and ten minutes longer, when it has the Ritual tag and is prepared, or
  *   is in a Wizard's spellbook;
- * - free: a cantrip, or a spell an invocation casts at will. This is listed only when casting it
- *   changes something on the sheet.
+ * - free: a cantrip, or a spell an invocation or Spell Mastery casts at will. This is listed only
+ *   when casting it changes something on the sheet, or when a slot could be spent on it instead.
  *
  * What the spell does is up to the table. Left to the counters: casting a spell without a slot by
  * Divine Intervention or Natural Recovery, and Metamagic other than Extended Spell.
@@ -39,19 +40,21 @@ class Srd5eCasting
     public function __construct(private Srd5eConcentration $concentration) {}
 
     /**
-     * Every spell the character can cast, by key: whether it is prepared (so slots cast it) and
-     * whether an invocation casts it at will.
+     * Every spell the character can cast, by key: whether it is prepared (so slots cast it), whether
+     * it is cast at will, and whether it can be cast as a Ritual when it is one.
      *
      * @param  array|null  $spells  the sheet's spells
-     * @return array<string, array{entry: SystemEntry, prepared: bool, at_will: bool}>
+     * @return array<string, array{entry: SystemEntry, prepared: bool, at_will: bool, ritual: bool}>
      */
     public function known(array $state, ?array $spells): array
     {
         if ($spells === null) {
             return [];
         }
+        $picks = fn (callable $test) => array_merge([], ...array_column(array_filter($spells['picks'], $test), 'spells'));
         $prepared = array_filter([
             ...$spells['prepared'],
+            ...$picks(fn ($pick) => $pick['prepared']),
             ...array_column($spells['always'], 'key'),
             ...array_column($spells['initiate'], 'spell'),
             ...array_column($spells['species']['spells'] ?? [], 'key'),
@@ -63,8 +66,11 @@ class Srd5eCasting
             ...($spells['species']['cantrips'] ?? []),
             ...($spells['tome']['cantrips'] ?? []),
         ];
-        $atWill = array_column(array_filter($spells['invocations'], fn ($spell) => $spell['uses'] !== 'once'), 'key');
-        $ready = [...$prepared, ...$cantrips, ...array_column($spells['invocations'], 'key')];
+        $atWill = [
+            ...array_column(array_filter($spells['invocations'], fn ($spell) => $spell['uses'] !== 'once'), 'key'),
+            ...$picks(fn ($pick) => $pick['cast'] === 'at-will'),
+        ];
+        $ready = [...$prepared, ...$cantrips, ...array_column($spells['invocations'], 'key'), ...$picks(fn ($pick) => ! $pick['prepared'])];
         $book = $spells['spellbook'] ?? [];
 
         return $this->entries($state['system'], array_values(array_unique([...$ready, ...$book])))
@@ -74,6 +80,8 @@ class Srd5eCasting
                 'entry' => $spell,
                 'prepared' => in_array($spell->key, $prepared, true),
                 'at_will' => in_array($spell->key, $atWill, true),
+                // Prepared, or in a spellbook: one known only from an invocation or as an arcanum isn't.
+                'ritual' => in_array($spell->key, [...$prepared, ...$book], true),
             ])
             ->sortKeys()
             ->all();
@@ -152,7 +160,7 @@ class Srd5eCasting
     }
 
     /**
-     * @param  array{entry: SystemEntry, prepared: bool, at_will: bool}  $spell
+     * @param  array{entry: SystemEntry, prepared: bool, at_will: bool, ritual: bool}  $spell
      * @return list<array<string, mixed>> each with `concentration`, whether the spell cast that way
      *                                    needs it, and `breaks`, whether the casting ends a spell held
      */
@@ -171,7 +179,7 @@ class Srd5eCasting
         $ways = [];
         if ($level === 0 || $spell['at_will']) {
             $free = $make('free', $level);
-            $ways = $free['breaks'] ? [$free] : [];
+            $ways = $free['breaks'] || ($level > 0 && $spell['prepared']) ? [$free] : [];
         }
         if ($level === 0) {
             return $ways;
@@ -189,17 +197,11 @@ class Srd5eCasting
                 }
             }
         }
-        if (! empty($entry->data['ritual']) && ! $this->onlyFromInvocation($spell, $uses)) {
+        if (! empty($entry->data['ritual']) && $spell['ritual']) {
             $ways[] = $make('ritual', $level);
         }
 
         return $ways;
-    }
-
-    /** Known only through an invocation: neither prepared nor in a spellbook, so no ritual. */
-    private function onlyFromInvocation(array $spell, array $uses): bool
-    {
-        return ! $spell['prepared'] && ($spell['at_will'] || in_array("invocation:{$spell['entry']->key}", array_column($uses, 'id'), true));
     }
 
     private function payForExtendedSpell(array $play, array $uses): array

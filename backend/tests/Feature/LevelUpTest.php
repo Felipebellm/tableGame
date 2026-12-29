@@ -165,7 +165,7 @@ class LevelUpTest extends TestCase
 
         $options = $this->nextLevel($id)->assertOk()
             ->assertJsonPath('level', 2)
-            ->assertJsonPath('hit_points', ['die' => 6, 'fixed' => 4, 'con_modifier' => 2, 'bonus' => 0])
+            ->assertJsonPath('hit_points', ['die' => 6, 'fixed' => 4, 'con_modifier' => 2, 'con_items' => ['raise' => 0, 'least' => 0], 'bonus' => 0])
             ->assertJsonPath('subclass', null)
             ->assertJsonPath('feat', null)
             ->assertJsonPath('fighting_style', null)
@@ -308,7 +308,7 @@ class LevelUpTest extends TestCase
 
         $this->nextLevel($id)->assertOk()
             ->assertJsonPath('fighting_style.from', 'feature.paladin-fighting-style')
-            ->assertJsonPath('fighting_style.options', ['feat.archery', 'feat.defense', 'feat.great-weapon-fighting', 'feat.two-weapon-fighting']);
+            ->assertJsonPath('fighting_style.options', ['feat.archery', 'feat.defense', 'feat.great-weapon-fighting', 'feat.two-weapon-fighting', 'blessed-warrior']);
 
         $this->take($id)->assertUnprocessable()->assertJsonValidationErrors('fighting_style');
         $this->take($id, ['fighting_style' => 'feat.alert'])->assertUnprocessable()->assertJsonValidationErrors('fighting_style');
