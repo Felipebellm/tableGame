@@ -439,6 +439,8 @@
 /* Text input: solid, even inside glass. 16px text keeps iOS from zooming. */
 @utility field {
   width: 100%;
+  /* As tall as the small button that often sits next to it. */
+  min-height: 2.75rem;
   min-width: 0;
   border: 1px solid var(--tg-line);
   border-radius: var(--radius-md);

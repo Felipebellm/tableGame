@@ -222,13 +222,13 @@
       "count": "{count} × {name}",
       "option": "Opção {letter}",
       "from": "De {source}",
-      "later": "Escolhas como “um instrumento musical à sua escolha” são feitas na mesa, por enquanto."
+      "later": "Escolhas como “um instrumento musical à sua escolha” são feitas na ficha, no inventário."
     },
     "sheet": {
       "title": "Ficha de personagem",
       "levelN": "Nível {level}",
       "byline": "{background} · Jogado por {player}",
-      "readOnly": "Aqui você pode alterar pontos de vida, condições e usos. As escolhas são do jogador dono.",
+      "readOnly": "Aqui você pode alterar pontos de vida, condições, usos e o inventário. As escolhas são do jogador dono.",
       "abilities": "Atributos",
       "saveBonus": "Resistência {bonus}",
       "proficient": "Proficiente",
@@ -272,9 +272,6 @@
         "invocation": "Invocações Místicas",
         "metamagic": "Metamagia"
       },
-      "gear": "Equipamento inicial",
-      "noGear": "Nenhum equipamento inicial.",
-      "gearLater": "Um inventário que você pode alterar vem numa próxima etapa.",
       "nameLabel": "Nome do personagem",
       "nameRequired": "Dê um nome ao personagem.",
       "rename": "Renomear",
@@ -388,7 +385,13 @@
           "other": "{count} opções de Metamagia"
         }
       },
-      "slotLevel": "Nível {level}: {count}"
+      "slotLevel": "Nível {level}: {count}",
+      "slowed": "{distance} a menos: armadura pesada demais",
+      "armorNotes": {
+        "untrained": "Sem treinamento com esta armadura: Desvantagem em toda jogada de d20 com Força ou Destreza, e não pode conjurar magias.",
+        "shield": "Sem treinamento com escudos: este não aumenta a Classe de Armadura.",
+        "stealth": "Esta armadura impõe Desvantagem em testes de Destreza (Furtividade)."
+      }
     },
     "party": {
       "title": "O grupo",
@@ -663,6 +666,97 @@
       "less": "Menos: {name}",
       "more": "Mais: {name}",
       "howMany": "Quantos: {name}"
+    },
+    "attacks": {
+      "title": "Ataques",
+      "unarmed": "Ataque Desarmado",
+      "toHit": "para acertar",
+      "twoHanded": "{damage} com duas mãos",
+      "reach": "Alcance {distance}",
+      "range": "Distância {normal} / {long}",
+      "thrown": "Arremesso {normal} / {long}",
+      "ammunition": "{name}: {left}",
+      "notes": {
+        "untrained": "Sem treinamento com esta arma: sem bônus de proficiência.",
+        "heavy-str": "Pesada: Desvantagem com Força abaixo de 13.",
+        "heavy-dex": "Pesada: Desvantagem com Destreza abaixo de 13.",
+        "great-weapon": "Com duas mãos, um 1 ou 2 no dado de dano conta como 3."
+      }
+    },
+    "inventory": {
+      "title": "Inventário",
+      "coins": "Moedas",
+      "changeCoins": "Alterar moedas",
+      "coinKind": "Moeda",
+      "receive": "Receber",
+      "spend": "Gastar",
+      "coinShort": {
+        "pp": "PL",
+        "gp": "PO",
+        "ep": "PE",
+        "sp": "PP",
+        "cp": "PC"
+      },
+      "coinNames": {
+        "pp": "Peças de platina",
+        "gp": "Peças de ouro",
+        "ep": "Peças de electro",
+        "sp": "Peças de prata",
+        "cp": "Peças de cobre"
+      },
+      "weight": "Peso carregado",
+      "weightOf": "{total} de {limit}",
+      "overweight": "Acima do limite: pelas regras, o Deslocamento é de no máximo {distance} com tanto peso.",
+      "startingChoice": {
+        "one": "Equipamento inicial: escolha um",
+        "other": "Equipamento inicial: escolha {count}"
+      },
+      "take": "Pegar",
+      "addItems": "Adicionar itens",
+      "writeIn": "Escrever um item",
+      "writeInHint": "Para o que está fora das regras: uma chave, uma carta, um tesouro. Para uma arma ou armadura mágica, adicione a comum primeiro e edite-a.",
+      "weaponsAndArmor": "Armas e armaduras",
+      "gear": "Equipamento",
+      "empty": "Nada aqui ainda.",
+      "equipped": "Equipado",
+      "edit": "Editar",
+      "unpack": "Desempacotar",
+      "unpacked": "Desempacotado: {name}.",
+      "saved": "Item salvo.",
+      "added": {
+        "one": "Adicionado: {name}.",
+        "other": "Adicionado: {count} × {name}."
+      },
+      "bought": {
+        "one": "Comprado: {name}.",
+        "other": "Comprado: {count} × {name}."
+      },
+      "removed": "Removido: {name}.",
+      "add": "Adicionar",
+      "name": "Nome",
+      "nameHint": "Deixe vazio para manter o nome das regras.",
+      "nameRequired": "Dê um nome ao item.",
+      "count": "Quantos",
+      "weightEach": "Peso de cada um (kg)",
+      "magic": "Bônus mágico",
+      "noMagic": "Nenhum",
+      "note": "Anotação",
+      "remove": "Remover",
+      "removing": "Removendo…",
+      "removeTitle": "Remover {name}?",
+      "removeBody": "O item sai do inventário, com o nome, a anotação e o bônus que tiver.",
+      "search": "Buscar nas regras",
+      "kind": "Tipo",
+      "allKinds": "Todos os tipos",
+      "found": {
+        "one": "{count} item",
+        "other": "{count} itens"
+      },
+      "bundle": "{count} unidades",
+      "tooExpensive": "moedas insuficientes",
+      "buy": "Comprar",
+      "addFree": "Adicionar grátis",
+      "showMore": "Mostrar mais ({count})"
     }
   },
   "settings": {

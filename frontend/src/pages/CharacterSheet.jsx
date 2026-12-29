@@ -4,23 +4,25 @@ import AppShell from '../components/AppShell'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { EntryLink, EntryLinks } from '../components/CompendiumParts'
 import { Rule } from '../components/Ornaments'
+import { AttacksCard, InventoryCard } from '../components/InventoryCards'
 import { UsesCard, VitalsCard } from '../components/PlayCards'
 import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
-import { choicesPath, gearText, levelUpPath, resourceValue, signed, spellsPath } from '../lib/characters'
+import { choicesPath, levelUpPath, resourceValue, signed, spellsPath } from '../lib/characters'
 import { useDistance } from '../lib/compendium'
 import { describedBy } from '../lib/forms'
 import { useApi, useCachedApi } from '../lib/useApi'
-import { usePlay } from '../lib/usePlay'
+import { useSheetActions } from '../lib/useSheetActions'
 import { useTitle } from '../lib/useTitle'
 
 /**
  * A character sheet: what the character is, its six abilities, the numbers used in play and
  * where each comes from. Its player can rename or delete it and take the levels the game master
  * grants; the game master reads it and grants levels. Both change what happens in play (hit points,
- * slots, conditions), and the page keeps up with what the other one does.
+ * slots, conditions) and what the character carries, and the page keeps up with what the other one
+ * does.
  */
 export default function CharacterSheet() {
   const { id, characterId } = useParams()
@@ -44,7 +46,7 @@ export default function CharacterSheet() {
 
 function Sheet({ character, tableId, onChange, onData }) {
   const { t } = useLocale()
-  const control = usePlay(tableId, character.id, onData)
+  const control = useSheetActions(tableId, character.id, onData)
   const sheet = character.sheet
   const names = sheet.names
   // { key, name } for the shared compendium links.
@@ -62,9 +64,9 @@ function Sheet({ character, tableId, onChange, onData }) {
     .filter(Boolean)
     .join(' · ')
 
-  // The ones that run out are counted with the slots, above.
+  // The ones that run out are counted with the slots, above; a 0 is one still to come.
   const counted = sheet.play.uses.map((use) => use.resource)
-  const resources = Object.entries(sheet.resources ?? {}).filter(([key]) => !counted.includes(key))
+  const resources = Object.entries(sheet.resources ?? {}).filter(([key, value]) => value !== 0 && !counted.includes(key))
 
   const choices = sheet.choices && <ChoicesCard character={character} tableId={tableId} choices={sheet.choices} context={context} />
 
@@ -93,8 +95,9 @@ function Sheet({ character, tableId, onChange, onData }) {
       {/* Up here while something is missing, among the details once it's all chosen. */}
       {!sheet.choices?.complete && choices}
 
-      <VitalsCard play={sheet.play} control={control} context={context} />
-      <UsesCard play={sheet.play} control={control} context={context} />
+      <VitalsCard play={sheet.play} control={control.play} context={context} />
+      <UsesCard play={sheet.play} control={control.play} context={context} />
+      <AttacksCard attacks={sheet.attacks} items={sheet.inventory.items} context={context} />
 
       <Card aria-labelledby="abilities-title">
         <SectionTitle id="abilities-title">{t('characters.sheet.abilities')}</SectionTitle>
@@ -131,9 +134,9 @@ function Sheet({ character, tableId, onChange, onData }) {
 
       {sheet.spells && <SpellsCard character={character} tableId={tableId} spells={sheet.spells} context={context} onChange={onChange} />}
       {sheet.choices?.complete && choices}
+      <InventoryCard inventory={sheet.inventory} control={control.inventory} context={context} />
       <FeaturesCard sheet={sheet} context={context} />
       {sheet.levels?.length > 0 && <LevelsCard sheet={sheet} context={context} />}
-      <GearCard sheet={sheet} context={context} />
     </Stagger>
   )
 }
@@ -710,21 +713,32 @@ function CombatCard({ sheet, context }) {
   const { t, entry, systemId } = context
   const distance = useDistance()
   const ac = sheet.armor_class
+  // Armor too heavy for the character's Strength shows on the Speed tile.
+  const armorNotes = sheet.armor_notes.filter((note) => note !== 'strength')
+  // By the name the player gave it, if any.
+  const worn = (key) => {
+    const item = key && sheet.inventory.items.find((one) => one.equipped && one.key === key)
+    return item && { ...entry(key), name: `${item.name ?? entry(key).name}${item.bonus > 0 ? ` +${item.bonus}` : ''}` }
+  }
   const acSource =
     ac.from === 'armor'
-      ? [entry(ac.armor), ac.shield && entry(ac.shield)].filter(Boolean)
+      ? [worn(ac.armor), worn(ac.shield)].filter(Boolean)
       : ac.from === 'unarmored'
         ? null
-        : [entry(ac.from)]
+        : [entry(ac.from), worn(ac.shield)].filter(Boolean)
 
   const stats = [
     {
       label: t('characters.sheet.armorClass'),
       value: ac.value,
-      note: acSource ? <EntryLinks systemId={systemId} entries={acSource} /> : t('characters.sheet.unarmored'),
+      note: acSource ? <EntryLinks systemId={systemId} entries={acSource} /> : ac.shield ? <EntryLinks systemId={systemId} entries={[worn(ac.shield)]} /> : t('characters.sheet.unarmored'),
     },
     { label: t('characters.sheet.initiative'), value: signed(sheet.initiative) },
-    { label: t('characters.sheet.speed'), value: distance(sheet.speed) },
+    {
+      label: t('characters.sheet.speed'),
+      value: distance(sheet.speed),
+      note: sheet.speed_penalty > 0 && t('characters.sheet.slowed', { distance: distance(sheet.speed_penalty) }),
+    },
     { label: t('characters.sheet.proficiencyBonus'), value: signed(sheet.proficiency_bonus) },
     { label: t('characters.sheet.passivePerception'), value: sheet.passive_perception },
     { label: t('characters.sheet.size'), value: sheet.size_name ?? sheet.size },
@@ -742,6 +756,16 @@ function CombatCard({ sheet, context }) {
           </div>
         ))}
       </dl>
+      {armorNotes.length > 0 && (
+        <ul className="mt-1 grid gap-0.5 text-body-sm text-fg">
+          {armorNotes.map((note) => (
+            <li key={note} className="flex items-start gap-1">
+              <span aria-hidden="true" className="mt-[0.5em] size-0.5 shrink-0 rotate-45 bg-ornament" />
+              {t(`characters.sheet.armorNotes.${note}`)}
+            </li>
+          ))}
+        </ul>
+      )}
     </Card>
   )
 }
@@ -849,32 +873,6 @@ function FeaturesCard({ sheet, context }) {
           </section>
         ))}
       </div>
-    </Card>
-  )
-}
-
-function GearCard({ sheet, context }) {
-  const { t, names, entry } = context
-  const parts = [
-    ['class', sheet.class],
-    ['background', sheet.background],
-  ].filter(([from]) => sheet.equipment[from]?.length > 0)
-  return (
-    <Card aria-labelledby="gear-title">
-      <SectionTitle id="gear-title">{t('characters.sheet.gear')}</SectionTitle>
-      {parts.length === 0 ? (
-        <p className="mt-1 text-body text-fg-muted">{t('characters.sheet.noGear')}</p>
-      ) : (
-        <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
-          {parts.map(([from, key]) => (
-            <div key={from} className="contents">
-              <dt className="text-label text-fg-muted">{entry(key)?.name}</dt>
-              <dd className="min-w-0 text-body text-fg">{sheet.equipment[from].map((item) => gearText(item, { t, names })).join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <p className="mt-1 text-caption text-fg-muted">{t('characters.sheet.gearLater')}</p>
     </Card>
   )
 }

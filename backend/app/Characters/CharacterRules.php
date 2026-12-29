@@ -136,6 +136,17 @@ interface CharacterRules
      */
     public function play(Character $character, array $input): array;
 
+    /**
+     * Do one thing with what the character carries (buy an item, equip it, spend coins) and return
+     * the whole inventory to store.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array<string, mixed>
+     *
+     * @throws ValidationException
+     */
+    public function inventory(Character $character, array $input): array;
+
     /** The system this set of rules is for. */
     public static function supports(RuleSystem $system): bool;
 }

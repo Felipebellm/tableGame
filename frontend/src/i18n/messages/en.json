@@ -222,13 +222,13 @@
       "count": "{count} × {name}",
       "option": "Option {letter}",
       "from": "From your {source}",
-      "later": "Choices like “a musical instrument of your choice” are made at the table for now."
+      "later": "Choices like “a musical instrument of your choice” are made on the sheet, in the inventory."
     },
     "sheet": {
       "title": "Character Sheet",
       "levelN": "Level {level}",
       "byline": "{background} · Played by {player}",
-      "readOnly": "You can change hit points, conditions and uses here. The choices are its player’s.",
+      "readOnly": "You can change hit points, conditions, uses and the inventory here. The choices are its player’s.",
       "abilities": "Abilities",
       "saveBonus": "Save {bonus}",
       "proficient": "Proficient",
@@ -272,9 +272,6 @@
         "invocation": "Eldritch Invocations",
         "metamagic": "Metamagic"
       },
-      "gear": "Starting Equipment",
-      "noGear": "No starting gear.",
-      "gearLater": "An inventory you can change comes in a later step.",
       "nameLabel": "Character name",
       "nameRequired": "Give the character a name.",
       "rename": "Rename",
@@ -388,7 +385,13 @@
           "other": "{count} Metamagic options"
         }
       },
-      "slotLevel": "Level {level}: {count}"
+      "slotLevel": "Level {level}: {count}",
+      "slowed": "{distance} slower: armor too heavy",
+      "armorNotes": {
+        "untrained": "Not trained with this armor: Disadvantage on every d20 roll with Strength or Dexterity, and no spellcasting.",
+        "shield": "Not trained with shields: this one adds nothing to the Armor Class.",
+        "stealth": "This armor gives Disadvantage on Dexterity (Stealth) checks."
+      }
     },
     "party": {
       "title": "The Party",
@@ -660,6 +663,97 @@
       "less": "Less: {name}",
       "more": "More: {name}",
       "howMany": "How many: {name}"
+    },
+    "attacks": {
+      "title": "Attacks",
+      "unarmed": "Unarmed Strike",
+      "toHit": "to hit",
+      "twoHanded": "{damage} with two hands",
+      "reach": "Reach {distance}",
+      "range": "Range {normal} / {long}",
+      "thrown": "Thrown {normal} / {long}",
+      "ammunition": "{name}: {left} left",
+      "notes": {
+        "untrained": "Not trained with this weapon: no proficiency bonus.",
+        "heavy-str": "Heavy: Disadvantage with Strength under 13.",
+        "heavy-dex": "Heavy: Disadvantage with Dexterity under 13.",
+        "great-weapon": "With two hands, a 1 or 2 on a damage die counts as a 3."
+      }
+    },
+    "inventory": {
+      "title": "Inventory",
+      "coins": "Coins",
+      "changeCoins": "Change coins",
+      "coinKind": "Coin",
+      "receive": "Receive",
+      "spend": "Spend",
+      "coinShort": {
+        "pp": "PP",
+        "gp": "GP",
+        "ep": "EP",
+        "sp": "SP",
+        "cp": "CP"
+      },
+      "coinNames": {
+        "pp": "Platinum Pieces",
+        "gp": "Gold Pieces",
+        "ep": "Electrum Pieces",
+        "sp": "Silver Pieces",
+        "cp": "Copper Pieces"
+      },
+      "weight": "Weight Carried",
+      "weightOf": "{total} of {limit}",
+      "overweight": "Over the limit: by the rules, Speed is at most {distance} with this much.",
+      "startingChoice": {
+        "one": "Starting gear: pick one",
+        "other": "Starting gear: pick {count}"
+      },
+      "take": "Take",
+      "addItems": "Add Items",
+      "writeIn": "Write In an Item",
+      "writeInHint": "For anything outside the rules: a quest key, a letter, a treasure. For a magic weapon or armor, add the plain one first and edit it.",
+      "weaponsAndArmor": "Weapons and Armor",
+      "gear": "Gear",
+      "empty": "Nothing here yet.",
+      "equipped": "Equipped",
+      "edit": "Edit",
+      "unpack": "Unpack",
+      "unpacked": "Unpacked: {name}.",
+      "saved": "Item saved.",
+      "added": {
+        "one": "Added: {name}.",
+        "other": "Added: {count} × {name}."
+      },
+      "bought": {
+        "one": "Bought: {name}.",
+        "other": "Bought: {count} × {name}."
+      },
+      "removed": "Removed: {name}.",
+      "add": "Add",
+      "name": "Name",
+      "nameHint": "Leave it empty to keep the name from the rules.",
+      "nameRequired": "Give the item a name.",
+      "count": "How many",
+      "weightEach": "Weight of each (lb.)",
+      "magic": "Magic bonus",
+      "noMagic": "None",
+      "note": "Note",
+      "remove": "Remove",
+      "removing": "Removing…",
+      "removeTitle": "Remove {name}?",
+      "removeBody": "It leaves the inventory, with its name, note and bonus.",
+      "search": "Search the rules",
+      "kind": "Kind",
+      "allKinds": "All kinds",
+      "found": {
+        "one": "1 item",
+        "other": "{count} items"
+      },
+      "bundle": "{count} pieces",
+      "tooExpensive": "not enough coins",
+      "buy": "Buy",
+      "addFree": "Add Free",
+      "showMore": "Show More ({count})"
     }
   },
   "settings": {

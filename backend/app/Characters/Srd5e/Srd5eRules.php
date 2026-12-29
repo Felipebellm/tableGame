@@ -8,7 +8,6 @@ use App\Models\GameTable;
 use App\Models\RuleSystem;
 use App\Models\SystemEntry;
 use App\Models\User;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -21,9 +20,8 @@ use Illuminate\Support\Facades\Cache;
  * levels, a subclass, a feat or a fighting style. Everything else on the sheet follows from
  * those choices, from the ones inside features and traits (see Srd5eChoices) and from the spells
  * chosen on top (see Srd5eSpells). What changes during play, such as hit points and spell slots, is
- * in Srd5ePlay.
- *
- * Not yet: the gear inside "a musical instrument of your choice".
+ * in Srd5ePlay; what the character carries, and the Armor Class and attacks from it, in
+ * Srd5eInventory.
  */
 class Srd5eRules implements CharacterRules
 {
@@ -162,12 +160,6 @@ class Srd5eRules implements CharacterRules
             ->values();
         $perception = $skills->firstWhere('key', 'skill.perception')['modifier'] ?? $modifiers['wis'];
 
-        $gear = [
-            'class' => $this->optionItems($class->data['starting_equipment_options'][0] ?? null, $build['equipment']['class']),
-            'background' => $this->optionItems($background->data['equipment_options'][0] ?? null, $build['equipment']['background']),
-        ];
-        $items = $this->entries($system, collect($gear)->flatten(1)->where('type', 'item')->pluck('key')->unique()->all());
-
         $features = collect($state['features'])
             ->merge($this->traits($state['species'], $level, 'species'))
             ->merge($state['subspecies'] ? $this->traits($state['subspecies'], $level, 'subspecies') : [])
@@ -200,6 +192,7 @@ class Srd5eRules implements CharacterRules
             'fighting_style' => $step['fighting_style'] ?? null,
         ], $build['levels'] ?? []);
         $spells = (new Srd5eSpells($this))->sheet($state, $modifiers, $proficiency);
+        $gear = (new Srd5eInventory($this))->sheet($character, $state, $modifiers, $proficiency, $features->pluck('key')->all());
 
         $choices = new Srd5eChoices($this);
         $sheet = [
@@ -223,9 +216,13 @@ class Srd5eRules implements CharacterRules
             'hit_dice' => ['die' => $class->data['hit_die'] ?? 8, 'count' => $level],
             // What is left of hit points, slots and uses, and the conditions (see Srd5ePlay).
             'play' => (new Srd5ePlay($this))->sheet($character, $state, $spells),
-            'armor_class' => $this->armorClass($items->values(), $modifiers, $features->pluck('key')->all()),
+            // What is equipped sets the Armor Class and the attacks (see Srd5eInventory).
+            'armor_class' => $gear['armor_class'],
+            'armor_notes' => $gear['armor_notes'],
+            'attacks' => $gear['attacks'],
             'initiative' => $modifiers['dex'] + (in_array('feat.alert', $feats, true) ? $proficiency : 0),
-            'speed' => $state['species']->data['speed'] ?? 30,
+            'speed' => ($state['species']->data['speed'] ?? 30) - $gear['speed_penalty'],
+            'speed_penalty' => $gear['speed_penalty'],
             'passive_perception' => 10 + $perception,
             // Plain arrays, not collections: keysIn() below walks arrays only.
             'skills' => $skills->all(),
@@ -239,7 +236,7 @@ class Srd5eRules implements CharacterRules
             'resources' => $row['class_specific'] ?? [],
             'features' => $features->all(),
             'proficiencies' => $this->proficiencies($class, $background, $system, Srd5eChoices::proficiencies($build)),
-            'equipment' => $gear,
+            'inventory' => $gear['inventory'],
             'levels' => $history,
             'abilities_rolled' => $build['abilities']['rolls'],
             'ability_method' => $build['abilities']['method'],
@@ -290,6 +287,11 @@ class Srd5eRules implements CharacterRules
     public function play(Character $character, array $input): array
     {
         return (new Srd5ePlay($this))->apply($character, $input);
+    }
+
+    public function inventory(Character $character, array $input): array
+    {
+        return (new Srd5eInventory($this))->apply($character, $input);
     }
 
     public function levelUpOptions(Character $character, string $locale): array
@@ -607,6 +609,19 @@ class Srd5eRules implements CharacterRules
     /* ---------- working out the sheet ---------- */
 
     /**
+     * The starting gear chosen at creation, from the class and from the background.
+     *
+     * @return array{class: list<array<string, mixed>>, background: list<array<string, mixed>>}
+     */
+    public function startingGear(array $state): array
+    {
+        return [
+            'class' => $this->optionItems($state['class']->data['starting_equipment_options'][0] ?? null, $state['build']['equipment']['class']),
+            'background' => $this->optionItems($state['background']->data['equipment_options'][0] ?? null, $state['build']['equipment']['background']),
+        ];
+    }
+
+    /**
      * The gear in one starting-equipment option, flattened: items with how many, coins, and
      * "one of" choices (an artisan's tool of your choice) by the entries they choose from.
      *
@@ -647,48 +662,6 @@ class Srd5eRules implements CharacterRules
                 : array_filter([$option['item']['key'] ?? $option['of']['key'] ?? null]))
             ->values()
             ->all();
-    }
-
-    /**
-     * Armor Class from the starting gear: the best armor worn plus a shield; without armor, a
-     * Barbarian's or Monk's Unarmored Defense, or 10 + Dexterity.
-     *
-     * @param  Collection<int, SystemEntry>  $items
-     * @param  array<string, int>  $modifiers
-     * @param  list<string>  $features  the keys of the character's features, traits and feats
-     */
-    private function armorClass(Collection $items, array $modifiers, array $features): array
-    {
-        $isShield = fn (SystemEntry $item) => collect($item->data['equipment_categories'] ?? [])->contains('index', 'shields');
-        $armored = $items->filter(fn (SystemEntry $item) => isset($item->data['armor_class']));
-        $shield = $armored->first($isShield);
-
-        $worn = $armored->reject($isShield)
-            ->map(function (SystemEntry $armor) use ($modifiers) {
-                $ac = $armor->data['armor_class'];
-                $dex = empty($ac['dex_bonus']) ? 0 : (empty($ac['max_bonus']) ? $modifiers['dex'] : min($modifiers['dex'], $ac['max_bonus']));
-
-                return ['key' => $armor->key, 'value' => $ac['base'] + $dex];
-            })
-            ->sortByDesc('value')
-            ->first();
-
-        $shieldBonus = $shield ? ($shield->data['armor_class']['base'] ?? 2) : 0;
-
-        if ($worn) {
-            // The Defense fighting style: +1 while wearing armor.
-            $defense = in_array('feat.defense', $features, true) ? 1 : 0;
-
-            return ['value' => $worn['value'] + $shieldBonus + $defense, 'armor' => $worn['key'], 'shield' => $shield?->key, 'from' => 'armor', 'defense' => $defense === 1];
-        }
-        if (in_array('feature.barbarian-unarmored-defense', $features, true)) {
-            return ['value' => 10 + $modifiers['dex'] + $modifiers['con'] + $shieldBonus, 'armor' => null, 'shield' => $shield?->key, 'from' => 'feature.barbarian-unarmored-defense'];
-        }
-        if (in_array('feature.monk-unarmored-defense', $features, true) && ! $shield) {
-            return ['value' => 10 + $modifiers['dex'] + $modifiers['wis'], 'armor' => null, 'shield' => null, 'from' => 'feature.monk-unarmored-defense'];
-        }
-
-        return ['value' => 10 + $modifiers['dex'] + $shieldBonus, 'armor' => null, 'shield' => $shield?->key, 'from' => 'unarmored'];
     }
 
     /** A species' or lineage's traits up to the character's level. */

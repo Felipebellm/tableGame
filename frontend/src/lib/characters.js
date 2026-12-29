@@ -94,6 +94,9 @@ export function bonusOf({ pattern, plus2, plus1 }, abilities) {
   return bonus
 }
 
+/** Coins, from the most to the least valuable, in Copper Pieces. */
+export const COINS = { pp: 1000, gp: 100, ep: 50, sp: 10, cp: 1 }
+
 export const characterPath = (tableId, characterId) => `/tables/${tableId}/characters/${characterId}`
 
 /** One piece of gear as words: "8 × Javelin", "15 GP", "one of: Artisan's Tools". */

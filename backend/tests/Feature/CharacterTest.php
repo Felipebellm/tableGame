@@ -102,7 +102,7 @@ class CharacterTest extends TestCase
         $this->assertTrue($features->contains('trait.darkvision-60'));
         $this->assertTrue($features->contains('feat.magic-initiate'));
         $this->assertContains('equipment.calligraphers-supplies', $sheet['proficiencies']['tools']);
-        $this->assertContains(['type' => 'item', 'key' => 'equipment.spellbook', 'count' => 1], $sheet['equipment']['class']);
+        $this->assertContains('equipment.spellbook', array_column($sheet['inventory']['items'], 'key'));
         $this->assertSame('Wizard', $sheet['names']['class.wizard']['name']);
         // Every key on the sheet comes with its name, the features and skills included.
         $this->assertSame('Spellcasting', $sheet['names']['feature.wizard-spellcasting']['name']);

@@ -87,5 +87,16 @@
     "No Hit Points are missing.": "Não faltam Pontos de Vida.",
     "This character is dead: bring them back first.": "Este personagem está morto: traga-o de volta primeiro.",
     "Death saves are for a dying character, at 0 Hit Points.": "Testes de Resistência contra a Morte são para um personagem morrendo, com 0 Pontos de Vida.",
-    "Resting takes at least 1 Hit Point.": "Para descansar é preciso ter pelo menos 1 Ponto de Vida."
+    "Resting takes at least 1 Hit Point.": "Para descansar é preciso ter pelo menos 1 Ponto de Vida.",
+    "Give the item a name.": "Dê um nome ao item.",
+    "There is nothing to unpack in that item.": "Não há nada para desempacotar nesse item.",
+    "That choice was already made.": "Essa escolha já foi feita.",
+    "Choose one of the items offered.": "Escolha um dos itens oferecidos.",
+    "Choose a kind of coin.": "Escolha um tipo de moeda.",
+    "The inventory is full: remove something first.": "O inventário está cheio: remova algo primeiro.",
+    "That is more coins than anyone can carry.": "São mais moedas do que alguém consegue carregar.",
+    "Only weapons, armor and shields can be equipped.": "Só armas, armaduras e escudos podem ser equipados.",
+    "There aren't enough coins for that.": "Não há moedas suficientes para isso.",
+    "Choose an item from this table's rules.": "Escolha um item das regras desta mesa.",
+    "That item isn't in the inventory anymore.": "Esse item não está mais no inventário."
 }

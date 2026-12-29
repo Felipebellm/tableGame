@@ -298,14 +298,11 @@ class CharacterController extends Controller
             'on' => ['nullable', 'boolean'],
         ]);
 
-        // One at a time: the player and the game master can act at the same moment.
-        [$character, $result] = DB::transaction(function () use ($character, $table, $rules, $input) {
-            $locked = Character::query()->lockForUpdate()->findOrFail($character->id);
-            $locked->setRelation('table', $table);
-            $done = $rules->play($locked, $input);
-            $locked->update(['play' => $done['play']]);
+        $result = null;
+        $character = $this->changeLocked($character, $table, function (Character $locked) use ($rules, $input, &$result) {
+            ['play' => $play, 'result' => $result] = $rules->play($locked, $input);
 
-            return [$locked, $done['result']];
+            return ['play' => $play];
         });
 
         return response()->json([
@@ -313,6 +310,34 @@ class CharacterController extends Controller
             // The dice, when the server rolled some.
             'play_result' => $result,
         ]);
+    }
+
+    /** One thing with what the character carries, by its player or the game master: buy, equip, spend. */
+    public function inventory(Request $request, GameTable $table, Character $character)
+    {
+        Gate::authorize('play', $character);
+        $rules = $this->rulesFor($table);
+
+        $input = $request->validate([
+            'action' => ['required', 'string', 'max:40'],
+            'item' => ['nullable', 'integer'],
+            'key' => ['nullable', 'string', 'max:120'],
+            'count' => ['nullable', 'integer', 'min:1', 'max:9999'],
+            'change' => ['nullable', 'integer', 'min:-9999999', 'max:9999999'],
+            'pay' => ['nullable', 'boolean'],
+            'coin' => ['nullable', 'string', 'max:4'],
+            'name' => ['nullable', 'string', 'max:80'],
+            'note' => ['nullable', 'string', 'max:500'],
+            'bonus' => ['nullable', 'integer', 'min:0', 'max:3'],
+            'weight' => ['nullable', 'numeric', 'min:0', 'max:9999'],
+            'on' => ['nullable', 'boolean'],
+            'choice' => ['nullable', 'integer'],
+        ]);
+
+        return $this->sheet(
+            $this->changeLocked($character, $table, fn (Character $locked) => ['inventory' => $rules->inventory($locked, $input)]),
+            $rules,
+        );
     }
 
     /** The game master adds a spell the character found in play to its spellbook. */
@@ -352,6 +377,21 @@ class CharacterController extends Controller
     private function ensureLevelWaiting(Character $character): void
     {
         abort_if($character->granted_level <= $character->level, 409, __('No level is waiting: the game master grants the next one.'));
+    }
+
+    /**
+     * Save what $change returns for the character, one change at a time: the player and the game
+     * master can act at the same moment.
+     */
+    private function changeLocked(Character $character, GameTable $table, callable $change): Character
+    {
+        return DB::transaction(function () use ($character, $table, $change) {
+            $locked = Character::query()->lockForUpdate()->findOrFail($character->id);
+            $locked->setRelation('table', $table);
+            $locked->update($change($locked));
+
+            return $locked;
+        });
     }
 
     private function rulesFor(GameTable $table): CharacterRules

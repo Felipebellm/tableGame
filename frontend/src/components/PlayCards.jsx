@@ -7,7 +7,7 @@ import ConfirmDialog from './ConfirmDialog'
 import { Button, Card, Field, SectionTitle, Spinner } from './ui'
 
 // The parts of the sheet that change during a session. Both its player and the game master use
-// them; every press is one small action the server applies (see lib/usePlay.js).
+// them; every press is one small action the server applies (see lib/useSheetActions.js).
 
 const MAX_EXHAUSTION = 6
 
