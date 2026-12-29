@@ -8,9 +8,10 @@ import { Avatar, Brand, Button, Page } from './ui'
 
 /**
  * Frame for the signed-in screens: a glass header bar (brand, theme, account) with a gilded
- * bottom line, and the page column. `busy` rolls the die in the header while the page loads.
+ * bottom line, and the page column. `busy` rolls the die in the header while the page loads; `wide`
+ * lets the column take the whole window, for a map.
  */
-export default function AppShell({ busy = false, children }) {
+export default function AppShell({ busy = false, wide = false, children }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const { t } = useLocale()
@@ -64,7 +65,7 @@ export default function AppShell({ busy = false, children }) {
       </header>
 
       <Page>
-        <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-2 py-4">
+        <main id="main" tabIndex={-1} className={`mx-auto px-2 ${wide ? 'max-w-[120rem] py-3' : 'max-w-3xl py-4'}`}>
           {children}
         </main>
       </Page>

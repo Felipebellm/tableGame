@@ -156,7 +156,7 @@ fn event(name: &str, data: &str) -> Event {
     Event::default().event(name).data(data)
 }
 
-/// What Laravel reports. Without a character, the change is about the whole table.
+/// What Laravel reports. With neither a character nor a topic, the change is about the whole table.
 #[derive(Deserialize)]
 struct Change {
     table: u64,
@@ -164,9 +164,12 @@ struct Change {
     news: News,
 }
 
-/// The part pages hear. `revision` lets the page that made the change see it is already up to date.
+/// The part pages hear. `topic` is what else changed, such as "map", for the pages that show it.
+/// `revision` lets the page that made the change see it is already up to date.
 #[derive(Deserialize, Serialize)]
 struct News {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    topic: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     character: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -314,6 +317,7 @@ mod tests {
         for body in [
             r#"{"table":6,"character":1}"#,
             r#"{"table":5,"character":12,"revision":"abc"}"#,
+            r#"{"table":5,"topic":"map"}"#,
             r#"{"table":5}"#,
         ] {
             assert_eq!(
@@ -325,6 +329,10 @@ mod tests {
         assert_eq!(
             next(&mut page).await.unwrap(),
             "event: changed\ndata: {\"character\":12,\"revision\":\"abc\"}\n\n"
+        );
+        assert_eq!(
+            next(&mut page).await.unwrap(),
+            "event: changed\ndata: {\"topic\":\"map\"}\n\n"
         );
         assert_eq!(next(&mut page).await.unwrap(), "event: changed\ndata: {}\n\n");
     }

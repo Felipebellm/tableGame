@@ -49,6 +49,12 @@ class LiveTable
         $this->report($character->game_table_id, ['character' => $character->id]);
     }
 
+    /** Only pages showing the table's map need to ask. */
+    public function mapsChanged(GameTable $table): void
+    {
+        $this->report($table->id, ['topic' => 'map']);
+    }
+
     public function tableGone(GameTable $table): void
     {
         $this->report($table->id);
@@ -64,7 +70,7 @@ class LiveTable
         $body = json_encode(['table' => $table, ...$news]);
 
         // Named, so a character saved twice in one request is reported once, as it ended up.
-        defer(fn () => $this->send($body), 'live.'.$table.'.'.($news['character'] ?? 'all'), always: true);
+        defer(fn () => $this->send($body), 'live.'.$table.'.'.($news['character'] ?? $news['topic'] ?? 'all'), always: true);
     }
 
     private function send(string $body): void

@@ -100,13 +100,23 @@ On the table's page the game master invites players by email, cancels
 pending links and removes players; **Table Settings** renames the table or
 deletes it. A player can leave. People who aren't at a table get a 404 for it.
 
+## Maps
+
+The **Map** page of a table shows the map its game master picked. The game master adds images there, fits a square grid over each (how many squares across, and where the first one starts) and chooses which one players see; the others stay private.
+
+- The browser shrinks an image to at most 4096 pixels a side and 10 MB before sending it. `backend/uploads.ini` allows PHP as much, so change both together.
+- A table can have 20 maps. The images are in `backend/storage/app/private/maps/{table}`, outside git and the database: **a backup needs that folder too**. Deleting a map or its table deletes them.
+- Laravel sends an image only to people at the table, and to players only while it is shown.
+
+The code: `TableMapController`, `frontend/src/pages/TableMap.jsx`, `MapViewer.jsx` (moving and zooming), `MapTools.jsx` (the game master's side).
+
 ## Live updates
 
-A character sheet and a table's party list show what other people do at once. The `live` service only says *that* something changed; the page then asks the API for it, so Laravel alone decides who sees what.
+A character sheet, a table's party list and its map show what other people do at once. The `live` service only says *that* something changed; the page then asks the API for it, so Laravel alone decides who sees what.
 
 1. The page gets a ticket from `GET /api/tables/{table}/live`. It is signed, for that table only, and lasts 15 minutes.
 2. It opens `/api/live?ticket=…` (Server-Sent Events), which nginx passes to the service.
-3. When a character is saved, Laravel tells the service which one, after answering whoever saved it.
+3. When a character is saved, Laravel tells the service which one, after answering whoever saved it. For the maps it says `"topic": "map"`, and only pages showing the map listen to that.
 4. Every open page of that table hears it and asks the API with the `revision` it has.
 
 If the service is off or down, pages ask every 10 seconds instead (every 60 while it is up, to be safe). A hidden tab does neither until it is shown again. Laravel and the service share `LIVE_SECRET`: empty in `backend/.env` turns live updates off, and in production the deploy makes a random one.

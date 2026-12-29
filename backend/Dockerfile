@@ -22,6 +22,7 @@ RUN apk add --no-cache \
     && apk del $PHPIZE_DEPS
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 
 COPY . .
 
@@ -34,5 +35,6 @@ EXPOSE 9000
 # storage/ and bootstrap/cache/ are bind-mounted at runtime (dev bind-mount
 # on the host, or a git checkout in prod), which shadows the chown above
 # with whatever ownership the mounted directory already has. Re-apply
-# permissions on every start so www-data/PHP-FPM can always write there.
-CMD ["sh", "-c", "chmod -R ug+rwX storage bootstrap/cache && exec php-fpm"]
+# both on every start so www-data/PHP-FPM can always write there: logs,
+# and the images of the maps.
+CMD ["sh", "-c", "chown -R www-data:www-data storage; chmod -R ug+rwX storage bootstrap/cache && exec php-fpm"]

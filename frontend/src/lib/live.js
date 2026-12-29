@@ -19,11 +19,12 @@ const LAST_RETRY = 60000
  * service, or until it is back, the page asks by itself every few seconds. A hidden tab does
  * neither, and catches up when it is shown again.
  *
- * `character` narrows it to one character's changes; `onData` gets what changed, `onGone` the error
+ * `character` narrows it to one character's changes, and `topic` makes it about something other than
+ * characters, such as the map; `onData` gets what changed, `onGone` the error
  * when the page's subject is no longer there for this person. Returns `saw(revision)`, for data that
  * came in another way, and `stop()`.
  */
-export function keepCurrent({ path, table, character = null, revision, authFetch, onData, onGone }) {
+export function keepCurrent({ path, table, character = null, topic = null, revision, authFetch, onData, onGone }) {
   let current = revision
   let stopped = false
   let asking = false
@@ -73,6 +74,17 @@ export function keepCurrent({ path, table, character = null, revision, authFetch
     }
   }
 
+  /** A change names a topic, a character, or neither when it is about the whole table. */
+  function concerns(change) {
+    if (change.topic !== undefined) {
+      return change.topic === topic
+    }
+    if (change.character === undefined) {
+      return true
+    }
+    return topic === null && (character === null || String(change.character) === String(character))
+  }
+
   const connection = connect({
     table,
     authFetch,
@@ -89,8 +101,7 @@ export function keepCurrent({ path, table, character = null, revision, authFetch
       }
     },
     onChange(change) {
-      const elsewhere = character !== null && change.character !== undefined && String(change.character) !== String(character)
-      if (!elsewhere && (change.revision === undefined || change.revision !== current)) {
+      if (concerns(change) && (change.revision === undefined || change.revision !== current)) {
         ask()
       }
     },

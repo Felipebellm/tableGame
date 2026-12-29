@@ -7,11 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /** A campaign: one rule system, one game master, any number of players. */
 class GameTable extends Model
 {
     protected $fillable = ['rule_system_id', 'name', 'description'];
+
+    protected static function booted(): void
+    {
+        // The database takes the maps with the table, but not their images.
+        static::deleted(fn (self $table) => Storage::disk(TableMap::DISK)->deleteDirectory(TableMap::folder($table)));
+    }
 
     /** Create a table with $master as its game master. */
     public static function createWithMaster(User $master, RuleSystem $system, array $attributes): self
@@ -51,6 +58,11 @@ class GameTable extends Model
     public function characters(): HasMany
     {
         return $this->hasMany(Character::class);
+    }
+
+    public function maps(): HasMany
+    {
+        return $this->hasMany(TableMap::class);
     }
 
     public function membershipOf(User $user): ?TableMember

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\RuleSystemController;
 use App\Http\Controllers\Api\SystemEntryController;
 use App\Http\Controllers\Api\TableInvitationController;
+use App\Http\Controllers\Api\TableMapController;
 use App\Http\Controllers\Api\TableMemberController;
 use Illuminate\Support\Facades\Route;
 
@@ -59,6 +60,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/tables/{table}/characters/{character}/inventory', [CharacterController::class, 'inventory']);
         Route::post('/tables/{table}/characters/{character}/spellbook', [CharacterController::class, 'addFoundSpell']);
         Route::delete('/tables/{table}/characters/{character}/spellbook/{spell}', [CharacterController::class, 'removeFoundSpell']);
+
+        Route::get('/tables/{table}/maps', [TableMapController::class, 'index']);
+        Route::post('/tables/{table}/maps', [TableMapController::class, 'store'])->middleware('throttle:30,1');
+        Route::patch('/tables/{table}/maps/{map}', [TableMapController::class, 'update']);
+        Route::delete('/tables/{table}/maps/{map}', [TableMapController::class, 'destroy']);
+        // No file extension: the web server in front would look for a file by that name.
+        Route::get('/tables/{table}/maps/{map}/image', [TableMapController::class, 'image']);
 
         Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
         Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);

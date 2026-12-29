@@ -14,6 +14,7 @@ import { compendiumPath } from '../lib/compendium'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { formatDate } from '../lib/dates'
+import { mapPath } from '../lib/maps'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
 
@@ -102,6 +103,9 @@ export default function TablePage() {
             {t(isMaster ? 'table.youAreMaster' : 'table.youArePlayer')}
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
+            <ButtonLink to={mapPath(id)} variant="secondary" size="sm">
+              {t('table.map')}
+            </ButtonLink>
             {isMaster && (
               <ButtonLink to={`/tables/${id}/settings`} variant="secondary" size="sm">
                 {t('table.settings')}

@@ -29,14 +29,16 @@ export class ApiError extends Error {
 
 /**
  * Fetch wrapper that attaches the bearer token (when present) and the
- * standard Laravel API headers, and normalizes error responses.
+ * standard Laravel API headers, and normalizes error responses. `body` is JSON text, or a FormData
+ * to send a file; `as: 'blob'` gives the answer as a file instead of reading it as JSON.
  */
-export async function apiFetch(path, { token, ...options } = {}) {
+export async function apiFetch(path, { token, as = 'json', ...options } = {}) {
   const headers = {
     Accept: 'application/json',
     // The interface language (set on <html lang> by LocaleProvider), so messages come back in it.
     'Accept-Language': document.documentElement.lang || 'en',
-    ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    // The browser writes a FormData's own header: it says where each part of it starts.
+    ...(options.body && !(options.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}),
     ...options.headers,
   }
 
@@ -63,5 +65,5 @@ export async function apiFetch(path, { token, ...options } = {}) {
     return null
   }
 
-  return response.json()
+  return response[as]()
 }

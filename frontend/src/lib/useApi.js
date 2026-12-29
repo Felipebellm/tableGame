@@ -9,8 +9,9 @@ import { keepCurrent } from './live'
  * status: loading → ready | error. `reload()` fetches again and keeps showing the old data
  * until the new data arrives; `set(data)` puts in data that an action's answer already brought.
  *
- * With `live` (`{ table, character }`, the character only for a page about one), an open page keeps
- * up with other people: see keepCurrent. `path`'s answer needs a `revision` for it.
+ * With `live` (`{ table, character, topic }`, the character only for a page about one, the topic only
+ * for a page about something else), an open page keeps up with other people: see keepCurrent.
+ * `path`'s answer needs a `revision` for it.
  */
 export function useApi(path, { live = null } = {}) {
   const { authFetch } = useAuth()
@@ -47,7 +48,7 @@ export function useApi(path, { live = null } = {}) {
 
   const revision = live ? state.data?.revision : undefined
   const loaded = revision !== undefined
-  const { table, character } = live ?? {}
+  const { table, character, topic } = live ?? {}
   const latest = useRef(revision)
   const keeper = useRef(null)
   useEffect(() => {
@@ -62,6 +63,7 @@ export function useApi(path, { live = null } = {}) {
       path,
       table,
       character,
+      topic,
       revision: latest.current,
       authFetch,
       onData: set,
@@ -71,7 +73,7 @@ export function useApi(path, { live = null } = {}) {
       keeper.current.stop()
       keeper.current = null
     }
-  }, [authFetch, path, table, character, loaded, locale, set])
+  }, [authFetch, path, table, character, topic, loaded, locale, set])
 
   return { ...state, reload, set }
 }

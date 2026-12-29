@@ -424,6 +424,13 @@ The shared pieces are in [`frontend/src/components/ui.jsx`](frontend/src/compone
 - `<RoleBadge role>` is a near-square badge with its crest: "Game master" with a crown in `ornament`, a gilded edge and `fg-strong` text; "Player" with a shield, a `line` edge and `fg-muted` text. Roles belong to a table, never to the account.
 - `<Sigil seed>` is decorative; the table's name is always written beside it.
 
+### The map
+
+- The Map page is the one screen that uses the whole window (`<AppShell wide>`). Its hero panel stays low: the map's name in `text-h2`, one line saying who sees it, and the game master's one primary button, "Show to Players".
+- `MapViewer` is a solid `card`, never glass, filled with `sunken` around the picture. It starts with the whole map in view. The zoom buttons sit on it in a small solid `card popover`, 44px each.
+- Grid lines are drawn twice, `base` at 45% under `fg` at 60%, so they show on dark and on light pictures in every theme. They keep their width at any zoom.
+- The game master's settings are beside the map from `lg` up, so the grid is seen while it is being fitted. Changes show there at once and reach players when saved.
+
 ### Confirm dialog
 
 `ConfirmDialog` asks before anything that can't be undone (delete a table, remove a player, leave a table). It is a native modal `<dialog>`: solid (`card popover`, never glass, because it floats over the glass hero), framed like the hero panel (inset rule and corner ornaments), with the page dimmed by `base` at 80%. Its title is an `h2` in Cinzel. Cancel takes focus first; Escape cancels; the confirm button is `danger` and names the action ("Delete Table"). Errors show inside the dialog as an `Alert`.
