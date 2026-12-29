@@ -2,12 +2,14 @@
 
 A virtual tabletop (VTT) web application. Phase 1 is in: invitation-only
 accounts, password reset links, and tables with a game master and players.
-Rule systems, characters, maps and real-time play come in later phases.
+Rule systems, character sheets and live updates followed; maps come in a
+later phase.
 
 ## Stack
 
 - **Backend:** Laravel 13 (PHP 8.5), token-based auth via Laravel Sanctum
 - **Database:** PostgreSQL 16
+- **Live updates:** a small Rust service (axum), Server-Sent Events
 - **Frontend:** React + Vite, React Router, Tailwind CSS
 - **Orchestration:** Docker Compose
 
@@ -16,6 +18,7 @@ Rule systems, characters, maps and real-time play come in later phases.
 ```
 /backend    Laravel API (PHP 8.5, Sanctum token auth)
 /frontend   React + Vite SPA
+/live       Live service (Rust): tells open pages about changes at once
 /docker     Shared infra config (nginx)
 ```
 
@@ -53,6 +56,7 @@ This starts:
 | `vite`     | http://localhost:5173         | React dev server (hot reload)    |
 | `postgres` | localhost:5432                | PostgreSQL 16                    |
 | `app`      | (internal, port 9000)         | PHP-FPM running Laravel          |
+| `live`     | (internal, port 9100)         | Live service, at `/api/live`     |
 
 ### 3. Install PHP dependencies & migrate
 
@@ -95,6 +99,19 @@ by a migration. The system can't be changed once the table exists.
 On the table's page the game master invites players by email, cancels
 pending links and removes players; **Table Settings** renames the table or
 deletes it. A player can leave. People who aren't at a table get a 404 for it.
+
+## Live updates
+
+A character sheet and a table's party list show what other people do at once. The `live` service only says *that* something changed; the page then asks the API for it, so Laravel alone decides who sees what.
+
+1. The page gets a ticket from `GET /api/tables/{table}/live`. It is signed, for that table only, and lasts 15 minutes.
+2. It opens `/api/live?ticket=…` (Server-Sent Events), which nginx passes to the service.
+3. When a character is saved, Laravel tells the service which one, after answering whoever saved it.
+4. Every open page of that table hears it and asks the API with the `revision` it has.
+
+If the service is off or down, pages ask every 10 seconds instead (every 60 while it is up, to be safe). A hidden tab does neither until it is shown again. Laravel and the service share `LIVE_SECRET`: empty in `backend/.env` turns live updates off, and in production the deploy makes a random one.
+
+The code: `live/src`, `backend/app/Live/LiveTable.php` and `frontend/src/lib/live.js`.
 
 ## Accounts are invitation-only
 
@@ -142,6 +159,7 @@ See DESIGN.md, “Language toggle”, for the rules.
 
 ```sh
 docker compose exec app php artisan test
+docker run --rm -v "$PWD/live:/src:ro" -e CARGO_TARGET_DIR=/tmp/target -w /src rust:1-alpine cargo test --locked
 ```
 
 The tests always run on an in-memory SQLite database. `phpunit.xml` forces it, and `tests/TestCase.php` refuses to start on anything else, because `RefreshDatabase` drops every table.
@@ -166,7 +184,7 @@ The tests always run on an in-memory SQLite database. `phpunit.xml` forces it, a
 Production deploys run from `main` via GitHub Actions
 (`.github/workflows/deploy-production.yml`), which SSHes into the VPS and
 runs [`scripts/deploy-production.sh`](scripts/deploy-production.sh). The
-backend (Laravel + Postgres) runs in Docker on the VPS
+backend (Laravel, Postgres and the live service) runs in Docker on the VPS
 (`docker-compose.prod.yml`); the frontend is built with `npm run build` and
 served directly by the host nginx (`nginx-production.conf`) from the same
 domain, with `/api/` proxied to the backend container — see that file for

@@ -49,6 +49,16 @@ services:
     networks:
       - tablegame
 
+  # Tells open pages about changes at once. Its secret must match LIVE_SECRET in backend/.env.
+  live:
+    build: ./live
+    container_name: tablegame_live
+    restart: unless-stopped
+    environment:
+      - LIVE_SECRET=${LIVE_SECRET:-local-development-only}
+    networks:
+      - tablegame
+
   vite:
     build:
       context: ./frontend

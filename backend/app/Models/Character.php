@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Observers\CharacterObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -12,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * changes during a session: hit points lost, slots spent, conditions, the spell held. `inventory` is
  * what the character carries, null while that is still the starting gear.
  */
+#[ObservedBy(CharacterObserver::class)]
 class Character extends Model
 {
     protected $fillable = ['game_table_id', 'user_id', 'name', 'level', 'granted_level', 'build', 'play', 'inventory'];

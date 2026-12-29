@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // The live service (the `live` folder). Off while there is no secret.
+    'live' => [
+        'url' => env('LIVE_URL', 'http://live:9100'),
+        'secret' => env('LIVE_SECRET'),
+    ],
+
 ];

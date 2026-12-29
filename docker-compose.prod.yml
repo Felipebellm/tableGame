@@ -30,6 +30,25 @@ services:
     depends_on:
       - app
 
+  # Tells open pages about changes at once. It holds no data and no access to the database. If it
+  # is down, pages go back to asking every few seconds. deploy-production.sh makes its secret.
+  live:
+    build:
+      context: ./live
+      dockerfile: Dockerfile
+    container_name: tablegame_live
+    restart: unless-stopped
+    environment:
+      LIVE_SECRET: ${LIVE_SECRET:-}
+    mem_limit: 64m
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - tablegame_network
+
   postgres:
     image: postgres:16-alpine
     container_name: tablegame_postgres

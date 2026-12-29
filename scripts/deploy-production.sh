@@ -8,7 +8,7 @@ cd "$APP_DIR"
 # Without this the error shows up later, disguised as "Postgres won't
 # initialize" or "password authentication failed", with the container
 # stuck in a restart loop taking the app down with it.
-echo "==> [1/7] Checking environment files..."
+echo "==> [1/8] Checking environment files..."
 if [ ! -f backend/.env ]; then
   echo "ERROR: backend/.env does not exist. It doesn't come from git — create it on the server." >&2
   exit 1
@@ -49,11 +49,30 @@ fi
 
 echo "    OK - .env (root) and backend/.env agree, APP_KEY present."
 
-echo "==> [2/7] Syncing to latest main (discarding any local drift)..."
+# The live service and Laravel share a secret, in the same two files. Unlike APP_KEY nothing is
+# stored with it, so a new one can be made here at any time: open pages just connect again. Made
+# when it is missing, different in the two files, or the one from .env.example.
+live_secret() { grep -E '^LIVE_SECRET=' "$1" | tail -1 | cut -d= -f2- || true; }
+LIVE_SECRET_NOW="$(live_secret .env)"
+if [ "${#LIVE_SECRET_NOW}" -lt 32 ] || [ "$LIVE_SECRET_NOW" != "$(live_secret backend/.env)" ]; then
+  LIVE_SECRET_NOW="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
+  for file in .env backend/.env; do
+    if grep -qE '^LIVE_SECRET=' "$file"; then
+      sed -i "s/^LIVE_SECRET=.*/LIVE_SECRET=${LIVE_SECRET_NOW}/" "$file"
+    else
+      # A file may end without a line break.
+      [ -z "$(tail -c1 "$file")" ] || echo >> "$file"
+      echo "LIVE_SECRET=${LIVE_SECRET_NOW}" >> "$file"
+    fi
+  done
+  echo "    Made a new LIVE_SECRET in .env (root) and backend/.env."
+fi
+
+echo "==> [2/8] Syncing to latest main (discarding any local drift)..."
 git fetch origin main
 git reset --hard origin/main
 
-echo "==> [3/7] Building frontend..."
+echo "==> [3/8] Building frontend..."
 cd frontend
 npm ci --prefer-offline
 # Same-origin in production: nginx serves this build at / and proxies
@@ -63,10 +82,13 @@ npm ci --prefer-offline
 VITE_API_URL=/api npm run build
 cd ..
 
-echo "==> [4/7] Rebuilding and restarting backend containers..."
-docker compose -f docker-compose.prod.yml up -d --build --remove-orphans
+echo "==> [4/8] Rebuilding and restarting backend containers..."
+docker compose -f docker-compose.prod.yml up -d --build --remove-orphans app nginx postgres
+# nginx reads its config, and looks up the app container's address, only when it starts. The config
+# comes from git and a new container can get another address, so it starts again on every deploy.
+docker compose -f docker-compose.prod.yml up -d --no-deps --force-recreate nginx
 
-echo "==> [5/7] Waiting for the app container to accept commands..."
+echo "==> [5/8] Waiting for the app container to accept commands..."
 # `php -r` runs without vendor/, so it works even before dependencies
 # exist (see next step).
 for i in $(seq 1 15); do
@@ -85,10 +107,10 @@ done
 # Installing inside the container (not on the host) is deliberate: it
 # uses the image's PHP 8.5 and extensions, producing an autoload
 # compatible with what actually runs in production.
-echo "==> [6/7] Installing PHP dependencies (bind mount hides the image's vendor/)..."
+echo "==> [6/8] Installing PHP dependencies (bind mount hides the image's vendor/)..."
 docker exec tablegame_app composer install --no-dev --optimize-autoloader --no-interaction
 
-echo "==> [7/7] Running migrations..."
+echo "==> [7/8] Running migrations..."
 # No db:seed here on purpose - the local dev seeder creates a
 # well-known test@example.com/password account, which must never exist in
 # production.
@@ -98,6 +120,14 @@ docker exec tablegame_app php artisan migrate --force --no-interaction
 docker exec tablegame_app php artisan system:import fantasia-5e --no-interaction
 docker exec tablegame_app php artisan config:cache
 docker exec tablegame_app php artisan route:cache
+
+echo "==> [8/8] Building and starting the live service..."
+# Last, and not fatal, because the game works without it: pages then ask every few seconds instead.
+# The workflow's last check fails when it isn't running, so it isn't missed. Compiling it takes a
+# few minutes, but only when something in live/ changed.
+if ! docker compose -f docker-compose.prod.yml up -d --build --no-deps live; then
+  echo "WARNING: the live service is not running. Everything else is deployed." >&2
+fi
 
 echo ""
 echo "==> Deploy complete."

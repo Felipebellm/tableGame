@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
+export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
 
 // Placeholder storage strategy: a plain localStorage token is simple for this
 // bootstrapping step, but is vulnerable to XSS-based token theft. Revisit

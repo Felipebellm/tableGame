@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CharacterController;
 use App\Http\Controllers\Api\GameTableController;
 use App\Http\Controllers\Api\InvitationController;
+use App\Http\Controllers\Api\LiveTicketController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\RuleSystemController;
 use App\Http\Controllers\Api\SystemEntryController;
@@ -32,6 +33,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('tables', GameTableController::class)->parameters(['tables' => 'table']);
     Route::delete('/tables/{table}/members/{user}', [TableMemberController::class, 'destroy']);
+    // The stream itself, /api/live, is the live service's: nginx sends it there, not to Laravel.
+    Route::get('/tables/{table}/live', LiveTicketController::class);
 
     Route::scopeBindings()->group(function () {
         // A system's content, in the reader's language. {entry} is the entry's key, e.g. spell.fireball.

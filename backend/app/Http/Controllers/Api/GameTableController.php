@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\GameTableResource;
+use App\Live\LiveTable;
 use App\Models\GameTable;
 use App\Models\RuleSystem;
 use Illuminate\Http\Request;
@@ -88,11 +89,12 @@ class GameTableController extends Controller
     }
 
     /** Delete the table, its seats and its pending invitations. */
-    public function destroy(GameTable $table)
+    public function destroy(GameTable $table, LiveTable $live)
     {
         Gate::authorize('delete', $table);
 
         $table->delete();
+        $live->tableGone($table);
 
         return response()->noContent();
     }

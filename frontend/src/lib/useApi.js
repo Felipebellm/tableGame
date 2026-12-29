@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
-
-/** How often a live page asks whether anything changed. */
-const LIVE_INTERVAL = 10000
+import { keepCurrent } from './live'
 
 /**
  * GET `path` with the session token, again when the interface language changes (the server
@@ -11,11 +9,10 @@ const LIVE_INTERVAL = 10000
  * status: loading → ready | error. `reload()` fetches again and keeps showing the old data
  * until the new data arrives; `set(data)` puts in data that an action's answer already brought.
  *
- * With `live`, an open page keeps up with other people: every few seconds while the tab is
- * visible, and when it comes back, it asks with the `revision` it has whether anything changed.
- * The server answers empty when nothing did.
+ * With `live` (`{ table, character }`, the character only for a page about one), an open page keeps
+ * up with other people: see keepCurrent. `path`'s answer needs a `revision` for it.
  */
-export function useApi(path, { live = false } = {}) {
+export function useApi(path, { live = null } = {}) {
   const { authFetch } = useAuth()
   const { locale } = useLocale()
   const [state, setState] = useState({ status: 'loading', data: null, error: null })
@@ -49,56 +46,32 @@ export function useApi(path, { live = false } = {}) {
   const set = useCallback((data) => setState({ status: 'ready', data, error: null }), [])
 
   const revision = live ? state.data?.revision : undefined
+  const loaded = revision !== undefined
+  const { table, character } = live ?? {}
+  const latest = useRef(revision)
+  const keeper = useRef(null)
   useEffect(() => {
-    if (!revision) {
+    latest.current = revision
+    keeper.current?.saw(revision)
+  }, [revision])
+  useEffect(() => {
+    if (!loaded) {
       return undefined
     }
-    let stopped = false
-    let timer = null
-
-    async function check() {
-      if (stopped || document.hidden) {
-        return // Coming back to the tab checks again.
-      }
-      try {
-        const data = await authFetch(`${path}?since=${revision}`)
-        if (stopped) {
-          return // Something newer came in meanwhile, such as an action's own answer.
-        }
-        if (data) {
-          set(data) // The new revision starts this over.
-          return
-        }
-      } catch (error) {
-        if (!stopped && (error?.status === 403 || error?.status === 404)) {
-          setState({ status: 'error', data: null, error })
-          return
-        }
-        // Offline or a server hiccup: try again later.
-      }
-      if (!stopped) {
-        wait()
-      }
-    }
-    function wait() {
-      clearTimeout(timer)
-      timer = setTimeout(check, LIVE_INTERVAL)
-    }
-    function onVisibility() {
-      clearTimeout(timer)
-      if (!document.hidden) {
-        check()
-      }
-    }
-
-    wait()
-    document.addEventListener('visibilitychange', onVisibility)
+    keeper.current = keepCurrent({
+      path,
+      table,
+      character,
+      revision: latest.current,
+      authFetch,
+      onData: set,
+      onGone: (error) => setState({ status: 'error', data: null, error }),
+    })
     return () => {
-      stopped = true
-      clearTimeout(timer)
-      document.removeEventListener('visibilitychange', onVisibility)
+      keeper.current.stop()
+      keeper.current = null
     }
-  }, [authFetch, path, revision, locale, set])
+  }, [authFetch, path, table, character, loaded, locale, set])
 
   return { ...state, reload, set }
 }

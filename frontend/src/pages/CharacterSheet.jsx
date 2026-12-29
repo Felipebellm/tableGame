@@ -29,7 +29,7 @@ import { useTitle } from '../lib/useTitle'
 export default function CharacterSheet() {
   const { id, characterId } = useParams()
   const { t } = useLocale()
-  const result = useApi(`/tables/${id}/characters/${characterId}`, { live: true })
+  const result = useApi(`/tables/${id}/characters/${characterId}`, { live: { table: id, character: characterId } })
   useTitle(result.data?.name ?? t('characters.sheet.title'))
 
   return (

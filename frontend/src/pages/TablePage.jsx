@@ -185,7 +185,7 @@ export default function TablePage() {
  */
 function PartyCard({ tableId }) {
   const { t } = useLocale()
-  const party = useApi(`/tables/${tableId}/characters`, { live: true })
+  const party = useApi(`/tables/${tableId}/characters`, { live: { table: tableId } })
   const characters = party.data?.data ?? []
   const names = party.data?.names ?? {}
 

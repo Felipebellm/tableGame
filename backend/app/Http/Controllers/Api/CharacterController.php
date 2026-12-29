@@ -6,6 +6,7 @@ use App\Characters\CharacterRules;
 use App\Characters\Rulebook;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CharacterResource;
+use App\Live\LiveTable;
 use App\Models\Character;
 use App\Models\GameTable;
 use Illuminate\Http\Request;
@@ -17,8 +18,8 @@ use Illuminate\Support\Facades\Gate;
  * The characters at a table. Anyone at the table sees who plays whom; a sheet is seen by its
  * player and the game master, and its choices are its player's. The game master grants levels; the
  * player takes them, one at a time, with the choices each asks for. Both change what happens in
- * play. Open pages ask every few seconds, with the `revision` they have as `since`, and get an
- * empty answer while nothing changed.
+ * play. Open pages ask, with the `revision` they have as `since`, when the live service tells them
+ * of a change and every so often anyway, and get an empty answer while nothing changed.
  */
 class CharacterController extends Controller
 {
@@ -122,24 +123,26 @@ class CharacterController extends Controller
     }
 
     /** The game master grants the character its next level; its player then takes it. */
-    public function grant(GameTable $table, Character $character)
+    public function grant(GameTable $table, Character $character, LiveTable $live)
     {
         Gate::authorize('grant', $character);
         // In one statement, so pressing twice can't go past 20.
         $granted = Character::query()->whereKey($character->id)->where('granted_level', '<', self::MAX_LEVEL)->increment('granted_level');
         abort_if($granted === 0, 422, __('Characters stop at level 20.'));
         $character->refresh();
+        $live->characterChanged($character); // Not saved through the model, so its observer doesn't see it.
 
         return $this->sheet($character, $this->rulesFor($table));
     }
 
     /** The game master takes back a level the player hasn't taken yet. */
-    public function takeBack(GameTable $table, Character $character)
+    public function takeBack(GameTable $table, Character $character, LiveTable $live)
     {
         Gate::authorize('grant', $character);
         $taken = Character::query()->whereKey($character->id)->whereColumn('granted_level', '>', 'level')->decrement('granted_level');
         abort_if($taken === 0, 409, __('There is no level waiting to take back.'));
         $character->refresh();
+        $live->characterChanged($character);
 
         return $this->sheet($character, $this->rulesFor($table));
     }

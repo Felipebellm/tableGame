@@ -88,3 +88,21 @@ jobs:
             exit 1
           fi
           echo "==> API OK (nginx -> Laravel -> Postgres)."
+
+      # The game works without the live service, so the deploy doesn't stop on it. This check makes
+      # sure it is noticed. A 401 with this text proves nginx -> live service: without a ticket it
+      # refuses everyone.
+      - name: Health check - live updates
+        run: |
+          for i in $(seq 1 10); do
+            ANSWER=$(curl -s --max-time 10 -w " HTTP %{http_code}" https://tablegame.felipebell.com/api/live || true)
+            if [[ "${ANSWER}" == *"ticket"*"HTTP 401" ]]; then
+              echo "==> Live updates OK."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "ERROR: the live service does not answer at /api/live (got: ${ANSWER})." >&2
+          echo "Everything else is deployed; open pages refresh every 10 seconds instead of at once." >&2
+          echo "Look at: docker logs tablegame_live" >&2
+          exit 1
