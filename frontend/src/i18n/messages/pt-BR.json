@@ -721,7 +721,38 @@
       },
       "shortRest": "{name} acaba: não dura uma hora.",
       "staysOnRest": "{name} continua. Se o tempo dela acabar durante o descanso, encerre você mesmo.",
-      "longRest": "{name} acaba: o sono interrompe a Concentração."
+      "longRest": "{name} acaba: o sono interrompe a Concentração.",
+      "atLevel": "conjurada no nível {level}",
+      "startHint": "Começar por aqui não gasta espaço. Para gastar, use Conjurar no quadro Magias."
+    },
+    "casting": {
+      "cast": "Conjurar",
+      "castName": "Conjurar {name}",
+      "busy": "Conjurando…",
+      "slotsLeft": "Espaços restantes:",
+      "slotsLevel": "nível {level}: {left} de {max}",
+      "how": "Conjurar com",
+      "slot": "Espaço de nível {level}",
+      "noSlot": "Sem gastar espaço",
+      "ritual": "Como Ritual",
+      "ritualNote": "sem espaço, 10 minutos a mais",
+      "free": "Sem gastar espaço",
+      "left": "restam {left} de {max}",
+      "starts": "Começa a Concentração.",
+      "startsEnds": "Começa a Concentração e encerra {name}.",
+      "slowEnds": "Conjurar leva um minuto ou mais, e isso encerra {name}.",
+      "noConcentration": "Neste nível, não exige Concentração.",
+      "extend": "{name} (1 dos seus {left} Pontos de Feitiçaria): dura o dobro, com Vantagem nos testes",
+      "blocked": "Não dá para conjurar com 0 Pontos de Vida ou Incapacitado.",
+      "bookRituals": "Rituais para conjurar do grimório, sem preparar:",
+      "done": {
+        "slot": "{name} conjurada com um espaço de nível {level}.",
+        "use": "{name} conjurada sem gastar espaço.",
+        "ritual": "{name} conjurada como Ritual.",
+        "free": "{name} conjurada."
+      },
+      "started": "Concentração iniciada.",
+      "ended": "{name} acabou."
     },
     "attacks": {
       "title": "Ataques",

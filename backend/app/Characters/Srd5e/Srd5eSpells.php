@@ -14,8 +14,8 @@ use Illuminate\Support\Collection;
  * - a Wizard prepares from a spellbook: six level 1 spells at level 1 and two more each level,
  *   each of a level it had slots for when gained, plus spells the game master adds as found;
  * - a subclass's spell table (Life Domain, Oath of Devotion, Draconic, Fiend, Circle of the Land)
- *   gives spells always prepared, which don't count against the limit, and so does a Ranger's
- *   Favored Enemy (Hunter's Mark);
+ *   gives spells always prepared, which don't count against the limit, and so do some class
+ *   features (a Ranger's Hunter's Mark, a Paladin's Divine Smite and Find Steed);
  * - a Bard from level 10 (Magical Secrets) also prepares from the Cleric, Druid and Wizard lists;
  * - each Magic Initiate gives two cantrips and one level 1 spell from one list, with its own
  *   spellcasting ability;
@@ -65,7 +65,12 @@ class Srd5eSpells
 
     /** The same, from a class feature. */
     public const CLASS_SPELLS = [
+        'feature.bard-words-of-creation' => [20 => ['spell.power-word-heal', 'spell.power-word-kill']],
+        'feature.druid-druidic' => [1 => ['spell.speak-with-animals']],
+        'feature.paladin-paladins-smite' => [2 => ['spell.divine-smite']],
+        'feature.paladin-faithful-steed' => [5 => ['spell.find-steed']],
         'feature.ranger-favored-enemy' => [1 => ['spell.hunters-mark']],
+        'feature.warlock-contact-patron' => [9 => ['spell.contact-other-plane']],
     ];
 
     /** Circle of the Land: the land chosen (at each Long Rest) picks the table. */

@@ -30,7 +30,7 @@ export function VitalsCard({ play, control, context }) {
       <div className="mt-1.5 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div>
           <HitPoints play={play} control={control} t={t} />
-          <Concentration concentration={play.concentration} control={control} context={context} />
+          <Concentration concentration={play.concentration} casting={play.casting} control={control} context={context} />
         </div>
         <Conditions play={play} control={control} context={context} />
       </div>

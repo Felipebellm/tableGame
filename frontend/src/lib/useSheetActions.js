@@ -7,10 +7,10 @@ import { characterPath } from './characters'
 const IDLE = { busy: null, error: '', result: null }
 
 /**
- * Small changes to an open sheet: what happens in `play` (hit points, slots, conditions) and to the
- * `inventory`. Each has `act('damage', { amount: 5 })`, which sends one and hands the new sheet to
+ * Small changes to an open sheet: what happens in `play` (hit points, slots, conditions), the
+ * `spells` cast (play too, with messages of its own) and the `inventory`. Each has `act('damage', { amount: 5 })`, which sends one and hands the new sheet to
  * `onData`; `busy`, the action being sent; `error`, what went wrong; and `result`, the dice the
- * server rolled for the last one. One at a time across both, so an older answer never lands on a
+ * server rolled for the last one. One at a time across all, so an older answer never lands on a
  * newer one; presses while one is on its way are ignored.
  */
 export function useSheetActions(tableId, characterId, onData) {
@@ -20,14 +20,14 @@ export function useSheetActions(tableId, characterId, onData) {
   const sending = useRef(false)
 
   const send = useCallback(
-    async (area, action, input = {}) => {
+    async (area, path, action, input = {}) => {
       if (sending.current) {
         return false
       }
       sending.current = true
       setState({ area, ...IDLE, busy: action })
       try {
-        const { play_result: result = null, ...character } = await authFetch(`${characterPath(tableId, characterId)}/${area}`, {
+        const { play_result: result = null, ...character } = await authFetch(`${characterPath(tableId, characterId)}/${path}`, {
           method: 'POST',
           body: JSON.stringify({ action, ...input }),
         })
@@ -46,10 +46,10 @@ export function useSheetActions(tableId, characterId, onData) {
     [authFetch, tableId, characterId, onData, t],
   )
 
-  const control = (area) => {
+  const control = (area, path = area) => {
     const { busy, error, result } = state.area === area ? state : IDLE
-    return { busy, error, result, act: (action, input) => send(area, action, input) }
+    return { busy, error, result, act: (action, input) => send(area, path, action, input) }
   }
 
-  return { play: control('play'), inventory: control('inventory') }
+  return { play: control('play'), spells: control('spells', 'play'), inventory: control('inventory') }
 }

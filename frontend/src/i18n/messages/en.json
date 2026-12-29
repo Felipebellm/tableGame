@@ -718,7 +718,38 @@
       },
       "shortRest": "{name} ends: it doesn’t last an hour.",
       "staysOnRest": "{name} goes on. If its time runs out during the rest, end it yourself.",
-      "longRest": "{name} ends: sleep breaks Concentration."
+      "longRest": "{name} ends: sleep breaks Concentration.",
+      "atLevel": "cast at level {level}",
+      "startHint": "Starting it here spends no slot. To spend one, use Cast in the Spells card."
+    },
+    "casting": {
+      "cast": "Cast",
+      "castName": "Cast {name}",
+      "busy": "Casting…",
+      "slotsLeft": "Slots left:",
+      "slotsLevel": "level {level}: {left} of {max}",
+      "how": "Cast it with",
+      "slot": "Level {level} slot",
+      "noSlot": "Without a slot",
+      "ritual": "As a Ritual",
+      "ritualNote": "no slot, 10 minutes longer",
+      "free": "Without a slot",
+      "left": "{left} of {max} left",
+      "starts": "Starts Concentration.",
+      "startsEnds": "Starts Concentration and ends {name}.",
+      "slowEnds": "Casting takes a minute or more, and that ends {name}.",
+      "noConcentration": "At this level it needs no Concentration.",
+      "extend": "{name} (1 of your {left} Sorcery Points): lasts twice as long, with Advantage on the saves",
+      "blocked": "No casting at 0 Hit Points or while Incapacitated.",
+      "bookRituals": "Rituals to cast from the book, without preparing them:",
+      "done": {
+        "slot": "{name} cast with a level {level} slot.",
+        "use": "{name} cast without a slot.",
+        "ritual": "{name} cast as a Ritual.",
+        "free": "{name} cast."
+      },
+      "started": "Concentration started.",
+      "ended": "{name} ended."
     },
     "attacks": {
       "title": "Attacks",

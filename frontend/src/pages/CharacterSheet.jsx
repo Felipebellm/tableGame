@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
+import { CastDialog, SpellChips } from '../components/CastSpells'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { EntryLink, EntryLinks } from '../components/CompendiumParts'
 import { Rule } from '../components/Ornaments'
 import { AttacksCard, InventoryCard } from '../components/InventoryCards'
 import { UsesCard, VitalsCard } from '../components/PlayCards'
-import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Stagger } from '../components/ui'
+import { Button, ButtonLink, Card, Field, Plaque, SectionTitle, Spinner, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
@@ -14,6 +15,7 @@ import { choicesPath, levelUpPath, resourceValue, signed, spellsPath } from '../
 import { useDistance } from '../lib/compendium'
 import { describedBy } from '../lib/forms'
 import { useApi, useCachedApi } from '../lib/useApi'
+import { castMessage, useCasting } from '../lib/useCasting'
 import { useSheetActions } from '../lib/useSheetActions'
 import { useTitle } from '../lib/useTitle'
 
@@ -132,7 +134,7 @@ function Sheet({ character, tableId, onChange, onData }) {
         </div>
       </div>
 
-      {sheet.spells && <SpellsCard character={character} tableId={tableId} spells={sheet.spells} context={context} onChange={onChange} />}
+      {sheet.spells && <SpellsCard character={character} tableId={tableId} control={control.spells} context={context} onChange={onChange} />}
       {sheet.choices?.complete && choices}
       <InventoryCard inventory={sheet.inventory} control={control.inventory} context={context} />
       <FeaturesCard sheet={sheet} context={context} />
@@ -402,11 +404,14 @@ function ChoicesCard({ character, tableId, choices, context }) {
 
 /**
  * The spells: cantrips, prepared by level, always prepared, a Wizard's spellbook, the land and
- * each Magic Initiate. Its player opens the Spells page from here; the game master adds spells the
- * character found in play to a spellbook.
+ * each Magic Initiate. The player and the game master cast them from here. Its player opens the
+ * Spells page from here too; the game master adds spells the character found in play to a spellbook.
  */
-function SpellsCard({ character, tableId, spells, context, onChange }) {
-  const { t, names, entry, systemId } = context
+function SpellsCard({ character, tableId, control, context, onChange }) {
+  const { t, names } = context
+  const { spells, play, armor_notes: armorNotes } = character.sheet
+  const cast = useCasting(play, control)
+  const chips = (id, keys, note) => <SpellChips id={id} keys={keys} note={note} cast={cast} context={context} />
   const missing = spells.missing
   const parts = [
     missing.cantrips > 0 && t('characters.sheet.spellsMissing.cantrips', { count: missing.cantrips }),
@@ -426,21 +431,36 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
     return [...groups.entries()].sort(([a], [b]) => a - b)
   }
   const rows = [
-    spells.cantrips.length > 0 && { label: t('characters.sheet.cantrips'), keys: spells.cantrips },
-    ...byLevel(spells.prepared).map(([level, keys]) => ({ label: t('characters.sheet.preparedLevel', { level }), keys })),
-    spells.always.length > 0 && { label: t('characters.sheet.alwaysPrepared'), keys: spells.always.map((spell) => spell.key) },
+    spells.cantrips.length > 0 && { id: 'cantrips', label: t('characters.sheet.cantrips'), keys: spells.cantrips },
+    ...byLevel(spells.prepared).map(([level, keys]) => ({ id: `level-${level}`, label: t('characters.sheet.preparedLevel', { level }), keys })),
+    spells.always.length > 0 && { id: 'always', label: t('characters.sheet.alwaysPrepared'), keys: spells.always.map((spell) => spell.key) },
   ].filter(Boolean)
+  const invocationUses = Object.fromEntries(spells.invocations.map((spell) => [spell.key, spell.uses]))
 
   return (
-    <Card aria-labelledby="spells-title">
+    <Card aria-labelledby="spells-title" aria-busy={control.busy !== null}>
       <div className="flex flex-wrap items-center justify-between gap-1">
         <SectionTitle id="spells-title">{t('characters.sheet.spells')}</SectionTitle>
-        {character.can_edit && (
-          <ButtonLink to={spellsPath(tableId, character.id)} size="sm" variant={spells.complete ? 'secondary' : 'primary'}>
-            {t(spells.complete ? 'characters.sheet.changeSpells' : 'characters.sheet.chooseSpells')}
-          </ButtonLink>
-        )}
+        <div className="flex items-center gap-1">
+          {control.busy && <Spinner className="text-fg-muted" />}
+          {character.can_edit && (
+            <ButtonLink to={spellsPath(tableId, character.id)} size="sm" variant={spells.complete ? 'secondary' : 'primary'}>
+              {t(spells.complete ? 'characters.sheet.changeSpells' : 'characters.sheet.chooseSpells')}
+            </ButtonLink>
+          )}
+        </div>
       </div>
+      <p role="status" className="sr-only">
+        {castMessage(control.result, t)}
+      </p>
+      {play.slots.length > 0 && (
+        <p className="mt-0.5 text-body-sm text-fg-muted tabular-nums">
+          {t('characters.casting.slotsLeft')}{' '}
+          {play.slots.map((slot) => t('characters.casting.slotsLevel', { level: slot.level, left: slot.left, max: slot.max })).join(' · ')}
+        </p>
+      )}
+      {cast.blocked && <p className="mt-0.5 text-body-sm text-danger">{t('characters.casting.blocked')}</p>}
+      {armorNotes.includes('untrained') && <p className="mt-0.5 max-w-prose text-body-sm text-danger">{t('characters.sheet.armorNotes.untrained')}</p>}
       {parts.length > 0 && (
         <p className="mt-1 max-w-prose text-body-sm text-fg">
           {t(character.can_edit ? 'characters.sheet.spellsToChoose' : 'characters.sheet.spellsToChooseOther', { list: parts.join(', ') })}
@@ -451,10 +471,8 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
         <dl className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]">
           {rows.map((row) => (
             <div key={row.label} className="contents">
-              <dt className="text-label text-fg-muted">{row.label}</dt>
-              <dd className="min-w-0 text-body text-fg">
-                <EntryLinks systemId={systemId} entries={row.keys.map(entry)} />
-              </dd>
+              <dt className="text-label text-fg-muted sm:pt-1">{row.label}</dt>
+              <dd className="min-w-0">{chips(row.id, row.keys)}</dd>
             </div>
           ))}
         </dl>
@@ -469,7 +487,7 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
       )}
 
       {spells.spellbook !== null && (
-        <Spellbook character={character} tableId={tableId} spells={spells} context={context} onChange={onChange} />
+        <Spellbook character={character} tableId={tableId} spells={spells} chips={chips} casting={play.casting} context={context} onChange={onChange} />
       )}
 
       {spells.tome && spells.tome.cantrips.length + spells.tome.rituals.length > 0 && (
@@ -477,9 +495,7 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
           <h3 id="tome-title" className="rubric">
             {names[spells.tome.from]?.name}
           </h3>
-          <p className="mt-0.5 text-body text-fg">
-            <EntryLinks systemId={systemId} entries={[...spells.tome.cantrips, ...spells.tome.rituals].map(entry)} />
-          </p>
+          <div className="mt-0.5">{chips('tome', [...spells.tome.cantrips, ...spells.tome.rituals])}</div>
         </section>
       )}
 
@@ -488,14 +504,9 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
           <h3 id="invocation-spells" className="rubric">
             {t('compendium.groups.invocation')}
           </h3>
-          <ul className="mt-0.5 grid gap-0.5 text-body text-fg">
-            {spells.invocations.map((spell) => (
-              <li key={spell.from}>
-                <EntryLink systemId={systemId} entry={entry(spell.key)} />
-                <span className="text-body-sm text-fg-muted"> · {t(spell.uses === 'once' ? 'characters.spells.usesOnce' : 'characters.spells.usesAtWill')}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-0.5">
+            {chips('invocations', Object.keys(invocationUses), (key) => t(invocationUses[key] === 'once' ? 'characters.spells.usesOnce' : 'characters.spells.usesAtWill'))}
+          </div>
         </section>
       )}
 
@@ -515,14 +526,13 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
             </p>
           ) : null}
           {feat.cantrips.length + (feat.spell ? 1 : 0) > 0 && (
-            <p className="mt-0.5 text-body text-fg">
-              <EntryLinks systemId={systemId} entries={[...feat.cantrips, feat.spell].filter(Boolean).map(entry)} />
-            </p>
+            <div className="mt-0.5">{chips(`initiate-${feat.source}`, [...feat.cantrips, feat.spell].filter(Boolean))}</div>
           )}
         </section>
       ))}
 
-      {spells.species && <SpeciesSpells species={spells.species} context={context} />}
+      {spells.species && <SpeciesSpells species={spells.species} chips={chips} context={context} />}
+      <CastDialog cast={cast} context={context} />
     </Card>
   )
 }
@@ -531,8 +541,9 @@ function SpellsCard({ character, tableId, spells, context, onChange }) {
  * The species' spells: cast with their own ability, cantrips known, spells always prepared with
  * how often each is cast without a slot, and what later levels bring.
  */
-function SpeciesSpells({ species, context }) {
-  const { t, names, entry, systemId } = context
+function SpeciesSpells({ species, chips, context }) {
+  const { t, names } = context
+  const uses = Object.fromEntries(species.spells.map((spell) => [spell.key, spell.uses]))
   return (
     <section aria-labelledby="species-spells" className="mt-2 border-t border-line-soft pt-1.5">
       <h3 id="species-spells" className="rubric">
@@ -551,25 +562,14 @@ function SpeciesSpells({ species, context }) {
         <dl className="mt-1 grid grid-cols-1 gap-x-2 gap-y-1 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)]">
           {species.cantrips.length > 0 && (
             <div className="contents">
-              <dt className="text-label text-fg-muted">{t('characters.sheet.cantrips')}</dt>
-              <dd className="min-w-0 text-body text-fg">
-                <EntryLinks systemId={systemId} entries={species.cantrips.map(entry)} />
-              </dd>
+              <dt className="text-label text-fg-muted sm:pt-1">{t('characters.sheet.cantrips')}</dt>
+              <dd className="min-w-0">{chips('species-cantrips', species.cantrips)}</dd>
             </div>
           )}
           {species.spells.length > 0 && (
             <div className="contents">
-              <dt className="text-label text-fg-muted">{t('characters.sheet.alwaysPrepared')}</dt>
-              <dd className="min-w-0 text-body text-fg">
-                <ul className="grid gap-0.5">
-                  {species.spells.map((spell) => (
-                    <li key={spell.key}>
-                      <EntryLink systemId={systemId} entry={entry(spell.key)} />
-                      <span className="text-body-sm text-fg-muted"> · {t('characters.sheet.speciesUses', { count: spell.uses })}</span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+              <dt className="text-label text-fg-muted sm:pt-1">{t('characters.sheet.alwaysPrepared')}</dt>
+              <dd className="min-w-0">{chips('species', Object.keys(uses), (key) => t('characters.sheet.speciesUses', { count: uses[key] }))}</dd>
             </div>
           )}
         </dl>
@@ -586,13 +586,15 @@ function SpeciesSpells({ species, context }) {
 }
 
 /** A Wizard's spellbook, with the spells found in play; the game master adds and removes those. */
-function Spellbook({ character, tableId, spells, context, onChange }) {
+function Spellbook({ character, tableId, spells, chips, casting, context, onChange }) {
   const { t, entry, systemId } = context
   const { authFetch } = useAuth()
   const [adding, setAdding] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const learned = spells.spellbook.filter((key) => !spells.found.includes(key))
+  // Prepared ones are cast from the list above.
+  const rituals = spells.spellbook.filter((key) => casting[key]?.ways.length === 1 && casting[key].ways[0].way === 'ritual')
 
   async function send(method, path, body) {
     setBusy(true)
@@ -640,6 +642,12 @@ function Spellbook({ character, tableId, spells, context, onChange }) {
             </li>
           ))}
         </ul>
+      )}
+      {rituals.length > 0 && (
+        <div className="mt-1">
+          <p className="mb-0.5 text-body-sm text-fg-muted">{t('characters.casting.bookRituals')}</p>
+          {chips('book', rituals)}
+        </div>
       )}
       {character.is_game_master && (
         <FoundSpellForm

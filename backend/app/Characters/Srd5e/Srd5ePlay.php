@@ -7,8 +7,8 @@ use App\Models\Character;
 /**
  * What changes during play, by the SRD 5.2.1 rules: hit points and temporary ones, death saves,
  * Hit Dice, spell slots, features with limited uses, conditions, Exhaustion, Heroic Inspiration,
- * and what a Short and a Long Rest give back. The spell being concentrated on is part of it, with
- * its rules in Srd5eConcentration.
+ * and what a Short and a Long Rest give back. Casting a spell, which spends some of these, is in
+ * Srd5eCasting; the spell being concentrated on, in Srd5eConcentration.
  *
  * The player and the game master both change it, one small action at a time, so two people acting
  * at once don't undo each other. `Character::play` holds what is spent (see `stored`); what is
@@ -27,7 +27,7 @@ class Srd5ePlay
     public const ACTIONS = [
         'damage', 'heal', 'temporary', 'death-save', 'stabilize', 'revive', 'roll-hit-die', 'hit-dice',
         'slot', 'use', 'condition', 'exhaustion', 'inspiration', 'short-rest', 'long-rest',
-        'concentrate', 'end-concentration', 'concentration-save',
+        'cast', 'concentrate', 'end-concentration', 'concentration-save',
     ];
 
     /** This many death saves of a kind settle it; this much Exhaustion kills. */
@@ -119,9 +119,12 @@ class Srd5ePlay
 
     private Srd5eConcentration $concentration;
 
+    private Srd5eCasting $casting;
+
     public function __construct(private Srd5eRules $rules)
     {
         $this->concentration = new Srd5eConcentration($rules);
+        $this->casting = new Srd5eCasting($this->concentration);
     }
 
     /** What is stored, with every field present: hit points and dice lost, slots and uses spent. */
@@ -174,15 +177,20 @@ class Srd5ePlay
     {
         $play = self::stored($character);
         $vitals = $this->vitals($character);
+        $slots = $this->slots($state, $play);
+        $uses = $this->uses($state, $play, $spells);
+        $known = $this->casting->known($state, $spells);
 
         return [
             ...$vitals,
             'death_saves' => $play['saves'],
             'hit_dice' => ['die' => $this->hitDie($state), 'max' => $state['level'], 'left' => max(0, $state['level'] - $play['hit_dice'])],
-            'slots' => $this->slots($state, $play),
-            'uses' => $this->uses($state, $play, $spells),
+            'slots' => $slots,
+            'uses' => $uses,
+            // Every spell that can be cast, by key, with the ways to cast it now.
+            'casting' => (object) $this->casting->sheet($known, $slots, $uses),
             'inspiration' => $play['inspiration'],
-            'concentration' => $this->concentration->sheet($state, $play, $vitals['hit_points']['max'], $spells),
+            'concentration' => $this->concentration->sheet($state, $play, $vitals['hit_points']['max'], $spells === null ? null : $known),
             'condition_options' => $this->conditions($state),
         ];
     }
@@ -272,6 +280,10 @@ class Srd5ePlay
             case 'long-rest':
                 $this->ensureCanRest($play, $max);
                 $play = $input['action'] === 'long-rest' ? $this->longRest($state, $play) : $this->shortRest($state, $play);
+                break;
+            case 'cast':
+                $spells = $this->spells($state);
+                [$play, $result] = $this->casting->cast($state, $play, $max, $this->casting->known($state, $spells), $this->slots($state, $play), $this->uses($state, $play, $spells), $input);
                 break;
             case 'concentrate':
                 $play = $this->concentration->start($state, $play, $max, $input['spell'] ?? null, (bool) ($input['extended'] ?? false));
@@ -487,7 +499,7 @@ class Srd5ePlay
             $uses = array_map(fn ($use) => $use['key'] === 'feature.bard-bardic-inspiration' ? ['short' => 'all'] + $use : $use, $uses);
         }
 
-        $spells ??= (new Srd5eSpells($this->rules))->sheet($state, $modifiers, $proficiency);
+        $spells ??= $this->spells($state);
         $free = [];
         foreach ($spells['species']['spells'] ?? [] as $spell) {
             $free["species:{$spell['key']}"] = [$spell['key'], $spell['uses']];
@@ -508,6 +520,13 @@ class Srd5ePlay
 
         return array_values(array_map(fn ($use) => $use + ['left' => max(0, $use['max'] - ($play['uses'][$use['id']] ?? 0))],
             array_filter($uses, fn ($use) => $use['max'] > 0)));
+    }
+
+    /** The sheet's spells, null without any. */
+    private function spells(array $state): ?array
+    {
+        return (new Srd5eSpells($this->rules))->sheet($state, array_map(fn (int $score) => Srd5eRules::modifier($score), $state['scores']),
+            $this->rules->row($state['class'], $state['level'])['prof_bonus'] ?? 2);
     }
 
     /** The species' and lineage's traits, by key. */

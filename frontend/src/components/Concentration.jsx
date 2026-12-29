@@ -12,10 +12,11 @@ const EXTENDED_SPELL = 'metamagic.extended-spell'
 
 /**
  * The spell a character is concentrating on, inside the hit points card: taking damage asks for a
- * Constitution save right under it. One spell at a time; any that needs Concentration can be
- * started, the character's own first. Characters without spells don't see it until they hold one.
+ * Constitution save right under it. One spell at a time. Casting from the Spells card starts it; any
+ * spell that needs Concentration can also be started here, without spending anything. Characters
+ * without spells don't see this until they hold one.
  */
-export default function Concentration({ concentration, control, context }) {
+export default function Concentration({ concentration, casting, control, context }) {
   const { t, names } = context
   const message = resultMessage(control.result, t)
   const { spell = null, blocked = null } = concentration ?? {}
@@ -38,7 +39,7 @@ export default function Concentration({ concentration, control, context }) {
         <>
           {spell ? <Held spell={spell} control={control} context={context} /> : <p className="mt-0.5 text-body-sm text-fg-muted">{t(blocked ? 'characters.concentration.blocked' : 'characters.concentration.none')}</p>}
           {dc && <Save key={`${spell.key}-${spell.extended}`} spell={spell} save={concentration.save} control={control} t={t} names={names} />}
-          {!dc && !blocked && <Start concentration={concentration} control={control} context={context} />}
+          {!dc && !blocked && <Start concentration={concentration} casting={casting} control={control} context={context} />}
         </>
       )}
     </section>
@@ -57,6 +58,7 @@ function Held({ spell, control, context }) {
         </p>
         <p className="text-caption text-fg-muted">
           {[
+            spell.level > 0 && t('characters.concentration.atLevel', { level: spell.level }),
             spell.duration && t(`characters.concentration.duration.${spell.duration.unit}`, { count: spell.duration.count }),
             spell.extended && names[EXTENDED_SPELL]?.name,
           ]
@@ -105,7 +107,7 @@ function Save({ spell, save, control, t, names }) {
 }
 
 /** Pick a spell and start concentrating: one of the character's own, or any other. */
-function Start({ concentration, control, context }) {
+function Start({ concentration, casting, control, context }) {
   const { t, names } = context
   const { locale } = useLocale()
   const [picked, setPicked] = useState('')
@@ -151,7 +153,11 @@ function Start({ concentration, control, context }) {
           {t('characters.concentration.extend', { name: name(EXTENDED_SPELL) })}
         </label>
       )}
-      {held && key && <p className="text-caption text-fg-muted">{t('characters.concentration.replaces', { name: name(held) })}</p>}
+      {key && (held || casting[key]?.level > 0) && (
+        <p className="text-caption text-fg-muted">
+          {[held && t('characters.concentration.replaces', { name: name(held) }), casting[key]?.level > 0 && t('characters.concentration.startHint')].filter(Boolean).join(' ')}
+        </p>
+      )}
     </div>
   )
 }

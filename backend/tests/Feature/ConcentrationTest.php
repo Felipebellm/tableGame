@@ -106,7 +106,7 @@ class ConcentrationTest extends TestCase
         );
 
         $this->assertSame(
-            ['key' => 'spell.bless', 'duration' => ['count' => 1, 'unit' => 'minute'], 'extended' => false, 'saves' => [], 'ends_on_short_rest' => true],
+            ['key' => 'spell.bless', 'level' => null, 'duration' => ['count' => 1, 'unit' => 'minute'], 'extended' => false, 'saves' => [], 'ends_on_short_rest' => true],
             $this->hold($id, 'spell.bless')['spell'],
         );
         // Another one ends it, and the saves it was waiting for.
@@ -287,7 +287,7 @@ class ConcentrationTest extends TestCase
     public function test_every_entry_the_rules_name_exists(): void
     {
         $keys = [
-            ...Srd5eConcentration::INCAPACITATING, ...Srd5eConcentration::LONGER_WITH_SLOTS, Srd5eConcentration::ELDRITCH_MIND, Srd5eConcentration::EXTENDED_SPELL,
+            ...Srd5eConcentration::INCAPACITATING, ...array_keys(Srd5eConcentration::LONGER), ...array_keys(Srd5eConcentration::WITHOUT_FROM), Srd5eConcentration::ELDRITCH_MIND, Srd5eConcentration::EXTENDED_SPELL,
             Srd5eConcentration::RELENTLESS_HUNTER, Srd5eConcentration::HUNTERS_MARK, Srd5eConcentration::RAGE,
             ...array_keys(Srd5eRules::SAVE_FEATURES), Srd5eRules::AURA_OF_PROTECTION, ...array_keys(Srd5eSpells::CLASS_SPELLS),
         ];

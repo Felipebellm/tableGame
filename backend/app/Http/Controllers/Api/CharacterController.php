@@ -280,7 +280,7 @@ class CharacterController extends Controller
         return $this->sheet($character, $rules);
     }
 
-    /** One thing in play, by its player or the game master: damage, a slot spent, a condition, a spell held, a rest. */
+    /** One thing in play, by its player or the game master: damage, a spell cast, a condition, a rest. */
     public function play(Request $request, GameTable $table, Character $character)
     {
         Gate::authorize('play', $character);
@@ -297,6 +297,7 @@ class CharacterController extends Controller
             'condition' => ['nullable', 'string', 'max:120'],
             'on' => ['nullable', 'boolean'],
             'spell' => ['nullable', 'string', 'max:120'],
+            'way' => ['nullable', 'string', 'max:20'],
             'extended' => ['nullable', 'boolean'],
             'advantage' => ['nullable', 'boolean'],
         ]);
