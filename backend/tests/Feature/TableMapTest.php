@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Maps\ReadyMadeMaps;
 use App\Models\GameTable;
 use App\Models\RuleSystem;
 use App\Models\TableMap;
@@ -105,6 +106,37 @@ class TableMapTest extends TestCase
         $this->get($this->url("/{$map->id}/image"))->assertNotFound();
     }
 
+    public function test_ready_made_maps_are_copied_to_the_table(): void
+    {
+        Sanctum::actingAs($this->master);
+        $images = Storage::disk(TableMap::DISK);
+
+        foreach (array_keys(ReadyMadeMaps::SQUARES_ACROSS) as $n => $key) {
+            $across = ReadyMadeMaps::SQUARES_ACROSS[$key];
+            $map = $this->postJson($this->url('/ready-made'), ['ready_made' => $key, 'name' => " Mapa {$n} "])
+                ->assertCreated()->assertJsonCount($n + 1, 'maps')->json("maps.{$n}");
+
+            $this->assertSame(["Mapa {$n}", $across, false], [$map['name'], (int) $map['squares_across'], $map['shown']]);
+            // Whole squares, so the grid fits without the game master moving it.
+            $this->assertSame([$across * 100, 0], [$map['width'], $map['height'] % 100], $key);
+
+            $kept = $this->table->maps()->findOrFail($map['id'])->image;
+            $this->assertStringStartsWith("maps/{$this->table->id}/", $kept);
+            $this->assertStringEqualsFile(ReadyMadeMaps::image($key), $images->get($kept));
+            $this->get($this->url("/{$map['id']}/image"))->assertOk()->assertHeader('Content-Type', 'image/webp');
+        }
+
+        // Deleting the table's copy leaves the original for the other tables.
+        $this->deleteJson($this->url("/{$map['id']}"))->assertOk();
+        $images->assertMissing($kept);
+        $this->assertFileExists(ReadyMadeMaps::image($key));
+
+        foreach ([['ready_made' => '../../.env'], ['ready_made' => ['cave']], ['ready_made' => null], ['name' => ' ']] as $wrong) {
+            $this->postJson($this->url('/ready-made'), ['ready_made' => 'cave', 'name' => 'Cave', ...$wrong])
+                ->assertUnprocessable()->assertJsonValidationErrors(array_keys($wrong));
+        }
+    }
+
     public function test_showing_a_map_replaces_the_one_players_saw(): void
     {
         [$cave, $keep] = [$this->map('Goblin Cave'), $this->map('Sunken Keep')];
@@ -170,6 +202,7 @@ class TableMapTest extends TestCase
         $map = $this->map();
         $try = fn () => [
             $this->postJson($this->url(), ['name' => 'Mine']),
+            $this->postJson($this->url('/ready-made'), ['ready_made' => 'cave', 'name' => 'Mine']),
             $this->patchJson($this->url("/{$map->id}"), ['shown' => true]),
             $this->deleteJson($this->url("/{$map->id}")),
         ];
@@ -204,6 +237,7 @@ class TableMapTest extends TestCase
         }
 
         $this->upload()->assertUnprocessable()->assertJsonPath('errors.image.0', 'A table can have 20 maps. Delete one first.');
+        $this->postJson($this->url('/ready-made'), ['ready_made' => 'cave', 'name' => 'Cave'])->assertUnprocessable()->assertJsonPath('message', 'A table can have 20 maps. Delete one first.');
         $this->assertCount(1, Storage::disk(TableMap::DISK)->allFiles());
     }
 

@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { useLocale } from '../i18n/LocaleContext'
 import { ApiError } from '../lib/api'
 import { describedBy, focusFirstError } from '../lib/forms'
-import { FEWEST_SQUARES, ImageProblem, MOST_SQUARES, USUAL_SQUARES, isSquareCount, prepareImage, readFileName, squares } from '../lib/maps'
+import { FEWEST_SQUARES, ImageProblem, MOST_SQUARES, READY_MADE, USUAL_SQUARES, isSquareCount, prepareImage, readFileName, squares } from '../lib/maps'
 import ConfirmDialog from './ConfirmDialog'
 import { Alert, Button, Card, Field, SectionTitle } from './ui'
 
@@ -44,13 +44,67 @@ export function MapsCard({ tableId, maps, current, onPick, onChanged }) {
         </ul>
       )}
       {first || adding ? (
-        <AddMap tableId={tableId} first={first} onAdded={added} onCancel={() => setAdding(false)} />
+        <>
+          <ReadyMadeMaps tableId={tableId} onAdded={added} />
+          <h3 className="mt-2 border-t border-line-soft pt-1.5 text-body font-semibold text-fg-strong">{t('map.ready.own')}</h3>
+          <AddMap tableId={tableId} first={first} onAdded={added} onCancel={() => setAdding(false)} />
+        </>
       ) : (
         <Button variant="secondary" size="sm" className="mt-1.5" onClick={() => setAdding(true)}>
           {t('map.list.add')}
         </Button>
       )}
     </Card>
+  )
+}
+
+/** The maps that come with the app: one press adds a copy to the table. */
+function ReadyMadeMaps({ tableId, onAdded }) {
+  const { authFetch } = useAuth()
+  const { t } = useLocale()
+  const [adding, setAdding] = useState(null)
+  const [error, setError] = useState('')
+
+  async function add(key) {
+    setAdding(key)
+    setError('')
+    try {
+      onAdded(await authFetch(`/tables/${tableId}/maps/ready-made`, { method: 'POST', body: JSON.stringify({ ready_made: key, name: t(`map.ready.names.${key}`) }) }))
+    } catch (problem) {
+      setError(problem instanceof ApiError && problem.status === 422 ? problem.message : t('common.serverRetry'))
+    }
+    setAdding(null)
+  }
+
+  return (
+    <section aria-labelledby="ready-maps" className="mt-1.5">
+      <h3 id="ready-maps" className="text-body font-semibold text-fg-strong">
+        {t('map.ready.title')}
+      </h3>
+      <p className="mt-0.5 text-caption text-fg-muted">{t('map.ready.hint')}</p>
+      <div className="mt-1 empty:hidden">
+        <AnimatePresence>{error && <Alert key="ready-error">{error}</Alert>}</AnimatePresence>
+      </div>
+      <ul className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-[repeat(auto-fit,minmax(16ch,1fr))]">
+        {READY_MADE.map(({ key, preview, across, down }) => (
+          <li key={key}>
+            <button
+              type="button"
+              disabled={adding !== null}
+              aria-busy={adding === key}
+              onClick={() => add(key)}
+              className="flex h-full w-full flex-col overflow-hidden rounded-md border border-line-soft bg-sunken text-left transition-colors duration-150 hover:border-accent disabled:cursor-default disabled:opacity-60 aria-busy:border-accent aria-busy:opacity-100"
+            >
+              <img src={preview} alt="" width="480" height={Math.round((480 * down) / across)} className="aspect-3/2 w-full object-cover" />
+              <span className="block px-1 py-0.5">
+                <span className="block text-body-sm font-semibold text-fg-strong">{t(`map.ready.names.${key}`)}</span>
+                <span className="block text-caption text-fg-muted">{adding === key ? t('map.add.adding') : t('map.list.squares', { across, down })}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

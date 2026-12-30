@@ -10,7 +10,7 @@ import { keepCurrent } from './live'
  * until the new data arrives; `set(data)` puts in data that an action's answer already brought.
  *
  * With `live` (`{ table, character, topic }`, the character only for a page about one, the topic only
- * for a page about something else), an open page keeps up with other people: see keepCurrent.
+ * for a page that also shows something else), an open page keeps up with other people: see keepCurrent.
  * `path`'s answer needs a `revision` for it.
  */
 export function useApi(path, { live = null } = {}) {

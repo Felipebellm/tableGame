@@ -4,6 +4,8 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 const CLOSEST = 3
 const STEP = 1.4
 const NUDGE = 80
+/** What is brought into sight stops this many pixels from the edge. */
+const EDGE = 24
 /** A wheel that zoomed less than this many milliseconds ago isn't asking to scroll the page. */
 const WHEEL_REST = 400
 
@@ -71,6 +73,29 @@ export function usePanZoom({ width, height }) {
   const zoomIn = () => move({ factor: STEP }, true)
   const zoomOut = () => move({ factor: 1 / STEP }, true)
   const showAll = () => setState((state) => ({ ...state, view: null, smooth: true }))
+
+  /** Move just enough to see this part of the picture, given in its own pixels. */
+  const reveal = useCallback(
+    (part) =>
+      setState((state) => {
+        if (!state.view) {
+          return state // All of it is in sight.
+        }
+        const { zoom, x, y } = state.view
+        const into = (at, size, room) => Math.max(0, EDGE - at) || Math.min(0, room - EDGE - at - size)
+        const by = { x: into(x + part.x * zoom, part.width * zoom, state.frame.width), y: into(y + part.y * zoom, part.height * zoom, state.frame.height) }
+        return by.x === 0 && by.y === 0 ? state : { ...state, view: change(state.view, state.frame, { width, height }, { by }), smooth: true }
+      }),
+    [width, height],
+  )
+
+  /** The spot of the picture in the middle of the frame, in its own pixels. */
+  function middle() {
+    if (!frame || !view) {
+      return { x: width / 2, y: height / 2 }
+    }
+    return { x: (frame.width / 2 - view.x) / view.zoom, y: (frame.height / 2 - view.y) / view.zoom }
+  }
 
   function place(event) {
     const box = frameRef.current.getBoundingClientRect()
@@ -159,6 +184,8 @@ export function usePanZoom({ width, height }) {
     zoomIn,
     zoomOut,
     showAll,
+    reveal,
+    middle,
     frameProps: {
       ref: frameRef,
       tabIndex: 0,

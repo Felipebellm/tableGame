@@ -165,6 +165,17 @@
       "shown": "Os jogadores veem este",
       "add": "Adicionar um mapa"
     },
+    "ready": {
+      "title": "Mapas prontos",
+      "hint": "Um toque adiciona uma cópia a esta mesa. Os jogadores só veem quando você mostrar.",
+      "names": {
+        "tavern": "Taverna",
+        "forest-road": "Estrada na floresta",
+        "cave": "Caverna",
+        "crypt": "Cripta"
+      },
+      "own": "Ou use sua própria imagem"
+    },
     "add": {
       "image": "Imagem",
       "imageHint": "Imagens grandes são reduzidas para você.",
@@ -190,6 +201,57 @@
       "deleteTitle": "Excluir {name}?",
       "deleteBody": "O mapa e a imagem são excluídos. Não é possível desfazer.",
       "deleteShown": "Os jogadores estão vendo este mapa agora. O mapa e a imagem são excluídos, e não é possível desfazer."
+    },
+    "tokens": {
+      "title": "Tokens",
+      "none": "Ainda não há nada neste mapa.",
+      "howTo": "Arraste seu token para mover, ou selecione-o e use as setas.",
+      "howToMaster": "Arraste qualquer token no mapa, ou selecione-o e use as setas.",
+      "missing": "Personagens fora deste mapa",
+      "addEveryone": "Adicionar todos",
+      "addCharacter": "Adicionar {name}",
+      "add": "Criar um token",
+      "submit": "Adicionar token",
+      "done": "Concluir",
+      "added": "{name} está no mapa.",
+      "nameHint": "Um segundo Goblin vira Goblin 2.",
+      "nameRequired": "Dê um nome ao token.",
+      "startHidden": "Ocultar dos jogadores por enquanto",
+      "color": "Cor",
+      "colors": {
+        "red": "Vermelho",
+        "orange": "Laranja",
+        "amber": "Âmbar",
+        "green": "Verde",
+        "teal": "Verde-azulado",
+        "blue": "Azul",
+        "purple": "Roxo",
+        "gray": "Cinza"
+      },
+      "size": "Tamanho",
+      "sizes": {
+        "tiny": "Miúdo (em 1 quadrado)",
+        "medium": "Pequeno ou Médio (1 quadrado)",
+        "large": "Grande (2 × 2 quadrados)",
+        "huge": "Enorme (3 × 3 quadrados)",
+        "gargantuan": "Imenso (4 × 4 quadrados)"
+      },
+      "edit": "Alterar {name}",
+      "save": "Salvar",
+      "hide": "Ocultar",
+      "reveal": "Revelar",
+      "remove": "Remover",
+      "hidden": "Oculto",
+      "yours": "seu",
+      "at": "coluna {column}, linha {row}",
+      "hitPoints": "{current} de {max} pontos de vida",
+      "move": "Mover {name}",
+      "moved": "{name}: coluna {column}, linha {row}",
+      "left": "Mover para a esquerda",
+      "right": "Mover para a direita",
+      "up": "Mover para cima",
+      "down": "Mover para baixo",
+      "moveFailed": "O movimento não foi salvo, então o token voltou para onde estava. Tente de novo."
     }
   },
   "characters": {

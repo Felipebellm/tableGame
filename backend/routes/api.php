@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CharacterController;
 use App\Http\Controllers\Api\GameTableController;
 use App\Http\Controllers\Api\InvitationController;
 use App\Http\Controllers\Api\LiveTicketController;
+use App\Http\Controllers\Api\MapTokenController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\RuleSystemController;
 use App\Http\Controllers\Api\SystemEntryController;
@@ -63,10 +64,15 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('/tables/{table}/maps', [TableMapController::class, 'index']);
         Route::post('/tables/{table}/maps', [TableMapController::class, 'store'])->middleware('throttle:30,1');
+        Route::post('/tables/{table}/maps/ready-made', [TableMapController::class, 'storeReadyMade'])->middleware('throttle:30,1');
         Route::patch('/tables/{table}/maps/{map}', [TableMapController::class, 'update']);
         Route::delete('/tables/{table}/maps/{map}', [TableMapController::class, 'destroy']);
         // No file extension: the web server in front would look for a file by that name.
         Route::get('/tables/{table}/maps/{map}/image', [TableMapController::class, 'image']);
+
+        Route::post('/tables/{table}/maps/{map}/tokens', [MapTokenController::class, 'store']);
+        Route::patch('/tables/{table}/maps/{map}/tokens/{token}', [MapTokenController::class, 'update']);
+        Route::delete('/tables/{table}/maps/{map}/tokens/{token}', [MapTokenController::class, 'destroy']);
 
         Route::get('/tables/{table}/invitations', [TableInvitationController::class, 'index']);
         Route::post('/tables/{table}/invitations', [TableInvitationController::class, 'store']);

@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AppShell from '../components/AppShell'
 import { MapSettings, MapsCard } from '../components/MapTools'
+import { MapTokensCard } from '../components/MapTokensCard'
 import MapViewer from '../components/MapViewer'
 import { Button, ButtonLink, Card, Plaque, Stagger } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
@@ -10,12 +11,13 @@ import { ApiError } from '../lib/api'
 import { isSquareCount } from '../lib/maps'
 import { useApi } from '../lib/useApi'
 import { useTitle } from '../lib/useTitle'
+import { useTokenMoves } from '../lib/useTokenMoves'
 
 const VIEWER_HEIGHT = 'h-[60dvh] min-h-40 lg:h-[calc(100dvh-17.5rem)]'
 
 /**
  * The table's map. Players see the one the game master is showing, and it changes by itself when they
- * show another. The game master also prepares maps here, which only they see until they show them.
+ * show another; they move their own character on it. The game master also prepares maps here, which only they see until they show them.
  */
 export default function TableMap() {
   const { id } = useParams()
@@ -39,21 +41,42 @@ export default function TableMap() {
       {page.data.my_role === 'master' ? (
         <Workshop tableId={id} page={page.data} onChanged={page.set} />
       ) : (
-        <PlayersMap tableId={id} page={page.data} />
+        <PlayersMap tableId={id} page={page.data} onChanged={page.set} />
       )}
     </AppShell>
   )
 }
 
-function PlayersMap({ tableId, page }) {
+function PlayersMap({ tableId, page, onChanged }) {
   const { t } = useLocale()
+  const [selected, setSelected] = useState(null)
+  const { placed, move, failed } = useTokenMoves({ tableId, onChanged })
   const map = page.maps[0]
+
+  function status() {
+    if (!map) {
+      return t('map.nothingShown')
+    }
+    return map.tokens.some((token) => token.mine) && t('map.tokens.howTo')
+  }
+
   return (
     <Stagger className="grid gap-3">
-      <Heading page={page} map={map}>
-        {!map && t('map.nothingShown')}
+      <Heading page={page} map={map} error={failed && t('map.tokens.moveFailed')}>
+        {status()}
       </Heading>
-      {map && <MapViewer key={map.id} tableId={tableId} map={map} className={VIEWER_HEIGHT} />}
+      {map && (
+        <MapViewer
+          key={map.id}
+          tableId={tableId}
+          map={map}
+          tokens={placed(map.tokens)}
+          selected={selected}
+          onSelect={setSelected}
+          onMove={move}
+          className={VIEWER_HEIGHT}
+        />
+      )}
     </Stagger>
   )
 }
@@ -66,6 +89,9 @@ function Workshop({ tableId, page, onChanged }) {
   const [draft, setDraft] = useState(null) // { map, values }: settings changed but not saved
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [selected, setSelected] = useState(null) // A token's id.
+  const { placed, move, failed } = useTokenMoves({ tableId, onChanged })
+  const viewer = useRef(null)
 
   const shown = page.maps.find((map) => map.shown)
   const map = page.maps.find((candidate) => candidate.id === picked) ?? shown ?? page.maps[0]
@@ -74,6 +100,14 @@ function Workshop({ tableId, page, onChanged }) {
   function pick(id) {
     setPicked(id)
     setError('')
+  }
+
+  /** From the list, where the token may be out of sight on the map. */
+  function pickToken(token) {
+    setSelected(token?.id ?? null)
+    if (token) {
+      viewer.current?.reveal(token)
+    }
   }
 
   async function show(value) {
@@ -102,7 +136,7 @@ function Workshop({ tableId, page, onChanged }) {
       <Heading
         page={page}
         map={map}
-        error={error}
+        error={error || (failed && t('map.tokens.moveFailed'))}
         action={
           map && (
             <Button variant={map.shown ? 'secondary' : 'primary'} busy={busy} onClick={() => show(!map.shown)}>
@@ -113,8 +147,33 @@ function Workshop({ tableId, page, onChanged }) {
       >
         {status()}
       </Heading>
-      {map && <MapViewer key={map.id} tableId={tableId} map={preview(map, unsaved)} className={VIEWER_HEIGHT} />}
+      {map && (
+        <MapViewer
+          key={map.id}
+          ref={viewer}
+          tableId={tableId}
+          map={preview(map, unsaved)}
+          tokens={placed(map.tokens)}
+          selected={selected}
+          onSelect={setSelected}
+          onMove={move}
+          // It stays in sight beside its settings, which are longer than the window.
+          className={`${VIEWER_HEIGHT} lg:sticky lg:top-2`}
+        />
+      )}
       <div className="grid gap-3">
+        {map && (
+          <MapTokensCard
+            key={`tokens-${map.id}`}
+            tableId={tableId}
+            map={map}
+            characters={page.characters}
+            selected={selected}
+            onPick={pickToken}
+            middle={() => viewer.current.middle()}
+            onChanged={onChanged}
+          />
+        )}
         {map && (
           <MapSettings
             key={map.id}

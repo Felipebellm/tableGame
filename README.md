@@ -108,7 +108,22 @@ The **Map** page of a table shows the map its game master picked. The game maste
 - A table can have 20 maps. The images are in `backend/storage/app/private/maps/{table}`, outside git and the database: **a backup needs that folder too**. Deleting a map or its table deletes them.
 - Laravel sends an image only to people at the table, and to players only while it is shown.
 
-The code: `TableMapController`, `frontend/src/pages/TableMap.jsx`, `MapViewer.jsx` (moving and zooming), `MapTools.jsx` (the game master's side).
+### Ready-made maps
+
+Four maps come with the app, for testing and as a start for any table: **Tavern** (24 × 18 squares), **Forest Road** (30 × 20), **Cave** (30 × 20) and **Crypt** (28 × 20). The game master finds them under **Add a Map**. One press copies the image to the table's own folder, so deleting it there touches no other table.
+
+- They are original: `scripts/maps` draws them with code, without outside artwork, so there is no licence to credit. `scripts/maps/draw.cjs` says how to run it.
+- To add one: draw it at 100 pixels a square, then list it in `backend/app/Maps/ReadyMadeMaps.php`, in `READY_MADE` in `frontend/src/lib/maps.js`, and by name in both message files (`map.ready.names`).
+
+### Tokens
+
+The game master puts the party on a map and makes tokens of their own (name, colour, size from Tiny to Gargantuan). A player moves their own character on the map being shown, the game master moves everything, and everyone sees a move once the token is let go.
+
+- A position is a square of the grid, not a pixel, and belongs to one map: the party can stand somewhere else on each. `TableMap::within` (and `within` in `maps.js`) keep it on the map; change both together.
+- A hidden token is never sent to players. Characters can't be hidden, and show the hit points the party list shows.
+- A map can have 100 tokens. Deleting a character, or the map, takes its tokens along.
+
+The code: `TableMapController`, `MapTokenController` and `app/Maps/TableMaps.php` (what the page shows whom); `frontend/src/pages/TableMap.jsx`, `MapViewer.jsx` (moving and zooming), `MapToken.jsx`, `useTokenMoves.js`, `MapTools.jsx` and `MapTokensCard.jsx` (the game master's side).
 
 ## Live updates
 
@@ -116,7 +131,7 @@ A character sheet, a table's party list and its map show what other people do at
 
 1. The page gets a ticket from `GET /api/tables/{table}/live`. It is signed, for that table only, and lasts 15 minutes.
 2. It opens `/api/live?ticket=…` (Server-Sent Events), which nginx passes to the service.
-3. When a character is saved, Laravel tells the service which one, after answering whoever saved it. For the maps it says `"topic": "map"`, and only pages showing the map listen to that.
+3. When a character is saved, Laravel tells the service which one, after answering whoever saved it. For the maps and tokens it says `"topic": "map"`, and only pages showing the map listen to that; they listen to characters too, for the hit points on the tokens.
 4. Every open page of that table hears it and asks the API with the `revision` it has.
 
 If the service is off or down, pages ask every 10 seconds instead (every 60 while it is up, to be safe). A hidden tab does neither until it is shown again. Laravel and the service share `LIVE_SECRET`: empty in `backend/.env` turns live updates off, and in production the deploy makes a random one.

@@ -94,6 +94,20 @@
   --brand-cyan: #01cdfe;
 }
 
+/* Token colours: the same in every theme, so "the red one" is red for everyone at the table. The
+   ink on them reaches 4.5:1 on each. */
+:root {
+  --token-ink: #ffffff;
+  --token-red: #b3261e;
+  --token-orange: #b04a05;
+  --token-amber: #8a6100;
+  --token-green: #2e7034;
+  --token-teal: #0f6f74;
+  --token-blue: #1f5fbf;
+  --token-purple: #7a3fb5;
+  --token-gray: #55585f;
+}
+
 /* ---------------------------------------------------------------- Shared theme values */
 /* Dark-glass defaults, derived from each theme's colours. The light theme overrides some below. */
 :root,
@@ -429,6 +443,89 @@
   background-color: var(--tg-raised);
   border: 1px solid var(--tg-line-soft);
   border-radius: var(--radius-lg);
+}
+
+/* Tokens on a map. They are inside the zoomed picture: dividing by --map-zoom keeps rings and names
+   the same size on the screen. */
+@utility map-token {
+  border-radius: var(--radius-full);
+
+  /* At least 24px to press, however far out the map is. Only for one that can be pressed: it would
+     cover its neighbours. */
+  &:is(button)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, calc(24px / var(--map-zoom)));
+    height: max(100%, calc(24px / var(--map-zoom)));
+    transform: translate(-50%, -50%);
+  }
+
+  &:focus-visible {
+    outline-width: calc(3px / var(--map-zoom));
+    outline-offset: calc(2px / var(--map-zoom));
+  }
+}
+
+/* A ring in the token's own meaning, and a dark or light edge so it shows on any picture. */
+@utility map-token-disc {
+  --ring: var(--token-ink);
+  --ring-width: 2px;
+  /* Thinner on a token that is itself only a few pixels wide (its letter sets the em). */
+  --ring-drawn: min(calc(var(--ring-width) / var(--map-zoom)), 0.35em);
+  box-shadow:
+    0 0 0 var(--ring-drawn) var(--ring),
+    0 0 0 calc(var(--ring-drawn) + 1.5px / var(--map-zoom)) var(--tg-base);
+
+  &[data-ring='character'] {
+    --ring: var(--tg-ornament);
+  }
+
+  &[data-ring='mine'] {
+    --ring: var(--tg-accent);
+    --ring-width: 4px;
+  }
+
+  &[data-ring='selected'] {
+    --ring: var(--tg-strong);
+    --ring-width: 5px;
+  }
+}
+
+@utility map-token-name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: none;
+  gap: 0.35em;
+  max-width: 14em;
+  margin-top: calc(4px / var(--map-zoom));
+  transform: translateX(-50%);
+  border-radius: calc(var(--radius-md) / var(--map-zoom));
+  background-color: color-mix(in srgb, var(--tg-base) 88%, transparent);
+  padding: 0 0.4em;
+  font-family: var(--font-sans);
+  font-size: calc(var(--text-caption) / var(--map-zoom));
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--tg-strong);
+  pointer-events: none;
+
+  &[data-open],
+  .map-layer[data-names] &,
+  .map-token:hover > &,
+  .map-token:focus-visible > & {
+    display: flex;
+  }
+}
+
+/* The squares a token lands on when it is let go: light inside dark, to show on any picture. */
+@utility map-landing {
+  border: calc(2px / var(--map-zoom)) solid var(--tg-focus);
+  outline: calc(2px / var(--map-zoom)) solid var(--tg-base);
+  background-color: color-mix(in srgb, var(--tg-base) 45%, transparent);
 }
 
 /* Lift for solid things that float over the page (the theme menu). */

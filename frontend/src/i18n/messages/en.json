@@ -165,6 +165,17 @@
       "shown": "Players see this one",
       "add": "Add a Map"
     },
+    "ready": {
+      "title": "Ready-Made Maps",
+      "hint": "One press adds a copy to this table. Players see it only when you show it.",
+      "names": {
+        "tavern": "Tavern",
+        "forest-road": "Forest Road",
+        "cave": "Cave",
+        "crypt": "Crypt"
+      },
+      "own": "Or Use Your Own Image"
+    },
     "add": {
       "image": "Image",
       "imageHint": "Large images are made smaller for you.",
@@ -190,6 +201,57 @@
       "deleteTitle": "Delete {name}?",
       "deleteBody": "The map and its image are deleted. This can’t be undone.",
       "deleteShown": "Players are looking at this map now. The map and its image are deleted, and this can’t be undone."
+    },
+    "tokens": {
+      "title": "Tokens",
+      "none": "Nothing stands on this map yet.",
+      "howTo": "Drag your token to move it, or select it and use the arrows.",
+      "howToMaster": "Drag any token on the map, or select it and use the arrows.",
+      "missing": "Characters not on this map",
+      "addEveryone": "Add Everyone",
+      "addCharacter": "Add {name}",
+      "add": "Make a Token",
+      "submit": "Add Token",
+      "done": "Done",
+      "added": "{name} is on the map.",
+      "nameHint": "A second Goblin becomes Goblin 2.",
+      "nameRequired": "Give the token a name.",
+      "startHidden": "Hide it from players for now",
+      "color": "Color",
+      "colors": {
+        "red": "Red",
+        "orange": "Orange",
+        "amber": "Amber",
+        "green": "Green",
+        "teal": "Teal",
+        "blue": "Blue",
+        "purple": "Purple",
+        "gray": "Gray"
+      },
+      "size": "Size",
+      "sizes": {
+        "tiny": "Tiny (in 1 square)",
+        "medium": "Small or Medium (1 square)",
+        "large": "Large (2 × 2 squares)",
+        "huge": "Huge (3 × 3 squares)",
+        "gargantuan": "Gargantuan (4 × 4 squares)"
+      },
+      "edit": "Change {name}",
+      "save": "Save",
+      "hide": "Hide",
+      "reveal": "Reveal",
+      "remove": "Remove",
+      "hidden": "Hidden",
+      "yours": "yours",
+      "at": "column {column}, row {row}",
+      "hitPoints": "{current} of {max} hit points",
+      "move": "Move {name}",
+      "moved": "{name}: column {column}, row {row}",
+      "left": "Move Left",
+      "right": "Move Right",
+      "up": "Move Up",
+      "down": "Move Down",
+      "moveFailed": "The move wasn’t saved, so the token is back where it was. Try again."
     }
   },
   "characters": {

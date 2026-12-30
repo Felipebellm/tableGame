@@ -429,7 +429,13 @@ The shared pieces are in [`frontend/src/components/ui.jsx`](frontend/src/compone
 - The Map page is the one screen that uses the whole window (`<AppShell wide>`). Its hero panel stays low: the map's name in `text-h2`, one line saying who sees it, and the game master's one primary button, "Show to Players".
 - `MapViewer` is a solid `card`, never glass, filled with `sunken` around the picture. It starts with the whole map in view. The zoom buttons sit on it in a small solid `card popover`, 44px each.
 - Grid lines are drawn twice, `base` at 45% under `fg` at 60%, so they show on dark and on light pictures in every theme. They keep their width at any zoom.
-- The game master's settings are beside the map from `lg` up, so the grid is seen while it is being fitted. Changes show there at once and reach players when saved.
+- The game master's settings are beside the map from `lg` up, so the grid is seen while it is being fitted. Changes show there at once and reach players when saved. The map is sticky there, because the settings are longer than the window.
+- The ready-made maps are pictures to press: preview, name and squares. They come before the form for your own image, because one press is quicker than finding a file.
+- **Tokens** are round, one letter in Cinzel (and the number: "Goblin 2" is G2). Characters use `contrast` with an `ornament` ring, your own a thicker `accent` ring. The game master's use one of eight token colours with a white ring. A selected one has a thick `fg-strong` ring. A `base` edge outside every ring makes it show on any picture.
+- The token colours (`--token-red` and so on) are the only colours besides the logo's that don't follow the theme, so "the red one" is red for everyone. White on each is at least 5.4:1. They are only for tokens.
+- Rings, names and focus outlines keep their size on the screen at any zoom (`--map-zoom`). Names show once a square is 28px wide; before that, on the token pointed at, focused or selected.
+- A token can be dragged, moved with the arrow keys, or selected and moved with the four arrow buttons, so nobody has to drag. The squares it will land on are outlined while it is held.
+- Removing a token doesn't ask first: it happens all the time in a fight, and making another takes seconds.
 
 ### Confirm dialog
 

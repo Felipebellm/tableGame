@@ -19,7 +19,7 @@ const LAST_RETRY = 60000
  * service, or until it is back, the page asks by itself every few seconds. A hidden tab does
  * neither, and catches up when it is shown again.
  *
- * `character` narrows it to one character's changes, and `topic` makes it about something other than
+ * `character` narrows it to one character's changes, and `topic` adds something other than
  * characters, such as the map; `onData` gets what changed, `onGone` the error
  * when the page's subject is no longer there for this person. Returns `saw(revision)`, for data that
  * came in another way, and `stop()`.
@@ -82,7 +82,7 @@ export function keepCurrent({ path, table, character = null, topic = null, revis
     if (change.character === undefined) {
       return true
     }
-    return topic === null && (character === null || String(change.character) === String(character))
+    return character === null || String(change.character) === String(character)
   }
 
   const connection = connect({

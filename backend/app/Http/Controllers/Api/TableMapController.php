@@ -3,16 +3,16 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\TableMapResource;
-use App\Live\LiveTable;
+use App\Maps\ReadyMadeMaps;
+use App\Maps\TableMaps;
 use App\Models\GameTable;
 use App\Models\TableMap;
-use App\Models\TableMember;
+use Illuminate\Http\File;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
@@ -31,16 +31,18 @@ class TableMapController extends Controller
     /** Also the most PHP accepts: backend/uploads.ini, read by the Dockerfile. */
     private const MOST_MEGABYTES = 10;
 
+    private const NAME = ['required', 'string', 'max:80'];
+
     private const SQUARES_ACROSS = ['numeric', 'between:5,200'];
 
-    public function __construct(private LiveTable $live) {}
+    public function __construct(private TableMaps $maps) {}
 
     /** The game master gets every map, a player only the one being shown, if any. */
     public function index(Request $request, GameTable $table)
     {
         Gate::authorize('view', $table);
 
-        $page = $this->page($request, $table);
+        $page = $this->maps->page($request, $table);
 
         return $request->query('since') === $page['revision'] ? response()->noContent() : response()->json($page);
     }
@@ -55,7 +57,7 @@ class TableMapController extends Controller
                 'bail', 'required', 'file', 'mimes:jpg,png,webp', 'max:'.(self::MOST_MEGABYTES * 1024),
                 sprintf('dimensions:min_width=%1$d,min_height=%1$d,max_width=%2$d,max_height=%2$d', self::SHORTEST_SIDE, self::LONGEST_SIDE),
             ],
-            'name' => ['required', 'string', 'max:80'],
+            'name' => self::NAME,
             'squares_across' => ['required', ...self::SQUARES_ACROSS],
         ], [
             'image.required' => __('Choose an image.'),
@@ -66,24 +68,24 @@ class TableMapController extends Controller
             ...$this->messages(),
         ]);
 
-        $this->change($table, function () use ($table, $data) {
-            if ($table->maps()->count() >= TableMap::MOST_PER_TABLE) {
-                throw ValidationException::withMessages([
-                    'image' => __('A table can have :max maps. Delete one first.', ['max' => TableMap::MOST_PER_TABLE]),
-                ]);
-            }
+        $this->add($table, $data['name'], $data['image'], $data['squares_across']);
 
-            [$width, $height] = getimagesize($data['image']->getRealPath());
-            $table->maps()->create([
-                'name' => trim($data['name']),
-                'image' => $this->keep($data['image'], $table),
-                'width' => $width,
-                'height' => $height,
-                'squares_across' => $data['squares_across'],
-            ]);
-        });
+        return response()->json($this->maps->page($request, $table), 201);
+    }
 
-        return response()->json($this->page($request, $table), 201);
+    /** Add a copy of a map that comes with the app, under the name it has in the game master's language. */
+    public function storeReadyMade(Request $request, GameTable $table)
+    {
+        Gate::authorize('update', $table);
+
+        $data = $request->validate([
+            'ready_made' => ['required', 'string', Rule::in(array_keys(ReadyMadeMaps::SQUARES_ACROSS))],
+            'name' => self::NAME,
+        ], $this->messages());
+
+        $this->add($table, $data['name'], new File(ReadyMadeMaps::image($data['ready_made'])), ReadyMadeMaps::SQUARES_ACROSS[$data['ready_made']]);
+
+        return response()->json($this->maps->page($request, $table), 201);
     }
 
     /** Rename the map, fit its grid, or show it to the players in place of the one they see. */
@@ -92,7 +94,7 @@ class TableMapController extends Controller
         Gate::authorize('update', $table);
 
         $data = $request->validate([
-            'name' => ['sometimes', 'required', 'string', 'max:80'],
+            'name' => ['sometimes', ...self::NAME],
             'squares_across' => ['sometimes', 'required', ...self::SQUARES_ACROSS],
             'offset_x' => ['sometimes', 'required', 'numeric', 'between:0,1'],
             'offset_y' => ['sometimes', 'required', 'numeric', 'between:0,1'],
@@ -104,7 +106,7 @@ class TableMapController extends Controller
             $data['name'] = trim($data['name']);
         }
 
-        $this->change($table, function () use ($table, $map, $data) {
+        $this->maps->change($table, function () use ($table, $map, $data) {
             if ($data['shown'] ?? false) {
                 $table->maps()->whereKeyNot($map->id)->update(['shown' => false]);
             }
@@ -112,16 +114,16 @@ class TableMapController extends Controller
             $table->maps()->findOrFail($map->id)->update($data);
         });
 
-        return response()->json($this->page($request, $table));
+        return response()->json($this->maps->page($request, $table));
     }
 
     public function destroy(Request $request, GameTable $table, TableMap $map)
     {
         Gate::authorize('update', $table);
 
-        $this->change($table, fn () => $map->delete());
+        $this->maps->change($table, fn () => $map->delete());
 
-        return response()->json($this->page($request, $table));
+        return response()->json($this->maps->page($request, $table));
     }
 
     /** The picture itself. A map that isn't shown doesn't exist for players. */
@@ -130,7 +132,7 @@ class TableMapController extends Controller
         Gate::authorize('view', $table);
 
         $images = Storage::disk(TableMap::DISK);
-        abort_unless(($map->shown || $this->isMaster($request, $table)) && $images->exists($map->image), 404);
+        abort_unless(($map->shown || $this->maps->isMaster($request->user(), $table)) && $images->exists($map->image), 404);
 
         // A map's image never changes, so the browser keeps it; for this person only.
         return $images->response($map->image, headers: [
@@ -139,41 +141,30 @@ class TableMapController extends Controller
         ]);
     }
 
-    /** What the Map page shows this person. `revision` changes whenever any of it does. */
-    private function page(Request $request, GameTable $table): array
+    private function add(GameTable $table, string $name, File|UploadedFile $image, float $squaresAcross): void
     {
-        $isMaster = $this->isMaster($request, $table);
-        $maps = $table->maps()->when(! $isMaster, fn ($maps) => $maps->where('shown', true))->orderBy('id')->get();
+        $this->maps->change($table, function () use ($table, $name, $image, $squaresAcross) {
+            if ($table->maps()->count() >= TableMap::MOST_PER_TABLE) {
+                throw ValidationException::withMessages([
+                    'image' => __('A table can have :max maps. Delete one first.', ['max' => TableMap::MOST_PER_TABLE]),
+                ]);
+            }
 
-        $page = [
-            'table' => ['id' => $table->id, 'name' => $table->name],
-            'my_role' => $isMaster ? TableMember::MASTER : TableMember::PLAYER,
-            'maps' => TableMapResource::collection($maps)->resolve($request),
-        ];
-
-        return ['revision' => md5(json_encode($page)), ...$page];
-    }
-
-    /** Change the table's maps, one request at a time, and tell its open pages. */
-    private function change(GameTable $table, callable $change): void
-    {
-        DB::transaction(function () use ($table, $change) {
-            GameTable::whereKey($table->id)->lockForUpdate()->firstOrFail();
-            $change();
+            [$width, $height] = getimagesize($image->getRealPath());
+            $table->maps()->create([
+                'name' => trim($name),
+                'image' => $this->keep($image, $table),
+                'width' => $width,
+                'height' => $height,
+                'squares_across' => $squaresAcross,
+            ]);
         });
-
-        $this->live->mapsChanged($table);
     }
 
-    private function keep(UploadedFile $image, GameTable $table): string
+    private function keep(File|UploadedFile $image, GameTable $table): string
     {
-        return $image->store(TableMap::folder($table), TableMap::DISK)
+        return Storage::disk(TableMap::DISK)->putFile(TableMap::folder($table), $image)
             ?: throw new RuntimeException('The map image could not be saved. Can PHP write to storage/app/private?');
-    }
-
-    private function isMaster(Request $request, GameTable $table): bool
-    {
-        return $table->roleOf($request->user()) === TableMember::MASTER;
     }
 
     private function messages(): array

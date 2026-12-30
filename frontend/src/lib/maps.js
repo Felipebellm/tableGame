@@ -1,5 +1,10 @@
 // The table's maps: preparing an image in the browser and measuring the grid laid over it.
 
+import cave from '../assets/maps/cave.webp'
+import crypt from '../assets/maps/crypt.webp'
+import forestRoad from '../assets/maps/forest-road.webp'
+import tavern from '../assets/maps/tavern.webp'
+
 export const mapPath = (tableId) => `/tables/${tableId}/map`
 
 // The server's limits (TableMapController). Shrinking here keeps the work, and the megabytes, off it.
@@ -12,9 +17,46 @@ export const USUAL_SQUARES = 30
 
 export const isSquareCount = (value) => value !== '' && Number(value) >= FEWEST_SQUARES && Number(value) <= MOST_SQUARES
 
+/** The maps that come with the app, as in ReadyMadeMaps.php. Their names are in the messages, by key. */
+export const READY_MADE = [
+  { key: 'tavern', preview: tavern, across: 24, down: 18 },
+  { key: 'forest-road', preview: forestRoad, across: 30, down: 20 },
+  { key: 'cave', preview: cave, across: 30, down: 20 },
+  { key: 'crypt', preview: crypt, across: 28, down: 20 },
+]
+
 /** How many squares fit on the map, to the nearest whole one. */
 export function squares(map) {
   return { across: Math.round(map.squares_across), down: Math.round((map.height / map.width) * map.squares_across) }
+}
+
+// Tokens. The same lists as MapToken.php; the colours themselves are in index.css.
+export const TOKEN_COLORS = ['red', 'orange', 'amber', 'green', 'teal', 'blue', 'purple', 'gray']
+export const TOKEN_SIZES = ['tiny', 'medium', 'large', 'huge', 'gargantuan']
+
+/** The first square of a side counts even when the map's edge cuts it, if its middle is still there. */
+const firstSquare = (offset) => (offset > 0.5 ? -1 : 0)
+
+/** The square nearest to `spot` where something `size` squares wide is on the map, as TableMap::within in PHP. */
+export function within(map, spot, size) {
+  const fit = (at, squares, offset) => {
+    const first = firstSquare(offset)
+    const last = Math.ceil(squares - offset - 0.5) - 1
+    return Math.max(first, Math.min(Math.round(at), last - size + 1))
+  }
+  return {
+    x: fit(spot.x, map.squares_across, map.offset_x),
+    y: fit(spot.y, (map.squares_across * map.height) / map.width, map.offset_y),
+  }
+}
+
+/** A token's column and row as people count them, from 1 at the top left. */
+export const squareNumber = (map, { x, y }) => ({ column: x - firstSquare(map.offset_x) + 1, row: y - firstSquare(map.offset_y) + 1 })
+
+/** What fits on a token: "Goblin 12" is G12. */
+export function tokenMark(name) {
+  const number = /\s(\d{1,2})$/.exec(name)?.[1] ?? ''
+  return [...name.trim()][0].toUpperCase() + number
 }
 
 /** Why an image can't be used: `unreadable` or `too-big`. */
